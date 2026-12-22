@@ -18,7 +18,11 @@ class InstanceRunningError(RuntimeError):
 
 
 class MissingJarError(FileNotFoundError):
-    """A locked mod jar is not in the local cache."""
+    """A locked mod jar is not in the local cache, or one of the pack's own jars has not been built."""
+
+
+class AmbiguousJarError(ValueError):
+    """A pattern for one of the pack's own jars matches several files, so two versions of a mod would be installed."""
 
 
 @dataclass(frozen=True)
@@ -79,10 +83,16 @@ class InstanceLayout:
     loader_version: str = ''
 
     def own_jars(self):
+        """One jar per pattern: none means it was not built, several would install a mod twice."""
         jars = []
         for pattern in self.own_jar_patterns:
-            jars += sorted(glob.glob(str(self.root / pattern)))
-        return [Path(j) for j in jars]
+            found = sorted(glob.glob(str(self.root / pattern)))
+            if not found:
+                raise MissingJarError('no jar matches %s: build that project first' % pattern)
+            if len(found) > 1:
+                raise AmbiguousJarError('%s matches %d jars (%s): name the exact file' % (pattern, len(found), ', '.join(Path(f).name for f in found)))
+            jars.append(Path(found[0]))
+        return jars
 
 
 class TestInstance:

@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from lib.instance import InstanceLayout, InstanceRunningError, MissingJarError, ServerRunner, TestInstance, parse_commands
+from lib.instance import AmbiguousJarError, InstanceLayout, InstanceRunningError, MissingJarError, ServerRunner, TestInstance, parse_commands
 from repo import OVERRIDES, ROOT
 
 
@@ -51,7 +51,7 @@ def main(argv):
         else:
             print(__doc__)
             return 2
-    except (InstanceRunningError, MissingJarError, ValueError) as error:
+    except (InstanceRunningError, MissingJarError, AmbiguousJarError, ValueError) as error:
         print('refused:', error)
         return 1
     return 0

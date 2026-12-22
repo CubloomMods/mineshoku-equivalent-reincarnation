@@ -6,7 +6,7 @@ from pathlib import Path
 
 import support
 from lib import instance as I
-from lib.instance import (InstanceLayout, InstanceRunningError, MissingJarError, ProcessInfo, ServerRunner, TestInstance,
+from lib.instance import (AmbiguousJarError, InstanceLayout, InstanceRunningError, MissingJarError, ProcessInfo, ServerRunner, TestInstance,
                           parse_commands, parse_process_json)
 
 
@@ -93,6 +93,18 @@ class InstallTest(unittest.TestCase):
             self.instance('server').install_mods()
         self.assertIn('packwright fetch', str(caught.exception))
 
+    def test_a_pattern_matching_two_jars_is_refused(self):
+        (self.root / 'own' / 'addon-2.0.jar').write_text('newer')
+        with self.assertRaises(AmbiguousJarError) as caught:
+            self.instance('server').install_mods()
+        self.assertIn('addon-2.0.jar', str(caught.exception))
+
+    def test_a_pattern_matching_nothing_is_refused_not_ignored(self):
+        (self.root / 'own' / 'addon-1.0.jar').unlink()
+        with self.assertRaises(MissingJarError) as caught:
+            self.instance('client').install_mods()
+        self.assertIn('build that project first', str(caught.exception))
+
     def test_overrides_are_copied_over_the_instance(self):
         self.instance('server').install_overrides()
         self.assertEqual((self.layout.server_dir / 'config' / 'a.toml').read_text(), 'x')
@@ -140,6 +152,15 @@ class ServerRunnerTest(unittest.TestCase):
             with self.assertRaises(InstanceRunningError):
                 runner.run([], Path(tmp) / 'x.log')
             self.assertFalse((Path(tmp) / 'x.log').exists())
+
+
+class PackPinTest(unittest.TestCase):
+    def test_the_add_on_is_pinned_to_one_exact_file_name(self):
+        from repo import ROOT
+        patterns = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))['ownMods']
+        self.assertTrue(patterns)
+        for pattern in patterns:
+            self.assertNotIn('*', pattern, 'pin the exact jar so two versions can never be installed')
 
 
 if __name__ == '__main__':
