@@ -56,6 +56,10 @@ SPELL_RANKS = (
     SpellRank('emperor', 1_500_000_000, 1_000_000),
     SpellRank('god', 15_000_000_000, 5_000_000),
 )
+# Design intent: online hours at which an efficient player should first afford a tome of each rank. NOT measured in play.
+# tools/economy/simulate.py compares the simulated idle player with these; see docs/EMC_BALANCING.md for the gap.
+TARGET_HOURS = {'elementary': 2, 'intermediate': 7, 'advanced': 20, 'saint': 45, 'king': 90, 'emperor': 200, 'god': 300}
+
 TREATISE_TIERS = (
     TreatiseTier(1, 5_000, 10, 0, 0),
     TreatiseTier(2, 25_000, 40, 5, 100),
