@@ -1,7 +1,7 @@
 """Writes the Equivalent Access configuration (config/equivalent_access/*.json) from the economy data and the chapters' milestones."""
 import json
 
-from economy.data import (BASE_EMC_PER_MINUTE, EMC_MILESTONES, GENERATORS, INCOME_INTERVAL_TICKS, KNOWLEDGE_SETS,
+from economy.data import (BASE_EMC_PER_MINUTE, EMC_MILESTONES, GENERATORS, HIDDEN_CHAT, INCOME_INTERVAL_TICKS, KNOWLEDGE_SETS,
                           LOCATOR_EMC_COST, LOCATOR_SEARCH_RADIUS_CHUNKS, SUMMONABLE)
 from quests.ids import quest_id
 
@@ -40,6 +40,7 @@ def write_all(out_dir, chapters, registry, problems):
         'summon.json': {'allowed': ['mushoku_tensei:' + e for e in SUMMONABLE]},
         'locator.json': {'emcCost': LOCATOR_EMC_COST, 'searchRadiusChunks': LOCATOR_SEARCH_RADIUS_CHUNKS},
         'income.json': {'baseEmcPerMinute': BASE_EMC_PER_MINUTE, 'intervalTicks': INCOME_INTERVAL_TICKS},
+        'chat_filters.json': {'hide': list(HIDDEN_CHAT)},
     }
     for name, content in files.items():
         with open(out_dir / name, 'w', encoding='utf-8', newline='\n') as f:

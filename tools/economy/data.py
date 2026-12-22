@@ -46,6 +46,10 @@ STARTING_ITEMS = frozenset({'ftbquests:book', 'mushoku_tensei:journal', 'mushoku
 # Found by reading Mineshoku: IceBladeItem.make() is called by the Ice Blade spell (Elementary Water) and melts after a while.
 CONJURED_ITEMS = frozenset({'mushoku_tensei:ice_blade'})
 
+# Chat lines the pack hides (regular expressions, client side). Mineshoku prints a raw "Learned spell: mushoku_tensei:water_arrow"
+# line when a spell is taught by command, in addition to the friendlier "You learned Water Arrow." the Library shows above the hotbar.
+HIDDEN_CHAT = (r'^Learned spell: mushoku_tensei:',)
+
 # Creatures a Summoning Sigil may call (fightable monsters and dragons; NOT the story characters Orsted/Ghislaine/Kishirika)
 SUMMONABLE = ('goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon', 'red_dragon', 'earth_dragon', 'snow_dragon',
               'snow_drake', 'wyvern', 'executioner', 'gigantic_jaw', 'twin_death_scorpion', 'terminate_boar', 'succubus',

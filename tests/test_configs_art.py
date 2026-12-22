@@ -25,10 +25,25 @@ class ConfigsTest(unittest.TestCase):
             problems = Problems()
             configs.write_all(Path(tmp), ALL, load_registry(), problems)
             self.assertEqual(list(problems), [])
-            for name in ('generators.json', 'milestones.json', 'knowledge_sets.json', 'summon.json', 'locator.json', 'income.json'):
+            for name in ('generators.json', 'milestones.json', 'knowledge_sets.json', 'summon.json', 'locator.json', 'income.json', 'chat_filters.json'):
                 fresh = json.loads((Path(tmp) / name).read_text(encoding='utf-8'))
                 committed = json.loads((EA_CONFIG_DIR / name).read_text(encoding='utf-8'))
                 self.assertEqual(fresh, committed, name)
+
+    def test_the_chat_filter_hides_mineshokus_raw_learned_line_and_nothing_friendly(self):
+        import re
+        from economy.data import HIDDEN_CHAT
+        patterns = [re.compile(p) for p in HIDDEN_CHAT]          # every entry must be a valid regular expression
+        hidden = lambda text: any(p.search(text) for p in patterns)
+        self.assertTrue(hidden('Learned spell: mushoku_tensei:water_arrow'))
+        self.assertFalse(hidden('You learned Water Arrow.'))
+        self.assertFalse(hidden('Your Water magic has reached Intermediate rank!'))
+        self.assertFalse(hidden('Learned spell: somebody_elses_mod:thing'), 'only Mineshoku\'s own line is hidden')
+
+    def test_chat_filters_json_is_written_from_the_data(self):
+        from economy.data import HIDDEN_CHAT
+        committed = json.loads((EA_CONFIG_DIR / 'chat_filters.json').read_text(encoding='utf-8'))
+        self.assertEqual(committed, {'hide': list(HIDDEN_CHAT)})
 
     def test_unknown_generator_icon_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
