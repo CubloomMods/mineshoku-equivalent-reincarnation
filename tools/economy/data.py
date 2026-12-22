@@ -3,7 +3,7 @@
 Consumers: tools/quests/build.py (generators.json, milestones.json, summon.json, locator.json, income.json, knowledge_sets.json)
            tools/library/make_library.py (shops/library.json)
 """
-from economy.model import ActiveStage, EmcMilestone, GeneratorSpec, Haul, SpellRank
+from economy.model import ActiveStage, EmcMilestone, GeneratorSpec, Haul, RankPrice
 
 BASE_EMC_PER_MINUTE = 10          # income every player has before owning any generator
 INCOME_INTERVAL_TICKS = 10        # income is paid this often (lossless carry), so the UI feels live
@@ -49,27 +49,25 @@ CONJURED_ITEMS = frozenset({'mushoku_tensei:ice_blade'})
 
 # Chat lines the pack hides (regular expressions, client side). Mineshoku prints a raw "Learned spell: mushoku_tensei:water_arrow"
 # line when a spell is taught by command, in addition to the friendlier "You learned Water Arrow." the Library shows above the hotbar.
-HIDDEN_CHAT = (r'^Learned spell: mushoku_tensei:',)
+HIDDEN_CHAT = (r'^Learned spell: mushoku_tensei:', r'^[A-Z]+ knowledge: [0-9.]+$')
 
 # Creatures a Summoning Sigil may call (fightable monsters and dragons; NOT the story characters Orsted/Ghislaine/Kishirika)
 SUMMONABLE = ('goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon', 'red_dragon', 'earth_dragon', 'snow_dragon',
               'snow_drake', 'wyvern', 'executioner', 'gigantic_jaw', 'twin_death_scorpion', 'terminate_boar', 'succubus',
               'almond_anaconda', 'giant_tortoise', 'luster_grizzly', 'acid_wolf', 'assault_dog', 'pax_coyote', 'wing_goat')
 
-# Library: every spell is taught directly (no tome item). `proficiency` is Mineshoku's own rank threshold in the spell's school
-# (Progression.RANK_THRESHOLDS: 25 / 100 / 250 / 500 / 1000 / 2000); the shop refuses a spell until the player has earned it by casting.
-# Prices are placeholders until the active-income pacing step sets them from the simulation.
-SPELL_RANKS = (
-    SpellRank('elementary', 8_300, 0),
-    SpellRank('intermediate', 29_000, 25),
-    SpellRank('advanced', 180_000, 100),
-    SpellRank('saint', 940_000, 250),
-    SpellRank('king', 6_100_000, 500),
-    SpellRank('emperor', 24_000_000, 1_000),
-    SpellRank('god', 93_000_000, 2_000),
+# Library: Study buys the Knowledge a rank needs and each spell is bought separately, both gated by Mineshoku's own thresholds
+# (mineshoku/native_rules.py). Study charges `per_knowledge` for each point still missing; a spell costs `spell_price`. These are the first
+# inputs of the price model, to be tuned by simulation, not solved to hit a target hour.
+RANK_PRICES = (
+    RankPrice('elementary', 60, 1_200),
+    RankPrice('intermediate', 120, 3_000),
+    RankPrice('advanced', 300, 20_000),
+    RankPrice('saint', 800, 100_000),
+    RankPrice('king', 2_000, 500_000),
+    RankPrice('emperor', 4_000, 2_000_000),
+    RankPrice('god', 8_000, 6_000_000),
 )
-# To buy a spell of rank R the player must already know this many spells (or all there are) of the previous rank of the same school.
-PREREQUISITE_SPELLS = 2
 
 # ACTIVE income: what a player earns by playing (not by waiting), provisional until measured. The item values are ProjectE's in this
 # pack (docs/EMC_TABLE.md); the counts per hour are assumptions about a decent player and are the numbers to replace with real
@@ -99,10 +97,3 @@ ACTIVE_STAGES = (
         Haul('mushoku_tensei:behemoth_core', 6_000_000, 0.15), Haul('mushoku_tensei:fenris_fang', 8_000_000, 0.1),
         Haul('mushoku_tensei:labyrinth_core', 40_000_000, 0.05))),
 )
-
-# How the Library is paced. The player must already know FREE_FIRST_SPELLS fewer of the first rank than PREREQUISITE_SPELLS asks for:
-# the first quest pays for one Elementary spell of the player's choice (a voucher). CHAIN_TARGET_HOURS says when an efficient player should first be able to afford the whole chain
-# that leads to a spell of each rank (the spell itself plus the PREREQUISITE_SPELLS spells of every rank below it). Prices are solved
-# from these by `python tools/economy/solve_prices.py` and pinned in SPELL_RANKS above; a test fails if they drift apart.
-FREE_FIRST_SPELLS = 1
-CHAIN_TARGET_HOURS = {'elementary': 0.5, 'intermediate': 2, 'advanced': 5, 'saint': 9, 'king': 17, 'emperor': 27, 'god': 40}

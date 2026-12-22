@@ -49,28 +49,24 @@ Not audited: whether quest or shop rewards can be turned into more EMC than they
 - Estate versus physical ProjectE and Project Expansion collectors was **not** compared [open].
 
 ## Library pacing
-The Library teaches 86 spells (16 Elementary, 34 Intermediate, 16 Advanced, 10 Saint, 4 King, 3 Emperor, 3 God). A spell needs Mineshoku's own
-rank proficiency in its school (25 / 100 / 250 / 500 / 1000 / 2000; melded spells in both schools) and two known spells of the previous rank.
-Prices follow one rule: an efficient player can first afford the **whole chain** leading to a spell of a rank at that rank's target hour.
+The Library has 86 spells (16 Elementary, 34 Intermediate, 16 Advanced, 10 Saint, 4 King, 3 Emperor, 3 God) and, for each school, a Study row per rank.
+A spell needs Mineshoku's proficiency to cast the rank and the Knowledge to learn it and see it in the Magic screen (10 / 40 / 120 / 300 / 600 / 1,200 / 2,500).
+Study sells the Knowledge up to a rank's threshold at a price per missing point, so Knowledge found in treatises or earned by casting is not paid for twice.
+Prices live in `tools/economy/data.py` (`RANK_PRICES`) and are **first inputs, not solved targets**: nothing here says when a rank must arrive.
+`python tools/economy/simulate.py` reports where the income model puts each rank for a specialist in one school (Study up to that rank plus one spell).
 
-| Rank | Spell price (EMC) | Target hour |
+| Rank | EMC per Knowledge point | Spell price (EMC) |
 |---|---|---|
-| Elementary | 8,300 | 0.5 |
-| Intermediate | 29,000 | 2 |
-| Advanced | 180,000 | 5 |
-| Saint | 940,000 | 9 |
-| King | 6,100,000 | 17 |
-| Emperor | 24,000,000 | 27 |
-| God | 93,000,000 | 40 |
+| Elementary | 60 | 1,200 |
+| Intermediate | 120 | 3,000 |
+| Advanced | 300 | 20,000 |
+| Saint | 800 | 100,000 |
+| King | 2,000 | 500,000 |
+| Emperor | 4,000 | 2,000,000 |
+| God | 8,000 | 6,000,000 |
 
-The first quest hands out a voucher worth one Elementary spell, so one rank-one spell is free. Prices are solved by
-`python tools/economy/solve_prices.py` from `CHAIN_TARGET_HOURS` and the active-income model; a test fails if the pinned prices drift.
+The first quest pays a stipend worth the Study for Elementary and one Elementary spell. Specialising in one school is cheaper than mastering all of them because Knowledge is per school.
 `python tools/economy/simulate.py` prints the timeline.
-
-**What is assumed, not measured [assumed]:** active income per hour (11.8k, 56.8k, 191k, 840k, 2.2M for the five stages, from hauls priced with
-real ProjectE values at 50% efficiency) and how fast proficiency grows beyond Intermediate. The owner judged the prices good after one session.
-[played] proficiency: about 17 per minute early, Intermediate in about 2 minutes. [assumed] model for the top ranks: 2 to 7 hours of casting
-for God in one school, so EMC, not proficiency, is the binding gate.
 
 ## Risks to watch
 - Relic drops (6M to 40M each) dominate late income; a farmable boss would break the ladder. One-time summon sigils prevent that for dragons.

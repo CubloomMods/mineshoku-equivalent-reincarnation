@@ -77,20 +77,20 @@ class ChapterShapeTest(unittest.TestCase):
 
 
 class FirstSpellTest(unittest.TestCase):
-    """The first quest hands over the price of one Elementary spell, which is what the pacing model counts as free."""
+    """The first quest hands over the Study for Elementary magic and one Elementary spell, so a new player can pick any school."""
 
     def first_spell_rewards(self):
         chapter = next(c for c in ALL if c.key == 'path_of_the_mage')
         return next(q for q in chapter.quests() if q.key == 'first_spell').rewards
 
-    def test_the_reward_is_a_voucher_for_exactly_one_elementary_spell(self):
-        from economy.data import FREE_FIRST_SPELLS, SPELL_RANKS
+    def test_the_reward_is_a_voucher_for_the_first_rank_study_and_one_spell(self):
+        from economy.ladder import first_spell_stipend
         self.assertEqual([type(r) for r in self.first_spell_rewards()], [M.Voucher])
-        self.assertEqual(self.first_spell_rewards()[0].emc, SPELL_RANKS[0].price * FREE_FIRST_SPELLS)
+        self.assertEqual(self.first_spell_rewards()[0].emc, first_spell_stipend())
 
-    def test_the_voucher_cannot_buy_anything_above_elementary(self):
-        from economy.data import SPELL_RANKS
-        self.assertLess(self.first_spell_rewards()[0].emc, SPELL_RANKS[1].price)
+    def test_the_voucher_cannot_pay_for_the_next_rank(self):
+        from economy.ladder import RANKS
+        self.assertLess(self.first_spell_rewards()[0].emc, RANKS[1].study_total + RANKS[1].spell_price)
 
     def test_no_quest_forces_a_school_by_teaching_a_spell(self):
         for chapter in ALL:

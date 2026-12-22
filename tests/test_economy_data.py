@@ -39,23 +39,22 @@ class GeneratorLadderTest(unittest.TestCase):
 
 
 class LibraryPricesTest(unittest.TestCase):
-    def test_spell_prices_rise_with_rank(self):
-        prices = [r.price for r in data.SPELL_RANKS]
-        self.assertEqual(prices, sorted(set(prices)))
-
-    def test_proficiency_thresholds_are_mineshokus_own(self):
-        """Progression.RANK_THRESHOLDS in the mod: Intermediate 25, Advanced 100, Saint 250, King 500, Emperor 1000, God 2000."""
-        self.assertEqual([r.proficiency for r in data.SPELL_RANKS], [0, 25, 100, 250, 500, 1000, 2000])
-
-    def test_the_first_rank_needs_no_proficiency(self):
-        self.assertEqual(data.SPELL_RANKS[0].proficiency, 0)
-
     def test_every_rank_in_the_spell_dump_is_priced(self):
         spells = json.loads((ROOT / 'tools/data/spells.json').read_text(encoding='utf-8'))
-        self.assertLessEqual({s['rank'] for s in spells}, {r.name for r in data.SPELL_RANKS})
+        self.assertLessEqual({s['rank'] for s in spells}, {r.name for r in data.RANK_PRICES})
 
-    def test_prerequisite_count_is_small_and_positive(self):
-        self.assertIn(data.PREREQUISITE_SPELLS, (1, 2, 3))
+    def test_prices_are_positive(self):
+        for r in data.RANK_PRICES:
+            self.assertGreater(r.per_knowledge, 0, r.name)
+            self.assertGreater(r.spell_price, 0, r.name)
+
+    def test_the_chat_filter_hides_both_lines_the_library_makes_mineshoku_print(self):
+        import re
+        patterns = [re.compile(p) for p in data.HIDDEN_CHAT]
+        for line in ('Learned spell: mushoku_tensei:water_ball', 'WATER knowledge: 40.00', 'DETOXIFICATION knowledge: 12.50'):
+            self.assertTrue(any(p.search(line) for p in patterns), line)
+        for line in ('You learned Water Ball.', 'Water knowledge is great'):
+            self.assertFalse(any(p.search(line) for p in patterns), line)
 
 
 class MilestoneAndSigilDataTest(unittest.TestCase):

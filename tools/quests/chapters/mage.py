@@ -1,9 +1,9 @@
-from economy.data import FREE_FIRST_SPELLS, SPELL_RANKS
+from economy.ladder import first_spell_stipend
 from ..dsl import Book
 from ..model import Chapter, Check, Item, Interact, Kill, Give, Voucher, Deed, Sigil, Scroll
 
-# The first quest pays for exactly the spells the pacing model counts as free: one Elementary spell, whichever school the player picks.
-FIRST_SPELL_VOUCHER = SPELL_RANKS[0].price * FREE_FIRST_SPELLS
+# The first quest pays the Study for Elementary magic and one Elementary spell, whichever school the player picks.
+FIRST_SPELL_VOUCHER = first_spell_stipend()
 
 
 class MageChapter(Chapter):
@@ -17,8 +17,8 @@ class MageChapter(Chapter):
     def quests(self):
         b = Book()
         b.add('first_spell', 'Your First Spell', 'mushoku_tensei:mage_hat', 0, 0, desc=[
-            'Your soul remembers a little magic. Tick the box and the reward is an EMC Voucher worth exactly one Elementary spell: right-click it to add its EMC.',
-            'Then open your Codex ("{key.equivalent_access.open_codex}" key), pick the Library tab and spend it on the Elementary spell of any school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Choose the element you want to grow in.',
+            'Your soul remembers a little magic. Tick the box and the reward is a Guild stipend, an EMC Voucher worth the Study for Elementary magic and one Elementary spell: right-click it to add its EMC.',
+            'Then open your Codex ("{key.equivalent_access.open_codex}" key), pick the Library tab and spend it on Study: Elementary and an Elementary spell of any school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Choose the element you want to grow in.',
             'Open your player information screen ("{key.mushoku_tensei.open_player_info}"), select the spell, then use "{key.mushoku_tensei.cast_spell}" to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.',
             'Every cast raises that school\'s proficiency, and proficiency is what opens the higher ranks.'],
             rewards=[Voucher(FIRST_SPELL_VOUCHER)], subtitle='Begin')

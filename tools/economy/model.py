@@ -33,11 +33,11 @@ class EmcMilestone:
 
 
 @dataclass(frozen=True)
-class SpellRank:
-    """One Mineshoku spell rank: what a spell of it costs and the school proficiency Mineshoku demands to learn it."""
+class RankPrice:
+    """What the pack charges for one magic rank: per Knowledge point of its Study, and for one spell of it."""
     name: str
-    price: int
-    proficiency: int
+    per_knowledge: float
+    spell_price: int
 
 
 @dataclass(frozen=True)

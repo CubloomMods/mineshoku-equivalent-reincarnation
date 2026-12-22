@@ -107,7 +107,7 @@ Tasks: interact 4, item 13, kill 1, tick 4
 
 | Quest | Task | Reward |
 |---|---|---|
-| Your First Spell | tick | Voucher 8,300 |
+| Your First Spell | tick | Voucher 1,800 |
 | The Library | tick | Voucher 1,000 |
 | A Proper Staff | item mage_staff | Voucher 500 |
 | Target Practice | kill goblin | Voucher 500 |

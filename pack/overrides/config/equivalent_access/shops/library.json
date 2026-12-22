@@ -4,16 +4,26 @@
  "icon": "mushoku_tensei:spell_tome",
  "order": 20,
  "facts": {
-  "water": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.water",
-  "fire": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.fire",
-  "earth": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.earth",
-  "wind": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.wind",
-  "healing": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.healing",
-  "detoxification": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.detoxification",
-  "barrier": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.barrier",
-  "summoning": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.summoning",
-  "unique": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.unique",
-  "spells": "neoforge:attachments.\"mushoku_tensei:magic\".spells"
+  "water_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.water",
+  "water_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.water",
+  "fire_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.fire",
+  "fire_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.fire",
+  "earth_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.earth",
+  "earth_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.earth",
+  "wind_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.wind",
+  "wind_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.wind",
+  "healing_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.healing",
+  "healing_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.healing",
+  "detoxification_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.detoxification",
+  "detoxification_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.detoxification",
+  "barrier_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.barrier",
+  "barrier_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.barrier",
+  "summoning_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.summoning",
+  "summoning_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.summoning",
+  "unique_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.unique",
+  "unique_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.unique",
+  "spells": "neoforge:attachments.\"mushoku_tensei:magic\".spells",
+  "origin": "neoforge:attachments.\"mushoku_tensei:origin\""
  },
  "categories": [
   {
@@ -64,6 +74,55 @@
  ],
  "entries": [
   {
+   "id": "study_water_elementary",
+   "category": "water",
+   "name": "Study: Elementary",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Water Knowledge up to 10",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 60,
+    "fact": "water_knowledge",
+    "target": 10
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 1
+    }
+   },
+   "commands": [
+    "mushoku knowledge water set 10"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_knowledge",
+     "below": 10,
+     "label": "Elementary study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "water_knowledge",
+     "min": 10,
+     "label": "Water Knowledge"
+    }
+   ]
+  },
+  {
    "id": "ice_blade",
    "category": "water",
    "name": "Ice Blade",
@@ -71,7 +130,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -84,6 +143,18 @@
     "execute as %player% run mushoku spell give mushoku_tensei:ice_blade"
    ],
    "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 10,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:ice_blade",
@@ -99,7 +170,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -112,6 +183,18 @@
     "execute as %player% run mushoku spell give mushoku_tensei:ice_smash"
    ],
    "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 10,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:ice_smash",
@@ -127,7 +210,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -140,6 +223,18 @@
     "execute as %player% run mushoku spell give mushoku_tensei:water_arrow"
    ],
    "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 10,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:water_arrow",
@@ -155,7 +250,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -168,6 +263,18 @@
     "execute as %player% run mushoku spell give mushoku_tensei:water_ball"
    ],
    "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 10,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:water_ball",
@@ -183,7 +290,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -196,6 +303,18 @@
     "execute as %player% run mushoku spell give mushoku_tensei:water_shield"
    ],
    "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 10,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:water_shield",
@@ -211,7 +330,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -225,9 +344,82 @@
    ],
    "requires": [
     {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 10,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
      "lacks": "spells",
      "value": "mushoku_tensei:water_splash",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_water_intermediate",
+   "category": "water",
+   "name": "Study: Intermediate",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Water Knowledge up to 40",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 120,
+    "fact": "water_knowledge",
+    "target": 40
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "commands": [
+    "mushoku knowledge water set 40"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_proficiency",
+     "min": 25,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 10,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
+     "fact": "water_knowledge",
+     "below": 40,
+     "label": "Intermediate study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge"
     }
    ]
   },
@@ -239,7 +431,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -253,30 +445,34 @@
    ],
    "requires": [
     {
-     "fact": "water",
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_proficiency",
      "min": 25,
      "label": "Water proficiency",
-     "short": "Water"
+     "short": "Water prof"
     },
     {
-     "fact": "wind",
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
+     "fact": "wind_proficiency",
      "min": 25,
      "label": "Wind proficiency",
-     "short": "Wind"
+     "short": "Wind prof"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "wind_knowledge",
+     "min": 40,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
@@ -293,7 +489,7 @@
    "details": [
     "Mana cost: 20"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -307,30 +503,34 @@
    ],
    "requires": [
     {
-     "fact": "water",
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_proficiency",
      "min": 25,
      "label": "Water proficiency",
-     "short": "Water"
+     "short": "Water prof"
     },
     {
-     "fact": "fire",
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
+     "fact": "fire_proficiency",
      "min": 25,
      "label": "Fire proficiency",
-     "short": "Fire"
+     "short": "Fire prof"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "fire_knowledge",
+     "min": 40,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
@@ -347,7 +547,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -361,24 +561,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 25,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "water_proficiency",
+     "min": 25,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -395,7 +593,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -409,24 +607,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 25,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "water_proficiency",
+     "min": 25,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -443,7 +639,7 @@
    "details": [
     "Mana cost: 24"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -457,24 +653,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 25,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "water_proficiency",
+     "min": 25,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -491,7 +685,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -505,24 +699,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 25,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "water_proficiency",
+     "min": 25,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -539,7 +731,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -553,24 +745,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 25,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "water_proficiency",
+     "min": 25,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -587,7 +777,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -601,24 +791,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 25,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "water_proficiency",
+     "min": 25,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -635,7 +823,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -649,24 +837,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 25,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "water_proficiency",
+     "min": 25,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -683,7 +869,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -697,24 +883,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 25,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "water_proficiency",
+     "min": 25,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -731,7 +915,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -745,29 +929,88 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 25,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:ice_smash",
-      "mushoku_tensei:water_shield",
-      "mushoku_tensei:water_splash",
-      "mushoku_tensei:water_ball",
-      "mushoku_tensei:water_arrow",
-      "mushoku_tensei:ice_blade"
-     ],
-     "label": "Elementary Water spells",
-     "short": "Know 2 Elem."
+     "fact": "water_proficiency",
+     "min": 25,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:waterfall",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_water_advanced",
+   "category": "water",
+   "name": "Study: Advanced",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Water Knowledge up to 120",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 300,
+    "fact": "water_knowledge",
+    "target": 120
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "commands": [
+    "mushoku knowledge water set 120"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_proficiency",
+     "min": 100,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
+     "fact": "water_knowledge",
+     "below": 120,
+     "label": "Advanced study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "water_knowledge",
+     "min": 120,
+     "label": "Water Knowledge"
     }
    ]
   },
@@ -779,7 +1022,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -793,29 +1036,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 100,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:water_barrier",
-      "mushoku_tensei:ice_pillar",
-      "mushoku_tensei:water_cannon",
-      "mushoku_tensei:icicle_break",
-      "mushoku_tensei:deep_mist",
-      "mushoku_tensei:ice_lance",
-      "mushoku_tensei:waterfall",
-      "mushoku_tensei:icicle_edge",
-      "mushoku_tensei:icicle_field",
-      "mushoku_tensei:flood_flush",
-      "mushoku_tensei:bora_blast"
-     ],
-     "label": "Intermediate Water spells",
-     "short": "Know 2 Inter."
+     "fact": "water_proficiency",
+     "min": 100,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 120,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -832,7 +1068,7 @@
    "details": [
     "Mana cost: 30"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -846,35 +1082,34 @@
    ],
    "requires": [
     {
-     "fact": "water",
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_proficiency",
      "min": 100,
      "label": "Water proficiency",
-     "short": "Water"
+     "short": "Water prof"
     },
     {
-     "fact": "wind",
+     "fact": "water_knowledge",
+     "min": 120,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
+     "fact": "wind_proficiency",
      "min": 100,
      "label": "Wind proficiency",
-     "short": "Wind"
+     "short": "Wind prof"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:water_barrier",
-      "mushoku_tensei:ice_pillar",
-      "mushoku_tensei:water_cannon",
-      "mushoku_tensei:icicle_break",
-      "mushoku_tensei:deep_mist",
-      "mushoku_tensei:ice_lance",
-      "mushoku_tensei:waterfall",
-      "mushoku_tensei:icicle_edge",
-      "mushoku_tensei:icicle_field",
-      "mushoku_tensei:flood_flush",
-      "mushoku_tensei:bora_blast"
-     ],
-     "label": "Intermediate Water spells",
-     "short": "Know 2 Inter."
+     "fact": "wind_knowledge",
+     "min": 120,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
@@ -891,7 +1126,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -905,29 +1140,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 100,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:water_barrier",
-      "mushoku_tensei:ice_pillar",
-      "mushoku_tensei:water_cannon",
-      "mushoku_tensei:icicle_break",
-      "mushoku_tensei:deep_mist",
-      "mushoku_tensei:ice_lance",
-      "mushoku_tensei:waterfall",
-      "mushoku_tensei:icicle_edge",
-      "mushoku_tensei:icicle_field",
-      "mushoku_tensei:flood_flush",
-      "mushoku_tensei:bora_blast"
-     ],
-     "label": "Intermediate Water spells",
-     "short": "Know 2 Inter."
+     "fact": "water_proficiency",
+     "min": 100,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 120,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -944,7 +1172,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -958,29 +1186,22 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 100,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:water_barrier",
-      "mushoku_tensei:ice_pillar",
-      "mushoku_tensei:water_cannon",
-      "mushoku_tensei:icicle_break",
-      "mushoku_tensei:deep_mist",
-      "mushoku_tensei:ice_lance",
-      "mushoku_tensei:waterfall",
-      "mushoku_tensei:icicle_edge",
-      "mushoku_tensei:icicle_field",
-      "mushoku_tensei:flood_flush",
-      "mushoku_tensei:bora_blast"
-     ],
-     "label": "Intermediate Water spells",
-     "short": "Know 2 Inter."
+     "fact": "water_proficiency",
+     "min": 100,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 120,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -997,7 +1218,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1011,34 +1232,88 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 100,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:water_barrier",
-      "mushoku_tensei:ice_pillar",
-      "mushoku_tensei:water_cannon",
-      "mushoku_tensei:icicle_break",
-      "mushoku_tensei:deep_mist",
-      "mushoku_tensei:ice_lance",
-      "mushoku_tensei:waterfall",
-      "mushoku_tensei:icicle_edge",
-      "mushoku_tensei:icicle_field",
-      "mushoku_tensei:flood_flush",
-      "mushoku_tensei:bora_blast"
-     ],
-     "label": "Intermediate Water spells",
-     "short": "Know 2 Inter."
+     "fact": "water_proficiency",
+     "min": 100,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 120,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:squall",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_water_saint",
+   "category": "water",
+   "name": "Study: Saint",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Water Knowledge up to 300",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 800,
+    "fact": "water_knowledge",
+    "target": 300
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "commands": [
+    "mushoku knowledge water set 300"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_proficiency",
+     "min": 250,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 120,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
+     "fact": "water_knowledge",
+     "below": 300,
+     "label": "Saint study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "water_knowledge",
+     "min": 300,
+     "label": "Water Knowledge"
     }
    ]
   },
@@ -1050,7 +1325,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 940000,
+   "price": 100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1064,28 +1339,88 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 250,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:blizzard_storm",
-      "mushoku_tensei:frost_nova",
-      "mushoku_tensei:squall",
-      "mushoku_tensei:electric",
-      "mushoku_tensei:ice_fortress"
-     ],
-     "label": "Advanced Water spells",
-     "short": "Know 2 Adv."
+     "fact": "water_proficiency",
+     "min": 250,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 300,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:cumulonimbus",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_water_king",
+   "category": "water",
+   "name": "Study: King",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Water Knowledge up to 600",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 2000,
+    "fact": "water_knowledge",
+    "target": 600
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge water set 600"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_proficiency",
+     "min": 500,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 300,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
+     "fact": "water_knowledge",
+     "below": 600,
+     "label": "King study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "water_knowledge",
+     "min": 600,
+     "label": "Water Knowledge"
     }
    ]
   },
@@ -1097,7 +1432,7 @@
    "details": [
     "Mana cost: 300"
    ],
-   "price": 6100000,
+   "price": 500000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1111,30 +1446,100 @@
    ],
    "requires": [
     {
-     "fact": "water",
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_proficiency",
      "min": 500,
      "label": "Water proficiency",
-     "short": "Water"
+     "short": "Water prof"
     },
     {
-     "fact": "wind",
+     "fact": "water_knowledge",
+     "min": 600,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
+     "fact": "wind_proficiency",
      "min": 500,
      "label": "Wind proficiency",
-     "short": "Wind"
+     "short": "Wind prof"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:cumulonimbus"
-     ],
-     "label": "Saint Water spells",
-     "short": "Know 1 Saint"
+     "fact": "wind_knowledge",
+     "min": 600,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:lightning",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_water_emperor",
+   "category": "water",
+   "name": "Study: Emperor",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Water Knowledge up to 1200",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 4000,
+    "fact": "water_knowledge",
+    "target": 1200
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge water set 1200"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_proficiency",
+     "min": 1000,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 600,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
+     "fact": "water_knowledge",
+     "below": 1200,
+     "label": "Emperor study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "water_knowledge",
+     "min": 1200,
+     "label": "Water Knowledge"
     }
    ]
   },
@@ -1146,7 +1551,7 @@
    "details": [
     "Mana cost: 600"
    ],
-   "price": 24000000,
+   "price": 2000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1160,24 +1565,137 @@
    ],
    "requires": [
     {
-     "fact": "water",
-     "min": 1000,
-     "label": "Water proficiency",
-     "short": "Water"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:lightning"
-     ],
-     "label": "King Water spells",
-     "short": "Know 1 King"
+     "fact": "water_proficiency",
+     "min": 1000,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 1200,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:absolute_zero",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_water_god",
+   "category": "water",
+   "name": "Study: God",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Water Knowledge up to 2500",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 8000,
+    "fact": "water_knowledge",
+    "target": 2500
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge water set 2500"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "water_proficiency",
+     "min": 2000,
+     "label": "Water proficiency",
+     "short": "Water prof"
+    },
+    {
+     "fact": "water_knowledge",
+     "min": 1200,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
+    },
+    {
+     "fact": "water_knowledge",
+     "below": 2500,
+     "label": "God study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "water_knowledge",
+     "min": 2500,
+     "label": "Water Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_fire_elementary",
+   "category": "fire",
+   "name": "Study: Elementary",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Fire Knowledge up to 10",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 60,
+    "fact": "fire_knowledge",
+    "target": 10
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 1
+    }
+   },
+   "commands": [
+    "mushoku knowledge fire set 10"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "fire_knowledge",
+     "below": 10,
+     "label": "Elementary study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "fire_knowledge",
+     "min": 10,
+     "label": "Fire Knowledge"
     }
    ]
   },
@@ -1189,7 +1707,7 @@
    "details": [
     "Mana cost: 12"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1202,6 +1720,18 @@
     "execute as %player% run mushoku spell give mushoku_tensei:fire_ball"
    ],
    "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 10,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
+    },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:fire_ball",
@@ -1217,7 +1747,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1231,9 +1761,82 @@
    ],
    "requires": [
     {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 10,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
+    },
+    {
      "lacks": "spells",
      "value": "mushoku_tensei:heat_hand",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_fire_intermediate",
+   "category": "fire",
+   "name": "Study: Intermediate",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Fire Knowledge up to 40",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 120,
+    "fact": "fire_knowledge",
+    "target": 40
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "commands": [
+    "mushoku knowledge fire set 40"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "fire_proficiency",
+     "min": 25,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 10,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
+    },
+    {
+     "fact": "fire_knowledge",
+     "below": 40,
+     "label": "Intermediate study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "fire_knowledge",
+     "min": 40,
+     "label": "Fire Knowledge"
     }
    ]
   },
@@ -1245,7 +1848,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1259,20 +1862,22 @@
    ],
    "requires": [
     {
-     "fact": "fire",
-     "min": 25,
-     "label": "Fire proficiency",
-     "short": "Fire"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:fire_ball",
-      "mushoku_tensei:heat_hand"
-     ],
-     "label": "Elementary Fire spells",
-     "short": "Know 2 Elem."
+     "fact": "fire_proficiency",
+     "min": 25,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 40,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
@@ -1289,7 +1894,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1303,20 +1908,22 @@
    ],
    "requires": [
     {
-     "fact": "fire",
-     "min": 25,
-     "label": "Fire proficiency",
-     "short": "Fire"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:fire_ball",
-      "mushoku_tensei:heat_hand"
-     ],
-     "label": "Elementary Fire spells",
-     "short": "Know 2 Elem."
+     "fact": "fire_proficiency",
+     "min": 25,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 40,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
@@ -1333,7 +1940,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1347,20 +1954,22 @@
    ],
    "requires": [
     {
-     "fact": "fire",
-     "min": 25,
-     "label": "Fire proficiency",
-     "short": "Fire"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:fire_ball",
-      "mushoku_tensei:heat_hand"
-     ],
-     "label": "Elementary Fire spells",
-     "short": "Know 2 Elem."
+     "fact": "fire_proficiency",
+     "min": 25,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 40,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
@@ -1377,7 +1986,7 @@
    "details": [
     "Mana cost: 24"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1391,20 +2000,22 @@
    ],
    "requires": [
     {
-     "fact": "fire",
-     "min": 25,
-     "label": "Fire proficiency",
-     "short": "Fire"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:fire_ball",
-      "mushoku_tensei:heat_hand"
-     ],
-     "label": "Elementary Fire spells",
-     "short": "Know 2 Elem."
+     "fact": "fire_proficiency",
+     "min": 25,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 40,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
@@ -1421,7 +2032,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1435,20 +2046,22 @@
    ],
    "requires": [
     {
-     "fact": "fire",
-     "min": 25,
-     "label": "Fire proficiency",
-     "short": "Fire"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:fire_ball",
-      "mushoku_tensei:heat_hand"
-     ],
-     "label": "Elementary Fire spells",
-     "short": "Know 2 Elem."
+     "fact": "fire_proficiency",
+     "min": 25,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 40,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
@@ -1465,7 +2078,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1479,20 +2092,22 @@
    ],
    "requires": [
     {
-     "fact": "fire",
-     "min": 25,
-     "label": "Fire proficiency",
-     "short": "Fire"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:fire_ball",
-      "mushoku_tensei:heat_hand"
-     ],
-     "label": "Elementary Fire spells",
-     "short": "Know 2 Elem."
+     "fact": "fire_proficiency",
+     "min": 25,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 40,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
@@ -1509,7 +2124,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1523,25 +2138,88 @@
    ],
    "requires": [
     {
-     "fact": "fire",
-     "min": 25,
-     "label": "Fire proficiency",
-     "short": "Fire"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:fire_ball",
-      "mushoku_tensei:heat_hand"
-     ],
-     "label": "Elementary Fire spells",
-     "short": "Know 2 Elem."
+     "fact": "fire_proficiency",
+     "min": 25,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 40,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:heat_island",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_fire_advanced",
+   "category": "fire",
+   "name": "Study: Advanced",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Fire Knowledge up to 120",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 300,
+    "fact": "fire_knowledge",
+    "target": 120
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "commands": [
+    "mushoku knowledge fire set 120"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "fire_proficiency",
+     "min": 100,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 40,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
+    },
+    {
+     "fact": "fire_knowledge",
+     "below": 120,
+     "label": "Advanced study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "fire_knowledge",
+     "min": 120,
+     "label": "Fire Knowledge"
     }
    ]
   },
@@ -1553,7 +2231,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1567,25 +2245,22 @@
    ],
    "requires": [
     {
-     "fact": "fire",
-     "min": 100,
-     "label": "Fire proficiency",
-     "short": "Fire"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:flame_pillar",
-      "mushoku_tensei:flamethrower",
-      "mushoku_tensei:ex_flame",
-      "mushoku_tensei:explosion",
-      "mushoku_tensei:flame_slice",
-      "mushoku_tensei:heat_island",
-      "mushoku_tensei:burning_place"
-     ],
-     "label": "Intermediate Fire spells",
-     "short": "Know 2 Inter."
+     "fact": "fire_proficiency",
+     "min": 100,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 120,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
@@ -1602,7 +2277,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1616,36 +2291,100 @@
    ],
    "requires": [
     {
-     "fact": "fire",
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "fire_proficiency",
      "min": 100,
      "label": "Fire proficiency",
-     "short": "Fire"
+     "short": "Fire prof"
     },
     {
-     "fact": "earth",
+     "fact": "fire_knowledge",
+     "min": 120,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
+    },
+    {
+     "fact": "earth_proficiency",
      "min": 100,
      "label": "Earth proficiency",
-     "short": "Earth"
+     "short": "Earth prof"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:flame_pillar",
-      "mushoku_tensei:flamethrower",
-      "mushoku_tensei:ex_flame",
-      "mushoku_tensei:explosion",
-      "mushoku_tensei:flame_slice",
-      "mushoku_tensei:heat_island",
-      "mushoku_tensei:burning_place"
-     ],
-     "label": "Intermediate Fire spells",
-     "short": "Know 2 Inter."
+     "fact": "earth_knowledge",
+     "min": 120,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:magma_gush",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_fire_saint",
+   "category": "fire",
+   "name": "Study: Saint",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Fire Knowledge up to 300",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 800,
+    "fact": "fire_knowledge",
+    "target": 300
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "commands": [
+    "mushoku knowledge fire set 300"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "fire_proficiency",
+     "min": 250,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 120,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
+    },
+    {
+     "fact": "fire_knowledge",
+     "below": 300,
+     "label": "Saint study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "fire_knowledge",
+     "min": 300,
+     "label": "Fire Knowledge"
     }
    ]
   },
@@ -1657,7 +2396,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 940000,
+   "price": 100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1671,25 +2410,259 @@
    ],
    "requires": [
     {
-     "fact": "fire",
-     "min": 250,
-     "label": "Fire proficiency",
-     "short": "Fire"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:magma_gush",
-      "mushoku_tensei:exodus_flame"
-     ],
-     "label": "Advanced Fire spells",
-     "short": "Know 2 Adv."
+     "fact": "fire_proficiency",
+     "min": 250,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 300,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:flash_over",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_fire_king",
+   "category": "fire",
+   "name": "Study: King",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Fire Knowledge up to 600",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 2000,
+    "fact": "fire_knowledge",
+    "target": 600
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge fire set 600"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "fire_proficiency",
+     "min": 500,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 300,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
+    },
+    {
+     "fact": "fire_knowledge",
+     "below": 600,
+     "label": "King study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "fire_knowledge",
+     "min": 600,
+     "label": "Fire Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_fire_emperor",
+   "category": "fire",
+   "name": "Study: Emperor",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Fire Knowledge up to 1200",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 4000,
+    "fact": "fire_knowledge",
+    "target": 1200
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge fire set 1200"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "fire_proficiency",
+     "min": 1000,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 600,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
+    },
+    {
+     "fact": "fire_knowledge",
+     "below": 1200,
+     "label": "Emperor study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "fire_knowledge",
+     "min": 1200,
+     "label": "Fire Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_fire_god",
+   "category": "fire",
+   "name": "Study: God",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Fire Knowledge up to 2500",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 8000,
+    "fact": "fire_knowledge",
+    "target": 2500
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge fire set 2500"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "fire_proficiency",
+     "min": 2000,
+     "label": "Fire proficiency",
+     "short": "Fire prof"
+    },
+    {
+     "fact": "fire_knowledge",
+     "min": 1200,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
+    },
+    {
+     "fact": "fire_knowledge",
+     "below": 2500,
+     "label": "God study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "fire_knowledge",
+     "min": 2500,
+     "label": "Fire Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_earth_elementary",
+   "category": "earth",
+   "name": "Study: Elementary",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Earth Knowledge up to 10",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 60,
+    "fact": "earth_knowledge",
+    "target": 10
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 1
+    }
+   },
+   "commands": [
+    "mushoku knowledge earth set 10"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_knowledge",
+     "below": 10,
+     "label": "Elementary study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "earth_knowledge",
+     "min": 10,
+     "label": "Earth Knowledge"
     }
    ]
   },
@@ -1701,7 +2674,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1715,9 +2688,82 @@
    ],
    "requires": [
     {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 10,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
      "lacks": "spells",
      "value": "mushoku_tensei:rock_bullet",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_earth_intermediate",
+   "category": "earth",
+   "name": "Study: Intermediate",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Earth Knowledge up to 40",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 120,
+    "fact": "earth_knowledge",
+    "target": 40
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "commands": [
+    "mushoku knowledge earth set 40"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_proficiency",
+     "min": 25,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 10,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
+     "fact": "earth_knowledge",
+     "below": 40,
+     "label": "Intermediate study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "earth_knowledge",
+     "min": 40,
+     "label": "Earth Knowledge"
     }
    ]
   },
@@ -1729,7 +2775,7 @@
    "details": [
     "Mana cost: 20"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1743,19 +2789,22 @@
    ],
    "requires": [
     {
-     "fact": "earth",
-     "min": 25,
-     "label": "Earth proficiency",
-     "short": "Earth"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:rock_bullet"
-     ],
-     "label": "Elementary Earth spells",
-     "short": "Know 1 Elem."
+     "fact": "earth_proficiency",
+     "min": 25,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 40,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
     },
     {
      "lacks": "spells",
@@ -1772,7 +2821,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1786,19 +2835,22 @@
    ],
    "requires": [
     {
-     "fact": "earth",
-     "min": 25,
-     "label": "Earth proficiency",
-     "short": "Earth"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:rock_bullet"
-     ],
-     "label": "Elementary Earth spells",
-     "short": "Know 1 Elem."
+     "fact": "earth_proficiency",
+     "min": 25,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 40,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
     },
     {
      "lacks": "spells",
@@ -1815,7 +2867,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1829,19 +2881,22 @@
    ],
    "requires": [
     {
-     "fact": "earth",
-     "min": 25,
-     "label": "Earth proficiency",
-     "short": "Earth"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:rock_bullet"
-     ],
-     "label": "Elementary Earth spells",
-     "short": "Know 1 Elem."
+     "fact": "earth_proficiency",
+     "min": 25,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 40,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
     },
     {
      "lacks": "spells",
@@ -1858,7 +2913,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1872,25 +2927,34 @@
    ],
    "requires": [
     {
-     "fact": "earth",
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_proficiency",
      "min": 25,
      "label": "Earth proficiency",
-     "short": "Earth"
+     "short": "Earth prof"
     },
     {
-     "fact": "water",
+     "fact": "earth_knowledge",
+     "min": 40,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
+     "fact": "water_proficiency",
      "min": 25,
      "label": "Water proficiency",
-     "short": "Water"
+     "short": "Water prof"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:rock_bullet"
-     ],
-     "label": "Elementary Earth spells",
-     "short": "Know 1 Elem."
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -1907,7 +2971,7 @@
    "details": [
     "Mana cost: 25"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1921,25 +2985,34 @@
    ],
    "requires": [
     {
-     "fact": "earth",
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_proficiency",
      "min": 25,
      "label": "Earth proficiency",
-     "short": "Earth"
+     "short": "Earth prof"
     },
     {
-     "fact": "water",
+     "fact": "earth_knowledge",
+     "min": 40,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
+     "fact": "water_proficiency",
      "min": 25,
      "label": "Water proficiency",
-     "short": "Water"
+     "short": "Water prof"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:rock_bullet"
-     ],
-     "label": "Elementary Earth spells",
-     "short": "Know 1 Elem."
+     "fact": "water_knowledge",
+     "min": 40,
+     "label": "Water Knowledge (use Study)",
+     "short": "Water know"
     },
     {
      "lacks": "spells",
@@ -1956,7 +3029,7 @@
    "details": [
     "Mana cost: 20"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1970,19 +3043,22 @@
    ],
    "requires": [
     {
-     "fact": "earth",
-     "min": 25,
-     "label": "Earth proficiency",
-     "short": "Earth"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:rock_bullet"
-     ],
-     "label": "Elementary Earth spells",
-     "short": "Know 1 Elem."
+     "fact": "earth_proficiency",
+     "min": 25,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 40,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
     },
     {
      "lacks": "spells",
@@ -1999,7 +3075,7 @@
    "details": [
     "Mana cost: 20"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2013,24 +3089,88 @@
    ],
    "requires": [
     {
-     "fact": "earth",
-     "min": 25,
-     "label": "Earth proficiency",
-     "short": "Earth"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:rock_bullet"
-     ],
-     "label": "Elementary Earth spells",
-     "short": "Know 1 Elem."
+     "fact": "earth_proficiency",
+     "min": 25,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 40,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:stone_cannon",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_earth_advanced",
+   "category": "earth",
+   "name": "Study: Advanced",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Earth Knowledge up to 120",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 300,
+    "fact": "earth_knowledge",
+    "target": 120
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "commands": [
+    "mushoku knowledge earth set 120"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_proficiency",
+     "min": 100,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 40,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
+     "fact": "earth_knowledge",
+     "below": 120,
+     "label": "Advanced study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "earth_knowledge",
+     "min": 120,
+     "label": "Earth Knowledge"
     }
    ]
   },
@@ -2042,7 +3182,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2056,31 +3196,34 @@
    ],
    "requires": [
     {
-     "fact": "earth",
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_proficiency",
      "min": 100,
      "label": "Earth proficiency",
-     "short": "Earth"
+     "short": "Earth prof"
     },
     {
-     "fact": "wind",
+     "fact": "earth_knowledge",
+     "min": 120,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
+     "fact": "wind_proficiency",
      "min": 100,
      "label": "Wind proficiency",
-     "short": "Wind"
+     "short": "Wind prof"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:quagmire",
-      "mushoku_tensei:stone_cannon",
-      "mushoku_tensei:earth_lance",
-      "mushoku_tensei:mud_rain",
-      "mushoku_tensei:earth_pillar",
-      "mushoku_tensei:sand_cloud",
-      "mushoku_tensei:earth_wall"
-     ],
-     "label": "Intermediate Earth spells",
-     "short": "Know 2 Inter."
+     "fact": "wind_knowledge",
+     "min": 120,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
@@ -2097,7 +3240,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2111,25 +3254,22 @@
    ],
    "requires": [
     {
-     "fact": "earth",
-     "min": 100,
-     "label": "Earth proficiency",
-     "short": "Earth"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:quagmire",
-      "mushoku_tensei:stone_cannon",
-      "mushoku_tensei:earth_lance",
-      "mushoku_tensei:mud_rain",
-      "mushoku_tensei:earth_pillar",
-      "mushoku_tensei:sand_cloud",
-      "mushoku_tensei:earth_wall"
-     ],
-     "label": "Intermediate Earth spells",
-     "short": "Know 2 Inter."
+     "fact": "earth_proficiency",
+     "min": 100,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 120,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
     },
     {
      "lacks": "spells",
@@ -2146,7 +3286,7 @@
    "details": [
     "Mana cost: 55"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2160,30 +3300,88 @@
    ],
    "requires": [
     {
-     "fact": "earth",
-     "min": 100,
-     "label": "Earth proficiency",
-     "short": "Earth"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:quagmire",
-      "mushoku_tensei:stone_cannon",
-      "mushoku_tensei:earth_lance",
-      "mushoku_tensei:mud_rain",
-      "mushoku_tensei:earth_pillar",
-      "mushoku_tensei:sand_cloud",
-      "mushoku_tensei:earth_wall"
-     ],
-     "label": "Intermediate Earth spells",
-     "short": "Know 2 Inter."
+     "fact": "earth_proficiency",
+     "min": 100,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 120,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:earth_hedgehog",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_earth_saint",
+   "category": "earth",
+   "name": "Study: Saint",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Earth Knowledge up to 300",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 800,
+    "fact": "earth_knowledge",
+    "target": 300
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "commands": [
+    "mushoku knowledge earth set 300"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_proficiency",
+     "min": 250,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 120,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
+     "fact": "earth_knowledge",
+     "below": 300,
+     "label": "Saint study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "earth_knowledge",
+     "min": 300,
+     "label": "Earth Knowledge"
     }
    ]
   },
@@ -2195,7 +3393,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 940000,
+   "price": 100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2209,32 +3407,271 @@
    ],
    "requires": [
     {
-     "fact": "earth",
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_proficiency",
      "min": 250,
      "label": "Earth proficiency",
-     "short": "Earth"
+     "short": "Earth prof"
     },
     {
-     "fact": "wind",
+     "fact": "earth_knowledge",
+     "min": 300,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
+     "fact": "wind_proficiency",
      "min": 250,
      "label": "Wind proficiency",
-     "short": "Wind"
+     "short": "Wind prof"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:earth_fortress",
-      "mushoku_tensei:earth_hedgehog",
-      "mushoku_tensei:dust_storm"
-     ],
-     "label": "Advanced Earth spells",
-     "short": "Know 2 Adv."
+     "fact": "wind_knowledge",
+     "min": 300,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:sandstorm",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_earth_king",
+   "category": "earth",
+   "name": "Study: King",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Earth Knowledge up to 600",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 2000,
+    "fact": "earth_knowledge",
+    "target": 600
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge earth set 600"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_proficiency",
+     "min": 500,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 300,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
+     "fact": "earth_knowledge",
+     "below": 600,
+     "label": "King study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "earth_knowledge",
+     "min": 600,
+     "label": "Earth Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_earth_emperor",
+   "category": "earth",
+   "name": "Study: Emperor",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Earth Knowledge up to 1200",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 4000,
+    "fact": "earth_knowledge",
+    "target": 1200
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge earth set 1200"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_proficiency",
+     "min": 1000,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 600,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
+     "fact": "earth_knowledge",
+     "below": 1200,
+     "label": "Emperor study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "earth_knowledge",
+     "min": 1200,
+     "label": "Earth Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_earth_god",
+   "category": "earth",
+   "name": "Study: God",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Earth Knowledge up to 2500",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 8000,
+    "fact": "earth_knowledge",
+    "target": 2500
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge earth set 2500"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "earth_proficiency",
+     "min": 2000,
+     "label": "Earth proficiency",
+     "short": "Earth prof"
+    },
+    {
+     "fact": "earth_knowledge",
+     "min": 1200,
+     "label": "Earth Knowledge (use Study)",
+     "short": "Earth know"
+    },
+    {
+     "fact": "earth_knowledge",
+     "below": 2500,
+     "label": "God study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "earth_knowledge",
+     "min": 2500,
+     "label": "Earth Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_wind_elementary",
+   "category": "wind",
+   "name": "Study: Elementary",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Wind Knowledge up to 10",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 60,
+    "fact": "wind_knowledge",
+    "target": 10
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 1
+    }
+   },
+   "commands": [
+    "mushoku knowledge wind set 10"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "wind_knowledge",
+     "below": 10,
+     "label": "Elementary study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "wind_knowledge",
+     "min": 10,
+     "label": "Wind Knowledge"
     }
    ]
   },
@@ -2246,7 +3683,7 @@
    "details": [
     "Mana cost: 8"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2260,9 +3697,82 @@
    ],
    "requires": [
     {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 10,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
+    },
+    {
      "lacks": "spells",
      "value": "mushoku_tensei:blast",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_wind_intermediate",
+   "category": "wind",
+   "name": "Study: Intermediate",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Wind Knowledge up to 40",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 120,
+    "fact": "wind_knowledge",
+    "target": 40
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "commands": [
+    "mushoku knowledge wind set 40"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "wind_proficiency",
+     "min": 25,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 10,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
+    },
+    {
+     "fact": "wind_knowledge",
+     "below": 40,
+     "label": "Intermediate study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "wind_knowledge",
+     "min": 40,
+     "label": "Wind Knowledge"
     }
    ]
   },
@@ -2274,7 +3784,7 @@
    "details": [
     "Mana cost: 18"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2288,19 +3798,22 @@
    ],
    "requires": [
     {
-     "fact": "wind",
-     "min": 25,
-     "label": "Wind proficiency",
-     "short": "Wind"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:blast"
-     ],
-     "label": "Elementary Wind spells",
-     "short": "Know 1 Elem."
+     "fact": "wind_proficiency",
+     "min": 25,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 40,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
@@ -2317,7 +3830,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2331,19 +3844,22 @@
    ],
    "requires": [
     {
-     "fact": "wind",
-     "min": 25,
-     "label": "Wind proficiency",
-     "short": "Wind"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:blast"
-     ],
-     "label": "Elementary Wind spells",
-     "short": "Know 1 Elem."
+     "fact": "wind_proficiency",
+     "min": 25,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 40,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
@@ -2360,7 +3876,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2374,19 +3890,22 @@
    ],
    "requires": [
     {
-     "fact": "wind",
-     "min": 25,
-     "label": "Wind proficiency",
-     "short": "Wind"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:blast"
-     ],
-     "label": "Elementary Wind spells",
-     "short": "Know 1 Elem."
+     "fact": "wind_proficiency",
+     "min": 25,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 40,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
@@ -2403,7 +3922,7 @@
    "details": [
     "Mana cost: 8"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2417,24 +3936,88 @@
    ],
    "requires": [
     {
-     "fact": "wind",
-     "min": 25,
-     "label": "Wind proficiency",
-     "short": "Wind"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:blast"
-     ],
-     "label": "Elementary Wind spells",
-     "short": "Know 1 Elem."
+     "fact": "wind_proficiency",
+     "min": 25,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 40,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:wind_slice",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_wind_advanced",
+   "category": "wind",
+   "name": "Study: Advanced",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Wind Knowledge up to 120",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 300,
+    "fact": "wind_knowledge",
+    "target": 120
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "commands": [
+    "mushoku knowledge wind set 120"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "wind_proficiency",
+     "min": 100,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 40,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
+    },
+    {
+     "fact": "wind_knowledge",
+     "below": 120,
+     "label": "Advanced study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "wind_knowledge",
+     "min": 120,
+     "label": "Wind Knowledge"
     }
    ]
   },
@@ -2446,7 +4029,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2460,22 +4043,22 @@
    ],
    "requires": [
     {
-     "fact": "wind",
-     "min": 100,
-     "label": "Wind proficiency",
-     "short": "Wind"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:wind_slice",
-      "mushoku_tensei:sonic_boom",
-      "mushoku_tensei:wind_blast",
-      "mushoku_tensei:wind_bind"
-     ],
-     "label": "Intermediate Wind spells",
-     "short": "Know 2 Inter."
+     "fact": "wind_proficiency",
+     "min": 100,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 120,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
@@ -2492,7 +4075,7 @@
    "details": [
     "Mana cost: 45"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2506,27 +4089,88 @@
    ],
    "requires": [
     {
-     "fact": "wind",
-     "min": 100,
-     "label": "Wind proficiency",
-     "short": "Wind"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:wind_slice",
-      "mushoku_tensei:sonic_boom",
-      "mushoku_tensei:wind_blast",
-      "mushoku_tensei:wind_bind"
-     ],
-     "label": "Intermediate Wind spells",
-     "short": "Know 2 Inter."
+     "fact": "wind_proficiency",
+     "min": 100,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 120,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:tornado_impact",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_wind_saint",
+   "category": "wind",
+   "name": "Study: Saint",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Wind Knowledge up to 300",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 800,
+    "fact": "wind_knowledge",
+    "target": 300
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "commands": [
+    "mushoku knowledge wind set 300"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "wind_proficiency",
+     "min": 250,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 120,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
+    },
+    {
+     "fact": "wind_knowledge",
+     "below": 300,
+     "label": "Saint study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "wind_knowledge",
+     "min": 300,
+     "label": "Wind Knowledge"
     }
    ]
   },
@@ -2538,7 +4182,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 940000,
+   "price": 100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2552,20 +4196,22 @@
    ],
    "requires": [
     {
-     "fact": "wind",
-     "min": 250,
-     "label": "Wind proficiency",
-     "short": "Wind"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:sonic_blast",
-      "mushoku_tensei:tornado_impact"
-     ],
-     "label": "Advanced Wind spells",
-     "short": "Know 2 Adv."
+     "fact": "wind_proficiency",
+     "min": 250,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 300,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
@@ -2582,7 +4228,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 940000,
+   "price": 100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2596,25 +4242,259 @@
    ],
    "requires": [
     {
-     "fact": "wind",
-     "min": 250,
-     "label": "Wind proficiency",
-     "short": "Wind"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:sonic_blast",
-      "mushoku_tensei:tornado_impact"
-     ],
-     "label": "Advanced Wind spells",
-     "short": "Know 2 Adv."
+     "fact": "wind_proficiency",
+     "min": 250,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 300,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:violent_storm",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_wind_king",
+   "category": "wind",
+   "name": "Study: King",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Wind Knowledge up to 600",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 2000,
+    "fact": "wind_knowledge",
+    "target": 600
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge wind set 600"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "wind_proficiency",
+     "min": 500,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 300,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
+    },
+    {
+     "fact": "wind_knowledge",
+     "below": 600,
+     "label": "King study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "wind_knowledge",
+     "min": 600,
+     "label": "Wind Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_wind_emperor",
+   "category": "wind",
+   "name": "Study: Emperor",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Wind Knowledge up to 1200",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 4000,
+    "fact": "wind_knowledge",
+    "target": 1200
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge wind set 1200"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "wind_proficiency",
+     "min": 1000,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 600,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
+    },
+    {
+     "fact": "wind_knowledge",
+     "below": 1200,
+     "label": "Emperor study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "wind_knowledge",
+     "min": 1200,
+     "label": "Wind Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_wind_god",
+   "category": "wind",
+   "name": "Study: God",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Wind Knowledge up to 2500",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 8000,
+    "fact": "wind_knowledge",
+    "target": 2500
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge wind set 2500"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "wind_proficiency",
+     "min": 2000,
+     "label": "Wind proficiency",
+     "short": "Wind prof"
+    },
+    {
+     "fact": "wind_knowledge",
+     "min": 1200,
+     "label": "Wind Knowledge (use Study)",
+     "short": "Wind know"
+    },
+    {
+     "fact": "wind_knowledge",
+     "below": 2500,
+     "label": "God study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "wind_knowledge",
+     "min": 2500,
+     "label": "Wind Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_healing_elementary",
+   "category": "healing",
+   "name": "Study: Elementary",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Healing Knowledge up to 10",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 60,
+    "fact": "healing_knowledge",
+    "target": 10
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 1
+    }
+   },
+   "commands": [
+    "mushoku knowledge healing set 10"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "healing_knowledge",
+     "below": 10,
+     "label": "Elementary study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "healing_knowledge",
+     "min": 10,
+     "label": "Healing Knowledge"
     }
    ]
   },
@@ -2626,7 +4506,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2639,6 +4519,18 @@
     "execute as %player% run mushoku spell give mushoku_tensei:exorcistrate"
    ],
    "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "healing_knowledge",
+     "min": 10,
+     "label": "Healing Knowledge (use Study)",
+     "short": "Heal know"
+    },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:exorcistrate",
@@ -2654,7 +4546,7 @@
    "details": [
     "Mana cost: 12"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2668,9 +4560,82 @@
    ],
    "requires": [
     {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "healing_knowledge",
+     "min": 10,
+     "label": "Healing Knowledge (use Study)",
+     "short": "Heal know"
+    },
+    {
      "lacks": "spells",
      "value": "mushoku_tensei:healing",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_healing_intermediate",
+   "category": "healing",
+   "name": "Study: Intermediate",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Healing Knowledge up to 40",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 120,
+    "fact": "healing_knowledge",
+    "target": 40
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "commands": [
+    "mushoku knowledge healing set 40"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "healing_proficiency",
+     "min": 25,
+     "label": "Healing proficiency",
+     "short": "Heal prof"
+    },
+    {
+     "fact": "healing_knowledge",
+     "min": 10,
+     "label": "Healing Knowledge (use Study)",
+     "short": "Heal know"
+    },
+    {
+     "fact": "healing_knowledge",
+     "below": 40,
+     "label": "Intermediate study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "healing_knowledge",
+     "min": 40,
+     "label": "Healing Knowledge"
     }
    ]
   },
@@ -2682,7 +4647,7 @@
    "details": [
     "Mana cost: 25"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2696,25 +4661,88 @@
    ],
    "requires": [
     {
-     "fact": "healing",
-     "min": 25,
-     "label": "Healing proficiency",
-     "short": "Healing"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:healing",
-      "mushoku_tensei:exorcistrate"
-     ],
-     "label": "Elementary Healing spells",
-     "short": "Know 2 Elem."
+     "fact": "healing_proficiency",
+     "min": 25,
+     "label": "Healing proficiency",
+     "short": "Heal prof"
+    },
+    {
+     "fact": "healing_knowledge",
+     "min": 40,
+     "label": "Healing Knowledge (use Study)",
+     "short": "Heal know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:x_healing",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_healing_advanced",
+   "category": "healing",
+   "name": "Study: Advanced",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Healing Knowledge up to 120",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 300,
+    "fact": "healing_knowledge",
+    "target": 120
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "commands": [
+    "mushoku knowledge healing set 120"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "healing_proficiency",
+     "min": 100,
+     "label": "Healing proficiency",
+     "short": "Heal prof"
+    },
+    {
+     "fact": "healing_knowledge",
+     "min": 40,
+     "label": "Healing Knowledge (use Study)",
+     "short": "Heal know"
+    },
+    {
+     "fact": "healing_knowledge",
+     "below": 120,
+     "label": "Advanced study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "healing_knowledge",
+     "min": 120,
+     "label": "Healing Knowledge"
     }
    ]
   },
@@ -2726,7 +4754,7 @@
    "details": [
     "Mana cost: 60"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2740,24 +4768,320 @@
    ],
    "requires": [
     {
-     "fact": "healing",
-     "min": 100,
-     "label": "Healing proficiency",
-     "short": "Healing"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:x_healing"
-     ],
-     "label": "Intermediate Healing spells",
-     "short": "Know 1 Inter."
+     "fact": "healing_proficiency",
+     "min": 100,
+     "label": "Healing proficiency",
+     "short": "Heal prof"
+    },
+    {
+     "fact": "healing_knowledge",
+     "min": 120,
+     "label": "Healing Knowledge (use Study)",
+     "short": "Heal know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:shine_healing",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_healing_saint",
+   "category": "healing",
+   "name": "Study: Saint",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Healing Knowledge up to 300",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 800,
+    "fact": "healing_knowledge",
+    "target": 300
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "commands": [
+    "mushoku knowledge healing set 300"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "healing_proficiency",
+     "min": 250,
+     "label": "Healing proficiency",
+     "short": "Heal prof"
+    },
+    {
+     "fact": "healing_knowledge",
+     "min": 120,
+     "label": "Healing Knowledge (use Study)",
+     "short": "Heal know"
+    },
+    {
+     "fact": "healing_knowledge",
+     "below": 300,
+     "label": "Saint study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "healing_knowledge",
+     "min": 300,
+     "label": "Healing Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_healing_king",
+   "category": "healing",
+   "name": "Study: King",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Healing Knowledge up to 600",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 2000,
+    "fact": "healing_knowledge",
+    "target": 600
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge healing set 600"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "healing_proficiency",
+     "min": 500,
+     "label": "Healing proficiency",
+     "short": "Heal prof"
+    },
+    {
+     "fact": "healing_knowledge",
+     "min": 300,
+     "label": "Healing Knowledge (use Study)",
+     "short": "Heal know"
+    },
+    {
+     "fact": "healing_knowledge",
+     "below": 600,
+     "label": "King study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "healing_knowledge",
+     "min": 600,
+     "label": "Healing Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_healing_emperor",
+   "category": "healing",
+   "name": "Study: Emperor",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Healing Knowledge up to 1200",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 4000,
+    "fact": "healing_knowledge",
+    "target": 1200
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge healing set 1200"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "healing_proficiency",
+     "min": 1000,
+     "label": "Healing proficiency",
+     "short": "Heal prof"
+    },
+    {
+     "fact": "healing_knowledge",
+     "min": 600,
+     "label": "Healing Knowledge (use Study)",
+     "short": "Heal know"
+    },
+    {
+     "fact": "healing_knowledge",
+     "below": 1200,
+     "label": "Emperor study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "healing_knowledge",
+     "min": 1200,
+     "label": "Healing Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_healing_god",
+   "category": "healing",
+   "name": "Study: God",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Healing Knowledge up to 2500",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 8000,
+    "fact": "healing_knowledge",
+    "target": 2500
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge healing set 2500"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "healing_proficiency",
+     "min": 2000,
+     "label": "Healing proficiency",
+     "short": "Heal prof"
+    },
+    {
+     "fact": "healing_knowledge",
+     "min": 1200,
+     "label": "Healing Knowledge (use Study)",
+     "short": "Heal know"
+    },
+    {
+     "fact": "healing_knowledge",
+     "below": 2500,
+     "label": "God study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "healing_knowledge",
+     "min": 2500,
+     "label": "Healing Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_detoxification_elementary",
+   "category": "detoxification",
+   "name": "Study: Elementary",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Detox Knowledge up to 10",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 60,
+    "fact": "detoxification_knowledge",
+    "target": 10
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 1
+    }
+   },
+   "commands": [
+    "mushoku knowledge detoxification set 10"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "below": 10,
+     "label": "Elementary study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "detoxification_knowledge",
+     "min": 10,
+     "label": "Detox Knowledge"
     }
    ]
   },
@@ -2769,7 +5093,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2783,9 +5107,82 @@
    ],
    "requires": [
     {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 10,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
+    },
+    {
      "lacks": "spells",
      "value": "mushoku_tensei:detoxification",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_detoxification_intermediate",
+   "category": "detoxification",
+   "name": "Study: Intermediate",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Detox Knowledge up to 40",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 120,
+    "fact": "detoxification_knowledge",
+    "target": 40
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "commands": [
+    "mushoku knowledge detoxification set 40"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "detoxification_proficiency",
+     "min": 25,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 10,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "below": 40,
+     "label": "Intermediate study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "detoxification_knowledge",
+     "min": 40,
+     "label": "Detox Knowledge"
     }
    ]
   },
@@ -2797,7 +5194,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2811,24 +5208,88 @@
    ],
    "requires": [
     {
-     "fact": "detoxification",
-     "min": 25,
-     "label": "Detox proficiency",
-     "short": "Detox"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:detoxification"
-     ],
-     "label": "Elementary Detox spells",
-     "short": "Know 1 Elem."
+     "fact": "detoxification_proficiency",
+     "min": 25,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 40,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:detoxification_2",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_detoxification_advanced",
+   "category": "detoxification",
+   "name": "Study: Advanced",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Detox Knowledge up to 120",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 300,
+    "fact": "detoxification_knowledge",
+    "target": 120
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "commands": [
+    "mushoku knowledge detoxification set 120"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "detoxification_proficiency",
+     "min": 100,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 40,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "below": 120,
+     "label": "Advanced study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "detoxification_knowledge",
+     "min": 120,
+     "label": "Detox Knowledge"
     }
    ]
   },
@@ -2840,7 +5301,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2854,24 +5315,88 @@
    ],
    "requires": [
     {
-     "fact": "detoxification",
-     "min": 100,
-     "label": "Detox proficiency",
-     "short": "Detox"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:detoxification_2"
-     ],
-     "label": "Intermediate Detox spells",
-     "short": "Know 1 Inter."
+     "fact": "detoxification_proficiency",
+     "min": 100,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 120,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:detoxification_3",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_detoxification_saint",
+   "category": "detoxification",
+   "name": "Study: Saint",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Detox Knowledge up to 300",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 800,
+    "fact": "detoxification_knowledge",
+    "target": 300
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "commands": [
+    "mushoku knowledge detoxification set 300"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "detoxification_proficiency",
+     "min": 250,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 120,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "below": 300,
+     "label": "Saint study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "detoxification_knowledge",
+     "min": 300,
+     "label": "Detox Knowledge"
     }
    ]
   },
@@ -2883,7 +5408,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 940000,
+   "price": 100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2897,24 +5422,88 @@
    ],
    "requires": [
     {
-     "fact": "detoxification",
-     "min": 250,
-     "label": "Detox proficiency",
-     "short": "Detox"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:detoxification_3"
-     ],
-     "label": "Advanced Detox spells",
-     "short": "Know 1 Adv."
+     "fact": "detoxification_proficiency",
+     "min": 250,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 300,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:detoxification_4",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_detoxification_king",
+   "category": "detoxification",
+   "name": "Study: King",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Detox Knowledge up to 600",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 2000,
+    "fact": "detoxification_knowledge",
+    "target": 600
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge detoxification set 600"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "detoxification_proficiency",
+     "min": 500,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 300,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "below": 600,
+     "label": "King study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "detoxification_knowledge",
+     "min": 600,
+     "label": "Detox Knowledge"
     }
    ]
   },
@@ -2926,7 +5515,7 @@
    "details": [
     "Mana cost: 300"
    ],
-   "price": 6100000,
+   "price": 500000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2940,24 +5529,88 @@
    ],
    "requires": [
     {
-     "fact": "detoxification",
-     "min": 500,
-     "label": "Detox proficiency",
-     "short": "Detox"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:detoxification_4"
-     ],
-     "label": "Saint Detox spells",
-     "short": "Know 1 Saint"
+     "fact": "detoxification_proficiency",
+     "min": 500,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 600,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:detoxification_5",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_detoxification_emperor",
+   "category": "detoxification",
+   "name": "Study: Emperor",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Detox Knowledge up to 1200",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 4000,
+    "fact": "detoxification_knowledge",
+    "target": 1200
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge detoxification set 1200"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "detoxification_proficiency",
+     "min": 1000,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 600,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "below": 1200,
+     "label": "Emperor study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "detoxification_knowledge",
+     "min": 1200,
+     "label": "Detox Knowledge"
     }
    ]
   },
@@ -2969,7 +5622,7 @@
    "details": [
     "Mana cost: 600"
    ],
-   "price": 24000000,
+   "price": 2000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2983,24 +5636,88 @@
    ],
    "requires": [
     {
-     "fact": "detoxification",
-     "min": 1000,
-     "label": "Detox proficiency",
-     "short": "Detox"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:detoxification_5"
-     ],
-     "label": "King Detox spells",
-     "short": "Know 1 King"
+     "fact": "detoxification_proficiency",
+     "min": 1000,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 1200,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:detoxification_6",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_detoxification_god",
+   "category": "detoxification",
+   "name": "Study: God",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Detox Knowledge up to 2500",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 8000,
+    "fact": "detoxification_knowledge",
+    "target": 2500
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge detoxification set 2500"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "detoxification_proficiency",
+     "min": 2000,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 1200,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "below": 2500,
+     "label": "God study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "detoxification_knowledge",
+     "min": 2500,
+     "label": "Detox Knowledge"
     }
    ]
   },
@@ -3012,7 +5729,7 @@
    "details": [
     "Mana cost: 1500"
    ],
-   "price": 93000000,
+   "price": 6000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3026,24 +5743,76 @@
    ],
    "requires": [
     {
-     "fact": "detoxification",
-     "min": 2000,
-     "label": "Detox proficiency",
-     "short": "Detox"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:detoxification_6"
-     ],
-     "label": "Emperor Detox spells",
-     "short": "Know 1 Emp."
+     "fact": "detoxification_proficiency",
+     "min": 2000,
+     "label": "Detox proficiency",
+     "short": "Detox prof"
+    },
+    {
+     "fact": "detoxification_knowledge",
+     "min": 2500,
+     "label": "Detox Knowledge (use Study)",
+     "short": "Detox know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:detoxification_7",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_barrier_elementary",
+   "category": "barrier",
+   "name": "Study: Elementary",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Barrier Knowledge up to 10",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 60,
+    "fact": "barrier_knowledge",
+    "target": 10
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 1
+    }
+   },
+   "commands": [
+    "mushoku knowledge barrier set 10"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "below": 10,
+     "label": "Elementary study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "barrier_knowledge",
+     "min": 10,
+     "label": "Barrier Knowledge"
     }
    ]
   },
@@ -3055,7 +5824,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3069,9 +5838,82 @@
    ],
    "requires": [
     {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 10,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
+    },
+    {
      "lacks": "spells",
      "value": "mushoku_tensei:magic_shield",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_barrier_intermediate",
+   "category": "barrier",
+   "name": "Study: Intermediate",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Barrier Knowledge up to 40",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 120,
+    "fact": "barrier_knowledge",
+    "target": 40
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "commands": [
+    "mushoku knowledge barrier set 40"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "barrier_proficiency",
+     "min": 25,
+     "label": "Barrier proficiency",
+     "short": "Barr prof"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 10,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "below": 40,
+     "label": "Intermediate study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "barrier_knowledge",
+     "min": 40,
+     "label": "Barrier Knowledge"
     }
    ]
   },
@@ -3083,7 +5925,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3097,24 +5939,149 @@
    ],
    "requires": [
     {
-     "fact": "barrier",
-     "min": 25,
-     "label": "Barrier proficiency",
-     "short": "Barrier"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:magic_shield"
-     ],
-     "label": "Elementary Barrier spells",
-     "short": "Know 1 Elem."
+     "fact": "barrier_proficiency",
+     "min": 25,
+     "label": "Barrier proficiency",
+     "short": "Barr prof"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 40,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:physical_shield",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_barrier_advanced",
+   "category": "barrier",
+   "name": "Study: Advanced",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Barrier Knowledge up to 120",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 300,
+    "fact": "barrier_knowledge",
+    "target": 120
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "commands": [
+    "mushoku knowledge barrier set 120"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "barrier_proficiency",
+     "min": 100,
+     "label": "Barrier proficiency",
+     "short": "Barr prof"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 40,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "below": 120,
+     "label": "Advanced study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "barrier_knowledge",
+     "min": 120,
+     "label": "Barrier Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_barrier_saint",
+   "category": "barrier",
+   "name": "Study: Saint",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Barrier Knowledge up to 300",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 800,
+    "fact": "barrier_knowledge",
+    "target": 300
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "commands": [
+    "mushoku knowledge barrier set 300"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "barrier_proficiency",
+     "min": 250,
+     "label": "Barrier proficiency",
+     "short": "Barr prof"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 120,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "below": 300,
+     "label": "Saint study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "barrier_knowledge",
+     "min": 300,
+     "label": "Barrier Knowledge"
     }
    ]
   },
@@ -3126,7 +6093,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 940000,
+   "price": 100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3140,24 +6107,88 @@
    ],
    "requires": [
     {
-     "fact": "barrier",
-     "min": 250,
-     "label": "Barrier proficiency",
-     "short": "Barrier"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:physical_shield"
-     ],
-     "label": "Intermediate Barrier spells",
-     "short": "Know 1 Inter."
+     "fact": "barrier_proficiency",
+     "min": 250,
+     "label": "Barrier proficiency",
+     "short": "Barr prof"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 300,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:spirit_sealing_barrier",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_barrier_king",
+   "category": "barrier",
+   "name": "Study: King",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Barrier Knowledge up to 600",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 2000,
+    "fact": "barrier_knowledge",
+    "target": 600
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge barrier set 600"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "barrier_proficiency",
+     "min": 500,
+     "label": "Barrier proficiency",
+     "short": "Barr prof"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 300,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "below": 600,
+     "label": "King study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "barrier_knowledge",
+     "min": 600,
+     "label": "Barrier Knowledge"
     }
    ]
   },
@@ -3169,7 +6200,7 @@
    "details": [
     "Mana cost: 300"
    ],
-   "price": 6100000,
+   "price": 500000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3183,24 +6214,149 @@
    ],
    "requires": [
     {
-     "fact": "barrier",
-     "min": 500,
-     "label": "Barrier proficiency",
-     "short": "Barrier"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:spirit_sealing_barrier"
-     ],
-     "label": "Saint Barrier spells",
-     "short": "Know 1 Saint"
+     "fact": "barrier_proficiency",
+     "min": 500,
+     "label": "Barrier proficiency",
+     "short": "Barr prof"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 600,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:confinement_barrier",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_barrier_emperor",
+   "category": "barrier",
+   "name": "Study: Emperor",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Barrier Knowledge up to 1200",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 4000,
+    "fact": "barrier_knowledge",
+    "target": 1200
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge barrier set 1200"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "barrier_proficiency",
+     "min": 1000,
+     "label": "Barrier proficiency",
+     "short": "Barr prof"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 600,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "below": 1200,
+     "label": "Emperor study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "barrier_knowledge",
+     "min": 1200,
+     "label": "Barrier Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_barrier_god",
+   "category": "barrier",
+   "name": "Study: God",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Barrier Knowledge up to 2500",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 8000,
+    "fact": "barrier_knowledge",
+    "target": 2500
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge barrier set 2500"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "barrier_proficiency",
+     "min": 2000,
+     "label": "Barrier proficiency",
+     "short": "Barr prof"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 1200,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "below": 2500,
+     "label": "God study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "barrier_knowledge",
+     "min": 2500,
+     "label": "Barrier Knowledge"
     }
    ]
   },
@@ -3212,7 +6368,7 @@
    "details": [
     "Mana cost: 1500"
    ],
-   "price": 93000000,
+   "price": 6000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3226,24 +6382,76 @@
    ],
    "requires": [
     {
-     "fact": "barrier",
-     "min": 2000,
-     "label": "Barrier proficiency",
-     "short": "Barrier"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:confinement_barrier"
-     ],
-     "label": "King Barrier spells",
-     "short": "Know 1 King"
+     "fact": "barrier_proficiency",
+     "min": 2000,
+     "label": "Barrier proficiency",
+     "short": "Barr prof"
+    },
+    {
+     "fact": "barrier_knowledge",
+     "min": 2500,
+     "label": "Barrier Knowledge (use Study)",
+     "short": "Barr know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:badigadi_sealing_barrier",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_summoning_elementary",
+   "category": "summoning",
+   "name": "Study: Elementary",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Summoning Knowledge up to 10",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 60,
+    "fact": "summoning_knowledge",
+    "target": 10
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 1
+    }
+   },
+   "commands": [
+    "mushoku knowledge summoning set 10"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "below": 10,
+     "label": "Elementary study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "summoning_knowledge",
+     "min": 10,
+     "label": "Summoning Knowledge"
     }
    ]
   },
@@ -3255,7 +6463,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3269,9 +6477,82 @@
    ],
    "requires": [
     {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 10,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
+    },
+    {
      "lacks": "spells",
      "value": "mushoku_tensei:summon_light_spirits",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_summoning_intermediate",
+   "category": "summoning",
+   "name": "Study: Intermediate",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Summoning Knowledge up to 40",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 120,
+    "fact": "summoning_knowledge",
+    "target": 40
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "commands": [
+    "mushoku knowledge summoning set 40"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "summoning_proficiency",
+     "min": 25,
+     "label": "Summoning proficiency",
+     "short": "Summon prof"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 10,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "below": 40,
+     "label": "Intermediate study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "summoning_knowledge",
+     "min": 40,
+     "label": "Summoning Knowledge"
     }
    ]
   },
@@ -3283,7 +6564,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3297,24 +6578,88 @@
    ],
    "requires": [
     {
-     "fact": "summoning",
-     "min": 25,
-     "label": "Summoning proficiency",
-     "short": "Summoning"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:summon_light_spirits"
-     ],
-     "label": "Elementary Summoning spells",
-     "short": "Know 1 Elem."
+     "fact": "summoning_proficiency",
+     "min": 25,
+     "label": "Summoning proficiency",
+     "short": "Summon prof"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 40,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:monster_summon",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_summoning_advanced",
+   "category": "summoning",
+   "name": "Study: Advanced",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Summoning Knowledge up to 120",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 300,
+    "fact": "summoning_knowledge",
+    "target": 120
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "commands": [
+    "mushoku knowledge summoning set 120"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "summoning_proficiency",
+     "min": 100,
+     "label": "Summoning proficiency",
+     "short": "Summon prof"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 40,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "below": 120,
+     "label": "Advanced study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "summoning_knowledge",
+     "min": 120,
+     "label": "Summoning Knowledge"
     }
    ]
   },
@@ -3326,7 +6671,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3340,24 +6685,88 @@
    ],
    "requires": [
     {
-     "fact": "summoning",
-     "min": 100,
-     "label": "Summoning proficiency",
-     "short": "Summoning"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:monster_summon"
-     ],
-     "label": "Intermediate Summoning spells",
-     "short": "Know 1 Inter."
+     "fact": "summoning_proficiency",
+     "min": 100,
+     "label": "Summoning proficiency",
+     "short": "Summon prof"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 120,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:spirit_summon",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_summoning_saint",
+   "category": "summoning",
+   "name": "Study: Saint",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Summoning Knowledge up to 300",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 800,
+    "fact": "summoning_knowledge",
+    "target": 300
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "commands": [
+    "mushoku knowledge summoning set 300"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "summoning_proficiency",
+     "min": 250,
+     "label": "Summoning proficiency",
+     "short": "Summon prof"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 120,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "below": 300,
+     "label": "Saint study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "summoning_knowledge",
+     "min": 300,
+     "label": "Summoning Knowledge"
     }
    ]
   },
@@ -3369,7 +6778,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 940000,
+   "price": 100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3383,24 +6792,88 @@
    ],
    "requires": [
     {
-     "fact": "summoning",
-     "min": 250,
-     "label": "Summoning proficiency",
-     "short": "Summoning"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:spirit_summon"
-     ],
-     "label": "Advanced Summoning spells",
-     "short": "Know 1 Adv."
+     "fact": "summoning_proficiency",
+     "min": 250,
+     "label": "Summoning proficiency",
+     "short": "Summon prof"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 300,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:dragon_gate",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_summoning_king",
+   "category": "summoning",
+   "name": "Study: King",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Summoning Knowledge up to 600",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 2000,
+    "fact": "summoning_knowledge",
+    "target": 600
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge summoning set 600"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "summoning_proficiency",
+     "min": 500,
+     "label": "Summoning proficiency",
+     "short": "Summon prof"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 300,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "below": 600,
+     "label": "King study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "summoning_knowledge",
+     "min": 600,
+     "label": "Summoning Knowledge"
     }
    ]
   },
@@ -3412,7 +6885,7 @@
    "details": [
     "Mana cost: 300"
    ],
-   "price": 6100000,
+   "price": 500000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3426,24 +6899,198 @@
    ],
    "requires": [
     {
-     "fact": "summoning",
-     "min": 500,
-     "label": "Summoning proficiency",
-     "short": "Summoning"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:dragon_gate"
-     ],
-     "label": "Saint Summoning spells",
-     "short": "Know 1 Saint"
+     "fact": "summoning_proficiency",
+     "min": 500,
+     "label": "Summoning proficiency",
+     "short": "Summon prof"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 600,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:otherworld_summon",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_summoning_emperor",
+   "category": "summoning",
+   "name": "Study: Emperor",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Summoning Knowledge up to 1200",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 4000,
+    "fact": "summoning_knowledge",
+    "target": 1200
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge summoning set 1200"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "summoning_proficiency",
+     "min": 1000,
+     "label": "Summoning proficiency",
+     "short": "Summon prof"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 600,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "below": 1200,
+     "label": "Emperor study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "summoning_knowledge",
+     "min": 1200,
+     "label": "Summoning Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_summoning_god",
+   "category": "summoning",
+   "name": "Study: God",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Summoning Knowledge up to 2500",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 8000,
+    "fact": "summoning_knowledge",
+    "target": 2500
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge summoning set 2500"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "summoning_proficiency",
+     "min": 2000,
+     "label": "Summoning proficiency",
+     "short": "Summon prof"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "min": 1200,
+     "label": "Summoning Knowledge (use Study)",
+     "short": "Summon know"
+    },
+    {
+     "fact": "summoning_knowledge",
+     "below": 2500,
+     "label": "God study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "summoning_knowledge",
+     "min": 2500,
+     "label": "Summoning Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_unique_elementary",
+   "category": "unique",
+   "name": "Study: Elementary",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Unique Knowledge up to 10",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 60,
+    "fact": "unique_knowledge",
+    "target": 10
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 1
+    }
+   },
+   "commands": [
+    "mushoku knowledge unique set 10"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "unique_knowledge",
+     "below": 10,
+     "label": "Elementary study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "unique_knowledge",
+     "min": 10,
+     "label": "Unique Knowledge"
     }
    ]
   },
@@ -3455,7 +7102,7 @@
    "details": [
     "Mana cost: 10"
    ],
-   "price": 8300,
+   "price": 1200,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3469,9 +7116,82 @@
    ],
    "requires": [
     {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 10,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
+    },
+    {
      "lacks": "spells",
      "value": "mushoku_tensei:howling",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_unique_intermediate",
+   "category": "unique",
+   "name": "Study: Intermediate",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Unique Knowledge up to 40",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 120,
+    "fact": "unique_knowledge",
+    "target": 40
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "commands": [
+    "mushoku knowledge unique set 40"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "unique_proficiency",
+     "min": 25,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 10,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
+    },
+    {
+     "fact": "unique_knowledge",
+     "below": 40,
+     "label": "Intermediate study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "unique_knowledge",
+     "min": 40,
+     "label": "Unique Knowledge"
     }
    ]
   },
@@ -3483,7 +7203,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 29000,
+   "price": 3000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3497,24 +7217,88 @@
    ],
    "requires": [
     {
-     "fact": "unique",
-     "min": 25,
-     "label": "Unique proficiency",
-     "short": "Unique"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:howling"
-     ],
-     "label": "Elementary Unique spells",
-     "short": "Know 1 Elem."
+     "fact": "unique_proficiency",
+     "min": 25,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 40,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:hypnosis",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_unique_advanced",
+   "category": "unique",
+   "name": "Study: Advanced",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Unique Knowledge up to 120",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 300,
+    "fact": "unique_knowledge",
+    "target": 120
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "commands": [
+    "mushoku knowledge unique set 120"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "unique_proficiency",
+     "min": 100,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 40,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
+    },
+    {
+     "fact": "unique_knowledge",
+     "below": 120,
+     "label": "Advanced study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "unique_knowledge",
+     "min": 120,
+     "label": "Unique Knowledge"
     }
    ]
   },
@@ -3526,7 +7310,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 180000,
+   "price": 20000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3540,24 +7324,88 @@
    ],
    "requires": [
     {
-     "fact": "unique",
-     "min": 100,
-     "label": "Unique proficiency",
-     "short": "Unique"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:hypnosis"
-     ],
-     "label": "Intermediate Unique spells",
-     "short": "Know 1 Inter."
+     "fact": "unique_proficiency",
+     "min": 100,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 120,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:disturb_magic",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_unique_saint",
+   "category": "unique",
+   "name": "Study: Saint",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Unique Knowledge up to 300",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 800,
+    "fact": "unique_knowledge",
+    "target": 300
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "commands": [
+    "mushoku knowledge unique set 300"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "unique_proficiency",
+     "min": 250,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 120,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
+    },
+    {
+     "fact": "unique_knowledge",
+     "below": 300,
+     "label": "Saint study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "unique_knowledge",
+     "min": 300,
+     "label": "Unique Knowledge"
     }
    ]
   },
@@ -3569,7 +7417,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 940000,
+   "price": 100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3583,19 +7431,22 @@
    ],
    "requires": [
     {
-     "fact": "unique",
-     "min": 250,
-     "label": "Unique proficiency",
-     "short": "Unique"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:disturb_magic"
-     ],
-     "label": "Advanced Unique spells",
-     "short": "Know 1 Adv."
+     "fact": "unique_proficiency",
+     "min": 250,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 300,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
     },
     {
      "lacks": "spells",
@@ -3612,7 +7463,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 940000,
+   "price": 100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3626,24 +7477,149 @@
    ],
    "requires": [
     {
-     "fact": "unique",
-     "min": 250,
-     "label": "Unique proficiency",
-     "short": "Unique"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:disturb_magic"
-     ],
-     "label": "Advanced Unique spells",
-     "short": "Know 1 Adv."
+     "fact": "unique_proficiency",
+     "min": 250,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 300,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:teleportation",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_unique_king",
+   "category": "unique",
+   "name": "Study: King",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Unique Knowledge up to 600",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 2000,
+    "fact": "unique_knowledge",
+    "target": 600
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge unique set 600"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "unique_proficiency",
+     "min": 500,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 300,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
+    },
+    {
+     "fact": "unique_knowledge",
+     "below": 600,
+     "label": "King study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "unique_knowledge",
+     "min": 600,
+     "label": "Unique Knowledge"
+    }
+   ]
+  },
+  {
+   "id": "study_unique_emperor",
+   "category": "unique",
+   "name": "Study: Emperor",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Unique Knowledge up to 1200",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 4000,
+    "fact": "unique_knowledge",
+    "target": 1200
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge unique set 1200"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "unique_proficiency",
+     "min": 1000,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 600,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
+    },
+    {
+     "fact": "unique_knowledge",
+     "below": 1200,
+     "label": "Emperor study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "unique_knowledge",
+     "min": 1200,
+     "label": "Unique Knowledge"
     }
    ]
   },
@@ -3655,7 +7631,7 @@
    "details": [
     "Mana cost: 600"
    ],
-   "price": 24000000,
+   "price": 2000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3669,31 +7645,100 @@
    ],
    "requires": [
     {
-     "fact": "unique",
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "unique_proficiency",
      "min": 1000,
      "label": "Unique proficiency",
-     "short": "Unique"
+     "short": "Unique prof"
     },
     {
-     "fact": "fire",
+     "fact": "unique_knowledge",
+     "min": 1200,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
+    },
+    {
+     "fact": "fire_proficiency",
      "min": 1000,
      "label": "Fire proficiency",
-     "short": "Fire"
+     "short": "Fire prof"
     },
     {
-     "known": "spells",
-     "count": 2,
-     "of": [
-      "mushoku_tensei:gravity_magic",
-      "mushoku_tensei:teleportation"
-     ],
-     "label": "Saint Unique spells",
-     "short": "Know 2 Saint"
+     "fact": "fire_knowledge",
+     "min": 1200,
+     "label": "Fire Knowledge (use Study)",
+     "short": "Fire know"
     },
     {
      "lacks": "spells",
      "value": "mushoku_tensei:nuclear_explosion",
      "label": "Already learned"
+    }
+   ]
+  },
+  {
+   "id": "study_unique_god",
+   "category": "unique",
+   "name": "Study: God",
+   "note": "Study",
+   "limit": 0,
+   "details": [
+    "Unique Knowledge up to 2500",
+    "You pay only for the Knowledge you are missing:",
+    "treatises you read and casting both lower the price."
+   ],
+   "price": {
+    "perMissing": 8000,
+    "fact": "unique_knowledge",
+    "target": 2500
+   },
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "commands": [
+    "mushoku knowledge unique set 2500"
+   ],
+   "requires": [
+    {
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
+    },
+    {
+     "fact": "unique_proficiency",
+     "min": 2000,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 1200,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
+    },
+    {
+     "fact": "unique_knowledge",
+     "below": 2500,
+     "label": "God study already done",
+     "short": "Studied"
+    }
+   ],
+   "verify": [
+    {
+     "fact": "unique_knowledge",
+     "min": 2500,
+     "label": "Unique Knowledge"
     }
    ]
   },
@@ -3705,7 +7750,7 @@
    "details": [
     "Mana cost: 1500"
    ],
-   "price": 93000000,
+   "price": 6000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3719,19 +7764,22 @@
    ],
    "requires": [
     {
-     "fact": "unique",
-     "min": 2000,
-     "label": "Unique proficiency",
-     "short": "Unique"
+     "fact": "origin",
+     "below": 2,
+     "label": "Your origin cannot use magic",
+     "short": "No mana"
     },
     {
-     "known": "spells",
-     "count": 1,
-     "of": [
-      "mushoku_tensei:nuclear_explosion"
-     ],
-     "label": "Emperor Unique spells",
-     "short": "Know 1 Emp."
+     "fact": "unique_proficiency",
+     "min": 2000,
+     "label": "Unique proficiency",
+     "short": "Unique prof"
+    },
+    {
+     "fact": "unique_knowledge",
+     "min": 2500,
+     "label": "Unique Knowledge (use Study)",
+     "short": "Unique know"
     },
     {
      "lacks": "spells",

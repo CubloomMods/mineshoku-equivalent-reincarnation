@@ -16,7 +16,7 @@ The ZIP contains only `manifest.json` (46 pinned mods by projectID/fileID), `mod
 
 ## How you play
 - **First join:** you get the Quest Book only. The first quest rewards a backpack; the tutorial vouchers buy your first generator.
-- **The Codex** (key: apostrophe, rebindable in Options > Controls > Equivalent Access): ProjectE's Transmutation in one window, plus an **Estate** tab (virtual generators that earn EMC every few ticks) and a **Library** tab (every Mineshoku spell tome and treatise, priced by rank).
+- **The Codex** (key: apostrophe, rebindable in Options > Controls > Equivalent Access): ProjectE's Transmutation in one window, plus an **Estate** tab (virtual generators that earn EMC every few ticks) and a **Library** tab (Study for the Knowledge each magic rank needs, and every Mineshoku spell, gated by Mineshoku's own proficiency and Knowledge).
 - **Quest book:** 14 chapters, 186 quests. Outline in [docs/QUEST_BOOK.md](docs/QUEST_BOOK.md).
 
 ## Repositories

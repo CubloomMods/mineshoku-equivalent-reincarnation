@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from economy.data import (ACTIVE_STAGES, BASE_EMC_PER_MINUTE, CHAIN_TARGET_HOURS, FREE_FIRST_SPELLS, GENERATORS, HAUL_EFFICIENCY,
-                          PREREQUISITE_SPELLS, SPELL_RANKS)
+from economy.data import ACTIVE_STAGES, BASE_EMC_PER_MINUTE, GENERATORS, HAUL_EFFICIENCY
+from economy.ladder import RANKS, path_cost
 
 NEVER = float('inf')
 
@@ -90,15 +90,6 @@ class EfficientPlayer:
         return Timeline(snapshots, self.active)
 
 
-def chain_cost(prices, rank_index, per_rank=PREREQUISITE_SPELLS, free_first=FREE_FIRST_SPELLS):
-    """EMC for the target spell plus the spells of every lower rank that Mineshoku-style prerequisites demand (the first rank is
-    cheaper by the spell the first quest gives away)."""
-    cost = prices[rank_index]
-    for k in range(rank_index):
-        cost += max(0, per_rank - (free_first if k == 0 else 0)) * prices[k]
-    return cost
-
-
 def tutorial_emc():
     """What the tutorial chapter pays out in vouchers: the player's starting capital when they begin to invest."""
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -111,12 +102,12 @@ def default_timeline():
     return EfficientPlayer(starting_emc=tutorial_emc(), active=ActiveIncome()).run()
 
 
-def price_rows(timeline, ranks=SPELL_RANKS, targets=CHAIN_TARGET_HOURS):
-    prices = [r.price for r in ranks]
+def path_rows(timeline, ranks=RANKS):
+    """For each rank: its spell price, what a specialist pays in all to reach it and buy one spell of it, and the hours that takes."""
     rows = []
     for i, r in enumerate(ranks):
-        cost = chain_cost(prices, i)
-        rows.append((r.name, r.price, cost, timeline.hours_to_afford(cost), targets.get(r.name)))
+        cost = path_cost(ranks, i)
+        rows.append((r.name, r.spell_price, cost, timeline.hours_to_afford(cost)))
     return rows
 
 
@@ -127,9 +118,9 @@ def main():
           % (format(start, ','), BASE_EMC_PER_MINUTE, HAUL_EFFICIENCY * 100))
     for stage in ACTIVE_STAGES:
         print('   from hour %-4g %-38s %12s EMC/hour' % (stage.from_hour, stage.name, format(round(stage.emc_per_hour(HAUL_EFFICIENCY)), ',')))
-    print('\n%-14s %16s %18s %9s %8s' % ('rank', 'spell price', 'whole chain cost', 'hours', 'target'))
-    for name, price, cost, hours, target in price_rows(timeline):
-        print('%-14s %16s %18s %9.1f %8s' % (name, format(price, ','), format(round(cost), ','), hours, ('%g' % target) if target else ''))
+    print('\n%-14s %16s %20s %9s' % ('rank', 'spell price', 'Study + one spell', 'hours'))
+    for name, price, cost, hours in path_rows(timeline):
+        print('%-14s %16s %20s %9.1f' % (name, format(price, ','), format(round(cost), ','), hours))
     return 0
 
 
