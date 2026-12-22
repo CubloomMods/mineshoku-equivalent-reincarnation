@@ -140,10 +140,10 @@ Tasks: auto (stat) 7, item 5, kill 4, structure 2, tick 1
 
 | Quest | Task | Reward |
 |---|---|---|
-| Take Up a Blade | item stone_sword | - |
+| Take Up a Blade | item stone_sword | Compass |
 | Conditioning | auto (stat) | Give |
 | The Training Dummy | item training_dummy | - |
-| The Training Hall | structure training_hall | Compass |
+| The Training Hall | structure training_hall | - |
 | Dodge, Guard, Parry | tick | - |
 | Discipline | auto (stat) | Give |
 | The Trial | auto (stat) | Give |

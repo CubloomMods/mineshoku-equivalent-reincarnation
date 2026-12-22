@@ -24,7 +24,9 @@ class SwordsmanChapter(Chapter):
         # --- before the aura: three things you can start at once
         b.add('blade', 'Take Up a Blade', 'minecraft:stone_sword', 0, 0, tasks=[Item('minecraft:stone_sword', 1, crafted=True)], desc=[
             'Battle Aura (Touki) is a swordsman\'s magic, and it works with any sword: a stone one is enough to begin, and the sword of a forge only makes it stronger.',
-            'Craft a sword. You do not need a forged one yet: the Forge chapter shows how to make a better blade.'], subtitle='Begin')
+            'Craft a sword. You do not need a forged one yet: the Forge chapter shows how to make a better blade.',
+            'The compass you get for it points to a Training Hall, where swordsmen practise. Right-click it to see which way to go.'],
+            rewards=[Compass(HALL)], subtitle='Begin')
         b.add('conditioning', 'Conditioning', 'minecraft:iron_boots', 1, 0, tasks=[Custom('Condition your body (50)')], desc=[
             'Before the Battle Aura can wake, the body has to be ready. Kill hostile monsters in melee: each kill counts when you were hurt in the last ten seconds, and half as much when you were not.',
             'Kills in quick succession count less, so keep moving between fights. Reach %d.' % CONDITIONING, DETECTED],
@@ -35,8 +37,8 @@ class SwordsmanChapter(Chapter):
                   'Craft one and set it up somewhere safe.'])
         b.add('hall', 'The Training Hall', 'minecraft:hay_block', 0, 1, ['blade'], tasks=[Structure(HALL)], desc=[
             'Halls where swordsmen practise stand on open ground here and there. Walk into one and you will find room to fight without risk of losing a village.',
-            'The Training shop in the Codex sells Summoning Sigils for practice, as many as you like. What they summon drops nothing, so they are for learning, not for profit. Use the compass to find a hall.'],
-            rewards=[Compass(HALL)])
+            'Follow the compass from "Take Up a Blade". If you lose it, the Codex sells another.',
+            'The Training shop in the Codex sells Summoning Sigils of the creatures you have defeated.'])
         b.add('moves', 'Dodge, Guard, Parry', 'minecraft:shield', 3, 0, tasks=[Check()], desc=[
             'Three skills no amount of numbers replace. Dodge with "{key.mushoku_tensei.dodge}". Guard with "{key.mushoku_tensei.guard}", and tap it just before a hit lands to parry.',
             'Practise on something that cannot hurt you much, such as a zombie, until the timing feels natural. The game cannot see these, so tick the box when you can do all three.'])

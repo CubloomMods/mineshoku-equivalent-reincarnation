@@ -190,7 +190,7 @@ class SwordsmanPathTest(unittest.TestCase):
 
     def test_the_rewards_are_modest_gear_and_food_and_the_bounty(self):
         paid = {q.key: [type(r).__name__ for r in q.rewards] for q in self.QUESTS.values() if q.rewards}
-        self.assertEqual(paid, {'conditioning': ['Give'], 'discipline': ['Give'], 'trial': ['Give'], 'goblin_village': ['Compass'], 'hall': ['Compass'],
+        self.assertEqual(paid, {'blade': ['Compass'], 'conditioning': ['Give'], 'discipline': ['Give'], 'trial': ['Give'], 'goblin_village': ['Compass'],
                                 'executioner': ['Voucher']})
 
     def test_the_trial_text_names_the_real_condition(self):

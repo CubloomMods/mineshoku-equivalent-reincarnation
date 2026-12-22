@@ -62,6 +62,9 @@ SUMMONABLE = ('goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon'
 SUMMON_NO_LOOT = True
 TRAINING_FLOOR_EMC = 500
 TRAINING_BOUNTY_MARGIN = 1.5
+# Locator: a lost Surveyor's Compass can be bought again for any place the book has given one for.
+COMPASS_PRICE_EMC = 2_500
+
 TRAINING_CATEGORIES = (   # (id, shop tab name, icon, creatures)
     ('beasts', 'Beasts', 'minecraft:bone', ('goblin', 'terminate_boar', 'acid_wolf', 'assault_dog', 'pax_coyote', 'wing_goat', 'luster_grizzly',
                                             'giant_tortoise', 'almond_anaconda', 'gigantic_jaw', 'twin_death_scorpion')),

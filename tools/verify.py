@@ -23,6 +23,7 @@ DEFAULT_GENERATORS = (
     ('tools/quests/build.py', ('pack/overrides/config/ftbquests', 'pack/overrides/config/equivalent_access',
                                'pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_*.png')),
     ('tools/library/make_library.py', ('pack/overrides/config/equivalent_access/shops/library.json',)),
+    ('tools/locator/make_locator.py', ('pack/overrides/config/equivalent_access/shops/locator.json',)),
     ('tools/training/make_training.py', ('pack/overrides/config/equivalent_access/shops/training.json',)),
     ('tools/training/make_hall.py', ('pack/overrides/kubejs/data/equivalent_reincarnation',)),
     ('tools/quests/outline.py', ('docs/QUEST_BOOK.md',)),

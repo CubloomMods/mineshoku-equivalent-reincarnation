@@ -92,7 +92,8 @@ class QuestTest(unittest.TestCase):
         self.assertIn(hall.HALL, load_registry().structures)
         quest = {q.key: q for q in SwordsmanChapter().quests()}['hall']
         self.assertEqual([t.structure for t in quest.tasks if isinstance(t, M.Structure)], [hall.HALL])
-        self.assertEqual([r.target for r in quest.rewards if isinstance(r, M.Compass)], [hall.HALL])
+        before = {q.key: q for q in SwordsmanChapter().quests()}[quest.deps[0]]
+        self.assertEqual([r.target for r in before.rewards if isinstance(r, M.Compass)], [hall.HALL], 'the way arrives before the place')
 
     def test_the_base_registry_does_not_know_it_without_the_pack_extra(self):
         self.assertNotIn(hall.HALL, lib_registry.Registry.load(DATA).structures)
