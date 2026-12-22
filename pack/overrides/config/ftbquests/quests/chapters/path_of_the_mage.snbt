@@ -16,13 +16,13 @@
 			x: 0.0d
 			y: 0.0d
 			size: 1.4d
-			description: ["Your soul remembers a little magic. Tick the box and the reward teaches you Water Ball at once: no book, the spell is simply learned.", "Open your player information screen (K), choose the spell, then hold R to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.", "Every cast raises your Water proficiency, and proficiency is what opens the higher ranks."]
+			description: ["Your soul remembers a little magic. Tick the box and the reward is an EMC Voucher worth exactly one Elementary spell: right-click it to add its EMC.", "Then open your Codex (apostrophe), pick the Library tab and spend it on the Elementary spell of any school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Choose the element you want to grow in.", "Open your player information screen (K), select the spell, then hold R to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.", "Every cast raises that school's proficiency, and proficiency is what opens the higher ranks."]
 			id: "06E0EF81107EDEBF"
 			tasks: [
 				{id: "49638EEA0D2A8503", type: "checkmark"}
 			]
 			rewards: [
-				{id: "6DD6DE52C00ABE86", type: "command", command: "/execute as {p} run mushoku spell give mushoku_tensei:water_ball", permission_level: 4, title: "Learn Water Ball", icon: {id: "mushoku_tensei:spell_tome"}}
+				{id: "6DD6DE52C00ABE86", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 8300L}}}
 			]
 		}
 		{
@@ -30,7 +30,7 @@
 			icon: {id: "mushoku_tensei:spell_tome"}
 			x: 3.0d
 			y: 0.0d
-			description: ["Open your Codex (apostrophe) and click the Library tab. Every spell is for sale there, by school, priced in EMC. Buying one teaches it to you directly.", "A spell of a higher rank needs proficiency in its school, which you earn by casting, and two spells of the rank before it. Each row says what it is still missing.", "Buy your first spell, then tick the box."]
+			description: ["Open your Codex (apostrophe) and click the Library tab. Every spell is for sale there, by school, priced in EMC. Buying one teaches it to you directly.", "A spell of a higher rank needs proficiency in its school, which you earn by casting, and two spells of the rank before it. Each row says what it is still missing.", "Spend your voucher on your first spell, then tick the box."]
 			id: "387F036EF906A79D"
 			dependencies: ["06E0EF81107EDEBF"]
 			tasks: [

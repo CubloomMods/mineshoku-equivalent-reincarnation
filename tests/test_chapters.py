@@ -75,6 +75,28 @@ class ChapterShapeTest(unittest.TestCase):
                     self.assertIn(quest_id(chapter.key, q.key), commands, '%s/%s can never complete' % (chapter.key, q.key))
 
 
+class FirstSpellTest(unittest.TestCase):
+    """The first quest hands over the price of one Elementary spell, which is what the pacing model counts as free."""
+
+    def first_spell_rewards(self):
+        chapter = next(c for c in ALL if c.key == 'path_of_the_mage')
+        return next(q for q in chapter.quests() if q.key == 'first_spell').rewards
+
+    def test_the_reward_is_a_voucher_for_exactly_one_elementary_spell(self):
+        from economy.data import FREE_FIRST_SPELLS, SPELL_RANKS
+        self.assertEqual([type(r) for r in self.first_spell_rewards()], [M.Voucher])
+        self.assertEqual(self.first_spell_rewards()[0].emc, SPELL_RANKS[0].price * FREE_FIRST_SPELLS)
+
+    def test_the_voucher_cannot_buy_anything_above_elementary(self):
+        from economy.data import SPELL_RANKS
+        self.assertLess(self.first_spell_rewards()[0].emc, SPELL_RANKS[1].price)
+
+    def test_no_quest_forces_a_school_by_teaching_a_spell(self):
+        for chapter in ALL:
+            for q in chapter.quests():
+                self.assertFalse([r for r in q.rewards if isinstance(r, M.Teach)], '%s/%s' % (chapter.key, q.key))
+
+
 class RatchetTest(unittest.TestCase):
     def count(self, predicate):
         counts = collections.Counter()

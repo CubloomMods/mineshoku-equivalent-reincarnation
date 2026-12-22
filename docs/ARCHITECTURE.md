@@ -36,7 +36,7 @@ The Library is a skill tree, not a shop of items. `make_library.py` (class `Libr
 - the school proficiency for the spell's rank (25 / 100 / 250 / 500 / 1000 / 2000; a melded spell needs it in both schools), earned only by casting;
 - at least two known spells (or all there are) of the previous rank that exists in that school;
 - and the spell not already known (the command reports success either way, so the shop checks the list itself).
-Equivalent Access reads those values from the player's saved data through `facts` paths (`neoforge:attachments."mushoku_tensei:magic"...`), re-checked on the server at purchase. Proficiency gain is left at Mineshoku's default: measured at about 17 per minute while casting an at-rank spell. Treatises are not sold; the quest book's first spell is a free `Teach` reward.
+Equivalent Access reads those values from the player's saved data through `facts` paths (`neoforge:attachments."mushoku_tensei:magic"...`), re-checked on the server at purchase. Proficiency gain is left at Mineshoku's default: measured at about 17 per minute while casting an at-rank spell. Treatises are not sold; the quest book's first spell is paid for by a voucher worth one Elementary spell, so players pick their own school. (`Teach` rewards exist for story gifts but a command reward shows its raw command in the tooltip, so the book does not use them.)
 
 ## Testing
 Isolated instances under `test/` (never your own Minecraft). See tools/README.md.

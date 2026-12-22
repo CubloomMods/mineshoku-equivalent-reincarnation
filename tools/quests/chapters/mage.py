@@ -1,5 +1,9 @@
+from economy.data import FREE_FIRST_SPELLS, SPELL_RANKS
 from ..dsl import Book
-from ..model import Chapter, Check, Item, Interact, Kill, Give, Voucher, Deed, Sigil, Scroll, Teach
+from ..model import Chapter, Check, Item, Interact, Kill, Give, Voucher, Deed, Sigil, Scroll
+
+# The first quest pays for exactly the spells the pacing model counts as free: one Elementary spell, whichever school the player picks.
+FIRST_SPELL_VOUCHER = SPELL_RANKS[0].price * FREE_FIRST_SPELLS
 
 
 class MageChapter(Chapter):
@@ -13,14 +17,15 @@ class MageChapter(Chapter):
     def quests(self):
         b = Book()
         b.add('first_spell', 'Your First Spell', 'mushoku_tensei:mage_hat', 0, 0, desc=[
-            'Your soul remembers a little magic. Tick the box and the reward teaches you Water Ball at once: no book, the spell is simply learned.',
-            'Open your player information screen (K), choose the spell, then hold R to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.',
-            'Every cast raises your Water proficiency, and proficiency is what opens the higher ranks.'],
-            rewards=[Teach('mushoku_tensei:water_ball', 'Learn Water Ball')], subtitle='Begin')
+            'Your soul remembers a little magic. Tick the box and the reward is an EMC Voucher worth exactly one Elementary spell: right-click it to add its EMC.',
+            'Then open your Codex (apostrophe), pick the Library tab and spend it on the Elementary spell of any school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Choose the element you want to grow in.',
+            'Open your player information screen (K), select the spell, then hold R to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.',
+            'Every cast raises that school\'s proficiency, and proficiency is what opens the higher ranks.'],
+            rewards=[Voucher(FIRST_SPELL_VOUCHER)], subtitle='Begin')
         b.add('library', 'The Library', 'mushoku_tensei:spell_tome', 1, 0, ['first_spell'], desc=[
                   'Open your Codex (apostrophe) and click the Library tab. Every spell is for sale there, by school, priced in EMC. Buying one teaches it to you directly.',
                   'A spell of a higher rank needs proficiency in its school, which you earn by casting, and two spells of the rank before it. Each row says what it is still missing.',
-                  'Buy your first spell, then tick the box.'],
+                  'Spend your voucher on your first spell, then tick the box.'],
               rewards=[Voucher(1_000)])
         b.add('staff', 'A Proper Staff', 'mushoku_tensei:mage_staff', 2, 0, ['library'],
               tasks=[Item('mushoku_tensei:mage_staff', 1, crafted=True)], desc=[

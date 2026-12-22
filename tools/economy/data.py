@@ -96,7 +96,7 @@ ACTIVE_STAGES = (
 )
 
 # How the Library is paced. The player must already know FREE_FIRST_SPELLS fewer of the first rank than PREREQUISITE_SPELLS asks for:
-# the first quest teaches Water Ball. CHAIN_TARGET_HOURS says when an efficient player should first be able to afford the whole chain
+# the first quest pays for one Elementary spell of the player's choice (a voucher). CHAIN_TARGET_HOURS says when an efficient player should first be able to afford the whole chain
 # that leads to a spell of each rank (the spell itself plus the PREREQUISITE_SPELLS spells of every rank below it). Prices are solved
 # from these by `python tools/economy/solve_prices.py` and pinned in SPELL_RANKS above; a test fails if they drift apart.
 FREE_FIRST_SPELLS = 1
