@@ -37,6 +37,10 @@ KNOWLEDGE_SETS = {
     'tier_gems': ['minecraft:diamond', 'minecraft:emerald', 'minecraft:netherite_scrap'],
 }
 
+# Everything a player already owns at login (our kit in KubeJS + Mineshoku's own gifts). Item quests for these must be `crafted`,
+# otherwise they would complete the moment the player logs in.
+STARTING_ITEMS = frozenset({'ftbquests:book', 'mushoku_tensei:journal', 'mushoku_tensei:bestiary'})
+
 # Creatures a Summoning Sigil may call (fightable monsters and dragons; NOT the story characters Orsted/Ghislaine/Kishirika)
 SUMMONABLE = ('goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon', 'red_dragon', 'earth_dragon', 'snow_dragon',
               'snow_drake', 'wyvern', 'executioner', 'gigantic_jaw', 'twin_death_scorpion', 'terminate_boar', 'succubus',

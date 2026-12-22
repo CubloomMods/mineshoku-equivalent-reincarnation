@@ -1,7 +1,7 @@
 """Quest model. Tasks and rewards know how to serialise themselves to FTB Quests SNBT.
 
 A Chapter subclass declares its identity (key/title/icon/style/group) and builds its quests in `quests()`.
-The writer (tools/quests/build.py) turns chapters into files; nothing here touches the filesystem.
+tools/quests/snbt.py turns chapters into text and build.py writes the files; nothing here touches the filesystem.
 """
 from dataclasses import dataclass, field
 from typing import List, Optional
@@ -172,10 +172,6 @@ class Quest:
     rewards: List[Reward] = field(default_factory=list)
     subtitle: Optional[str] = None
 
-    def row(self):
-        """Tuple form understood by the legacy writer in tools/quests/build.py."""
-        return (self.key, self.title, self.icon, self.x, self.y, self.deps, self.tasks, self.desc, self.rewards, self.subtitle)
-
 
 class Chapter:
     """Base class: subclasses set the class attributes and implement quests()."""
@@ -188,9 +184,6 @@ class Chapter:
 
     def quests(self) -> List[Quest]:
         raise NotImplementedError
-
-    def rows(self):
-        return [q.row() for q in self.quests()]
 
     def milestones(self):
         """Stat triggers that complete this chapter's Custom-task quests: (id, stat, value, quest_key, message)."""

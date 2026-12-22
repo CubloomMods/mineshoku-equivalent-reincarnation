@@ -12,14 +12,20 @@ The pack is built from three repositories (see the README). This document covers
 
 ## Quest framework (`tools/quests/`)
 ```
-model.py     Task (Check, Custom, Item[crafted], Advancement, Kill, Structure, Biome, Dimension)
-             Reward (Give, GiveStack/Tome/Treatise, Voucher[tiered], Scroll, Deed, Compass, Sigil)
-             Quest (dataclass), Chapter (base class: key/title/icon/shape/accent/group + quests() + milestones())
-dsl.py       Book: grid layout helper (col/row cells)
-chapters/    one class per chapter; chapters/__init__.py lists them in display order
-build.py     the writer: chapters -> FTB Quests SNBT, groups, parchment backgrounds, Equivalent Access configs, validators
+chapters/    one class per chapter (key/title/icon/shape/accent/group + quests() + milestones()); chapters/__init__.py lists them in display order
+model.py     typed Task (Check, Custom, Item[crafted], Advancement, Kill, Structure, Biome, Dimension) and Reward (Give, GiveStack/Tome/Treatise,
+             Voucher[tiered], Scroll, Deed, Compass, Sigil); Quest dataclass; Chapter base class. No file access.
+dsl.py       Book: grid layout helper
+snbt.py      pure formatting: chapters -> FTB Quests SNBT text, groups, parchment bounds
+registry.py  what exists in the game (items, structures, entities, dimensions) loaded from tools/data
+validate.py  QuestValidator + Problems: unknown ids, dependencies, unsummonable sigils, unknown deeds, items owned at login that are not crafted=True
+configs.py   Equivalent Access JSON written from economy/data.py and the chapters' milestones
+art.py       deterministic parchment backgrounds
+build.py     thin orchestration: validate, write files, exit 1 on problems
 outline.py   writes docs/QUEST_BOOK.md
 ```
+All paths come from `tools/repo.py`, so scripts work from any directory. `tools/verify.py` regenerates everything in a scratch copy and fails if a committed generated file differs.
+
 Quest chapters can also declare `milestones()`: stat thresholds (emc, income, generators, earned) that complete their `Custom`-task quests through `/ftbquests change_progress`.
 
 ## Economy tooling (`tools/economy/`)

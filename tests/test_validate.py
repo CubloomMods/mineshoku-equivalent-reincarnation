@@ -1,0 +1,76 @@
+import unittest
+
+import support
+from support import M, FakeChapter, small_registry
+from quests.chapters import ALL
+from quests.registry import Registry
+from quests.validate import Problems, QuestValidator
+
+
+def validate(quests, chapter=FakeChapter(), starting=frozenset({'ftbquests:book'})):
+    problems = Problems()
+    QuestValidator(small_registry(), problems, summonable=['goblin'], starting_items=starting).check_chapter(chapter, quests)
+    return list(problems)
+
+
+def quest(**kw):
+    base = dict(key='q', title='Q', icon='minecraft:stone', x=0, y=0)
+    base.update(kw)
+    return M.Quest(**base)
+
+
+class ValidatorTest(unittest.TestCase):
+    def test_clean_quest_has_no_problems(self):
+        self.assertEqual(validate([quest(tasks=[M.Kill('mushoku_tensei:goblin')], rewards=[M.Give('minecraft:stone')])]), [])
+
+    def test_unknown_items_are_located(self):
+        found = validate([quest(icon='x:icon', tasks=[M.Item('x:task')], rewards=[M.Give('x:reward'), M.GiveStack('x:stack', {})])])
+        self.assertEqual(len(found), 4)
+        self.assertTrue(all(line.startswith('demo/q: unknown item') for line in found))
+
+    def test_own_addon_items_are_not_flagged(self):
+        self.assertEqual(validate([quest(icon='equivalent_access:surveyor_compass')]), [])
+
+    def test_unknown_dependency(self):
+        self.assertEqual(validate([quest(deps=['ghost'])]), ['demo/q: unknown dependency ghost'])
+
+    def test_unknown_world_references(self):
+        found = validate([quest(tasks=[M.Kill('a:b'), M.Structure('a:c'), M.Dimension('a:d')])])
+        self.assertEqual(len(found), 3)
+
+    def test_sigil_must_be_summonable(self):
+        self.assertEqual(validate([quest(rewards=[M.Sigil('mushoku_tensei:goblin')])]), [])
+        self.assertEqual(len(validate([quest(rewards=[M.Sigil('mushoku_tensei:orsted')])])), 1)
+
+    def test_deed_must_name_a_real_generator(self):
+        self.assertEqual(validate([quest(rewards=[M.Deed('workshop')])]), [])
+        self.assertEqual(len(validate([quest(rewards=[M.Deed('nonsense')])])), 1)
+
+    def test_compass_target_structure_or_tag(self):
+        self.assertEqual(validate([quest(rewards=[M.Compass('mushoku_tensei:labyrinth_e'), M.Compass('#minecraft:village')])]), [])
+        self.assertEqual(len(validate([quest(rewards=[M.Compass('mushoku_tensei:nowhere')])])), 1)
+
+    def test_items_owned_at_login_must_be_crafted(self):
+        self.assertEqual(len(validate([quest(tasks=[M.Item('ftbquests:book')])])), 1)
+        self.assertEqual(validate([quest(tasks=[M.Item('ftbquests:book', crafted=True)])]), [])
+
+    def test_problems_are_deduplicated_and_sorted(self):
+        p = Problems()
+        for m in ('b', 'a', 'b'):
+            p.add(m)
+        self.assertEqual(list(p), ['a', 'b'])
+        self.assertTrue(p)
+        self.assertFalse(Problems())
+
+
+class RealBookTest(unittest.TestCase):
+    def test_the_real_quest_book_has_no_problems(self):
+        problems, validator = Problems(), None
+        validator = QuestValidator(Registry.load(), problems)
+        for chapter in ALL:
+            validator.check_chapter(chapter, chapter.quests())
+        self.assertEqual(list(problems), [])
+
+
+if __name__ == '__main__':
+    unittest.main()
