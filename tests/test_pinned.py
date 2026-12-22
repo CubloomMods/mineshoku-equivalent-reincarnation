@@ -10,8 +10,6 @@ from pathlib import Path
 import support
 from lib import pinned
 from lib.pinned import ChecksumMismatch, PinnedFile, ensure, is_current, read_lock, sha256_of, write_lock
-from release import addon
-from repo import ROOT
 
 DATA = b'the exact bytes of a release'
 PIN = PinnedFile('thing', 'thing-1.0.jar', '1.0', 'http://example.invalid/thing-1.0.jar', sha256_of(DATA))
@@ -104,57 +102,6 @@ class LockFileTest(unittest.TestCase):
             write_lock(lock, {'thing': PIN, 'another': other})
             self.assertEqual(list(json.loads(lock.read_text())), ['another', 'thing'])
             self.assertEqual(read_lock(lock), {'thing': PIN, 'another': other})
-
-
-class AddonPinTest(unittest.TestCase):
-    def test_version_and_url_come_from_the_jar_name(self):
-        key, version, url = addon.pin_from_name('equivalent_access-0.1.0.jar')
-        self.assertEqual((key, version), ('equivalent_access', '0.1.0'))
-        self.assertEqual(url, 'https://github.com/CubloomMods/equivalent-access/releases/download/v0.1.0/equivalent_access-0.1.0.jar')
-
-    def test_names_without_a_version_are_refused(self):
-        for bad in ('equivalent_access.jar', 'readme.txt', 'equivalent_access-.jar'):
-            with self.assertRaises(ValueError):
-                addon.pin_from_name(bad)
-
-    def test_pinning_a_local_jar_copies_it_and_records_its_hash(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp = Path(tmp)
-            jar = tmp / 'equivalent_access-0.3.1.jar'
-            jar.write_bytes(DATA)
-            pin = addon.pin_local(jar, lock=tmp / 'lock.json', cache=tmp / 'own')
-            self.assertEqual(pin.sha256, sha256_of(DATA))
-            self.assertEqual((tmp / 'own' / jar.name).read_bytes(), DATA)
-            self.assertEqual(read_lock(tmp / 'lock.json')['equivalent_access'], pin)
-
-    def test_pinning_a_published_url_records_the_hash_of_what_was_downloaded(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp = Path(tmp)
-            pin = addon.pin_url('http://host/releases/equivalent_access-0.2.0.jar', lock=tmp / 'lock.json', cache=tmp / 'own',
-                                download=lambda url: DATA)
-            self.assertEqual((pin.version, pin.sha256), ('0.2.0', sha256_of(DATA)))
-            self.assertEqual(pin.url, 'http://host/releases/equivalent_access-0.2.0.jar')
-
-
-class PackPinTest(unittest.TestCase):
-    """packwright.json, the lock file and the add-on's own version must all name the same jar."""
-
-    def lock(self):
-        return read_lock(ROOT / 'pack' / 'addons.lock.json')['equivalent_access']
-
-    def test_the_pack_installs_exactly_the_pinned_jar(self):
-        own = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))['ownMods']
-        self.assertEqual(own, ['cache/own/' + self.lock().name])
-
-    def test_the_pin_is_a_full_hash_and_a_matching_release_url(self):
-        pin = self.lock()
-        self.assertRegex(pin.sha256, r'^[0-9a-f]{64}$')
-        self.assertTrue(pin.url.endswith('/v%s/%s' % (pin.version, pin.name)), pin.url)
-        self.assertIn('equivalent-access/releases/download', pin.url)
-
-    def test_the_jar_name_carries_the_pinned_version(self):
-        pin = self.lock()
-        self.assertEqual(pin.name, 'equivalent_access-%s.jar' % pin.version)
 
 
 if __name__ == '__main__':

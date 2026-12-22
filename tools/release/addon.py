@@ -1,61 +1,83 @@
-"""The pack's own add-on jars, pinned by version, URL and SHA-256 in pack/addons.lock.json.
+"""The pack's own add-on, pinned by the Git commit it is built from (pack/addons.lock.json) until it has a published release.
 
-  python tools/release/addon.py fetch              download the pinned jars into cache/own (skipped when already there and valid)
-  python tools/release/addon.py verify             exit 1 unless every pinned jar is in cache/own and matches its hash
-  python tools/release/addon.py pin --from JAR     pin a locally built jar (copies it to cache/own and writes the lock file)
-  python tools/release/addon.py pin --url URL      pin a published release asset (downloads it first)
+  python tools/release/addon.py fetch [--source DIR] [--offline]   build the pinned commit into cache/own (skipped when already built)
+  python tools/release/addon.py verify                              exit 1 unless cache/own holds a build of the pinned commit
+  python tools/release/addon.py pin --source DIR                    pin the commit a clean local checkout is at
+  python tools/release/addon.py pin --commit SHA [--repo URL]       pin a commit that is already pushed
 
-After publishing a new add-on release, run `pin --url <the asset url>` and commit pack/addons.lock.json and the ownMods name in packwright.json.
+`fetch` without --source clones the pinned repository into cache/src (the commit must be pushed); with --source it uses your checkout,
+which must be exactly the pinned commit and have no local changes. The built jar is stored as cache/own/<key>.jar next to a
+`<key>.commit` file that records what it was built from.
 """
-import re
 import shutil
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from lib.pinned import ChecksumMismatch, PinnedFile, ensure, http_download, is_current, read_lock, sha256_of, sha256_of_file, write_lock
+from lib.sourcepin import GradleJar, SourceCheckout, SourceError, SourcePin, read_lock, write_lock
 from repo import ROOT
 
 LOCK = ROOT / 'pack' / 'addons.lock.json'
 CACHE = ROOT / 'cache' / 'own'
+SOURCES = ROOT / 'cache' / 'src'
 KEY = 'equivalent_access'
-RELEASE_URL = 'https://github.com/CubloomMods/equivalent-access/releases/download/v{version}/{name}'
-JAR_NAME = re.compile(r'^(?P<key>[a-z_]+)-(?P<version>[0-9][0-9A-Za-z.+-]*)\.jar$')
+DEFAULT_REPO = 'https://github.com/CubloomMods/equivalent-access.git'
 
 
-def pin_from_name(name, url=None):
-    match = JAR_NAME.match(name)
-    if not match:
-        raise ValueError('cannot read a version out of %r (expected something like equivalent_access-0.1.0.jar)' % name)
-    version = match.group('version')
-    return match.group('key'), version, url or RELEASE_URL.format(version=version, name=name)
+class Addon:
+    """One pinned add-on and where its build lives in the cache."""
+
+    def __init__(self, pin, cache=CACHE, sources=SOURCES, checkout=None, gradle=None):
+        self.pin, self.cache, self.sources = pin, Path(cache), Path(sources)
+        self.checkout = checkout or SourceCheckout()
+        self.gradle = gradle or GradleJar()
+
+    @property
+    def jar(self):
+        return self.cache / (self.pin.key + '.jar')
+
+    @property
+    def marker(self):
+        return self.cache / (self.pin.key + '.commit')
+
+    def is_current(self):
+        return self.jar.is_file() and self.marker.is_file() and self.marker.read_text(encoding='utf-8').strip() == self.pin.commit
+
+    def fetch(self, source=None):
+        """The built jar of the pinned commit, building it only when the cache does not already hold it."""
+        if self.is_current():
+            return self.jar
+        if source:
+            directory = Path(source)
+            self.checkout.require(self.pin, directory)
+        else:
+            directory = self.sources / self.pin.key
+            self.checkout.clone(self.pin, directory)
+        built = self.gradle.build(directory)
+        self.cache.mkdir(parents=True, exist_ok=True)
+        shutil.copy(built, self.jar)
+        self.marker.write_text(self.pin.commit + '\n', encoding='utf-8', newline='\n')
+        return self.jar
 
 
-def pin_local(jar, lock=LOCK, cache=CACHE):
-    jar = Path(jar)
-    key, version, url = pin_from_name(jar.name)
-    data = jar.read_bytes()
-    pin = PinnedFile(key, jar.name, version, url, sha256_of(data))
-    cache.mkdir(parents=True, exist_ok=True)
-    shutil.copy(jar, cache / jar.name)
-    pins = read_lock(lock) if lock.exists() else {}
+def pin_commit(commit, repo=DEFAULT_REPO, lock=LOCK, key=KEY):
+    pin = SourcePin(key, repo, commit)
+    pins = read_lock(lock) if Path(lock).exists() else {}
     pins[key] = pin
     write_lock(lock, pins)
     return pin
 
 
-def pin_url(url, lock=LOCK, cache=CACHE, download=http_download):
-    name = url.rsplit('/', 1)[-1]
-    key, version, _ = pin_from_name(name)
-    data = download(url)
-    pin = PinnedFile(key, name, version, url, sha256_of(data))
-    cache.mkdir(parents=True, exist_ok=True)
-    (cache / name).write_bytes(data)
-    pins = read_lock(lock) if lock.exists() else {}
-    pins[key] = pin
-    write_lock(lock, pins)
-    return pin
+def pin_source(directory, repo=DEFAULT_REPO, lock=LOCK, key=KEY, checkout=None):
+    checkout = checkout or SourceCheckout()
+    if not checkout.is_clean(directory):
+        raise SourceError('%s has uncommitted changes; commit them before pinning' % directory)
+    return pin_commit(checkout.head(directory), repo, lock, key)
+
+
+def option(args, name):
+    return args[args.index(name) + 1] if name in args and args.index(name) + 1 < len(args) else None
 
 
 def main(argv):
@@ -65,26 +87,26 @@ def main(argv):
     command, args = argv[0], argv[1:]
     try:
         if command == 'pin':
-            if len(args) == 2 and args[0] == '--from':
-                pin = pin_local(args[1])
-            elif len(args) == 2 and args[0] == '--url':
-                pin = pin_url(args[1])
+            if option(args, '--source'):
+                pin = pin_source(option(args, '--source'), option(args, '--repo') or DEFAULT_REPO)
+            elif option(args, '--commit'):
+                pin = pin_commit(option(args, '--commit'), option(args, '--repo') or DEFAULT_REPO)
             else:
                 print(__doc__)
                 return 2
-            print('pinned %s %s sha256 %s' % (pin.key, pin.version, pin.sha256))
-            print('also set ownMods in packwright.json to ["cache/own/%s"]' % pin.name)
+            print('pinned %s at %s' % (pin.key, pin.commit))
+            print('ownMods in packwright.json must be ["cache/own/%s.jar"]' % pin.key)
             return 0
-        pins = read_lock(LOCK)
-        for pin in pins.values():
+        for pin in read_lock(LOCK).values():
+            addon = Addon(pin, gradle=GradleJar(extra_args=['--offline'] if '--offline' in args else []))
             if command == 'fetch':
-                print('%s -> %s' % (pin.name, ensure(pin, CACHE)))
-            elif not is_current(pin, CACHE):
-                print('MISSING or WRONG: cache/own/%s (run `fetch`)' % pin.name)
-                return 1
+                print('%s -> %s' % (pin.key, addon.fetch(option(args, '--source'))))
+            elif addon.is_current():
+                print('ok:', pin.key, pin.commit[:12])
             else:
-                print('ok:', pin.name)
-    except (ChecksumMismatch, ValueError, OSError) as error:
+                print('MISSING or WRONG build of %s in cache/own (run `fetch`)' % pin.key)
+                return 1
+    except (SourceError, OSError, KeyError) as error:
         print('refused:', error)
         return 1
     return 0

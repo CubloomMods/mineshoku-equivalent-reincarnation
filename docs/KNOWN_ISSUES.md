@@ -37,4 +37,4 @@ Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not 
 ## Tooling
 18. The EMC generator needs files that are not in the repository: the downloaded mod jars (`cache/jars`, from `packwright fetch`) and the
     converged ProjectE mapping (`cache/fin3_emc.json`). With them it reproduces the committed `custom_emc.json` exactly.
-19. **The pinned add-on release is not published yet.** The pack pins `equivalent_access-0.1.0.jar` by SHA-256 (`pack/addons.lock.json`), but `fetch` returns a 404 until the add-on's `v0.1.0` tag is pushed and its workflow has published the jar. The pinned hash comes from a local, reproducible build; if the published jar differs, run `pin --url` on it. Neither GitHub workflow has run on GitHub yet; their steps were run by hand in clean copies.
+19. **The add-on has no release yet.** The pack pins the add-on's source commit (`pack/addons.lock.json`) and CI builds it with Gradle, so CI stays red until that commit is pushed to `equivalent-access`. At the first release the pin returns to a URL and a SHA-256. Neither GitHub workflow has run on GitHub yet; their steps were run by hand in clean copies.

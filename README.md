@@ -25,7 +25,7 @@ This pack is one of three repositories. Building the pack needs only this one pl
 | Repo | What it is |
 |---|---|
 | **mineshoku-equivalent-reincarnation** (this one) | The pack: mod list, configs, KubeJS, generated quests and economy, and the tools that generate them. |
-| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our reusable ProjectE add-on (Codex, Estate, shops, vouchers, milestones). Its jar is pinned here by version, URL and SHA-256 (`pack/addons.lock.json`) and added to the ZIP. |
+| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our reusable ProjectE add-on (Codex, Estate, shops, vouchers, milestones). It is not released yet: the pack pins the commit it is built from (`pack/addons.lock.json`) and adds the built jar to the ZIP. |
 | [Packwright](https://github.com/CubloomMods/Packwright) | The generic tool that resolves the mod list, writes the lock file and builds the CurseForge ZIP. |
 
 ## Build from source
@@ -33,12 +33,13 @@ Requirements: Python 3.10+, Java 21, Pillow (`pip install pillow`) for the gener
 ```
 git clone .../Packwright.git            && pip install -e Packwright
 cd mineshoku-equivalent-reincarnation
-python tools/release/addon.py fetch     # downloads the pinned add-on jar into cache/own and checks its SHA-256
+python tools/release/addon.py fetch     # builds the pinned add-on commit into cache/own (clones it; needs Java 21)
 packwright check                        # mod list, lock file and overrides agree
 packwright package                      # -> dist/Mineshoku-Equivalent-Reincarnation-<version>.zip
 ```
-The pinned add-on is a published release of the `equivalent-access` repository. **Until that release is published, `fetch` stops with a 404**; to work
-before that, build the add-on yourself and pin your build: `python tools/release/addon.py pin --from ../equivalent-access/build/libs/equivalent_access-0.1.0.jar`.
+The pinned add-on is a commit of the `equivalent-access` repository, which has no release yet. `fetch` clones that commit, so it must be pushed; to work
+with a local checkout, run `python tools/release/addon.py fetch --source ../equivalent-access` (the checkout must be exactly the pinned commit and clean) and
+pin your own commit with `python tools/release/addon.py pin --source ../equivalent-access`. After the add-on's first release the pin returns to a URL and a hash (`tools/lib/pinned.py`).
 Continuous integration (`.github/workflows/ci.yml`) runs the tests, `tools/verify.py`, `fetch` and the packaging on every push.
 To change the mod list: edit `pack/mods.txt`, then `packwright lock` (needs network). To regenerate generated content see [tools/README.md](tools/README.md).
 

@@ -36,8 +36,8 @@ hunger). **No machine mods**: they were removed on purpose, and cozy mods were r
 | CurseForge app import | [open] |
 
 ## Next
-1. Publish the add-on release: push the `v0.1.0` tag of `equivalent-access` (its workflow builds, tests and attaches the jar), then re-pin with
-   `python tools/release/addon.py pin --url <asset url>` if the hash differs. Then confirm both workflows go green on GitHub.
+1. Push the `equivalent-access` branch that contains the pinned commit (`pack/addons.lock.json`), then confirm both workflows go green on GitHub. The first
+   release of the add-on (its own version number) replaces the commit pin with a URL and a hash.
 2. Play-test the changes since the last session (voucher first spell, brief row text, chat filter, Interact/Stat quests).
 3. Replace the provisional active-income numbers (`tools/economy/data.py`, `ACTIVE_STAGES`) with measured ones, then
    `python tools/economy/solve_prices.py --write`.

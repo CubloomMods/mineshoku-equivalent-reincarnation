@@ -23,6 +23,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      # The add-on is built from its pinned commit (pack/addons.lock.json) with Gradle.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
       - name: Install
         run: pip install pillow
 
@@ -32,7 +40,7 @@ jobs:
       - name: Generated files are up to date
         run: python tools/verify.py
 
-      - name: Fetch the pinned add-on (fails if its hash differs)
+      - name: Build the pinned add-on (fails if the commit is not pushed or does not build)
         run: python tools/release/addon.py fetch
 
       - name: Check and package
