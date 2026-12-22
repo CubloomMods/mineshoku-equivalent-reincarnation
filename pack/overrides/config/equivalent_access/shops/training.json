@@ -455,7 +455,7 @@
    "name": "Behemoth",
    "note": "Sigil",
    "limit": 0,
-   "price": 375000,
+   "price": 221939,
    "unlock": {
     "stat": "killed:mushoku_tensei:behemoth",
     "value": 1
@@ -477,7 +477,7 @@
    "name": "Fenris Wolf",
    "note": "Sigil",
    "limit": 0,
-   "price": 750000,
+   "price": 221821,
    "unlock": {
     "stat": "killed:mushoku_tensei:fenris_wolf",
     "value": 1
@@ -499,7 +499,7 @@
    "name": "Elder Treant",
    "note": "Sigil",
    "limit": 0,
-   "price": 750000,
+   "price": 221748,
    "unlock": {
     "stat": "killed:mushoku_tensei:elder_treant",
     "value": 1

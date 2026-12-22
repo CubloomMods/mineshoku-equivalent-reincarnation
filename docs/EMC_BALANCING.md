@@ -77,3 +77,18 @@ The first quest pays a stipend worth the Study for Elementary and one Elementary
 Mineshoku drops a magic stone by the rank of what you kill (`ForgingEvents.onDrops`, `tools/economy/drops.py`): rank S or A a high stone (1,500,000 EMC) every time, B or C a greater stone (400,000) every time, D nothing, E or F a lesser stone (100,000) half of the time. Any vanilla hostile mob drops a lesser stone 5% of the time. A stone burned in the Codex pays its full value, so one kill of a rank B creature is worth more than the whole Study for Advanced, and the stones, not the generators, are the largest income an active player has.
 
 The simulator (`tools/economy/data.py` `stone_hauls`) now counts them from assumed kills per hour and a rank mix per stage (30 vanilla kills an hour from the start; labyrinths 10 Mineshoku kills of E to C; later 8 to 10 of B to S). With them the top of the tree comes at about 15 hours for a specialist and 28 for a generalist (it was 20 and 35 with guessed stone rates), still inside the 40 hour target. The kills per hour are guesses: measure them.
+
+## Three ways to earn EMC
+- **Passive:** the base income and the Estate's generators. Slow, needs no risk.
+- **Wild combat:** the loot and magic stones of what you kill (above), plus a one-time Guild bounty from a kill quest.
+- **Summoned combat:** a Summoning Sigil from the Training shop. A sigil costs 70% of what a summoned creature is expected to drop (its stones, bones and scales come a fifth as often as in the wild), so it is never a loss on average and always a fight: it farms EMC more slowly than the wild, but at will.
+
+Kill bounties are paid once and a sigil needs a first kill, so a sigil cannot collect one. Each bounty is kept below half of what the creature is worth in the wild (`BOUNTY_VALUE_LIMIT`, tested):
+
+| Creature | Bounty | Wild kill, expected | Share |
+|---|---|---|---|
+| Executioner | 25,000 | 400,656 | 6% |
+| Snow Drake, Wyvern | 10,000 | 7.6M, 3.5M | under 1% |
+| Dragons (red, blue, earth, snow) | 100,000 | 9.9M to 12.2M | about 1% |
+| Behemoth | 250,000 | 1.52M | 16% |
+| Fenris Wolf, Elder Treant | 500,000 | 1.52M | 33% |

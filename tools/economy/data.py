@@ -60,12 +60,12 @@ SUMMONABLE = ('goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon'
 # Training: Summoning Sigils are sold again and again, each one only to a player who has defeated that creature once. A summon keeps its
 # normal loot table, but what Mineshoku adds in code (magic stones, dragon bones and scales) drops only SUMMON_CODE_DROP_KEEP as often as from
 # a wild creature (summon.json `lootCuts`). A sigil costs TRAINING_MARGIN times what that reduced drop rate is expected to give, so a sigil
-# is always a small win on average, and a hard fight to collect it: summoning is a way to farm EMC, but a slower one than the wild. Never
-# less than the Guild bounty a quest pays for the kill times TRAINING_BOUNTY_MARGIN, so a sigil cannot farm quest bounties.
+# is always a small win on average, and a hard fight to collect it: summoning is a way to farm EMC, but a slower one than the wild, and
+# nothing else raises the price (the Guild bounty of a kill quest is paid once, and only after a first kill, which a sigil requires anyway).
 SUMMON_NO_LOOT = False
 SUMMON_CODE_DROP_KEEP = 0.2     # a wild goblin drops a lesser stone half of the time, a summoned one one time in ten
 TRAINING_FLOOR_EMC = 500
-TRAINING_BOUNTY_MARGIN = 1.5
+BOUNTY_VALUE_LIMIT = 0.5        # a kill quest's one-time bounty may be at most this share of the creature's wild expected drops
 TRAINING_MARGIN = 0.7
 TRAINING_UNLOCK_KILLS = 1
 # Locator: a lost Surveyor's Compass can be bought again for any place the book has given one for. The price follows how far and how
