@@ -19,6 +19,7 @@ what surprised you. Run `python tools/economy/simulate.py` for the pacing the nu
 - [ ] Time how long Conditioning (50) and Discipline (100) take with real play.
 
 ## Training
+- [ ] A sigil stacks to 64 in one slot, and right-clicking a block summons the creature on that block (like a spawn egg); aimed at the air it does nothing and the sigil is kept.
 - [ ] Codex > Training: a sigil row stays locked ("Unlocked by defeating Goblin once") until you have defeated that creature, also with a spell. Then it can be bought as often as you like.
 - [ ] A summoned creature drops its normal loot table, but a stone, dragon bone or scale only a fifth as often as a wild one (a goblin: a lesser stone one time in ten). Count over 30 goblin summons: about 3 stones.
 - [ ] Does the price feel fair? Sigils cost 70% of the expected drops at the summon's reduced rate. Buying one should win a little EMC on average if you win the fight, and a lot now and then; only the dragon scale counts are assumed (`SCALES_PER_KILL`), so count what a few dragons really drop.
