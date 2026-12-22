@@ -2,7 +2,7 @@ import json
 import unittest
 
 import support  # noqa: F401
-from economy.drops import (DRAGON_BONE, GREATER, HIGH, LESSER, RANK_ORDER, SCALES_PER_KILL, expected_code_drops, ranks_between, stone_drop)
+from economy.drops import (code_drop_chances, DRAGON_BONE, GREATER, HIGH, LESSER, RANK_ORDER, SCALES_PER_KILL, expected_code_drops, ranks_between, stone_drop)
 from economy.emc_values import EmcValues
 from mineshoku.dump_ranks import parse
 from repo import DATA
@@ -61,6 +61,25 @@ class ExpectedDropsTest(unittest.TestCase):
     def test_an_unknown_rank_is_an_error(self):
         with self.assertRaises(ValueError):
             ranks_between('X', 'B')
+
+
+class ChanceTest(unittest.TestCase):
+    def test_a_goblin_drops_a_lesser_stone_half_the_time(self):
+        self.assertEqual(code_drop_chances('goblin', {'min': 'E', 'max': 'E', 'shape': 'BIPED'}), {LESSER: 0.5})
+
+    def test_a_rank_d_creature_has_no_code_drops(self):
+        self.assertEqual(code_drop_chances('x', {'min': 'D', 'max': 'D', 'shape': 'QUADRUPED'}), {})
+
+    def test_a_range_splits_the_chance_over_its_ranks(self):
+        chances = code_drop_chances('terminate_boar', {'min': 'D', 'max': 'B', 'shape': 'QUADRUPED'})
+        self.assertEqual(list(chances), [GREATER])
+        self.assertAlmostEqual(chances[GREATER], 2 / 3)
+
+    def test_a_dragon_always_drops_bone_and_its_scale_from_rank_c_up(self):
+        chances = code_drop_chances('red_dragon', {'min': 'A', 'max': 'A', 'shape': 'DRAGON'})
+        self.assertEqual(chances, {HIGH: 1.0, DRAGON_BONE: 1.0, 'mushoku_tensei:dragon_scale_red': 1.0})
+        low = code_drop_chances('red_dragon', {'min': 'D', 'max': 'D', 'shape': 'DRAGON'})
+        self.assertEqual(low, {DRAGON_BONE: 1.0})
 
 
 class RankDumpTest(unittest.TestCase):

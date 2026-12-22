@@ -60,3 +60,20 @@ def expected_code_drops(creature, entry, emc):
                 value += SCALES_PER_KILL.get(rank, 0) * emc.of('mushoku_tensei:dragon_scale_' + scale)
         total += value
     return total / len(ranks)
+
+
+def code_drop_chances(creature, entry):
+    """{item: chance} that a wild kill of this creature drops the item, over the ranks it may roll (the scale item only for dragons)."""
+    ranks = ranks_between(entry['min'], entry['max'])
+    chances = {}
+    for rank in ranks:
+        stone = stone_drop(rank)
+        if stone:
+            chances[stone[0]] = chances.get(stone[0], 0) + stone[1] / len(ranks)
+        if entry['shape'] == 'DRAGON':
+            chances[DRAGON_BONE] = chances.get(DRAGON_BONE, 0) + 1 / len(ranks)
+            scale = SCALE_ITEM.get(creature)
+            if scale and SCALES_PER_KILL.get(rank, 0) > 0:
+                item = 'mushoku_tensei:dragon_scale_' + scale
+                chances[item] = chances.get(item, 0) + 1 / len(ranks)
+    return chances

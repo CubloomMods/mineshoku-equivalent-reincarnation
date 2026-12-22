@@ -34,7 +34,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Lesser Magic Stone (100k EMC): up to 10% of the time",
+    "Worth about 10k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -58,7 +60,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Greater Magic Stone (400k EMC): up to 13% of the time",
+    "Worth about 54k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -82,7 +86,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Greater Magic Stone (400k EMC): up to 20% of the time",
+    "Worth about 80k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -106,7 +112,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Lesser Magic Stone (100k EMC): up to 10% of the time",
+    "Worth about 10k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -130,7 +138,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Greater Magic Stone (400k EMC): up to 20% of the time",
+    "Worth about 80k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -154,7 +164,8 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Worth about 192 EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -178,7 +189,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Greater Magic Stone (400k EMC): up to 20% of the time",
+    "Worth about 80k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -202,7 +215,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Lesser Magic Stone (100k EMC): up to 10% of the time",
+    "Worth about 10k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -226,7 +241,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Greater Magic Stone (400k EMC): up to 20% of the time",
+    "Worth about 80k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -250,7 +267,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "High Magic Stone (1.5M EMC): up to 20% of the time",
+    "Worth about 333k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -274,7 +293,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Greater Magic Stone (400k EMC): up to 20% of the time",
+    "Worth about 80k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -298,7 +319,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Greater Magic Stone (400k EMC): up to 20% of the time",
+    "Worth about 83k EMC a kill on average.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -322,7 +345,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Greater Magic Stone (400k EMC): up to 20% of the time",
+    "Worth about 81k EMC a kill on average.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -347,7 +372,11 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "High Magic Stone (1.5M EMC): up to 20% of the time",
+    "Snow Drake Scale (1.5M EMC): up to 20% of the time",
+    "Dragon Bone (800k EMC): up to 20% of the time",
+    "Worth about 1.6M EMC a kill on average.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -372,7 +401,11 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "Wyvern Scale (1.5M EMC): up to 20% of the time",
+    "Dragon Bone (800k EMC): up to 20% of the time",
+    "Greater Magic Stone (400k EMC): up to 20% of the time",
+    "Worth about 701k EMC a kill on average.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -397,7 +430,11 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "High Magic Stone (1.5M EMC): up to 20% of the time",
+    "Red Dragon Scale (1.5M EMC): up to 20% of the time",
+    "Dragon Bone (800k EMC): up to 20% of the time",
+    "Worth about 2M EMC a kill on average.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -422,7 +459,11 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "High Magic Stone (1.5M EMC): up to 20% of the time",
+    "Blue Dragon Scale (1.5M EMC): up to 20% of the time",
+    "Dragon Bone (800k EMC): up to 20% of the time",
+    "Worth about 2M EMC a kill on average.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -447,7 +488,11 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "High Magic Stone (1.5M EMC): up to 20% of the time",
+    "Earth Dragon Scale (1.5M EMC): up to 20% of the time",
+    "Dragon Bone (800k EMC): up to 20% of the time",
+    "Worth about 2M EMC a kill on average.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -472,7 +517,11 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "High Magic Stone (1.5M EMC): up to 20% of the time",
+    "Snow Dragon Scale (1.5M EMC): up to 20% of the time",
+    "Dragon Bone (800k EMC): up to 20% of the time",
+    "Worth about 2.5M EMC a kill on average.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -497,7 +546,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "High Magic Stone (1.5M EMC): up to 20% of the time",
+    "Worth about 317k EMC a kill on average.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -522,7 +573,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "High Magic Stone (1.5M EMC): up to 20% of the time",
+    "Worth about 317k EMC a kill on average.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -547,7 +600,9 @@
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, stones included.",
+    "It drops its usual loot.",
+    "High Magic Stone (1.5M EMC): up to 20% of the time",
+    "Worth about 317k EMC a kill on average.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
