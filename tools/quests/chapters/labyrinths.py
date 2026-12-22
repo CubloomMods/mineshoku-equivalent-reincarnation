@@ -26,6 +26,8 @@ class LabyrinthsChapter(Chapter):
             rewards = [Voucher(reward_vouchers[i])]
             if nxt:
                 rewards.append(Compass('mushoku_tensei:labyrinth_' + nxt))
+            if g == 'd':
+                rewards.append(Compass('mushoku_tensei:red_dragon_nest'))   # the next quest asks for a dragon nest
             b.add('labyrinth_' + g, 'Rank %s Labyrinth' % g.upper(), 'mushoku_tensei:labyrinth_circle', i % 3, 1 + i // 3,
                   [prev], tasks=[Structure('mushoku_tensei:labyrinth_' + g)], desc=[
                       'Find and enter a Rank %s labyrinth. Its guardians guard its core, and its traps teleport the careless.' % g.upper(),
@@ -39,10 +41,11 @@ class LabyrinthsChapter(Chapter):
             ('earth', 'Earth Dragon', 'mushoku_tensei:dragon_scale_earth', 'earth_dragon_lair', 25_000),
             ('snow', 'Snow Dragon', 'mushoku_tensei:dragon_scale_snow_dragon', 'snow_dragon_lair', 25_000),
         ]
-        b.add('dragons', 'Where Dragons Sleep', 'mushoku_tensei:dragon_bone', 0, 3, ['labyrinth_d'], desc=[
-            'Dragons nest in lairs across the world, each kind in its own land. Their scales are worth a million EMC and more.',
-            'Each lair visit rewards a one-time Summoning Sigil of its dragon, in case the dragon has already gone elsewhere.',
-            'Tick the box when you are ready.'], rewards=[Compass('mushoku_tensei:red_dragon_lair')])
+        b.add('dragons', 'Where Dragons Sleep', 'mushoku_tensei:dragon_bone', 0, 3, ['labyrinth_d'],
+              tasks=[Structure('mushoku_tensei:red_dragon_nest')], desc=[
+            'Dragons nest in the high places of the world, each kind in its own land. Their scales are worth a million EMC and more.',
+            'Your last compass points at a red dragon nest, a surface site in the mountains. Find it: dragons sleep in deeper lairs nearby.',
+            'Each lair visit rewards a one-time Summoning Sigil of its dragon, in case the dragon has already gone elsewhere.'], rewards=[Compass('mushoku_tensei:red_dragon_lair')])
         col = 1
         for key, name, icon, lair, vouch in dragons:
             b.add(key + '_lair', '%s Lair' % name, icon, col, 3, ['dragons'], tasks=[Structure('mushoku_tensei:' + lair)], desc=[
@@ -58,9 +61,11 @@ class LabyrinthsChapter(Chapter):
                       'Defeat the %s. It breathes, it flies, and it hits hard. Fight on solid ground with a shield and a plan.' % name,
                       'Its scale and bone are worth millions of EMC and cannot be crafted.'], rewards=[Voucher(vouch)])
             col += 1
-        b.add('bosses', 'The Great Beasts', 'mushoku_tensei:behemoth_core', 0, 5, ['red_dragon', 'blue_dragon'], desc=[
+        b.add('bosses', 'The Great Beasts', 'mushoku_tensei:behemoth_core', 0, 5, ['red_dragon', 'blue_dragon'],
+              tasks=[Kill('mushoku_tensei:snow_drake', 1)], desc=[
             'Beyond the dragons lie older, stranger things: the Behemoth, the Fenris Wolf and the Elder Treant.',
-            'Check your Bestiary for where each one lives. The sigils below give you one summon each.'],
+            'First prove yourself on a lesser dragon: slay a snow drake. Check your Bestiary for where each great beast lives.',
+            'The sigils below give you one summon each.'],
             rewards=[Sigil('mushoku_tensei:behemoth')])
         b.add('behemoth', 'Slay the Behemoth', 'mushoku_tensei:behemoth_core', 1, 5, ['bosses'],
               tasks=[Kill('mushoku_tensei:behemoth', 1)], desc=['A colossus of rock and hide. Its core is worth six million EMC.'],

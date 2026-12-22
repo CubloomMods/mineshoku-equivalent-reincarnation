@@ -62,6 +62,9 @@ class PackRegistryTest(unittest.TestCase):
         self.assertGreater(len(reg.structures), 100)
         self.assertGreater(len(reg.entities), 150)
 
+    def test_pack_knows_the_vanilla_custom_stats(self):
+        self.assertIn('minecraft:interact_with_furnace', load_registry().stats)
+
     def test_pack_knows_its_own_addon_items(self):
         self.assertTrue(load_registry().has_item('equivalent_access:emc_voucher_gold'))
 

@@ -1,5 +1,5 @@
 from ..dsl import Book
-from ..model import Chapter, Check, Item, Advancement, Give, Voucher
+from ..model import Chapter, Check, Item, Advancement, Interact, Stat, Give, Voucher
 
 
 class HomeChapter(Chapter):
@@ -17,8 +17,9 @@ class HomeChapter(Chapter):
             'Medieval-style villages and dungeons around the world are worth looting for building ideas.'], rewards=[Voucher(250)], subtitle='Begin')
         b.add('bed', 'Sleep Tight', 'minecraft:red_bed', 1, 0, ['shelter'], tasks=[Advancement('minecraft:adventure/sleep_in_bed')], desc=[
             'Sleeping through the night skips the dark and sets your spawn point.'], rewards=[Voucher(250)])
-        b.add('furnace', 'Smelting', 'minecraft:furnace', 2, 0, ['shelter'], tasks=[Item('minecraft:furnace', 1, crafted=True)], desc=[
-            'The humble furnace. You will replace it soon enough, but every empire starts here.'], rewards=[Voucher(250)])
+        b.add('furnace', 'Smelting', 'minecraft:furnace', 2, 0, ['shelter'], tasks=[Item('minecraft:furnace', 1, crafted=True), Stat('minecraft:interact_with_furnace')], desc=[
+            'The humble furnace. You will replace it soon enough, but every empire starts here.',
+            'Craft one, then open it to put something in: the quest finishes when you have used it.'], rewards=[Voucher(250)])
         b.add('farm', 'Your First Crops', 'minecraft:wheat_seeds', 3, 0, ['shelter'], tasks=[Advancement('minecraft:husbandry/plant_seed')], desc=[
             'Plant a seed. Food is cheap in EMC, but a farm keeps you fed without a trip to the Transmutation interface.'], rewards=[Voucher(250)])
         b.add('iron', 'Iron Age', 'minecraft:iron_ingot', 0, 1, ['furnace'], tasks=[Item('minecraft:iron_ingot', 32)], desc=[
@@ -39,7 +40,8 @@ class HomeChapter(Chapter):
         b.add('claim', 'Claim Your Land', 'minecraft:filled_map', 3, 2, ['waystone'], desc=[
             'FTB Chunks lets you claim land so your factories are safe. Press M to open the map, drag over the chunks you want and claim them.',
             'Tick the box when you have claimed your base.'], rewards=[Voucher(2_500)])
-        b.add('lootr', 'Treasure Hunter', 'minecraft:chest', 0, 3, ['waystone'], desc=[
+        b.add('lootr', 'Treasure Hunter', 'minecraft:chest', 0, 3, ['waystone'],
+              tasks=[Interact('lootr:lootr_chest', hint='')], desc=[
             'Dungeon chests are Lootr chests: everyone who opens one gets their own loot, so no one ever steals from another player.',
-            'Tick the box when you have opened your first dungeon chest.'], rewards=[Voucher(2_500)])
+            'Open your first Lootr chest in a dungeon to finish this quest.'], rewards=[Voucher(2_500)])
         return b.quests

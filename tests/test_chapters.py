@@ -14,7 +14,7 @@ from repo import ROOT
 MAX_POSSESSION_TASKS = {'equivalent_exchange': 4, 'emc_empire': 1, 'path_of_the_mage': 3, 'path_of_the_swordsman': 1, 'forge': 1,
                         'relics': 14, 'comfortable_life': 1, 'adventurer': 2, 'transcendence': 1}
 MAX_CHECKBOX_QUESTS = {'welcome_guide': 12, 'tutorial': 8, 'equivalent_exchange': 1, 'path_of_the_mage': 3, 'path_of_the_swordsman': 4,
-                       'labyrinths': 4, 'comfortable_life': 2, 'exploration': 1, 'transcendence': 1}
+                       'labyrinths': 2, 'comfortable_life': 1, 'exploration': 1, 'transcendence': 1}
 INFORMATIONAL_CHAPTERS = {'welcome_guide'}      # a guide: ticking is the point
 VANILLA_CRAFTABLE = {'minecraft:beacon', 'minecraft:furnace', 'minecraft:oak_door'}   # recipes live in the game, not in mod jars
 
@@ -132,3 +132,36 @@ class AchievableInSurvivalTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DetectionTest(unittest.TestCase):
+    """The conversions from checkbox/possession to real gameplay detection must stay in place."""
+    STATIONS = ['smithing_hearth', 'smithing_anvil', 'casting_table', 'pattern_bench', 'assembly_table', 'smeltery_controller',
+                'gem_cutting_table', 'magic_stone_refinery', 'research_desk', 'inscription_table', 'infusion_altar', 'tailors_loom']
+
+    def tasks(self, chapter_key, quest_key):
+        chapter = next(c for c in ALL if c.key == chapter_key)
+        return next(q for q in chapter.quests() if q.key == quest_key).tasks
+
+    def interactions(self):
+        return {t.target for c in ALL for q in c.quests() for t in q.tasks if isinstance(t, M.Interact)}
+
+    def test_every_craft_station_must_be_used_not_only_crafted(self):
+        self.assertTrue({'mushoku_tensei:' + s for s in self.STATIONS} <= self.interactions())
+
+    def test_station_quests_still_require_crafting_it_first(self):
+        crafted = {t.item for c in ALL for q in c.quests() for t in q.tasks if isinstance(t, M.Item) and t.crafted}
+        for station in self.STATIONS:
+            self.assertIn('mushoku_tensei:' + station, crafted)
+
+    def test_lootr_furnace_dragons_bosses_use_real_detection(self):
+        self.assertEqual([type(t) for t in self.tasks('comfortable_life', 'lootr')], [M.Interact])
+        self.assertIn(M.Stat, [type(t) for t in self.tasks('comfortable_life', 'furnace')])
+        self.assertEqual([type(t) for t in self.tasks('labyrinths', 'dragons')], [M.Structure])
+        self.assertEqual([type(t) for t in self.tasks('labyrinths', 'bosses')], [M.Kill])
+
+    def test_the_nest_the_quest_asks_for_is_the_nest_the_compass_points_at(self):
+        nest = self.tasks('labyrinths', 'dragons')[0].structure
+        chapter = next(c for c in ALL if c.key == 'labyrinths')
+        compasses = [r.target for q in chapter.quests() for r in q.rewards if isinstance(r, M.Compass)]
+        self.assertIn(nest, compasses)

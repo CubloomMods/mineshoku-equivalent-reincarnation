@@ -32,6 +32,13 @@ class SerialisationTest(unittest.TestCase):
         self.assertIn('count: 4L', M.Item('minecraft:stone', 4).snbt('T', snbt.CTX))
         self.assertIn('value: 3L', M.Kill('e:x', 3).snbt('T', snbt.CTX))
 
+    def test_interaction_and_stat_tasks_use_ftb_field_names(self):
+        self.assertEqual(M.Interact('lootr:lootr_chest').snbt('T', snbt.CTX),
+                         '{id: "T", type: "interaction", interaction_type: "block", to_interact: "lootr:lootr_chest"}')
+        self.assertIn('interaction_type: "entity_type"', M.Interact('a:b', kind='entity_type').snbt('T', snbt.CTX))
+        self.assertEqual(M.Stat('minecraft:interact_with_furnace').snbt('T', snbt.CTX),
+                         '{id: "T", type: "stat", stat: "minecraft:interact_with_furnace", value: 1}')
+
     def test_map_bounds_centre_and_padding(self):
         bounds = snbt.MapBounds.around(demo_quests())
         self.assertEqual((bounds.cx, bounds.cy), (2.0, 1.0))

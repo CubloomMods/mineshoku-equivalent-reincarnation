@@ -50,6 +50,14 @@ class ValidatorTest(unittest.TestCase):
         self.assertEqual(validate([quest(rewards=[M.Compass('mushoku_tensei:labyrinth_e'), M.Compass('#minecraft:village')])]), [])
         self.assertEqual(len(validate([quest(rewards=[M.Compass('mushoku_tensei:nowhere')])])), 1)
 
+    def test_interactions_and_stats_must_exist(self):
+        self.assertEqual(validate([quest(tasks=[M.Interact('minecraft:stone'), M.Interact('mushoku_tensei:goblin', kind='entity_type')])]), [])
+        self.assertEqual(len(validate([quest(tasks=[M.Interact('x:nothing')])])), 1)
+        self.assertEqual(len(validate([quest(tasks=[M.Interact('x:nothing', kind='entity_type')])])), 1)
+        self.assertEqual(len(validate([quest(tasks=[M.Interact('minecraft:stone', kind='sky')])])), 1)
+        self.assertEqual(len(validate([quest(tasks=[M.Stat('minecraft:not_a_stat')])])), 1)
+        self.assertEqual(validate([quest(tasks=[M.Stat('minecraft:jump')])]), [])
+
     def test_items_owned_at_login_must_be_crafted(self):
         self.assertEqual(len(validate([quest(tasks=[M.Item('ftbquests:book')])])), 1)
         self.assertEqual(validate([quest(tasks=[M.Item('ftbquests:book', crafted=True)])]), [])

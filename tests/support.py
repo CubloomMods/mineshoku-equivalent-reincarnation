@@ -13,7 +13,7 @@ from quests.registry import OWN_ITEMS, load_registry  # noqa: E402,F401
 def small_registry():
     return Registry(items=frozenset({'minecraft:stone', 'minecraft:book', 'ftbquests:book'}),
                     structures=frozenset({'mushoku_tensei:labyrinth_e'}),
-                    entities=frozenset({'mushoku_tensei:goblin'}), extra_items=OWN_ITEMS)
+                    entities=frozenset({'mushoku_tensei:goblin'}), stats=frozenset({'minecraft:jump'}), extra_items=OWN_ITEMS)
 
 
 class FakeChapter:

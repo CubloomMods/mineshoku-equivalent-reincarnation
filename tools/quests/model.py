@@ -72,6 +72,27 @@ class Item(Task):
 
 
 @dataclass
+class Interact(Task):
+    """Right-click a block or an entity in the world (kind: 'block' or 'entity_type'). Proves the player used it, not just owned it.
+    `hint` is appended to the quest description by Book.add; pass '' when the description already says what to do."""
+    target: str
+    kind: str = 'block'
+    hint: str = 'Place it and right-click it to finish this quest.'
+    def snbt(self, tid, ctx):
+        return '{id: "%s", type: "interaction", interaction_type: "%s", to_interact: %s}' % (tid, self.kind, ctx.q(self.target))
+
+
+@dataclass
+class Stat(Task):
+    """Reach a vanilla custom statistic (e.g. minecraft:interact_with_furnace)."""
+    stat: str
+    value: int = 1
+    hint: str = ''
+    def snbt(self, tid, ctx):
+        return '{id: "%s", type: "stat", stat: %s, value: %d}' % (tid, ctx.q(self.stat), self.value)
+
+
+@dataclass
 class Dimension(Task):
     dimension: str   # e.g. minecraft:the_nether
     def snbt(self, tid, ctx):

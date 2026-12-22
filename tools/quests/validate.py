@@ -55,6 +55,15 @@ class QuestValidator:
             self.problems.add('%s: unknown structure %s' % (where, task.structure))
         elif isinstance(task, M.Dimension) and task.dimension not in reg.dimensions:
             self.problems.add('%s: unknown dimension %s' % (where, task.dimension))
+        elif isinstance(task, M.Stat) and task.stat not in reg.stats:
+            self.problems.add('%s: unknown statistic %s' % (where, task.stat))
+        elif isinstance(task, M.Interact):
+            if task.kind == 'block' and not reg.has_item(task.target):
+                self.problems.add('%s: cannot interact with unknown block %s' % (where, task.target))
+            elif task.kind == 'entity_type' and task.target not in reg.entities:
+                self.problems.add('%s: cannot interact with unknown entity %s' % (where, task.target))
+            elif task.kind not in ('block', 'entity_type'):
+                self.problems.add('%s: unsupported interaction kind %s' % (where, task.kind))
 
     def _reward(self, where, reward):
         if isinstance(reward, (M.Give, M.GiveStack)):

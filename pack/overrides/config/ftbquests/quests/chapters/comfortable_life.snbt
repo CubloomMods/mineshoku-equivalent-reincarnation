@@ -45,11 +45,12 @@
 			icon: {id: "minecraft:furnace"}
 			x: 6.0d
 			y: 0.0d
-			description: ["The humble furnace. You will replace it soon enough, but every empire starts here."]
+			description: ["The humble furnace. You will replace it soon enough, but every empire starts here.", "Craft one, then open it to put something in: the quest finishes when you have used it."]
 			id: "68D598408768F1D8"
 			dependencies: ["463740EEB27DF0A7"]
 			tasks: [
 				{id: "043817EBA5E3D603", type: "item", item: {id: "minecraft:furnace"}, only_from_crafting: true}
+				{id: "50F8F4CF41978278", type: "stat", stat: "minecraft:interact_with_furnace", value: 1}
 			]
 			rewards: [
 				{id: "06690610C73349AA", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
@@ -197,11 +198,11 @@
 			x: 0.0d
 			y: 9.0d
 			size: 1.4d
-			description: ["Dungeon chests are Lootr chests: everyone who opens one gets their own loot, so no one ever steals from another player.", "Tick the box when you have opened your first dungeon chest."]
+			description: ["Dungeon chests are Lootr chests: everyone who opens one gets their own loot, so no one ever steals from another player.", "Open your first Lootr chest in a dungeon to finish this quest."]
 			id: "3998366E16FBB7A0"
 			dependencies: ["6E714759CA922991"]
 			tasks: [
-				{id: "64472290FA7D9186", type: "checkmark"}
+				{id: "64472290FA7D9186", type: "interaction", interaction_type: "block", to_interact: "lootr:lootr_chest"}
 			]
 			rewards: [
 				{id: "131438256C22C657", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}

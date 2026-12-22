@@ -1,5 +1,5 @@
 from ..dsl import Book
-from ..model import Chapter, Check, Item, Kill, Give, Voucher, Deed, Sigil, Scroll, Tome, Treatise
+from ..model import Chapter, Check, Item, Interact, Kill, Give, Voucher, Deed, Sigil, Scroll, Tome, Treatise
 
 
 class MageChapter(Chapter):
@@ -41,10 +41,10 @@ class MageChapter(Chapter):
                   'A circle scroll holds a spell on paper so even non-casters can use it. It needs a lesser magic stone: a rare drop, so expect a hunt.',
                   'Use the Surveyor\'s Compass if you need help finding a place to hunt.'], rewards=[Voucher(1_000)])
         b.add('desk', 'Research Desk', 'mushoku_tensei:research_desk', 2, 1, ['ink'],
-              tasks=[Item('mushoku_tensei:research_desk', 1, crafted=True)], desc=[
+              tasks=[Item('mushoku_tensei:research_desk', 1, crafted=True), Interact('mushoku_tensei:research_desk')], desc=[
                   'Study here to advance your magic. Research is how a mage grows beyond reading tomes.'], rewards=[Voucher(1_000)])
         b.add('inscribe', 'Inscription Table', 'mushoku_tensei:inscription_table', 3, 1, ['desk'],
-              tasks=[Item('mushoku_tensei:inscription_table', 1, crafted=True)], desc=[
+              tasks=[Item('mushoku_tensei:inscription_table', 1, crafted=True), Interact('mushoku_tensei:inscription_table')], desc=[
                   'Inscribe circles onto scrolls and plates. This is the workshop of a circle mage.'], rewards=[Voucher(1_000)])
         b.add('intermediate', 'Intermediate Rank', 'minecraft:experience_bottle', 0, 2, ['goblins'], desc=[
             'Reach Intermediate rank in any school of magic. Ranks gate stronger spells, and the message tells you when you have earned one.',
@@ -54,11 +54,12 @@ class MageChapter(Chapter):
                   'A reservoir stores mana in the world for altars and machines, so a single mage does not have to pay for everything.'],
               rewards=[Voucher(2_500)])
         b.add('altar', 'Infusion Altar', 'mushoku_tensei:infusion_altar', 2, 2, ['reservoir'],
-              tasks=[Item('mushoku_tensei:infusion_altar', 1, crafted=True), Item('mushoku_tensei:infusion_pedestal', 4, crafted=True)], desc=[
+              tasks=[Item('mushoku_tensei:infusion_altar', 1, crafted=True), Item('mushoku_tensei:infusion_pedestal', 4, crafted=True),
+                     Interact('mushoku_tensei:infusion_altar')], desc=[
                   'Place an altar surrounded by pedestals, put materials on them and the altar infuses them using nearby mana.',
                   'It needs you to know the circle, and enough mana in your reservoirs.'], rewards=[Voucher(5_000)])
         b.add('loom', "Tailor's Loom", 'mushoku_tensei:tailors_loom', 3, 2, ['inscribe'],
-              tasks=[Item('mushoku_tensei:tailors_loom', 1, crafted=True)], desc=[
+              tasks=[Item('mushoku_tensei:tailors_loom', 1, crafted=True), Interact('mushoku_tensei:tailors_loom')], desc=[
                   'Cloth for robes and cloaks. Mage gear starts with silk and a loom.'], rewards=[Voucher(2_500)])
         b.add('tome', 'A Spell Tome', 'mushoku_tensei:spell_tome', 0, 3, ['intermediate'],
               tasks=[Item('mushoku_tensei:spell_tome', 1)], desc=[

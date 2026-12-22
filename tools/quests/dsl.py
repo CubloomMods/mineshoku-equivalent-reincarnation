@@ -8,6 +8,10 @@ class Book:
         self.quests = []
 
     def add(self, key, title, icon, col, row, deps=(), tasks=None, desc=(), rewards=(), subtitle=None):
-        self.quests.append(Quest(key, title, icon, col * 3.0, row * 3.0, list(deps),
-                                 list(tasks) if tasks else [Check()], list(desc), list(rewards), subtitle))
+        tasks = list(tasks) if tasks else [Check()]
+        desc = list(desc)
+        for hint in dict.fromkeys(getattr(t, 'hint', '') for t in tasks):   # each distinct hint once, in task order
+            if hint:
+                desc.append(hint)
+        self.quests.append(Quest(key, title, icon, col * 3.0, row * 3.0, list(deps), tasks, desc, list(rewards), subtitle))
         return key

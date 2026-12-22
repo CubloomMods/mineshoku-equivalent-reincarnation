@@ -121,11 +121,12 @@
 			icon: {id: "mushoku_tensei:research_desk"}
 			x: 6.0d
 			y: 3.0d
-			description: ["Study here to advance your magic. Research is how a mage grows beyond reading tomes."]
+			description: ["Study here to advance your magic. Research is how a mage grows beyond reading tomes.", "Place it and right-click it to finish this quest."]
 			id: "1B9BDF7A42B6058B"
 			dependencies: ["6864DB897689DC5F"]
 			tasks: [
 				{id: "740C6A01440CACD5", type: "item", item: {id: "mushoku_tensei:research_desk"}, only_from_crafting: true}
+				{id: "371FBAC3F916C01D", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:research_desk"}
 			]
 			rewards: [
 				{id: "30D678B6D7CBB893", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
@@ -136,11 +137,12 @@
 			icon: {id: "mushoku_tensei:inscription_table"}
 			x: 9.0d
 			y: 3.0d
-			description: ["Inscribe circles onto scrolls and plates. This is the workshop of a circle mage."]
+			description: ["Inscribe circles onto scrolls and plates. This is the workshop of a circle mage.", "Place it and right-click it to finish this quest."]
 			id: "4FDC58200C832FC0"
 			dependencies: ["1B9BDF7A42B6058B"]
 			tasks: [
 				{id: "2BD7059DAA156899", type: "item", item: {id: "mushoku_tensei:inscription_table"}, only_from_crafting: true}
+				{id: "4B3BC7EF181D5DE8", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:inscription_table"}
 			]
 			rewards: [
 				{id: "7D281F6E7B93CC34", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
@@ -181,12 +183,13 @@
 			icon: {id: "mushoku_tensei:infusion_altar"}
 			x: 6.0d
 			y: 6.0d
-			description: ["Place an altar surrounded by pedestals, put materials on them and the altar infuses them using nearby mana.", "It needs you to know the circle, and enough mana in your reservoirs."]
+			description: ["Place an altar surrounded by pedestals, put materials on them and the altar infuses them using nearby mana.", "It needs you to know the circle, and enough mana in your reservoirs.", "Place it and right-click it to finish this quest."]
 			id: "3C2CB7AE2A0E2C13"
 			dependencies: ["5EB71F02E0F0AF79"]
 			tasks: [
 				{id: "2FE5A141823F5E99", type: "item", item: {id: "mushoku_tensei:infusion_altar"}, only_from_crafting: true}
 				{id: "230B67D3A38087C6", type: "item", item: {id: "mushoku_tensei:infusion_pedestal"}, count: 4L, only_from_crafting: true}
+				{id: "57F756FBD8FAFE35", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:infusion_altar"}
 			]
 			rewards: [
 				{id: "73BDADBD89C4810D", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
@@ -197,11 +200,12 @@
 			icon: {id: "mushoku_tensei:tailors_loom"}
 			x: 9.0d
 			y: 6.0d
-			description: ["Cloth for robes and cloaks. Mage gear starts with silk and a loom."]
+			description: ["Cloth for robes and cloaks. Mage gear starts with silk and a loom.", "Place it and right-click it to finish this quest."]
 			id: "797A0B24D79009B9"
 			dependencies: ["4FDC58200C832FC0"]
 			tasks: [
 				{id: "66A4B9342EF9FFD4", type: "item", item: {id: "mushoku_tensei:tailors_loom"}, only_from_crafting: true}
+				{id: "03086BDEF642F518", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:tailors_loom"}
 			]
 			rewards: [
 				{id: "55FA8C7EC7B34ADA", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}

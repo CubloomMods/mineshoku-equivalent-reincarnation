@@ -55,6 +55,7 @@
 			rewards: [
 				{id: "0D87B069A4303019", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
 				{id: "48D996C5C96AC97C", type: "item", item: {id: "equivalent_access:surveyor_compass", count: 1, components: {"equivalent_access:locate": "mushoku_tensei:labyrinth_c"}}}
+				{id: "6F2880DD9F31CE63", type: "item", item: {id: "equivalent_access:surveyor_compass", count: 1, components: {"equivalent_access:locate": "mushoku_tensei:red_dragon_nest"}}}
 			]
 		}
 		{
@@ -125,11 +126,11 @@
 			icon: {id: "mushoku_tensei:dragon_bone"}
 			x: 0.0d
 			y: 9.0d
-			description: ["Dragons nest in lairs across the world, each kind in its own land. Their scales are worth a million EMC and more.", "Each lair visit rewards a one-time Summoning Sigil of its dragon, in case the dragon has already gone elsewhere.", "Tick the box when you are ready."]
+			description: ["Dragons nest in the high places of the world, each kind in its own land. Their scales are worth a million EMC and more.", "Your last compass points at a red dragon nest, a surface site in the mountains. Find it: dragons sleep in deeper lairs nearby.", "Each lair visit rewards a one-time Summoning Sigil of its dragon, in case the dragon has already gone elsewhere."]
 			id: "3B439840E18F8893"
 			dependencies: ["4016B9FA3D2A47EA"]
 			tasks: [
-				{id: "2532C2A9EC4512DC", type: "checkmark"}
+				{id: "2532C2A9EC4512DC", type: "structure", structure: "mushoku_tensei:red_dragon_nest"}
 			]
 			rewards: [
 				{id: "27BF0C2A2B54E555", type: "item", item: {id: "equivalent_access:surveyor_compass", count: 1, components: {"equivalent_access:locate": "mushoku_tensei:red_dragon_lair"}}}
@@ -264,11 +265,11 @@
 			icon: {id: "mushoku_tensei:behemoth_core"}
 			x: 0.0d
 			y: 15.0d
-			description: ["Beyond the dragons lie older, stranger things: the Behemoth, the Fenris Wolf and the Elder Treant.", "Check your Bestiary for where each one lives. The sigils below give you one summon each."]
+			description: ["Beyond the dragons lie older, stranger things: the Behemoth, the Fenris Wolf and the Elder Treant.", "First prove yourself on a lesser dragon: slay a snow drake. Check your Bestiary for where each great beast lives.", "The sigils below give you one summon each."]
 			id: "6220DBF7674BAA03"
 			dependencies: ["7322850804FBF401", "0FA850FC7398CF3C"]
 			tasks: [
-				{id: "6020C28671815DD0", type: "checkmark"}
+				{id: "6020C28671815DD0", type: "kill", entity: "mushoku_tensei:snow_drake", value: 1L}
 			]
 			rewards: [
 				{id: "1E3E8438A9450F43", type: "item", item: {id: "equivalent_access:summon_sigil", count: 1, components: {"equivalent_access:summon": "mushoku_tensei:behemoth"}}}
