@@ -39,29 +39,23 @@ class GeneratorLadderTest(unittest.TestCase):
 
 
 class LibraryPricesTest(unittest.TestCase):
-    def test_tome_prices_rise_with_rank(self):
-        prices = [r.tome_price for r in data.SPELL_RANKS]
+    def test_spell_prices_rise_with_rank(self):
+        prices = [r.price for r in data.SPELL_RANKS]
         self.assertEqual(prices, sorted(set(prices)))
 
-    def test_unlock_income_never_decreases(self):
-        unlocks = [r.unlock_income for r in data.SPELL_RANKS]
-        self.assertEqual(unlocks, sorted(unlocks))
-        self.assertEqual(unlocks[0], 0, 'the first rank must be visible from the start')
+    def test_proficiency_thresholds_are_mineshokus_own(self):
+        """Progression.RANK_THRESHOLDS in the mod: Intermediate 25, Advanced 100, Saint 250, King 500, Emperor 1000, God 2000."""
+        self.assertEqual([r.proficiency for r in data.SPELL_RANKS], [0, 25, 100, 250, 500, 1000, 2000])
+
+    def test_the_first_rank_needs_no_proficiency(self):
+        self.assertEqual(data.SPELL_RANKS[0].proficiency, 0)
 
     def test_every_rank_in_the_spell_dump_is_priced(self):
         spells = json.loads((ROOT / 'tools/data/spells.json').read_text(encoding='utf-8'))
         self.assertLessEqual({s['rank'] for s in spells}, {r.name for r in data.SPELL_RANKS})
 
-    def test_treatise_tiers_are_sequential_and_rising(self):
-        self.assertEqual([t.tier for t in data.TREATISE_TIERS], [1, 2, 3, 4, 5])
-        for a, b in zip(data.TREATISE_TIERS, data.TREATISE_TIERS[1:]):
-            self.assertLess(a.price, b.price)
-            self.assertLess(a.knowledge_gain, b.knowledge_gain)
-            self.assertLess(a.needs, b.needs)
-
-    def test_a_treatise_costs_less_than_a_tome_of_the_rank_it_unlocks_beside(self):
-        for tier, rank in zip(data.TREATISE_TIERS, data.SPELL_RANKS):
-            self.assertLess(tier.price, rank.tome_price)
+    def test_prerequisite_count_is_small_and_positive(self):
+        self.assertIn(data.PREREQUISITE_SPELLS, (1, 2, 3))
 
 
 class MilestoneAndSigilDataTest(unittest.TestCase):

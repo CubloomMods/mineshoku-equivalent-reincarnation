@@ -34,16 +34,7 @@ class EmcMilestone:
 
 @dataclass(frozen=True)
 class SpellRank:
-    """One Mineshoku spell rank: what its tomes cost and the income (EMC/min) at which the shop shows them."""
+    """One Mineshoku spell rank: what a spell of it costs and the school proficiency Mineshoku demands to learn it."""
     name: str
-    tome_price: int
-    unlock_income: int
-
-
-@dataclass(frozen=True)
-class TreatiseTier:
-    tier: int
     price: int
-    knowledge_gain: int   # Mineshoku Progression.TREATISE_KNOWLEDGE
-    needs: int            # Mineshoku Progression.TREATISE_PREREQUISITE
-    unlock_income: int
+    proficiency: int

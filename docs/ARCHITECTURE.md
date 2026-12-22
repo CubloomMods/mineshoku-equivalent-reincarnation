@@ -32,7 +32,11 @@ Quest chapters can also declare `milestones()`: stat thresholds (emc, income, ge
 `emc_gen.py` assigns ProjectE values in priority order (excluded, rare table, explicit, derived by ProjectE, patterns). `emc_rarity.py` is the single table of rare-item prices; crafted items containing rare parts are never given a heuristic value (ProjectE derives them from the recipe). The iterate/converge scripts rerun ProjectE's mapper on the test server and drop any pattern value the exploit logger flags. Method and results: docs/EMC_TABLE.md, docs/EMC_BALANCING.md.
 
 ## Library (`tools/library/`)
-Spell tomes and treatises are all one item id each, so ProjectE cannot price them per spell: they have no EMC and are sold by the Equivalent Access shop engine instead. `make_library.py` generates the shop file from the game's own spell registry dump.
+The Library is a skill tree, not a shop of items. `make_library.py` (class `LibraryBuilder`) writes one entry per Mineshoku spell: buying it runs `mushoku spell give`, so the player is taught the spell directly and no tome exists to burn or trade. The rules come from Mineshoku itself:
+- the school proficiency for the spell's rank (25 / 100 / 250 / 500 / 1000 / 2000; a melded spell needs it in both schools), earned only by casting;
+- at least two known spells (or all there are) of the previous rank that exists in that school;
+- and the spell not already known (the command reports success either way, so the shop checks the list itself).
+Equivalent Access reads those values from the player's saved data through `facts` paths (`neoforge:attachments."mushoku_tensei:magic"...`), re-checked on the server at purchase. Proficiency gain is left at Mineshoku's default: measured at about 17 per minute while casting an at-rank spell. Treatises are not sold; the quest book's first spell is a free `Teach` reward.
 
 ## Testing
 Isolated instances under `test/` (never your own Minecraft). See tools/README.md.

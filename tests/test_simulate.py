@@ -1,7 +1,7 @@
 import unittest
 
 import support
-from economy.data import GENERATORS, SPELL_RANKS, TARGET_HOURS, TREATISE_TIERS
+from economy.data import GENERATORS, SPELL_RANKS, TARGET_HOURS
 from economy.model import GeneratorSpec
 from economy.simulate import EfficientPlayer, Snapshot, Timeline, price_rows, tutorial_emc
 
@@ -51,7 +51,7 @@ class PackEconomyTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.timeline = EfficientPlayer(starting_emc=tutorial_emc()).run()
-        cls.hours = {r.name: cls.timeline.hours_to_afford(r.tome_price) for r in SPELL_RANKS}
+        cls.hours = {r.name: cls.timeline.hours_to_afford(r.price) for r in SPELL_RANKS}
 
     def test_the_tutorial_pays_a_known_starting_capital(self):
         self.assertEqual(tutorial_emc(), 1950)
@@ -59,10 +59,6 @@ class PackEconomyTest(unittest.TestCase):
     def test_each_rank_takes_longer_than_the_one_before(self):
         values = [self.hours[r.name] for r in SPELL_RANKS]
         self.assertEqual(values, sorted(values))
-
-    def test_treatises_are_affordable_before_the_tomes_they_support(self):
-        for tier, rank in zip(TREATISE_TIERS, SPELL_RANKS):
-            self.assertLess(self.timeline.hours_to_afford(tier.price), self.hours[rank.name])
 
     def test_current_numbers_are_the_recorded_snapshot(self):
         for name, expected in SNAPSHOT_HOURS.items():
@@ -74,7 +70,7 @@ class PackEconomyTest(unittest.TestCase):
 
     def test_price_rows_cover_every_rank_and_tier(self):
         rows = price_rows(self.timeline)
-        self.assertEqual(len(rows), len(SPELL_RANKS) + len(TREATISE_TIERS))
+        self.assertEqual(len(rows), len(SPELL_RANKS))
         self.assertEqual({r[3] for r in rows[:len(SPELL_RANKS)]}, set(TARGET_HOURS.values()))
 
 

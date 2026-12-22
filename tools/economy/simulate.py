@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from economy.data import BASE_EMC_PER_MINUTE, GENERATORS, SPELL_RANKS, TARGET_HOURS, TREATISE_TIERS
+from economy.data import BASE_EMC_PER_MINUTE, GENERATORS, SPELL_RANKS, TARGET_HOURS
 
 
 @dataclass(frozen=True)
@@ -62,10 +62,8 @@ def tutorial_emc():
     return sum(r.emc for c in ALL if c.key == 'tutorial' for q in c.quests() for r in q.rewards if isinstance(r, M.Voucher))
 
 
-def price_rows(timeline, ranks=SPELL_RANKS, tiers=TREATISE_TIERS, targets=TARGET_HOURS):
-    rows = [(r.name + ' tome', r.tome_price, timeline.hours_to_afford(r.tome_price), targets.get(r.name)) for r in ranks]
-    rows += [('treatise tier %d' % t.tier, t.price, timeline.hours_to_afford(t.price), None) for t in tiers]
-    return rows
+def price_rows(timeline, ranks=SPELL_RANKS, targets=TARGET_HOURS):
+    return [(r.name + ' spell', r.price, timeline.hours_to_afford(r.price), targets.get(r.name)) for r in ranks]
 
 
 def main():

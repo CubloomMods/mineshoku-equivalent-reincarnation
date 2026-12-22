@@ -12,7 +12,7 @@ class RelicsChapter(Chapter):
     group = 'mineshoku'
 
     TROPHIES = [  # (key, title, item, count, description, reward) - reward is about 5-10% of the item's EMC
-        ('tome', 'First Tome', 'mushoku_tensei:spell_tome', 1, 'Spell tomes cannot be crafted, burned or transmuted: you can only find or buy them.', 25_000),
+        ('tome', 'First Tome', 'mushoku_tensei:spell_tome', 1, 'Spell tomes cannot be crafted, burned or transmuted: you can only find or trade for them.', 25_000),
         ('lesser', 'A Lesser Stone', 'mushoku_tensei:lesser_magic_stone', 1, 'A magic stone from a creature. Worth 100,000 EMC.', 10_000),
         ('greater', 'A Greater Stone', 'mushoku_tensei:greater_magic_stone', 1, 'A greater stone. Worth 400,000 EMC.', 40_000),
         ('crystal', 'Mana Crystal', 'mushoku_tensei:mana_crystal', 1, 'A solid knot of mana. Worth a million EMC.', 100_000),

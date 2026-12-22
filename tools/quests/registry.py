@@ -1,4 +1,6 @@
 """This pack's view of the game registry: its own add-on items are real, and the machine mods that were removed must not linger."""
+import json
+
 from lib.registry import Registry
 from repo import DATA
 
@@ -14,3 +16,8 @@ REMOVED_MOD_NAMESPACES = ('create', 'mekanism', 'mekanismgenerators', 'industria
 
 def load_registry(data_dir=DATA):
     return Registry.load(data_dir, extra_items=OWN_ITEMS, removed_namespaces=REMOVED_MOD_NAMESPACES)
+
+
+def load_spell_ids(data_dir=DATA):
+    """Every Mineshoku spell id, from the dump of the game's spell registry."""
+    return frozenset(s['id'] for s in json.loads((data_dir / 'spells.json').read_text(encoding='utf-8')))

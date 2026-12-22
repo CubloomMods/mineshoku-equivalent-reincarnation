@@ -3,6 +3,18 @@
  "title": "Library",
  "icon": "mushoku_tensei:spell_tome",
  "order": 20,
+ "facts": {
+  "water": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.water",
+  "fire": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.fire",
+  "earth": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.earth",
+  "wind": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.wind",
+  "healing": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.healing",
+  "detoxification": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.detoxification",
+  "barrier": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.barrier",
+  "summoning": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.summoning",
+  "unique": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.unique",
+  "spells": "neoforge:attachments.\"mushoku_tensei:magic\".spells"
+ },
  "categories": [
   {
    "id": "water",
@@ -52,129 +64,162 @@
  ],
  "entries": [
   {
-   "id": "treatise_water_1",
-   "category": "water",
-   "name": "Water Treatise 1",
-   "note": "+10 knowledge",
-   "price": 5000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "water",
-     "mushoku_tensei:tier": 1
-    }
-   }
-  },
-  {
    "id": "ice_blade",
    "category": "water",
    "name": "Ice Blade",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:ice_blade"
     }
-   }
+   },
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:ice_blade"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:ice_blade",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "ice_smash",
    "category": "water",
    "name": "Ice Smash",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:ice_smash"
     }
-   }
+   },
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:ice_smash"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:ice_smash",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "water_arrow",
    "category": "water",
    "name": "Water Arrow",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:water_arrow"
     }
-   }
+   },
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:water_arrow"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:water_arrow",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "water_ball",
    "category": "water",
    "name": "Water Ball",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:water_ball"
     }
-   }
+   },
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:water_ball"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:water_ball",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "water_shield",
    "category": "water",
    "name": "Water Shield",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:water_shield"
     }
-   }
+   },
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:water_shield"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:water_shield",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "water_splash",
    "category": "water",
    "name": "Water Splash",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:water_splash"
     }
-   }
-  },
-  {
-   "id": "treatise_water_2",
-   "category": "water",
-   "name": "Water Treatise 2",
-   "note": "+40 knowledge",
-   "price": 25000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "water",
-     "mushoku_tensei:tier": 2
-    }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:water_splash"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:water_splash",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "bora_blast",
    "category": "water",
    "name": "Bora Blast",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -182,17 +227,47 @@
      "mushoku_tensei:spell": "mushoku_tensei:bora_blast"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:bora_blast"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "fact": "wind",
+     "min": 25,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:bora_blast",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "deep_mist",
    "category": "water",
    "name": "Deep Mist",
-   "note": "Intermediate",
+   "note": "Intermediate, 20 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -200,17 +275,47 @@
      "mushoku_tensei:spell": "mushoku_tensei:deep_mist"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:deep_mist"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "fact": "fire",
+     "min": 25,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:deep_mist",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "flood_flush",
    "category": "water",
    "name": "Flood Flush",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -218,17 +323,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:flood_flush"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:flood_flush"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:flood_flush",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "ice_lance",
    "category": "water",
    "name": "Ice Lance",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -236,17 +366,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:ice_lance"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:ice_lance"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:ice_lance",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "ice_pillar",
    "category": "water",
    "name": "Ice Pillar",
-   "note": "Intermediate",
+   "note": "Intermediate, 24 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -254,17 +409,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:ice_pillar"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:ice_pillar"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:ice_pillar",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "icicle_break",
    "category": "water",
    "name": "Icicle Break",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -272,17 +452,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:icicle_break"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:icicle_break"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:icicle_break",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "icicle_edge",
    "category": "water",
    "name": "Icicle Edge",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -290,17 +495,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:icicle_edge"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:icicle_edge"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:icicle_edge",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "icicle_field",
    "category": "water",
    "name": "Icicle Field",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -308,17 +538,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:icicle_field"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:icicle_field"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:icicle_field",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "water_barrier",
    "category": "water",
    "name": "Water Barrier",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -326,17 +581,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:water_barrier"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:water_barrier"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:water_barrier",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "water_cannon",
    "category": "water",
    "name": "Water Cannon",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -344,17 +624,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:water_cannon"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:water_cannon"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:water_cannon",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "waterfall",
    "category": "water",
    "name": "Waterfall",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -362,36 +667,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:waterfall"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
-  },
-  {
-   "id": "treatise_water_3",
-   "category": "water",
-   "name": "Water Treatise 3",
-   "note": "+120 knowledge",
-   "price": 250000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "water",
-     "mushoku_tensei:tier": 3
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:waterfall"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:ice_smash",
+      "mushoku_tensei:water_shield",
+      "mushoku_tensei:water_splash",
+      "mushoku_tensei:water_ball",
+      "mushoku_tensei:water_arrow",
+      "mushoku_tensei:ice_blade"
+     ],
+     "label": "Elementary Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:waterfall",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   ]
   },
   {
    "id": "blizzard_storm",
    "category": "water",
    "name": "Blizzard Storm",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -399,17 +710,47 @@
      "mushoku_tensei:spell": "mushoku_tensei:blizzard_storm"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:blizzard_storm"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 100,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:water_barrier",
+      "mushoku_tensei:ice_pillar",
+      "mushoku_tensei:water_cannon",
+      "mushoku_tensei:icicle_break",
+      "mushoku_tensei:deep_mist",
+      "mushoku_tensei:ice_lance",
+      "mushoku_tensei:waterfall",
+      "mushoku_tensei:icicle_edge",
+      "mushoku_tensei:icicle_field",
+      "mushoku_tensei:flood_flush",
+      "mushoku_tensei:bora_blast"
+     ],
+     "label": "Intermediate Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:blizzard_storm",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "electric",
    "category": "water",
    "name": "Electric",
-   "note": "Advanced",
+   "note": "Advanced, 30 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -417,17 +758,52 @@
      "mushoku_tensei:spell": "mushoku_tensei:electric"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:electric"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 100,
+     "label": "Water proficiency"
+    },
+    {
+     "fact": "wind",
+     "min": 100,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:water_barrier",
+      "mushoku_tensei:ice_pillar",
+      "mushoku_tensei:water_cannon",
+      "mushoku_tensei:icicle_break",
+      "mushoku_tensei:deep_mist",
+      "mushoku_tensei:ice_lance",
+      "mushoku_tensei:waterfall",
+      "mushoku_tensei:icicle_edge",
+      "mushoku_tensei:icicle_field",
+      "mushoku_tensei:flood_flush",
+      "mushoku_tensei:bora_blast"
+     ],
+     "label": "Intermediate Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:electric",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "frost_nova",
    "category": "water",
    "name": "Frost Nova",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -435,17 +811,47 @@
      "mushoku_tensei:spell": "mushoku_tensei:frost_nova"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:frost_nova"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 100,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:water_barrier",
+      "mushoku_tensei:ice_pillar",
+      "mushoku_tensei:water_cannon",
+      "mushoku_tensei:icicle_break",
+      "mushoku_tensei:deep_mist",
+      "mushoku_tensei:ice_lance",
+      "mushoku_tensei:waterfall",
+      "mushoku_tensei:icicle_edge",
+      "mushoku_tensei:icicle_field",
+      "mushoku_tensei:flood_flush",
+      "mushoku_tensei:bora_blast"
+     ],
+     "label": "Intermediate Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:frost_nova",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "ice_fortress",
    "category": "water",
    "name": "Ice Fortress",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -453,17 +859,47 @@
      "mushoku_tensei:spell": "mushoku_tensei:ice_fortress"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:ice_fortress"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 100,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:water_barrier",
+      "mushoku_tensei:ice_pillar",
+      "mushoku_tensei:water_cannon",
+      "mushoku_tensei:icicle_break",
+      "mushoku_tensei:deep_mist",
+      "mushoku_tensei:ice_lance",
+      "mushoku_tensei:waterfall",
+      "mushoku_tensei:icicle_edge",
+      "mushoku_tensei:icicle_field",
+      "mushoku_tensei:flood_flush",
+      "mushoku_tensei:bora_blast"
+     ],
+     "label": "Intermediate Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:ice_fortress",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "squall",
    "category": "water",
    "name": "Squall",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -471,36 +907,47 @@
      "mushoku_tensei:spell": "mushoku_tensei:squall"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
-  },
-  {
-   "id": "treatise_water_4",
-   "category": "water",
-   "name": "Water Treatise 4",
-   "note": "+250 knowledge",
-   "price": 2500000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "water",
-     "mushoku_tensei:tier": 4
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:squall"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 100,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:water_barrier",
+      "mushoku_tensei:ice_pillar",
+      "mushoku_tensei:water_cannon",
+      "mushoku_tensei:icicle_break",
+      "mushoku_tensei:deep_mist",
+      "mushoku_tensei:ice_lance",
+      "mushoku_tensei:waterfall",
+      "mushoku_tensei:icicle_edge",
+      "mushoku_tensei:icicle_field",
+      "mushoku_tensei:flood_flush",
+      "mushoku_tensei:bora_blast"
+     ],
+     "label": "Intermediate Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:squall",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
+   ]
   },
   {
    "id": "cumulonimbus",
    "category": "water",
    "name": "Cumulonimbus",
-   "note": "Saint",
+   "note": "Saint, 120 mana",
    "price": 15000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -508,36 +955,41 @@
      "mushoku_tensei:spell": "mushoku_tensei:cumulonimbus"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
-  },
-  {
-   "id": "treatise_water_5",
-   "category": "water",
-   "name": "Water Treatise 5",
-   "note": "+500 knowledge",
-   "price": 25000000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "water",
-     "mushoku_tensei:tier": 5
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:cumulonimbus"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 250,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:blizzard_storm",
+      "mushoku_tensei:frost_nova",
+      "mushoku_tensei:squall",
+      "mushoku_tensei:electric",
+      "mushoku_tensei:ice_fortress"
+     ],
+     "label": "Advanced Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:cumulonimbus",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
+   ]
   },
   {
    "id": "lightning",
    "category": "water",
    "name": "Lightning",
-   "note": "King",
+   "note": "King, 300 mana",
    "price": 150000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -545,17 +997,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:lightning"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:lightning"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 500,
+     "label": "Water proficiency"
+    },
+    {
+     "fact": "wind",
+     "min": 500,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:cumulonimbus"
+     ],
+     "label": "Saint Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:lightning",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "absolute_zero",
    "category": "water",
    "name": "Absolute Zero",
-   "note": "Emperor",
+   "note": "Emperor, 600 mana",
    "price": 1500000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -563,79 +1040,87 @@
      "mushoku_tensei:spell": "mushoku_tensei:absolute_zero"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000000
-   }
-  },
-  {
-   "id": "treatise_fire_1",
-   "category": "fire",
-   "name": "Fire Treatise 1",
-   "note": "+10 knowledge",
-   "price": 5000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "fire",
-     "mushoku_tensei:tier": 1
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:absolute_zero"
+   ],
+   "requires": [
+    {
+     "fact": "water",
+     "min": 1000,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:lightning"
+     ],
+     "label": "King Water spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:absolute_zero",
+     "label": "Already learned"
     }
-   }
+   ]
   },
   {
    "id": "fire_ball",
    "category": "fire",
    "name": "Fire Ball",
-   "note": "Elementary",
+   "note": "Elementary, 12 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:fire_ball"
     }
-   }
+   },
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:fire_ball"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:fire_ball",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "heat_hand",
    "category": "fire",
    "name": "Heat Hand",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:heat_hand"
     }
-   }
-  },
-  {
-   "id": "treatise_fire_2",
-   "category": "fire",
-   "name": "Fire Treatise 2",
-   "note": "+40 knowledge",
-   "price": 25000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "fire",
-     "mushoku_tensei:tier": 2
-    }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:heat_hand"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:heat_hand",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "burning_place",
    "category": "fire",
    "name": "Burning Place",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -643,17 +1128,38 @@
      "mushoku_tensei:spell": "mushoku_tensei:burning_place"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:burning_place"
+   ],
+   "requires": [
+    {
+     "fact": "fire",
+     "min": 25,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:fire_ball",
+      "mushoku_tensei:heat_hand"
+     ],
+     "label": "Elementary Fire spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:burning_place",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "ex_flame",
    "category": "fire",
    "name": "Ex-Flame",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -661,17 +1167,38 @@
      "mushoku_tensei:spell": "mushoku_tensei:ex_flame"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:ex_flame"
+   ],
+   "requires": [
+    {
+     "fact": "fire",
+     "min": 25,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:fire_ball",
+      "mushoku_tensei:heat_hand"
+     ],
+     "label": "Elementary Fire spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:ex_flame",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "explosion",
    "category": "fire",
    "name": "Explosion",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -679,17 +1206,38 @@
      "mushoku_tensei:spell": "mushoku_tensei:explosion"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:explosion"
+   ],
+   "requires": [
+    {
+     "fact": "fire",
+     "min": 25,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:fire_ball",
+      "mushoku_tensei:heat_hand"
+     ],
+     "label": "Elementary Fire spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:explosion",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "flame_pillar",
    "category": "fire",
    "name": "Flame Pillar",
-   "note": "Intermediate",
+   "note": "Intermediate, 24 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -697,17 +1245,38 @@
      "mushoku_tensei:spell": "mushoku_tensei:flame_pillar"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:flame_pillar"
+   ],
+   "requires": [
+    {
+     "fact": "fire",
+     "min": 25,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:fire_ball",
+      "mushoku_tensei:heat_hand"
+     ],
+     "label": "Elementary Fire spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:flame_pillar",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "flame_slice",
    "category": "fire",
    "name": "Flame Slice",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -715,17 +1284,38 @@
      "mushoku_tensei:spell": "mushoku_tensei:flame_slice"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:flame_slice"
+   ],
+   "requires": [
+    {
+     "fact": "fire",
+     "min": 25,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:fire_ball",
+      "mushoku_tensei:heat_hand"
+     ],
+     "label": "Elementary Fire spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:flame_slice",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "flamethrower",
    "category": "fire",
    "name": "Flamethrower",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -733,17 +1323,38 @@
      "mushoku_tensei:spell": "mushoku_tensei:flamethrower"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:flamethrower"
+   ],
+   "requires": [
+    {
+     "fact": "fire",
+     "min": 25,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:fire_ball",
+      "mushoku_tensei:heat_hand"
+     ],
+     "label": "Elementary Fire spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:flamethrower",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "heat_island",
    "category": "fire",
    "name": "Heat Island",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -751,36 +1362,38 @@
      "mushoku_tensei:spell": "mushoku_tensei:heat_island"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
-  },
-  {
-   "id": "treatise_fire_3",
-   "category": "fire",
-   "name": "Fire Treatise 3",
-   "note": "+120 knowledge",
-   "price": 250000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "fire",
-     "mushoku_tensei:tier": 3
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:heat_island"
+   ],
+   "requires": [
+    {
+     "fact": "fire",
+     "min": 25,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:fire_ball",
+      "mushoku_tensei:heat_hand"
+     ],
+     "label": "Elementary Fire spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:heat_island",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   ]
   },
   {
    "id": "exodus_flame",
    "category": "fire",
    "name": "Exodus Flame",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -788,17 +1401,43 @@
      "mushoku_tensei:spell": "mushoku_tensei:exodus_flame"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:exodus_flame"
+   ],
+   "requires": [
+    {
+     "fact": "fire",
+     "min": 100,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:flame_pillar",
+      "mushoku_tensei:flamethrower",
+      "mushoku_tensei:ex_flame",
+      "mushoku_tensei:explosion",
+      "mushoku_tensei:flame_slice",
+      "mushoku_tensei:heat_island",
+      "mushoku_tensei:burning_place"
+     ],
+     "label": "Intermediate Fire spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:exodus_flame",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "magma_gush",
    "category": "fire",
    "name": "Magma Gush",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -806,36 +1445,48 @@
      "mushoku_tensei:spell": "mushoku_tensei:magma_gush"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
-  },
-  {
-   "id": "treatise_fire_4",
-   "category": "fire",
-   "name": "Fire Treatise 4",
-   "note": "+250 knowledge",
-   "price": 2500000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "fire",
-     "mushoku_tensei:tier": 4
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:magma_gush"
+   ],
+   "requires": [
+    {
+     "fact": "fire",
+     "min": 100,
+     "label": "Fire proficiency"
+    },
+    {
+     "fact": "earth",
+     "min": 100,
+     "label": "Earth proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:flame_pillar",
+      "mushoku_tensei:flamethrower",
+      "mushoku_tensei:ex_flame",
+      "mushoku_tensei:explosion",
+      "mushoku_tensei:flame_slice",
+      "mushoku_tensei:heat_island",
+      "mushoku_tensei:burning_place"
+     ],
+     "label": "Intermediate Fire spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:magma_gush",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
+   ]
   },
   {
    "id": "flash_over",
    "category": "fire",
    "name": "Flash Over",
-   "note": "Saint",
+   "note": "Saint, 120 mana",
    "price": 15000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -843,84 +1494,63 @@
      "mushoku_tensei:spell": "mushoku_tensei:flash_over"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
-  },
-  {
-   "id": "treatise_fire_5",
-   "category": "fire",
-   "name": "Fire Treatise 5",
-   "note": "+500 knowledge",
-   "price": 25000000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "fire",
-     "mushoku_tensei:tier": 5
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:flash_over"
+   ],
+   "requires": [
+    {
+     "fact": "fire",
+     "min": 250,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:magma_gush",
+      "mushoku_tensei:exodus_flame"
+     ],
+     "label": "Advanced Fire spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:flash_over",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
-  },
-  {
-   "id": "treatise_earth_1",
-   "category": "earth",
-   "name": "Earth Treatise 1",
-   "note": "+10 knowledge",
-   "price": 5000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "earth",
-     "mushoku_tensei:tier": 1
-    }
-   }
+   ]
   },
   {
    "id": "rock_bullet",
    "category": "earth",
    "name": "Rock Bullet",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:rock_bullet"
     }
-   }
-  },
-  {
-   "id": "treatise_earth_2",
-   "category": "earth",
-   "name": "Earth Treatise 2",
-   "note": "+40 knowledge",
-   "price": 25000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "earth",
-     "mushoku_tensei:tier": 2
-    }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:rock_bullet"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:rock_bullet",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "earth_lance",
    "category": "earth",
    "name": "Earth Lance",
-   "note": "Intermediate",
+   "note": "Intermediate, 20 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -928,17 +1558,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:earth_lance"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:earth_lance"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 25,
+     "label": "Earth proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:rock_bullet"
+     ],
+     "label": "Elementary Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:earth_lance",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "earth_pillar",
    "category": "earth",
    "name": "Earth Pillar",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -946,17 +1596,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:earth_pillar"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:earth_pillar"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 25,
+     "label": "Earth proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:rock_bullet"
+     ],
+     "label": "Elementary Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:earth_pillar",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "earth_wall",
    "category": "earth",
    "name": "Earth Wall",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -964,17 +1634,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:earth_wall"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:earth_wall"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 25,
+     "label": "Earth proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:rock_bullet"
+     ],
+     "label": "Elementary Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:earth_wall",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "mud_rain",
    "category": "earth",
    "name": "Mud Rain",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -982,17 +1672,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:mud_rain"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:mud_rain"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 25,
+     "label": "Earth proficiency"
+    },
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:rock_bullet"
+     ],
+     "label": "Elementary Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:mud_rain",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "quagmire",
    "category": "earth",
    "name": "Quagmire",
-   "note": "Intermediate",
+   "note": "Intermediate, 25 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1000,17 +1715,42 @@
      "mushoku_tensei:spell": "mushoku_tensei:quagmire"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:quagmire"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 25,
+     "label": "Earth proficiency"
+    },
+    {
+     "fact": "water",
+     "min": 25,
+     "label": "Water proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:rock_bullet"
+     ],
+     "label": "Elementary Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:quagmire",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "sand_cloud",
    "category": "earth",
    "name": "Sand Cloud",
-   "note": "Intermediate",
+   "note": "Intermediate, 20 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1018,17 +1758,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:sand_cloud"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:sand_cloud"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 25,
+     "label": "Earth proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:rock_bullet"
+     ],
+     "label": "Elementary Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:sand_cloud",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "stone_cannon",
    "category": "earth",
    "name": "Stone Cannon",
-   "note": "Intermediate",
+   "note": "Intermediate, 20 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1036,36 +1796,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:stone_cannon"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
-  },
-  {
-   "id": "treatise_earth_3",
-   "category": "earth",
-   "name": "Earth Treatise 3",
-   "note": "+120 knowledge",
-   "price": 250000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "earth",
-     "mushoku_tensei:tier": 3
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:stone_cannon"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 25,
+     "label": "Earth proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:rock_bullet"
+     ],
+     "label": "Elementary Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:stone_cannon",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   ]
   },
   {
    "id": "dust_storm",
    "category": "earth",
    "name": "Dust Storm",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1073,17 +1834,48 @@
      "mushoku_tensei:spell": "mushoku_tensei:dust_storm"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:dust_storm"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 100,
+     "label": "Earth proficiency"
+    },
+    {
+     "fact": "wind",
+     "min": 100,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:quagmire",
+      "mushoku_tensei:stone_cannon",
+      "mushoku_tensei:earth_lance",
+      "mushoku_tensei:mud_rain",
+      "mushoku_tensei:earth_pillar",
+      "mushoku_tensei:sand_cloud",
+      "mushoku_tensei:earth_wall"
+     ],
+     "label": "Intermediate Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:dust_storm",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "earth_fortress",
    "category": "earth",
    "name": "Earth Fortress",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1091,17 +1883,43 @@
      "mushoku_tensei:spell": "mushoku_tensei:earth_fortress"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:earth_fortress"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 100,
+     "label": "Earth proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:quagmire",
+      "mushoku_tensei:stone_cannon",
+      "mushoku_tensei:earth_lance",
+      "mushoku_tensei:mud_rain",
+      "mushoku_tensei:earth_pillar",
+      "mushoku_tensei:sand_cloud",
+      "mushoku_tensei:earth_wall"
+     ],
+     "label": "Intermediate Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:earth_fortress",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "earth_hedgehog",
    "category": "earth",
    "name": "Earth Hedgehog",
-   "note": "Advanced",
+   "note": "Advanced, 55 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1109,36 +1927,43 @@
      "mushoku_tensei:spell": "mushoku_tensei:earth_hedgehog"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
-  },
-  {
-   "id": "treatise_earth_4",
-   "category": "earth",
-   "name": "Earth Treatise 4",
-   "note": "+250 knowledge",
-   "price": 2500000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "earth",
-     "mushoku_tensei:tier": 4
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:earth_hedgehog"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 100,
+     "label": "Earth proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:quagmire",
+      "mushoku_tensei:stone_cannon",
+      "mushoku_tensei:earth_lance",
+      "mushoku_tensei:mud_rain",
+      "mushoku_tensei:earth_pillar",
+      "mushoku_tensei:sand_cloud",
+      "mushoku_tensei:earth_wall"
+     ],
+     "label": "Intermediate Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:earth_hedgehog",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
+   ]
   },
   {
    "id": "sandstorm",
    "category": "earth",
    "name": "Sandstorm",
-   "note": "Saint",
+   "note": "Saint, 120 mana",
    "price": 15000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1146,84 +1971,69 @@
      "mushoku_tensei:spell": "mushoku_tensei:sandstorm"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
-  },
-  {
-   "id": "treatise_earth_5",
-   "category": "earth",
-   "name": "Earth Treatise 5",
-   "note": "+500 knowledge",
-   "price": 25000000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "earth",
-     "mushoku_tensei:tier": 5
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:sandstorm"
+   ],
+   "requires": [
+    {
+     "fact": "earth",
+     "min": 250,
+     "label": "Earth proficiency"
+    },
+    {
+     "fact": "wind",
+     "min": 250,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:earth_fortress",
+      "mushoku_tensei:earth_hedgehog",
+      "mushoku_tensei:dust_storm"
+     ],
+     "label": "Advanced Earth spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:sandstorm",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
-  },
-  {
-   "id": "treatise_wind_1",
-   "category": "wind",
-   "name": "Wind Treatise 1",
-   "note": "+10 knowledge",
-   "price": 5000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "wind",
-     "mushoku_tensei:tier": 1
-    }
-   }
+   ]
   },
   {
    "id": "blast",
    "category": "wind",
    "name": "Blast",
-   "note": "Elementary",
+   "note": "Elementary, 8 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:blast"
     }
-   }
-  },
-  {
-   "id": "treatise_wind_2",
-   "category": "wind",
-   "name": "Wind Treatise 2",
-   "note": "+40 knowledge",
-   "price": 25000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "wind",
-     "mushoku_tensei:tier": 2
-    }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:blast"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:blast",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "sonic_boom",
    "category": "wind",
    "name": "Sonic Boom",
-   "note": "Intermediate",
+   "note": "Intermediate, 18 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1231,17 +2041,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:sonic_boom"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:sonic_boom"
+   ],
+   "requires": [
+    {
+     "fact": "wind",
+     "min": 25,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:blast"
+     ],
+     "label": "Elementary Wind spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:sonic_boom",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "wind_bind",
    "category": "wind",
    "name": "Wind Bind",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1249,17 +2079,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:wind_bind"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:wind_bind"
+   ],
+   "requires": [
+    {
+     "fact": "wind",
+     "min": 25,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:blast"
+     ],
+     "label": "Elementary Wind spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:wind_bind",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "wind_blast",
    "category": "wind",
    "name": "Wind Blast",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1267,17 +2117,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:wind_blast"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:wind_blast"
+   ],
+   "requires": [
+    {
+     "fact": "wind",
+     "min": 25,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:blast"
+     ],
+     "label": "Elementary Wind spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:wind_blast",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "wind_slice",
    "category": "wind",
    "name": "Wind Slice",
-   "note": "Intermediate",
+   "note": "Intermediate, 8 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1285,36 +2155,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:wind_slice"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
-  },
-  {
-   "id": "treatise_wind_3",
-   "category": "wind",
-   "name": "Wind Treatise 3",
-   "note": "+120 knowledge",
-   "price": 250000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "wind",
-     "mushoku_tensei:tier": 3
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:wind_slice"
+   ],
+   "requires": [
+    {
+     "fact": "wind",
+     "min": 25,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:blast"
+     ],
+     "label": "Elementary Wind spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:wind_slice",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   ]
   },
   {
    "id": "sonic_blast",
    "category": "wind",
    "name": "Sonic Blast",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1322,17 +2193,40 @@
      "mushoku_tensei:spell": "mushoku_tensei:sonic_blast"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:sonic_blast"
+   ],
+   "requires": [
+    {
+     "fact": "wind",
+     "min": 100,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:wind_slice",
+      "mushoku_tensei:sonic_boom",
+      "mushoku_tensei:wind_blast",
+      "mushoku_tensei:wind_bind"
+     ],
+     "label": "Intermediate Wind spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:sonic_blast",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "tornado_impact",
    "category": "wind",
    "name": "Tornado Impact",
-   "note": "Advanced",
+   "note": "Advanced, 45 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1340,36 +2234,40 @@
      "mushoku_tensei:spell": "mushoku_tensei:tornado_impact"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
-  },
-  {
-   "id": "treatise_wind_4",
-   "category": "wind",
-   "name": "Wind Treatise 4",
-   "note": "+250 knowledge",
-   "price": 2500000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "wind",
-     "mushoku_tensei:tier": 4
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:tornado_impact"
+   ],
+   "requires": [
+    {
+     "fact": "wind",
+     "min": 100,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:wind_slice",
+      "mushoku_tensei:sonic_boom",
+      "mushoku_tensei:wind_blast",
+      "mushoku_tensei:wind_bind"
+     ],
+     "label": "Intermediate Wind spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:tornado_impact",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
+   ]
   },
   {
    "id": "tornado",
    "category": "wind",
    "name": "Tornado",
-   "note": "Saint",
+   "note": "Saint, 120 mana",
    "price": 15000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1377,17 +2275,38 @@
      "mushoku_tensei:spell": "mushoku_tensei:tornado"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:tornado"
+   ],
+   "requires": [
+    {
+     "fact": "wind",
+     "min": 250,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:sonic_blast",
+      "mushoku_tensei:tornado_impact"
+     ],
+     "label": "Advanced Wind spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:tornado",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "violent_storm",
    "category": "wind",
    "name": "Violent Storm",
-   "note": "Saint",
+   "note": "Saint, 120 mana",
    "price": 15000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1395,98 +2314,88 @@
      "mushoku_tensei:spell": "mushoku_tensei:violent_storm"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
-  },
-  {
-   "id": "treatise_wind_5",
-   "category": "wind",
-   "name": "Wind Treatise 5",
-   "note": "+500 knowledge",
-   "price": 25000000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "wind",
-     "mushoku_tensei:tier": 5
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:violent_storm"
+   ],
+   "requires": [
+    {
+     "fact": "wind",
+     "min": 250,
+     "label": "Wind proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:sonic_blast",
+      "mushoku_tensei:tornado_impact"
+     ],
+     "label": "Advanced Wind spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:violent_storm",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
-  },
-  {
-   "id": "treatise_healing_1",
-   "category": "healing",
-   "name": "Healing Treatise 1",
-   "note": "+10 knowledge",
-   "price": 5000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "healing",
-     "mushoku_tensei:tier": 1
-    }
-   }
+   ]
   },
   {
    "id": "exorcistrate",
    "category": "healing",
    "name": "Exorcistrate",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:exorcistrate"
     }
-   }
+   },
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:exorcistrate"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:exorcistrate",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "healing",
    "category": "healing",
    "name": "Healing",
-   "note": "Elementary",
+   "note": "Elementary, 12 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:healing"
     }
-   }
-  },
-  {
-   "id": "treatise_healing_2",
-   "category": "healing",
-   "name": "Healing Treatise 2",
-   "note": "+40 knowledge",
-   "price": 25000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "healing",
-     "mushoku_tensei:tier": 2
-    }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:healing"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:healing",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "x_healing",
    "category": "healing",
    "name": "X-Healing",
-   "note": "Intermediate",
+   "note": "Intermediate, 25 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1494,36 +2403,38 @@
      "mushoku_tensei:spell": "mushoku_tensei:x_healing"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
-  },
-  {
-   "id": "treatise_healing_3",
-   "category": "healing",
-   "name": "Healing Treatise 3",
-   "note": "+120 knowledge",
-   "price": 250000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "healing",
-     "mushoku_tensei:tier": 3
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:x_healing"
+   ],
+   "requires": [
+    {
+     "fact": "healing",
+     "min": 25,
+     "label": "Healing proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:healing",
+      "mushoku_tensei:exorcistrate"
+     ],
+     "label": "Elementary Healing spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:x_healing",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   ]
   },
   {
    "id": "shine_healing",
    "category": "healing",
    "name": "Shine Healing",
-   "note": "Advanced",
+   "note": "Advanced, 60 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1531,103 +2442,62 @@
      "mushoku_tensei:spell": "mushoku_tensei:shine_healing"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
-  },
-  {
-   "id": "treatise_healing_4",
-   "category": "healing",
-   "name": "Healing Treatise 4",
-   "note": "+250 knowledge",
-   "price": 2500000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "healing",
-     "mushoku_tensei:tier": 4
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:shine_healing"
+   ],
+   "requires": [
+    {
+     "fact": "healing",
+     "min": 100,
+     "label": "Healing proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:x_healing"
+     ],
+     "label": "Intermediate Healing spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:shine_healing",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
-  },
-  {
-   "id": "treatise_healing_5",
-   "category": "healing",
-   "name": "Healing Treatise 5",
-   "note": "+500 knowledge",
-   "price": 25000000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "healing",
-     "mushoku_tensei:tier": 5
-    }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
-  },
-  {
-   "id": "treatise_detoxification_1",
-   "category": "detoxification",
-   "name": "Detox Treatise 1",
-   "note": "+10 knowledge",
-   "price": 5000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "detoxification",
-     "mushoku_tensei:tier": 1
-    }
-   }
+   ]
   },
   {
    "id": "detoxification",
    "category": "detoxification",
    "name": "Detoxification I",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:detoxification"
     }
-   }
-  },
-  {
-   "id": "treatise_detoxification_2",
-   "category": "detoxification",
-   "name": "Detox Treatise 2",
-   "note": "+40 knowledge",
-   "price": 25000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "detoxification",
-     "mushoku_tensei:tier": 2
-    }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:detoxification"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:detoxification",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "detoxification_2",
    "category": "detoxification",
    "name": "Detoxification II",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1635,36 +2505,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:detoxification_2"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
-  },
-  {
-   "id": "treatise_detoxification_3",
-   "category": "detoxification",
-   "name": "Detox Treatise 3",
-   "note": "+120 knowledge",
-   "price": 250000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "detoxification",
-     "mushoku_tensei:tier": 3
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:detoxification_2"
+   ],
+   "requires": [
+    {
+     "fact": "detoxification",
+     "min": 25,
+     "label": "Detox proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:detoxification"
+     ],
+     "label": "Elementary Detox spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:detoxification_2",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   ]
   },
   {
    "id": "detoxification_3",
    "category": "detoxification",
    "name": "Detoxification III",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1672,36 +2543,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:detoxification_3"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
-  },
-  {
-   "id": "treatise_detoxification_4",
-   "category": "detoxification",
-   "name": "Detox Treatise 4",
-   "note": "+250 knowledge",
-   "price": 2500000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "detoxification",
-     "mushoku_tensei:tier": 4
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:detoxification_3"
+   ],
+   "requires": [
+    {
+     "fact": "detoxification",
+     "min": 100,
+     "label": "Detox proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:detoxification_2"
+     ],
+     "label": "Intermediate Detox spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:detoxification_3",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
+   ]
   },
   {
    "id": "detoxification_4",
    "category": "detoxification",
    "name": "Detoxification IV",
-   "note": "Saint",
+   "note": "Saint, 120 mana",
    "price": 15000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1709,36 +2581,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:detoxification_4"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
-  },
-  {
-   "id": "treatise_detoxification_5",
-   "category": "detoxification",
-   "name": "Detox Treatise 5",
-   "note": "+500 knowledge",
-   "price": 25000000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "detoxification",
-     "mushoku_tensei:tier": 5
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:detoxification_4"
+   ],
+   "requires": [
+    {
+     "fact": "detoxification",
+     "min": 250,
+     "label": "Detox proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:detoxification_3"
+     ],
+     "label": "Advanced Detox spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:detoxification_4",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
+   ]
   },
   {
    "id": "detoxification_5",
    "category": "detoxification",
    "name": "Detoxification V",
-   "note": "King",
+   "note": "King, 300 mana",
    "price": 150000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1746,17 +2619,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:detoxification_5"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:detoxification_5"
+   ],
+   "requires": [
+    {
+     "fact": "detoxification",
+     "min": 500,
+     "label": "Detox proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:detoxification_4"
+     ],
+     "label": "Saint Detox spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:detoxification_5",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "detoxification_6",
    "category": "detoxification",
    "name": "Detoxification VI",
-   "note": "Emperor",
+   "note": "Emperor, 600 mana",
    "price": 1500000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1764,17 +2657,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:detoxification_6"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:detoxification_6"
+   ],
+   "requires": [
+    {
+     "fact": "detoxification",
+     "min": 1000,
+     "label": "Detox proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:detoxification_5"
+     ],
+     "label": "King Detox spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:detoxification_6",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "detoxification_7",
    "category": "detoxification",
    "name": "Detoxification VII",
-   "note": "God",
+   "note": "God, 1500 mana",
    "price": 15000000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1782,65 +2695,62 @@
      "mushoku_tensei:spell": "mushoku_tensei:detoxification_7"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 5000000
-   }
-  },
-  {
-   "id": "treatise_barrier_1",
-   "category": "barrier",
-   "name": "Barrier Treatise 1",
-   "note": "+10 knowledge",
-   "price": 5000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "barrier",
-     "mushoku_tensei:tier": 1
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:detoxification_7"
+   ],
+   "requires": [
+    {
+     "fact": "detoxification",
+     "min": 2000,
+     "label": "Detox proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:detoxification_6"
+     ],
+     "label": "Emperor Detox spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:detoxification_7",
+     "label": "Already learned"
     }
-   }
+   ]
   },
   {
    "id": "magic_shield",
    "category": "barrier",
    "name": "Magic Shield",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:magic_shield"
     }
-   }
-  },
-  {
-   "id": "treatise_barrier_2",
-   "category": "barrier",
-   "name": "Barrier Treatise 2",
-   "note": "+40 knowledge",
-   "price": 25000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "barrier",
-     "mushoku_tensei:tier": 2
-    }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:magic_shield"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:magic_shield",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "physical_shield",
    "category": "barrier",
    "name": "Physical Shield",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1848,55 +2758,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:physical_shield"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
-  },
-  {
-   "id": "treatise_barrier_3",
-   "category": "barrier",
-   "name": "Barrier Treatise 3",
-   "note": "+120 knowledge",
-   "price": 250000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "barrier",
-     "mushoku_tensei:tier": 3
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:physical_shield"
+   ],
+   "requires": [
+    {
+     "fact": "barrier",
+     "min": 25,
+     "label": "Barrier proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:magic_shield"
+     ],
+     "label": "Elementary Barrier spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:physical_shield",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
-  },
-  {
-   "id": "treatise_barrier_4",
-   "category": "barrier",
-   "name": "Barrier Treatise 4",
-   "note": "+250 knowledge",
-   "price": 2500000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "barrier",
-     "mushoku_tensei:tier": 4
-    }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
+   ]
   },
   {
    "id": "spirit_sealing_barrier",
    "category": "barrier",
    "name": "Spirit-Sealing Barrier",
-   "note": "Saint",
+   "note": "Saint, 120 mana",
    "price": 15000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1904,36 +2796,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:spirit_sealing_barrier"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
-  },
-  {
-   "id": "treatise_barrier_5",
-   "category": "barrier",
-   "name": "Barrier Treatise 5",
-   "note": "+500 knowledge",
-   "price": 25000000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "barrier",
-     "mushoku_tensei:tier": 5
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:spirit_sealing_barrier"
+   ],
+   "requires": [
+    {
+     "fact": "barrier",
+     "min": 250,
+     "label": "Barrier proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:physical_shield"
+     ],
+     "label": "Intermediate Barrier spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:spirit_sealing_barrier",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
+   ]
   },
   {
    "id": "confinement_barrier",
    "category": "barrier",
    "name": "Confinement Barrier",
-   "note": "King",
+   "note": "King, 300 mana",
    "price": 150000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1941,17 +2834,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:confinement_barrier"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:confinement_barrier"
+   ],
+   "requires": [
+    {
+     "fact": "barrier",
+     "min": 500,
+     "label": "Barrier proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:spirit_sealing_barrier"
+     ],
+     "label": "Saint Barrier spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:confinement_barrier",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "badigadi_sealing_barrier",
    "category": "barrier",
    "name": "Badigadi's Sealing Barrier",
-   "note": "God",
+   "note": "God, 1500 mana",
    "price": 15000000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -1959,65 +2872,62 @@
      "mushoku_tensei:spell": "mushoku_tensei:badigadi_sealing_barrier"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 5000000
-   }
-  },
-  {
-   "id": "treatise_summoning_1",
-   "category": "summoning",
-   "name": "Summoning Treatise 1",
-   "note": "+10 knowledge",
-   "price": 5000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "summoning",
-     "mushoku_tensei:tier": 1
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:badigadi_sealing_barrier"
+   ],
+   "requires": [
+    {
+     "fact": "barrier",
+     "min": 2000,
+     "label": "Barrier proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:confinement_barrier"
+     ],
+     "label": "King Barrier spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:badigadi_sealing_barrier",
+     "label": "Already learned"
     }
-   }
+   ]
   },
   {
    "id": "summon_light_spirits",
    "category": "summoning",
    "name": "Summon Light Spirits",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:summon_light_spirits"
     }
-   }
-  },
-  {
-   "id": "treatise_summoning_2",
-   "category": "summoning",
-   "name": "Summoning Treatise 2",
-   "note": "+40 knowledge",
-   "price": 25000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "summoning",
-     "mushoku_tensei:tier": 2
-    }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:summon_light_spirits"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:summon_light_spirits",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "monster_summon",
    "category": "summoning",
    "name": "Monster Summon",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -2025,36 +2935,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:monster_summon"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
-  },
-  {
-   "id": "treatise_summoning_3",
-   "category": "summoning",
-   "name": "Summoning Treatise 3",
-   "note": "+120 knowledge",
-   "price": 250000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "summoning",
-     "mushoku_tensei:tier": 3
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:monster_summon"
+   ],
+   "requires": [
+    {
+     "fact": "summoning",
+     "min": 25,
+     "label": "Summoning proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:summon_light_spirits"
+     ],
+     "label": "Elementary Summoning spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:monster_summon",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   ]
   },
   {
    "id": "spirit_summon",
    "category": "summoning",
    "name": "Spirit Summon",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -2062,36 +2973,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:spirit_summon"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
-  },
-  {
-   "id": "treatise_summoning_4",
-   "category": "summoning",
-   "name": "Summoning Treatise 4",
-   "note": "+250 knowledge",
-   "price": 2500000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "summoning",
-     "mushoku_tensei:tier": 4
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:spirit_summon"
+   ],
+   "requires": [
+    {
+     "fact": "summoning",
+     "min": 100,
+     "label": "Summoning proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:monster_summon"
+     ],
+     "label": "Intermediate Summoning spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:spirit_summon",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
+   ]
   },
   {
    "id": "dragon_gate",
    "category": "summoning",
    "name": "Dragon Gate",
-   "note": "Saint",
+   "note": "Saint, 120 mana",
    "price": 15000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -2099,36 +3011,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:dragon_gate"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
-  },
-  {
-   "id": "treatise_summoning_5",
-   "category": "summoning",
-   "name": "Summoning Treatise 5",
-   "note": "+500 knowledge",
-   "price": 25000000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "summoning",
-     "mushoku_tensei:tier": 5
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:dragon_gate"
+   ],
+   "requires": [
+    {
+     "fact": "summoning",
+     "min": 250,
+     "label": "Summoning proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:spirit_summon"
+     ],
+     "label": "Advanced Summoning spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:dragon_gate",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
+   ]
   },
   {
    "id": "otherworld_summon",
    "category": "summoning",
    "name": "Otherworld Summon",
-   "note": "King",
+   "note": "King, 300 mana",
    "price": 150000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -2136,65 +3049,62 @@
      "mushoku_tensei:spell": "mushoku_tensei:otherworld_summon"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
-  },
-  {
-   "id": "treatise_unique_1",
-   "category": "unique",
-   "name": "Unique Treatise 1",
-   "note": "+10 knowledge",
-   "price": 5000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "unique",
-     "mushoku_tensei:tier": 1
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:otherworld_summon"
+   ],
+   "requires": [
+    {
+     "fact": "summoning",
+     "min": 500,
+     "label": "Summoning proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:dragon_gate"
+     ],
+     "label": "Saint Summoning spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:otherworld_summon",
+     "label": "Already learned"
     }
-   }
+   ]
   },
   {
    "id": "howling",
    "category": "unique",
    "name": "Howling",
-   "note": "Elementary",
+   "note": "Elementary, 10 mana",
    "price": 15000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
     "components": {
      "mushoku_tensei:spell": "mushoku_tensei:howling"
     }
-   }
-  },
-  {
-   "id": "treatise_unique_2",
-   "category": "unique",
-   "name": "Unique Treatise 2",
-   "note": "+40 knowledge",
-   "price": 25000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "unique",
-     "mushoku_tensei:tier": 2
-    }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:howling"
+   ],
+   "requires": [
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:howling",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "hypnosis",
    "category": "unique",
    "name": "Hypnosis",
-   "note": "Intermediate",
+   "note": "Intermediate, 22 mana",
    "price": 150000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -2202,36 +3112,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:hypnosis"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 100
-   }
-  },
-  {
-   "id": "treatise_unique_3",
-   "category": "unique",
-   "name": "Unique Treatise 3",
-   "note": "+120 knowledge",
-   "price": 250000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "unique",
-     "mushoku_tensei:tier": 3
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:hypnosis"
+   ],
+   "requires": [
+    {
+     "fact": "unique",
+     "min": 25,
+     "label": "Unique proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:howling"
+     ],
+     "label": "Elementary Unique spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:hypnosis",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
+   ]
   },
   {
    "id": "disturb_magic",
    "category": "unique",
    "name": "Disturb Magic",
-   "note": "Advanced",
+   "note": "Advanced, 50 mana",
    "price": 1500000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -2239,36 +3150,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:disturb_magic"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000
-   }
-  },
-  {
-   "id": "treatise_unique_4",
-   "category": "unique",
-   "name": "Unique Treatise 4",
-   "note": "+250 knowledge",
-   "price": 2500000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "unique",
-     "mushoku_tensei:tier": 4
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:disturb_magic"
+   ],
+   "requires": [
+    {
+     "fact": "unique",
+     "min": 100,
+     "label": "Unique proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:hypnosis"
+     ],
+     "label": "Intermediate Unique spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:disturb_magic",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
+   ]
   },
   {
    "id": "gravity_magic",
    "category": "unique",
    "name": "Gravity Magic",
-   "note": "Saint",
+   "note": "Saint, 120 mana",
    "price": 15000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -2276,17 +3188,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:gravity_magic"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:gravity_magic"
+   ],
+   "requires": [
+    {
+     "fact": "unique",
+     "min": 250,
+     "label": "Unique proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:disturb_magic"
+     ],
+     "label": "Advanced Unique spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:gravity_magic",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "teleportation",
    "category": "unique",
    "name": "Teleportation",
-   "note": "Saint",
+   "note": "Saint, 120 mana",
    "price": 15000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -2294,36 +3226,37 @@
      "mushoku_tensei:spell": "mushoku_tensei:teleportation"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 10000
-   }
-  },
-  {
-   "id": "treatise_unique_5",
-   "category": "unique",
-   "name": "Unique Treatise 5",
-   "note": "+500 knowledge",
-   "price": 25000000,
-   "stack": {
-    "id": "mushoku_tensei:treatise",
-    "count": 1,
-    "components": {
-     "mushoku_tensei:school": "unique",
-     "mushoku_tensei:tier": 5
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:teleportation"
+   ],
+   "requires": [
+    {
+     "fact": "unique",
+     "min": 250,
+     "label": "Unique proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:disturb_magic"
+     ],
+     "label": "Advanced Unique spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:teleportation",
+     "label": "Already learned"
     }
-   },
-   "unlock": {
-    "stat": "income",
-    "value": 100000
-   }
+   ]
   },
   {
    "id": "nuclear_explosion",
    "category": "unique",
    "name": "Nuclear Explosion",
-   "note": "Emperor",
+   "note": "Emperor, 600 mana",
    "price": 1500000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -2331,17 +3264,43 @@
      "mushoku_tensei:spell": "mushoku_tensei:nuclear_explosion"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 1000000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:nuclear_explosion"
+   ],
+   "requires": [
+    {
+     "fact": "unique",
+     "min": 1000,
+     "label": "Unique proficiency"
+    },
+    {
+     "fact": "fire",
+     "min": 1000,
+     "label": "Fire proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 2,
+     "of": [
+      "mushoku_tensei:gravity_magic",
+      "mushoku_tensei:teleportation"
+     ],
+     "label": "Saint Unique spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:nuclear_explosion",
+     "label": "Already learned"
+    }
+   ]
   },
   {
    "id": "time_travel",
    "category": "unique",
    "name": "Time Travel",
-   "note": "God",
+   "note": "God, 1500 mana",
    "price": 15000000000,
+   "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
     "count": 1,
@@ -2349,10 +3308,29 @@
      "mushoku_tensei:spell": "mushoku_tensei:time_travel"
     }
    },
-   "unlock": {
-    "stat": "income",
-    "value": 5000000
-   }
+   "commands": [
+    "execute as %player% run mushoku spell give mushoku_tensei:time_travel"
+   ],
+   "requires": [
+    {
+     "fact": "unique",
+     "min": 2000,
+     "label": "Unique proficiency"
+    },
+    {
+     "known": "spells",
+     "count": 1,
+     "of": [
+      "mushoku_tensei:nuclear_explosion"
+     ],
+     "label": "Emperor Unique spells"
+    },
+    {
+     "lacks": "spells",
+     "value": "mushoku_tensei:time_travel",
+     "label": "Already learned"
+    }
+   ]
   }
  ]
 }

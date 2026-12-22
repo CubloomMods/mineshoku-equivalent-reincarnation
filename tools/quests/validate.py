@@ -18,12 +18,13 @@ class Problems:
 
 
 class QuestValidator:
-    def __init__(self, registry, problems, generators=GENERATORS, summonable=SUMMONABLE, starting_items=STARTING_ITEMS):
+    def __init__(self, registry, problems, generators=GENERATORS, summonable=SUMMONABLE, starting_items=STARTING_ITEMS, spells=None):
         self.registry = registry
         self.problems = problems
         self.generator_ids = {g.id for g in generators}
         self.summonable = set(summonable)
         self.starting_items = starting_items
+        self.spells = spells   # None = do not check spell rewards
 
     def check_chapter(self, chapter, quests):
         keys = {quest.key for quest in quests}
@@ -68,6 +69,9 @@ class QuestValidator:
     def _reward(self, where, reward):
         if isinstance(reward, (M.Give, M.GiveStack)):
             self._item(where, 'reward', reward.item)
+        elif isinstance(reward, M.Teach):
+            if self.spells is not None and reward.spell not in self.spells:
+                self.problems.add('%s: cannot teach unknown spell %s' % (where, reward.spell))
         elif isinstance(reward, M.Sigil) and reward.entity.split(':')[1] not in self.summonable:
             self.problems.add('%s: sigil %s is not summonable (economy/data.py SUMMONABLE)' % (where, reward.entity))
         elif isinstance(reward, M.Deed) and reward.generator not in self.generator_ids:

@@ -58,6 +58,17 @@ class ValidatorTest(unittest.TestCase):
         self.assertEqual(len(validate([quest(tasks=[M.Stat('minecraft:not_a_stat')])])), 1)
         self.assertEqual(validate([quest(tasks=[M.Stat('minecraft:jump')])]), [])
 
+    def test_teach_rewards_must_name_a_real_spell(self):
+        problems = Problems()
+        v = QuestValidator(small_registry(), problems, spells=frozenset({'mushoku_tensei:water_ball'}))
+        v.check_chapter(FakeChapter(), [quest(rewards=[M.Teach('mushoku_tensei:water_ball')])])
+        self.assertEqual(list(problems), [])
+        v.check_chapter(FakeChapter(), [quest(rewards=[M.Teach('mushoku_tensei:nonsense')])])
+        self.assertEqual(len(list(problems)), 1)
+
+    def test_teach_is_not_checked_when_no_spell_list_is_given(self):
+        self.assertEqual(validate([quest(rewards=[M.Teach('mushoku_tensei:anything')])]), [])
+
     def test_items_owned_at_login_must_be_crafted(self):
         self.assertEqual(len(validate([quest(tasks=[M.Item('ftbquests:book')])])), 1)
         self.assertEqual(validate([quest(tasks=[M.Item('ftbquests:book', crafted=True)])]), [])

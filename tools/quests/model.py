@@ -134,14 +134,16 @@ class GiveStack(Reward):
         return '{id: "%s", type: "item", item: %s}' % (rid, _stack(self.item, self.count, comps))
 
 
-def Tome(spell_id: str) -> GiveStack:
-    """A Mineshoku spell tome for one spell, e.g. Tome('mushoku_tensei:water_ball')."""
-    return GiveStack('mushoku_tensei:spell_tome', {'mushoku_tensei:spell': spell_id})
-
-
-def Treatise(school: str, tier: int) -> GiveStack:
-    """A Mineshoku treatise (raises Knowledge of one school), tier 1..5."""
-    return GiveStack('mushoku_tensei:treatise', {'mushoku_tensei:school': school, 'mushoku_tensei:tier': tier})
+@dataclass
+class Teach(Reward):
+    """Teaches a Mineshoku spell directly (no tome item), through an FTB Quests command reward run as the player."""
+    spell: str   # e.g. mushoku_tensei:water_ball
+    title: str = ''
+    def snbt(self, rid, ctx):
+        command = '/execute as {p} run mushoku spell give %s' % self.spell
+        title = ', title: %s' % ctx.q(self.title) if self.title else ''
+        return ('{id: "%s", type: "command", command: %s, permission_level: 4%s, icon: {id: "mushoku_tensei:spell_tome"}}'
+                % (rid, ctx.q(command), title))
 
 
 @dataclass

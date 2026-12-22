@@ -39,6 +39,14 @@ class SerialisationTest(unittest.TestCase):
         self.assertEqual(M.Stat('minecraft:interact_with_furnace').snbt('T', snbt.CTX),
                          '{id: "T", type: "stat", stat: "minecraft:interact_with_furnace", value: 1}')
 
+    def test_teach_reward_is_an_ftb_command_reward_run_as_the_player(self):
+        text = M.Teach('mushoku_tensei:water_ball', 'Learn Water Ball').snbt('R', snbt.CTX)
+        self.assertIn('type: "command"', text)
+        self.assertIn('command: "/execute as {p} run mushoku spell give mushoku_tensei:water_ball"', text)
+        self.assertIn('permission_level: 4', text)
+        self.assertIn('title: "Learn Water Ball"', text)
+        self.assertNotIn('title', M.Teach('a:b').snbt('R', snbt.CTX))
+
     def test_map_bounds_centre_and_padding(self):
         bounds = snbt.MapBounds.around(demo_quests())
         self.assertEqual((bounds.cx, bounds.cy), (2.0, 1.0))

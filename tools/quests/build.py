@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from quests import art, configs, snbt
 from quests.chapters import ALL as CHAPTERS
-from quests.registry import load_registry
+from quests.registry import load_registry, load_spell_ids
 from quests.validate import Problems, QuestValidator
 from repo import EA_CONFIG_DIR, QUEST_ART_DIR, QUEST_DIR
 
@@ -24,7 +24,7 @@ def write_text(path, text):
 
 def main():
     registry, problems = load_registry(), Problems()
-    validator = QuestValidator(registry, problems)
+    validator = QuestValidator(registry, problems, spells=load_spell_ids())
 
     art.clear_stale(QUEST_ART_DIR)
     configs.write_all(EA_CONFIG_DIR, CHAPTERS, registry, problems)

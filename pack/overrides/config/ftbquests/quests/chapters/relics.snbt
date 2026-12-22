@@ -16,7 +16,7 @@
 			x: 0.0d
 			y: 0.0d
 			size: 1.4d
-			description: ["Spell tomes cannot be crafted, burned or transmuted: you can only find or buy them.", "These items have no recipe: you can only get them by finding or fighting. Hold one to complete this quest."]
+			description: ["Spell tomes cannot be crafted, burned or transmuted: you can only find or trade for them.", "These items have no recipe: you can only get them by finding or fighting. Hold one to complete this quest."]
 			id: "0B610A7C14B673D0"
 			tasks: [
 				{id: "723C39869ACCDFFE", type: "item", item: {id: "mushoku_tensei:spell_tome"}}
