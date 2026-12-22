@@ -1,0 +1,29 @@
+{
+  "name": "Mineshoku: Equivalent Reincarnation",
+  "slug": "Mineshoku-Equivalent-Reincarnation",
+  "version": "0.1.0-beta",
+  "author": "Mineshoku ER Pack Team",
+  "minecraft": "1.21.1",
+  "loader": "neoforge",
+  "loaderVersion": "21.1.268",
+  "modList": "pack/mods.txt",
+  "lockFile": "pack/mods.lock.json",
+  "overrides": "pack/overrides",
+  "cache": "cache",
+  "dist": "dist",
+  "ownMods": ["../equivalent-access/build/libs/equivalent_access-*.jar"],
+  "inventoryFile": "docs/MOD_INVENTORY.md",
+  "categories": {
+    "core": "Mineshoku and its two required dependencies",
+    "emc": "ProjectE + Project Expansion: the EMC economy",
+    "storage": "Sophisticated Backpacks and Sophisticated Storage (adventurer-friendly storage)",
+    "quests": "FTB Quests stack",
+    "script": "KubeJS (starter kit, recipe fixes, always-on UI resource pack)",
+    "world": "Structures only (YUNG's, Towns & Towers), Waystones, Lootr - no biome/terrain mods so Mineshoku worldgen is untouched",
+    "perf": "Rendering/memory: Sodium, Iris, ImmediatelyFast, Entity Culling, FerriteCore, ModernFix",
+    "sound": "Ambient sounds and sound physics",
+    "qol": "JEI, Jade, AppleSkin, Mouse Tweaks, Xaero maps, FTB Chunks, FancyMenu + Drippy (menus and loading screens)",
+    "lib": "Required libraries found by loading the pack"
+  },
+  "inventoryNotes": "## Rejected / not included\n- **Removed on purpose (adventure focus, no machine mods):** Create, Mekanism and Mekanism Generators, Industrial Foregoing and Titanium, Mystical Agriculture and Cucumber, Applied Energistics 2 and GuideME, Flux Networks, Pipez.\n- Oculus, Embeddium: no 1.21.1 build (Sodium + Iris used).\n- Biome/terrain overhauls (Mineshoku has custom worldgen), extra combat mods, competing magic mods.\n\n## Compatibility facts (verified by loading)\n- JEI 19.x needs the separate MezzConfig library; AmbientSounds needs CreativeCore (found only on a real client); Waystones needs Balm; Towns & Towers needs Cristel Lib; KubeJS needs Rhino + Architectury; FTB Quests needs FTB Library + Teams + Architectury; YUNG's mods need YUNG's API; FancyMenu needs Konkrete + Melody; Drippy Loading Screen is a FancyMenu addon.\n"
+}

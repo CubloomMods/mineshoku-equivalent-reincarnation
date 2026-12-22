@@ -1,0 +1,256 @@
+{
+	id: "7EC989EF1A25915F"
+	group: "271D374BA59D0839"
+	order_index: 2
+	filename: "equivalent_exchange"
+	title: "The Exchange"
+	icon: {id: "projecte:philosophers_stone"}
+	default_quest_shape: "hexagon"
+	default_hide_dependency_lines: false
+	images: [{x: 4.5d, y: 4.5d, width: 16.0d, height: 16.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_equivalent_exchange.png", order: -1}]
+	quests: [
+		{
+			title: "Your Account"
+			subtitle: "Your account"
+			icon: {id: "equivalent_access:emc_voucher_silver"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["Open your Codex with the apostrophe key: it opens on the Transmutation tab. The number in the corner is your EMC, stored on you and kept when you die.", "Everything in the game has an EMC value. Hover any item to see it: tooltips and Jade both show it.", "Tick the box once you have looked at your account."]
+			id: "575A2B81E0383F72"
+			tasks: [
+				{id: "69176B3A9E641726", type: "checkmark"}
+			]
+			rewards: [
+				{id: "6E15829206837C52", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
+			]
+		}
+		{
+			title: "Learn by Burning"
+			icon: {id: "minecraft:coal"}
+			x: 3.0d
+			y: 0.0d
+			description: ["Hold four coal, then drop them into the Transmutation interface. They are gone, but you learn coal for good and gain its EMC.", "Anything you have learned can be created again from EMC, whenever you want. Burn one of everything you meet.", "Ores and raw materials have no EMC on purpose. Smelt first, then burn."]
+			id: "5A43EE777D834818"
+			dependencies: ["575A2B81E0383F72"]
+			tasks: [
+				{id: "7F73690111FCE6A5", type: "item", item: {id: "minecraft:coal"}, count: 4L}
+			]
+			rewards: [
+				{id: "477D9F4E3308514A", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
+			]
+		}
+		{
+			title: "An Even Trade"
+			icon: {id: "minecraft:iron_ingot"}
+			x: 6.0d
+			y: 0.0d
+			description: ["Iron is worth 256 EMC. Eight ingots are 2,048 EMC, enough for a generator or a tidy stack of tools.", "Equivalent exchange means you never lose value: burn something, and the same EMC can build something else."]
+			id: "400AB638057A4F79"
+			dependencies: ["5A43EE777D834818"]
+			tasks: [
+				{id: "411AFC0AB53FF8AD", type: "item", item: {id: "minecraft:iron_ingot"}, count: 8L}
+			]
+			rewards: [
+				{id: "6CEBAC87664A36CC", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
+			]
+		}
+		{
+			title: "The Philosopher's Stone"
+			icon: {id: "projecte:philosophers_stone"}
+			x: 9.0d
+			y: 0.0d
+			description: ["The stone transmutes blocks in the world and opens a portable crafting grid.", "A tool you will carry for the whole game."]
+			id: "3188EDC5EAC72BCD"
+			dependencies: ["400AB638057A4F79"]
+			tasks: [
+				{id: "21D70B3DCA857B5C", type: "item", item: {id: "projecte:philosophers_stone"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "696225CBDF19C2A4", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+			]
+		}
+		{
+			title: "The Alchemical Chest"
+			icon: {id: "projecte:alchemical_chest"}
+			x: 0.0d
+			y: 3.0d
+			description: ["A chest whose contents are shared with your Alchemical Bags. Put a bag on your back and reach the chest from anywhere.", "Good for storing the enormous stacks that an economy generates."]
+			id: "2ED6C22CF6D55A2C"
+			dependencies: ["3188EDC5EAC72BCD"]
+			tasks: [
+				{id: "26B4DE93DED5E67D", type: "item", item: {id: "projecte:alchemical_chest"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "772B670019559A29", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+			]
+		}
+		{
+			title: "A Bag of Holding"
+			icon: {id: "projecte:white_alchemical_bag"}
+			x: 3.0d
+			y: 3.0d
+			description: ["Alchemical Bags come in sixteen colours, and each colour is its own separate storage that follows you around.", "Open yours and the chest at home shows the same contents."]
+			id: "0333590DEA10374B"
+			dependencies: ["2ED6C22CF6D55A2C"]
+			tasks: [
+				{id: "76BF7F6CB9180164", type: "item", item: {id: "projecte:white_alchemical_bag"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "0B911F2D7A024CD6", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+			]
+		}
+		{
+			title: "Klein Star"
+			icon: {id: "projecte:klein_star_ein"}
+			x: 6.0d
+			y: 3.0d
+			description: ["A Klein Star stores EMC inside an item. It is how EMC moves into tools, armour and machines.", "Higher stars hold far more EMC."]
+			id: "74F8047D75DFB8C2"
+			dependencies: ["3188EDC5EAC72BCD"]
+			tasks: [
+				{id: "745A93147271652F", type: "item", item: {id: "projecte:klein_star_ein"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "28F44DE90100CC79", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
+			]
+		}
+		{
+			title: "The Energy Condenser"
+			icon: {id: "projecte:condenser_mk1"}
+			x: 9.0d
+			y: 3.0d
+			description: ["Put a target item in the condenser and feed it anything with EMC: it makes the target over time.", "This is how you turn junk into diamonds while you do something else."]
+			id: "1598A487C7C0BB96"
+			dependencies: ["74F8047D75DFB8C2"]
+			tasks: [
+				{id: "32580A76197890DD", type: "item", item: {id: "projecte:condenser_mk1"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "21FDD40CC35BA517", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
+			]
+		}
+		{
+			title: "Energy Collector"
+			icon: {id: "projecte:collector_mk1"}
+			x: 0.0d
+			y: 6.0d
+			description: ["Collectors turn light into EMC, which is the classic way to build an engine out of blocks.", "Your Estate also earns EMC without a single block. Collectors are an extra, and they pair well with relays and Klein Stars."]
+			id: "18CAC01E3D00733F"
+			dependencies: ["74F8047D75DFB8C2"]
+			tasks: [
+				{id: "3AE39FA105EBB842", type: "item", item: {id: "projecte:collector_mk1"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "6D3A08BB5265B801", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
+			]
+		}
+		{
+			title: "Anti-Matter Relay"
+			icon: {id: "projecte:relay_mk1"}
+			x: 3.0d
+			y: 6.0d
+			description: ["Relays pass EMC along and give it a small bonus on the way. Chain collectors into relays and into a Klein Star."]
+			id: "676C56546E860ED7"
+			dependencies: ["18CAC01E3D00733F"]
+			tasks: [
+				{id: "2E037D121F3FA5FB", type: "item", item: {id: "projecte:relay_mk1"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "1291C6018D25876A", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
+			]
+		}
+		{
+			title: "Dark Matter"
+			icon: {id: "projecte:dark_matter"}
+			x: 6.0d
+			y: 6.0d
+			description: ["Dark Matter is the first great material of the exchange: tools, armour and a furnace better than any other.", "Condense it with your Energy Condenser or craft it from Aeternalis Fuel."]
+			id: "5D40EC603F10230F"
+			dependencies: ["1598A487C7C0BB96"]
+			tasks: [
+				{id: "42B26567152DB3B2", type: "item", item: {id: "projecte:dark_matter"}}
+			]
+			rewards: [
+				{id: "1936650826E8B1BC", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 10000L}}}
+			]
+		}
+		{
+			title: "Red Matter"
+			icon: {id: "projecte:red_matter"}
+			x: 9.0d
+			y: 6.0d
+			description: ["Red Matter is the second tier. It is required for later machines and for the strongest tools."]
+			id: "65470078449C1913"
+			dependencies: ["5D40EC603F10230F"]
+			tasks: [
+				{id: "60A618EC559FFDA7", type: "item", item: {id: "projecte:red_matter"}}
+			]
+			rewards: [
+				{id: "3B0FB0784F2CD9DD", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 50000L}}}
+			]
+		}
+		{
+			title: "Pocket Change"
+			icon: {id: "minecraft:iron_ingot"}
+			x: 0.0d
+			y: 9.0d
+			description: ["Reach 2,500 EMC in your account. Your soul recalls how to shape iron, copper and coal.", "This quest completes by itself when you reach the amount. The recipes it teaches still cost EMC to create."]
+			id: "31BADA9444E8E9A6"
+			dependencies: ["18CAC01E3D00733F"]
+			tasks: [
+				{id: "3F0CD40DEF3307D0", type: "custom"}
+			]
+			rewards: [
+				{id: "73753EAD73E286CB", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "workshop"}}}
+			]
+		}
+		{
+			title: "Modest Savings"
+			icon: {id: "minecraft:gold_ingot"}
+			x: 3.0d
+			y: 9.0d
+			description: ["Reach 25,000 EMC. You remember gold, redstone, lapis and quartz."]
+			id: "1DB92E4BD60924FF"
+			dependencies: ["31BADA9444E8E9A6"]
+			tasks: [
+				{id: "0A77183F1923BE8B", type: "custom"}
+			]
+			rewards: [
+				{id: "3D2B6150DA6647D7", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "farmstead"}}}
+			]
+		}
+		{
+			title: "A Small Fortune"
+			icon: {id: "minecraft:diamond"}
+			x: 6.0d
+			y: 9.0d
+			description: ["Reach 250,000 EMC. You now know gems and precious metals. Knowing is not the same as affording: a diamond is 8,192 EMC."]
+			id: "30D64A3DEB3C5853"
+			dependencies: ["1DB92E4BD60924FF"]
+			tasks: [
+				{id: "1F7FCF70A5A4E796", type: "custom"}
+			]
+			rewards: [
+				{id: "18E025049780CD2B", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "smithy"}}}
+			]
+		}
+		{
+			title: "Tome of Knowledge"
+			subtitle: "Capstone"
+			icon: {id: "projecte:tome"}
+			x: 9.0d
+			y: 9.0d
+			size: 1.4d
+			description: ["The Tome of Knowledge unlocks every item in the game for your Transmutation interface, at once.", "It is the end of the exchange. What will you build once everything is within reach?"]
+			id: "05ADBA92FF76C221"
+			dependencies: ["65470078449C1913", "30D64A3DEB3C5853"]
+			tasks: [
+				{id: "5ED5A58AB72F871E", type: "item", item: {id: "projecte:tome"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "31238D75758E0529", type: "item", item: {id: "equivalent_access:emc_voucher_diamond", count: 1, components: {"equivalent_access:emc": 1000000L}}}
+			]
+		}
+	]
+}

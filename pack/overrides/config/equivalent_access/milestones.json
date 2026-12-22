@@ -1,0 +1,151 @@
+{
+  "milestones": [
+    {
+      "id": "pocket_change",
+      "stat": "emc",
+      "emc": 2500,
+      "knowledge": "tier_iron",
+      "message": "Your soul remembers how to work iron, copper and coal.",
+      "commands": [
+        "ftbquests change_progress %player% complete 31BADA9444E8E9A6"
+      ]
+    },
+    {
+      "id": "modest_savings",
+      "stat": "emc",
+      "emc": 25000,
+      "knowledge": "tier_gold",
+      "message": "You remember gold, redstone, lapis and quartz.",
+      "commands": [
+        "ftbquests change_progress %player% complete 1DB92E4BD60924FF"
+      ]
+    },
+    {
+      "id": "small_fortune",
+      "stat": "emc",
+      "emc": 250000,
+      "knowledge": "tier_gems",
+      "message": "You now know gems and precious metals. Saving up for them is another matter.",
+      "commands": [
+        "ftbquests change_progress %player% complete 30D64A3DEB3C5853"
+      ]
+    },
+    {
+      "id": "first_generator",
+      "stat": "generators",
+      "emc": 1,
+      "message": "You now own a generator. It earns EMC every minute, even while you explore.",
+      "commands": [
+        "ftbquests change_progress %player% complete 2777562B308E6E5F"
+      ]
+    },
+    {
+      "id": "small_business",
+      "stat": "generators",
+      "emc": 3,
+      "message": "Achievement: Small Business",
+      "commands": [
+        "ftbquests change_progress %player% complete 0D17D49902F6166C"
+      ]
+    },
+    {
+      "id": "property_mogul",
+      "stat": "generators",
+      "emc": 10,
+      "message": "Achievement: Property Mogul",
+      "commands": [
+        "ftbquests change_progress %player% complete 66C03C475280434C"
+      ]
+    },
+    {
+      "id": "estate_owner",
+      "stat": "generators",
+      "emc": 25,
+      "message": "Achievement: Estate Owner",
+      "commands": [
+        "ftbquests change_progress %player% complete 3D57B0626FC33FF7"
+      ]
+    },
+    {
+      "id": "landed_gentry",
+      "stat": "generators",
+      "emc": 50,
+      "message": "Achievement: Landed Gentry",
+      "commands": [
+        "ftbquests change_progress %player% complete 7DC4C48EACCDEC68"
+      ]
+    },
+    {
+      "id": "steady_stream",
+      "stat": "income",
+      "emc": 100,
+      "message": "Achievement: A Steady Stream",
+      "commands": [
+        "ftbquests change_progress %player% complete 43F55DF744D81AB7"
+      ]
+    },
+    {
+      "id": "cash_flow",
+      "stat": "income",
+      "emc": 1000,
+      "message": "Achievement: Cash Flow",
+      "commands": [
+        "ftbquests change_progress %player% complete 475273A2F417EC3D"
+      ]
+    },
+    {
+      "id": "golden_goose",
+      "stat": "income",
+      "emc": 10000,
+      "message": "Achievement: Golden Goose",
+      "commands": [
+        "ftbquests change_progress %player% complete 23CD183F3C3E59DB"
+      ]
+    },
+    {
+      "id": "economic_engine",
+      "stat": "income",
+      "emc": 100000,
+      "message": "Achievement: Economic Engine",
+      "commands": [
+        "ftbquests change_progress %player% complete 001112BC3812B006"
+      ]
+    },
+    {
+      "id": "first_fortune",
+      "stat": "earned",
+      "emc": 10000,
+      "message": "Achievement: First Fortune",
+      "commands": [
+        "ftbquests change_progress %player% complete 01F50C685EC3810D"
+      ]
+    },
+    {
+      "id": "old_money",
+      "stat": "earned",
+      "emc": 250000,
+      "message": "Achievement: Old Money",
+      "commands": [
+        "ftbquests change_progress %player% complete 61732BCD2DC4C626"
+      ]
+    },
+    {
+      "id": "dynasty",
+      "stat": "earned",
+      "emc": 5000000,
+      "message": "Achievement: Dynasty",
+      "commands": [
+        "ftbquests change_progress %player% complete 5EF95BACD9283966"
+      ]
+    },
+    {
+      "id": "beyond_money",
+      "stat": "earned",
+      "emc": 250000000,
+      "message": "Achievement: Beyond Money",
+      "commands": [
+        "ftbquests change_progress %player% complete 516E59658A231A91"
+      ]
+    }
+  ]
+}

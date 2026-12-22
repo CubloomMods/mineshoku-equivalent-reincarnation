@@ -1,0 +1,197 @@
+"""Quest model. Tasks and rewards know how to serialise themselves to FTB Quests SNBT.
+
+A Chapter subclass declares its identity (key/title/icon/style/group) and builds its quests in `quests()`.
+The writer (tools/quests/build.py) turns chapters into files; nothing here touches the filesystem.
+"""
+from dataclasses import dataclass, field
+from typing import List, Optional
+
+
+class Ctx:
+    """Helpers injected by the writer so model classes stay free of file/ID concerns."""
+    def __init__(self, q, item_snbt):
+        self.q, self.item_snbt = q, item_snbt
+
+
+# ---------------------------------------------------------------- tasks
+class Task:
+    def snbt(self, tid: str, ctx: Ctx) -> str:
+        raise NotImplementedError
+
+
+class Check(Task):
+    def snbt(self, tid, ctx):
+        return '{id: "%s", type: "checkmark"}' % tid
+
+
+class Custom(Task):
+    """Completed only by code or command (e.g. an EMC milestone); the player cannot tick it."""
+    def snbt(self, tid, ctx):
+        return '{id: "%s", type: "custom"}' % tid
+
+
+@dataclass
+class Advancement(Task):
+    advancement: str
+    def snbt(self, tid, ctx):
+        return '{id: "%s", type: "advancement", advancement: %s, criterion: ""}' % (tid, ctx.q(self.advancement))
+
+
+@dataclass
+class Kill(Task):
+    entity: str
+    count: int = 1
+    def snbt(self, tid, ctx):
+        return '{id: "%s", type: "kill", entity: %s, value: %dL}' % (tid, ctx.q(self.entity), self.count)
+
+
+@dataclass
+class Structure(Task):
+    structure: str
+    def snbt(self, tid, ctx):
+        return '{id: "%s", type: "structure", structure: %s}' % (tid, ctx.q(self.structure))
+
+
+@dataclass
+class Biome(Task):
+    biome: str
+    def snbt(self, tid, ctx):
+        return '{id: "%s", type: "biome", biome: %s}' % (tid, ctx.q(self.biome))
+
+
+@dataclass
+class Item(Task):
+    """Have the item in your inventory. crafted=True counts only items you crafted yourself (no looting shortcuts)."""
+    item: str
+    count: int = 1
+    crafted: bool = False
+    def snbt(self, tid, ctx):
+        return '{id: "%s", type: "item", item: %s%s%s}' % (tid, ctx.item_snbt(self.item),
+                                                          (', count: %dL' % self.count) if self.count > 1 else '',
+                                                          ', only_from_crafting: true' if self.crafted else '')
+
+
+@dataclass
+class Dimension(Task):
+    dimension: str   # e.g. minecraft:the_nether
+    def snbt(self, tid, ctx):
+        return '{id: "%s", type: "dimension", dimension: %s}' % (tid, ctx.q(self.dimension))
+
+
+# ---------------------------------------------------------------- rewards
+class Reward:
+    def snbt(self, rid: str, ctx: Ctx) -> str:
+        raise NotImplementedError
+
+
+def _stack(item_id, count=1, components=None):
+    comp = (', components: {%s}' % ', '.join('"%s": %s' % kv for kv in components)) if components else ''
+    return '{id: "%s", count: %d%s}' % (item_id, count, comp)
+
+
+@dataclass
+class Give(Reward):
+    item: str
+    count: int = 1
+    def snbt(self, rid, ctx):
+        return '{id: "%s", type: "item", item: %s}' % (rid, ctx.item_snbt(self.item, self.count))
+
+
+def voucher_tier(emc: int) -> str:
+    """Tier (look and name) of an EMC voucher by amount: <1k bronze, <10k silver, <100k gold, <1M platinum, else diamond."""
+    return 'bronze' if emc < 1_000 else 'silver' if emc < 10_000 else 'gold' if emc < 100_000 else 'platinum' if emc < 1_000_000 else 'diamond'
+
+
+@dataclass
+class GiveStack(Reward):
+    """An item with data components, e.g. a spell tome for one specific spell."""
+    item: str
+    components: dict
+    count: int = 1
+    def snbt(self, rid, ctx):
+        comps = [(k, ctx.q(v) if isinstance(v, str) else str(v)) for k, v in self.components.items()]
+        return '{id: "%s", type: "item", item: %s}' % (rid, _stack(self.item, self.count, comps))
+
+
+def Tome(spell_id: str) -> GiveStack:
+    """A Mineshoku spell tome for one spell, e.g. Tome('mushoku_tensei:water_ball')."""
+    return GiveStack('mushoku_tensei:spell_tome', {'mushoku_tensei:spell': spell_id})
+
+
+def Treatise(school: str, tier: int) -> GiveStack:
+    """A Mineshoku treatise (raises Knowledge of one school), tier 1..5."""
+    return GiveStack('mushoku_tensei:treatise', {'mushoku_tensei:school': school, 'mushoku_tensei:tier': tier})
+
+
+@dataclass
+class Voucher(Reward):
+    emc: int
+    def snbt(self, rid, ctx):
+        return '{id: "%s", type: "item", item: %s}' % (rid, _stack('equivalent_access:emc_voucher_' + voucher_tier(self.emc), 1, [('equivalent_access:emc', '%dL' % self.emc)]))
+
+
+@dataclass
+class Scroll(Reward):
+    knowledge_set: str
+    def snbt(self, rid, ctx):
+        return '{id: "%s", type: "item", item: %s}' % (rid, _stack('equivalent_access:knowledge_scroll', 1, [('equivalent_access:set', ctx.q(self.knowledge_set))]))
+
+
+@dataclass
+class Deed(Reward):
+    generator: str   # id from config/equivalent_access/generators.json
+    def snbt(self, rid, ctx):
+        return '{id: "%s", type: "item", item: %s}' % (rid, _stack('equivalent_access:generator_deed', 1, [('equivalent_access:generator', ctx.q(self.generator))]))
+
+
+@dataclass
+class Compass(Reward):
+    target: str   # structure id or "#ns:tag"
+    def snbt(self, rid, ctx):
+        return '{id: "%s", type: "item", item: %s}' % (rid, _stack('equivalent_access:surveyor_compass', 1, [('equivalent_access:locate', ctx.q(self.target))]))
+
+
+@dataclass
+class Sigil(Reward):
+    entity: str   # must be on config/equivalent_access/summon.json
+    def snbt(self, rid, ctx):
+        return '{id: "%s", type: "item", item: %s}' % (rid, _stack('equivalent_access:summon_sigil', 1, [('equivalent_access:summon', ctx.q(self.entity))]))
+
+
+# ---------------------------------------------------------------- quests and chapters
+@dataclass
+class Quest:
+    key: str
+    title: str
+    icon: str
+    x: float
+    y: float
+    deps: List[str] = field(default_factory=list)
+    tasks: List[Task] = field(default_factory=lambda: [Check()])
+    desc: List[str] = field(default_factory=list)
+    rewards: List[Reward] = field(default_factory=list)
+    subtitle: Optional[str] = None
+
+    def row(self):
+        """Tuple form understood by the legacy writer in tools/quests/build.py."""
+        return (self.key, self.title, self.icon, self.x, self.y, self.deps, self.tasks, self.desc, self.rewards, self.subtitle)
+
+
+class Chapter:
+    """Base class: subclasses set the class attributes and implement quests()."""
+    key = ''
+    title = ''
+    icon = 'minecraft:book'
+    shape = 'circle'
+    accent = (232, 192, 96)
+    group = ''          # group key; '' = default group
+
+    def quests(self) -> List[Quest]:
+        raise NotImplementedError
+
+    def rows(self):
+        return [q.row() for q in self.quests()]
+
+    def milestones(self):
+        """Stat triggers that complete this chapter's Custom-task quests: (id, stat, value, quest_key, message)."""
+        return []

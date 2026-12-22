@@ -1,0 +1,2358 @@
+{
+ "id": "library",
+ "title": "Library",
+ "icon": "mushoku_tensei:spell_tome",
+ "order": 20,
+ "categories": [
+  {
+   "id": "water",
+   "name": "Water",
+   "icon": "minecraft:water_bucket"
+  },
+  {
+   "id": "fire",
+   "name": "Fire",
+   "icon": "minecraft:blaze_powder"
+  },
+  {
+   "id": "earth",
+   "name": "Earth",
+   "icon": "minecraft:dirt"
+  },
+  {
+   "id": "wind",
+   "name": "Wind",
+   "icon": "minecraft:feather"
+  },
+  {
+   "id": "healing",
+   "name": "Healing",
+   "icon": "minecraft:golden_apple"
+  },
+  {
+   "id": "detoxification",
+   "name": "Detox",
+   "icon": "minecraft:milk_bucket"
+  },
+  {
+   "id": "barrier",
+   "name": "Barrier",
+   "icon": "minecraft:shield"
+  },
+  {
+   "id": "summoning",
+   "name": "Summoning",
+   "icon": "minecraft:ender_pearl"
+  },
+  {
+   "id": "unique",
+   "name": "Unique",
+   "icon": "minecraft:nether_star"
+  }
+ ],
+ "entries": [
+  {
+   "id": "treatise_water_1",
+   "category": "water",
+   "name": "Water Treatise 1",
+   "note": "+10 knowledge",
+   "price": 5000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 1
+    }
+   }
+  },
+  {
+   "id": "ice_blade",
+   "category": "water",
+   "name": "Ice Blade",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:ice_blade"
+    }
+   }
+  },
+  {
+   "id": "ice_smash",
+   "category": "water",
+   "name": "Ice Smash",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:ice_smash"
+    }
+   }
+  },
+  {
+   "id": "water_arrow",
+   "category": "water",
+   "name": "Water Arrow",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:water_arrow"
+    }
+   }
+  },
+  {
+   "id": "water_ball",
+   "category": "water",
+   "name": "Water Ball",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:water_ball"
+    }
+   }
+  },
+  {
+   "id": "water_shield",
+   "category": "water",
+   "name": "Water Shield",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:water_shield"
+    }
+   }
+  },
+  {
+   "id": "water_splash",
+   "category": "water",
+   "name": "Water Splash",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:water_splash"
+    }
+   }
+  },
+  {
+   "id": "treatise_water_2",
+   "category": "water",
+   "name": "Water Treatise 2",
+   "note": "+40 knowledge",
+   "price": 25000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "bora_blast",
+   "category": "water",
+   "name": "Bora Blast",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:bora_blast"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "deep_mist",
+   "category": "water",
+   "name": "Deep Mist",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:deep_mist"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "flood_flush",
+   "category": "water",
+   "name": "Flood Flush",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:flood_flush"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "ice_lance",
+   "category": "water",
+   "name": "Ice Lance",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:ice_lance"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "ice_pillar",
+   "category": "water",
+   "name": "Ice Pillar",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:ice_pillar"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "icicle_break",
+   "category": "water",
+   "name": "Icicle Break",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:icicle_break"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "icicle_edge",
+   "category": "water",
+   "name": "Icicle Edge",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:icicle_edge"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "icicle_field",
+   "category": "water",
+   "name": "Icicle Field",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:icicle_field"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "water_barrier",
+   "category": "water",
+   "name": "Water Barrier",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:water_barrier"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "water_cannon",
+   "category": "water",
+   "name": "Water Cannon",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:water_cannon"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "waterfall",
+   "category": "water",
+   "name": "Waterfall",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:waterfall"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "treatise_water_3",
+   "category": "water",
+   "name": "Water Treatise 3",
+   "note": "+120 knowledge",
+   "price": 250000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "blizzard_storm",
+   "category": "water",
+   "name": "Blizzard Storm",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:blizzard_storm"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "electric",
+   "category": "water",
+   "name": "Electric",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:electric"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "frost_nova",
+   "category": "water",
+   "name": "Frost Nova",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:frost_nova"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "ice_fortress",
+   "category": "water",
+   "name": "Ice Fortress",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:ice_fortress"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "squall",
+   "category": "water",
+   "name": "Squall",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:squall"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "treatise_water_4",
+   "category": "water",
+   "name": "Water Treatise 4",
+   "note": "+250 knowledge",
+   "price": 2500000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "cumulonimbus",
+   "category": "water",
+   "name": "Cumulonimbus",
+   "note": "Saint",
+   "price": 15000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:cumulonimbus"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "treatise_water_5",
+   "category": "water",
+   "name": "Water Treatise 5",
+   "note": "+500 knowledge",
+   "price": 25000000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "water",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "lightning",
+   "category": "water",
+   "name": "Lightning",
+   "note": "King",
+   "price": 150000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:lightning"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "absolute_zero",
+   "category": "water",
+   "name": "Absolute Zero",
+   "note": "Emperor",
+   "price": 1500000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:absolute_zero"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000000
+   }
+  },
+  {
+   "id": "treatise_fire_1",
+   "category": "fire",
+   "name": "Fire Treatise 1",
+   "note": "+10 knowledge",
+   "price": 5000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 1
+    }
+   }
+  },
+  {
+   "id": "fire_ball",
+   "category": "fire",
+   "name": "Fire Ball",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:fire_ball"
+    }
+   }
+  },
+  {
+   "id": "heat_hand",
+   "category": "fire",
+   "name": "Heat Hand",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:heat_hand"
+    }
+   }
+  },
+  {
+   "id": "treatise_fire_2",
+   "category": "fire",
+   "name": "Fire Treatise 2",
+   "note": "+40 knowledge",
+   "price": 25000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "burning_place",
+   "category": "fire",
+   "name": "Burning Place",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:burning_place"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "ex_flame",
+   "category": "fire",
+   "name": "Ex-Flame",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:ex_flame"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "explosion",
+   "category": "fire",
+   "name": "Explosion",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:explosion"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "flame_pillar",
+   "category": "fire",
+   "name": "Flame Pillar",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:flame_pillar"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "flame_slice",
+   "category": "fire",
+   "name": "Flame Slice",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:flame_slice"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "flamethrower",
+   "category": "fire",
+   "name": "Flamethrower",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:flamethrower"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "heat_island",
+   "category": "fire",
+   "name": "Heat Island",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:heat_island"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "treatise_fire_3",
+   "category": "fire",
+   "name": "Fire Treatise 3",
+   "note": "+120 knowledge",
+   "price": 250000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "exodus_flame",
+   "category": "fire",
+   "name": "Exodus Flame",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:exodus_flame"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "magma_gush",
+   "category": "fire",
+   "name": "Magma Gush",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:magma_gush"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "treatise_fire_4",
+   "category": "fire",
+   "name": "Fire Treatise 4",
+   "note": "+250 knowledge",
+   "price": 2500000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "flash_over",
+   "category": "fire",
+   "name": "Flash Over",
+   "note": "Saint",
+   "price": 15000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:flash_over"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "treatise_fire_5",
+   "category": "fire",
+   "name": "Fire Treatise 5",
+   "note": "+500 knowledge",
+   "price": 25000000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "fire",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "treatise_earth_1",
+   "category": "earth",
+   "name": "Earth Treatise 1",
+   "note": "+10 knowledge",
+   "price": 5000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 1
+    }
+   }
+  },
+  {
+   "id": "rock_bullet",
+   "category": "earth",
+   "name": "Rock Bullet",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:rock_bullet"
+    }
+   }
+  },
+  {
+   "id": "treatise_earth_2",
+   "category": "earth",
+   "name": "Earth Treatise 2",
+   "note": "+40 knowledge",
+   "price": 25000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "earth_lance",
+   "category": "earth",
+   "name": "Earth Lance",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:earth_lance"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "earth_pillar",
+   "category": "earth",
+   "name": "Earth Pillar",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:earth_pillar"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "earth_wall",
+   "category": "earth",
+   "name": "Earth Wall",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:earth_wall"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "mud_rain",
+   "category": "earth",
+   "name": "Mud Rain",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:mud_rain"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "quagmire",
+   "category": "earth",
+   "name": "Quagmire",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:quagmire"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "sand_cloud",
+   "category": "earth",
+   "name": "Sand Cloud",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:sand_cloud"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "stone_cannon",
+   "category": "earth",
+   "name": "Stone Cannon",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:stone_cannon"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "treatise_earth_3",
+   "category": "earth",
+   "name": "Earth Treatise 3",
+   "note": "+120 knowledge",
+   "price": 250000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "dust_storm",
+   "category": "earth",
+   "name": "Dust Storm",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:dust_storm"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "earth_fortress",
+   "category": "earth",
+   "name": "Earth Fortress",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:earth_fortress"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "earth_hedgehog",
+   "category": "earth",
+   "name": "Earth Hedgehog",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:earth_hedgehog"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "treatise_earth_4",
+   "category": "earth",
+   "name": "Earth Treatise 4",
+   "note": "+250 knowledge",
+   "price": 2500000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "sandstorm",
+   "category": "earth",
+   "name": "Sandstorm",
+   "note": "Saint",
+   "price": 15000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:sandstorm"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "treatise_earth_5",
+   "category": "earth",
+   "name": "Earth Treatise 5",
+   "note": "+500 knowledge",
+   "price": 25000000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "earth",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "treatise_wind_1",
+   "category": "wind",
+   "name": "Wind Treatise 1",
+   "note": "+10 knowledge",
+   "price": 5000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 1
+    }
+   }
+  },
+  {
+   "id": "blast",
+   "category": "wind",
+   "name": "Blast",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:blast"
+    }
+   }
+  },
+  {
+   "id": "treatise_wind_2",
+   "category": "wind",
+   "name": "Wind Treatise 2",
+   "note": "+40 knowledge",
+   "price": 25000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "sonic_boom",
+   "category": "wind",
+   "name": "Sonic Boom",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:sonic_boom"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "wind_bind",
+   "category": "wind",
+   "name": "Wind Bind",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:wind_bind"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "wind_blast",
+   "category": "wind",
+   "name": "Wind Blast",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:wind_blast"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "wind_slice",
+   "category": "wind",
+   "name": "Wind Slice",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:wind_slice"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "treatise_wind_3",
+   "category": "wind",
+   "name": "Wind Treatise 3",
+   "note": "+120 knowledge",
+   "price": 250000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "sonic_blast",
+   "category": "wind",
+   "name": "Sonic Blast",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:sonic_blast"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "tornado_impact",
+   "category": "wind",
+   "name": "Tornado Impact",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:tornado_impact"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "treatise_wind_4",
+   "category": "wind",
+   "name": "Wind Treatise 4",
+   "note": "+250 knowledge",
+   "price": 2500000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "tornado",
+   "category": "wind",
+   "name": "Tornado",
+   "note": "Saint",
+   "price": 15000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:tornado"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "violent_storm",
+   "category": "wind",
+   "name": "Violent Storm",
+   "note": "Saint",
+   "price": 15000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:violent_storm"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "treatise_wind_5",
+   "category": "wind",
+   "name": "Wind Treatise 5",
+   "note": "+500 knowledge",
+   "price": 25000000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "wind",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "treatise_healing_1",
+   "category": "healing",
+   "name": "Healing Treatise 1",
+   "note": "+10 knowledge",
+   "price": 5000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 1
+    }
+   }
+  },
+  {
+   "id": "exorcistrate",
+   "category": "healing",
+   "name": "Exorcistrate",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:exorcistrate"
+    }
+   }
+  },
+  {
+   "id": "healing",
+   "category": "healing",
+   "name": "Healing",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:healing"
+    }
+   }
+  },
+  {
+   "id": "treatise_healing_2",
+   "category": "healing",
+   "name": "Healing Treatise 2",
+   "note": "+40 knowledge",
+   "price": 25000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "x_healing",
+   "category": "healing",
+   "name": "X-Healing",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:x_healing"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "treatise_healing_3",
+   "category": "healing",
+   "name": "Healing Treatise 3",
+   "note": "+120 knowledge",
+   "price": 250000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "shine_healing",
+   "category": "healing",
+   "name": "Shine Healing",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:shine_healing"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "treatise_healing_4",
+   "category": "healing",
+   "name": "Healing Treatise 4",
+   "note": "+250 knowledge",
+   "price": 2500000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "treatise_healing_5",
+   "category": "healing",
+   "name": "Healing Treatise 5",
+   "note": "+500 knowledge",
+   "price": 25000000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "healing",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "treatise_detoxification_1",
+   "category": "detoxification",
+   "name": "Detox Treatise 1",
+   "note": "+10 knowledge",
+   "price": 5000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 1
+    }
+   }
+  },
+  {
+   "id": "detoxification",
+   "category": "detoxification",
+   "name": "Detoxification I",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:detoxification"
+    }
+   }
+  },
+  {
+   "id": "treatise_detoxification_2",
+   "category": "detoxification",
+   "name": "Detox Treatise 2",
+   "note": "+40 knowledge",
+   "price": 25000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "detoxification_2",
+   "category": "detoxification",
+   "name": "Detoxification II",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:detoxification_2"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "treatise_detoxification_3",
+   "category": "detoxification",
+   "name": "Detox Treatise 3",
+   "note": "+120 knowledge",
+   "price": 250000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "detoxification_3",
+   "category": "detoxification",
+   "name": "Detoxification III",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:detoxification_3"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "treatise_detoxification_4",
+   "category": "detoxification",
+   "name": "Detox Treatise 4",
+   "note": "+250 knowledge",
+   "price": 2500000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "detoxification_4",
+   "category": "detoxification",
+   "name": "Detoxification IV",
+   "note": "Saint",
+   "price": 15000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:detoxification_4"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "treatise_detoxification_5",
+   "category": "detoxification",
+   "name": "Detox Treatise 5",
+   "note": "+500 knowledge",
+   "price": 25000000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "detoxification",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "detoxification_5",
+   "category": "detoxification",
+   "name": "Detoxification V",
+   "note": "King",
+   "price": 150000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:detoxification_5"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "detoxification_6",
+   "category": "detoxification",
+   "name": "Detoxification VI",
+   "note": "Emperor",
+   "price": 1500000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:detoxification_6"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000000
+   }
+  },
+  {
+   "id": "detoxification_7",
+   "category": "detoxification",
+   "name": "Detoxification VII",
+   "note": "God",
+   "price": 15000000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:detoxification_7"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 5000000
+   }
+  },
+  {
+   "id": "treatise_barrier_1",
+   "category": "barrier",
+   "name": "Barrier Treatise 1",
+   "note": "+10 knowledge",
+   "price": 5000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 1
+    }
+   }
+  },
+  {
+   "id": "magic_shield",
+   "category": "barrier",
+   "name": "Magic Shield",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:magic_shield"
+    }
+   }
+  },
+  {
+   "id": "treatise_barrier_2",
+   "category": "barrier",
+   "name": "Barrier Treatise 2",
+   "note": "+40 knowledge",
+   "price": 25000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "physical_shield",
+   "category": "barrier",
+   "name": "Physical Shield",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:physical_shield"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "treatise_barrier_3",
+   "category": "barrier",
+   "name": "Barrier Treatise 3",
+   "note": "+120 knowledge",
+   "price": 250000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "treatise_barrier_4",
+   "category": "barrier",
+   "name": "Barrier Treatise 4",
+   "note": "+250 knowledge",
+   "price": 2500000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "spirit_sealing_barrier",
+   "category": "barrier",
+   "name": "Spirit-Sealing Barrier",
+   "note": "Saint",
+   "price": 15000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:spirit_sealing_barrier"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "treatise_barrier_5",
+   "category": "barrier",
+   "name": "Barrier Treatise 5",
+   "note": "+500 knowledge",
+   "price": 25000000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "barrier",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "confinement_barrier",
+   "category": "barrier",
+   "name": "Confinement Barrier",
+   "note": "King",
+   "price": 150000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:confinement_barrier"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "badigadi_sealing_barrier",
+   "category": "barrier",
+   "name": "Badigadi's Sealing Barrier",
+   "note": "God",
+   "price": 15000000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:badigadi_sealing_barrier"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 5000000
+   }
+  },
+  {
+   "id": "treatise_summoning_1",
+   "category": "summoning",
+   "name": "Summoning Treatise 1",
+   "note": "+10 knowledge",
+   "price": 5000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 1
+    }
+   }
+  },
+  {
+   "id": "summon_light_spirits",
+   "category": "summoning",
+   "name": "Summon Light Spirits",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:summon_light_spirits"
+    }
+   }
+  },
+  {
+   "id": "treatise_summoning_2",
+   "category": "summoning",
+   "name": "Summoning Treatise 2",
+   "note": "+40 knowledge",
+   "price": 25000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "monster_summon",
+   "category": "summoning",
+   "name": "Monster Summon",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:monster_summon"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "treatise_summoning_3",
+   "category": "summoning",
+   "name": "Summoning Treatise 3",
+   "note": "+120 knowledge",
+   "price": 250000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "spirit_summon",
+   "category": "summoning",
+   "name": "Spirit Summon",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:spirit_summon"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "treatise_summoning_4",
+   "category": "summoning",
+   "name": "Summoning Treatise 4",
+   "note": "+250 knowledge",
+   "price": 2500000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "dragon_gate",
+   "category": "summoning",
+   "name": "Dragon Gate",
+   "note": "Saint",
+   "price": 15000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:dragon_gate"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "treatise_summoning_5",
+   "category": "summoning",
+   "name": "Summoning Treatise 5",
+   "note": "+500 knowledge",
+   "price": 25000000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "summoning",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "otherworld_summon",
+   "category": "summoning",
+   "name": "Otherworld Summon",
+   "note": "King",
+   "price": 150000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:otherworld_summon"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "treatise_unique_1",
+   "category": "unique",
+   "name": "Unique Treatise 1",
+   "note": "+10 knowledge",
+   "price": 5000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 1
+    }
+   }
+  },
+  {
+   "id": "howling",
+   "category": "unique",
+   "name": "Howling",
+   "note": "Elementary",
+   "price": 15000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:howling"
+    }
+   }
+  },
+  {
+   "id": "treatise_unique_2",
+   "category": "unique",
+   "name": "Unique Treatise 2",
+   "note": "+40 knowledge",
+   "price": 25000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 2
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "hypnosis",
+   "category": "unique",
+   "name": "Hypnosis",
+   "note": "Intermediate",
+   "price": 150000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:hypnosis"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100
+   }
+  },
+  {
+   "id": "treatise_unique_3",
+   "category": "unique",
+   "name": "Unique Treatise 3",
+   "note": "+120 knowledge",
+   "price": 250000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 3
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "disturb_magic",
+   "category": "unique",
+   "name": "Disturb Magic",
+   "note": "Advanced",
+   "price": 1500000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:disturb_magic"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000
+   }
+  },
+  {
+   "id": "treatise_unique_4",
+   "category": "unique",
+   "name": "Unique Treatise 4",
+   "note": "+250 knowledge",
+   "price": 2500000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 4
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "gravity_magic",
+   "category": "unique",
+   "name": "Gravity Magic",
+   "note": "Saint",
+   "price": 15000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:gravity_magic"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "teleportation",
+   "category": "unique",
+   "name": "Teleportation",
+   "note": "Saint",
+   "price": 15000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:teleportation"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 10000
+   }
+  },
+  {
+   "id": "treatise_unique_5",
+   "category": "unique",
+   "name": "Unique Treatise 5",
+   "note": "+500 knowledge",
+   "price": 25000000,
+   "stack": {
+    "id": "mushoku_tensei:treatise",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:school": "unique",
+     "mushoku_tensei:tier": 5
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 100000
+   }
+  },
+  {
+   "id": "nuclear_explosion",
+   "category": "unique",
+   "name": "Nuclear Explosion",
+   "note": "Emperor",
+   "price": 1500000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:nuclear_explosion"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 1000000
+   }
+  },
+  {
+   "id": "time_travel",
+   "category": "unique",
+   "name": "Time Travel",
+   "note": "God",
+   "price": 15000000000,
+   "stack": {
+    "id": "mushoku_tensei:spell_tome",
+    "count": 1,
+    "components": {
+     "mushoku_tensei:spell": "mushoku_tensei:time_travel"
+    }
+   },
+   "unlock": {
+    "stat": "income",
+    "value": 5000000
+   }
+  }
+ ]
+}

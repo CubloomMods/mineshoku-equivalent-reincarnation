@@ -1,0 +1,29 @@
+{
+  "starter": [
+    "minecraft:cobblestone",
+    "minecraft:dirt",
+    "minecraft:sand",
+    "minecraft:gravel",
+    "minecraft:oak_log",
+    "minecraft:oak_planks",
+    "minecraft:stick",
+    "minecraft:torch"
+  ],
+  "tier_iron": [
+    "minecraft:coal",
+    "minecraft:charcoal",
+    "minecraft:iron_ingot",
+    "minecraft:copper_ingot"
+  ],
+  "tier_gold": [
+    "minecraft:gold_ingot",
+    "minecraft:redstone",
+    "minecraft:lapis_lazuli",
+    "minecraft:quartz"
+  ],
+  "tier_gems": [
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:netherite_scrap"
+  ]
+}

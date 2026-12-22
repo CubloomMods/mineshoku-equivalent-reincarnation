@@ -1,0 +1,214 @@
+{
+	id: "3B1E344601A78FBA"
+	group: "5D03A3CF09AC5641"
+	order_index: 6
+	filename: "path_of_the_swordsman"
+	title: "Path of the Swordsman"
+	icon: {id: "mushoku_tensei:forged_sword"}
+	default_quest_shape: "diamond"
+	default_hide_dependency_lines: false
+	images: [{x: 6.0d, y: 3.0d, width: 19.0d, height: 13.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_path_of_the_swordsman.png", order: -1}]
+	quests: [
+		{
+			title: "Battle Aura"
+			subtitle: "Begin"
+			icon: {id: "mushoku_tensei:might_ring"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["Battle Aura (Touki) is a swordsman's magic. Toggle it with B and change its intensity with N.", "It strengthens your body and raises your Touki rank. Keep it on while you fight.", "Tick the box when you have turned it on."]
+			id: "68B676F4CA446529"
+			tasks: [
+				{id: "2CD440A541E709CC", type: "checkmark"}
+			]
+			rewards: [
+				{id: "6E874E2F77CEE010", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
+			]
+		}
+		{
+			title: "Dodge and Guard"
+			icon: {id: "minecraft:shield"}
+			x: 3.0d
+			y: 0.0d
+			description: ["Dodge with Left Alt. Hold C to guard, and tap it just before a hit lands to parry.", "Timing beats armour. Practise on something that cannot hurt you much.", "Tick the box once you have parried a hit."]
+			id: "596169E52EDEB681"
+			dependencies: ["68B676F4CA446529"]
+			tasks: [
+				{id: "137AF5BA3EC63700", type: "checkmark"}
+			]
+			rewards: [
+				{id: "1B09414BEF611EAF", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
+			]
+		}
+		{
+			title: "Find a Teacher"
+			icon: {id: "minecraft:book"}
+			x: 12.0d
+			y: 0.0d
+			description: ["Sword styles are taught by teachers, not bought: a teacher wants your Battle Aura awakened, a sword in your hand, and a payment of gold or iron ingots.", "After each lesson they make you rest for a while. Each lesson raises your proficiency in their style, up to a point, and the forms they can show you depend on your Touki rank.", "Tick the box after your first lesson. Your Bestiary and the Adventurers' Guild will tell you where to look."]
+			id: "0A9703D6DC24BF75"
+			dependencies: ["68B676F4CA446529"]
+			tasks: [
+				{id: "3A5D600C8210B8B0", type: "checkmark"}
+			]
+			rewards: [
+				{id: "1CB6781957BB0EA5", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+			]
+		}
+		{
+			title: "A Forged Sword"
+			icon: {id: "mushoku_tensei:forged_sword"}
+			x: 6.0d
+			y: 0.0d
+			description: ["A sword made at a forge is better than anything off a shelf. The Forge chapter shows how.", "Hold one in your inventory to complete this quest."]
+			id: "34465514336F2BC6"
+			dependencies: ["596169E52EDEB681"]
+			tasks: [
+				{id: "51EB4D0E0B0ED8E1", type: "item", item: {id: "mushoku_tensei:forged_sword"}}
+			]
+			rewards: [
+				{id: "24FE62D23B8BB052", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+			]
+		}
+		{
+			title: "Sword Technique"
+			icon: {id: "minecraft:iron_sword"}
+			x: 9.0d
+			y: 0.0d
+			description: ["Use a sword technique with Z and cycle between them with X. Each needs a Touki rank.", "Tick the box once you have performed one."]
+			id: "63E4E8ACEB1793F9"
+			dependencies: ["596169E52EDEB681"]
+			tasks: [
+				{id: "638E2928A6BAD806", type: "checkmark"}
+			]
+			rewards: [
+				{id: "69C1912DCE1E50CE", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+			]
+		}
+		{
+			title: "Goblin Village"
+			icon: {id: "minecraft:zombie_head"}
+			x: 0.0d
+			y: 3.0d
+			description: ["A swordsman earns his rank by fighting. Defeat ten goblins.", "Goblin villages are real places in this world: use the compass below if you have not found one yet."]
+			id: "4AB44D03F0A6543E"
+			dependencies: ["34465514336F2BC6"]
+			tasks: [
+				{id: "706B9146DBF6AD46", type: "kill", entity: "mushoku_tensei:goblin", value: 10L}
+			]
+			rewards: [
+				{id: "7FB912A602F8C607", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+				{id: "107EFB28B2027A39", type: "item", item: {id: "equivalent_access:surveyor_compass", count: 1, components: {"equivalent_access:locate": "mushoku_tensei:goblin_village"}}}
+			]
+		}
+		{
+			title: "Visit a Goblin Village"
+			icon: {id: "minecraft:compass"}
+			x: 3.0d
+			y: 3.0d
+			description: ["Use the compass to find a goblin village and walk in. Take care: they are numerous."]
+			id: "0AA0E3F807B7EF4D"
+			dependencies: ["4AB44D03F0A6543E"]
+			tasks: [
+				{id: "409C2EF1B467111F", type: "structure", structure: "mushoku_tensei:goblin_village"}
+			]
+			rewards: [
+				{id: "32DBB470A7B32D6F", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+			]
+		}
+		{
+			title: "Boar Hunt"
+			icon: {id: "minecraft:porkchop"}
+			x: 6.0d
+			y: 3.0d
+			description: ["Terminate boars are fast, heavy and angry. Learn to dodge their charge.", "Identify one in your journal to see its rank first."]
+			id: "3FF0E3E2641D35D9"
+			dependencies: ["34465514336F2BC6"]
+			tasks: [
+				{id: "54DA429B2740C9EF", type: "kill", entity: "mushoku_tensei:terminate_boar", value: 1L}
+			]
+			rewards: [
+				{id: "668A3D28B82687A6", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
+				{id: "395A0A582A164339", type: "item", item: {id: "equivalent_access:summon_sigil", count: 1, components: {"equivalent_access:summon": "mushoku_tensei:terminate_boar"}}}
+			]
+		}
+		{
+			title: "Wolves at the Door"
+			icon: {id: "minecraft:bone"}
+			x: 9.0d
+			y: 3.0d
+			description: ["Acid wolves come in packs. Fight with your back to a wall, and keep your aura up."]
+			id: "7FDFD44D63CD9126"
+			dependencies: ["3FF0E3E2641D35D9"]
+			tasks: [
+				{id: "22FFD7A4EC24DF52", type: "kill", entity: "mushoku_tensei:acid_wolf", value: 3L}
+			]
+			rewards: [
+				{id: "6672932C8F22922F", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
+				{id: "6BC34259C4FE1EF3", type: "item", item: {id: "equivalent_access:summon_sigil", count: 1, components: {"equivalent_access:summon": "mushoku_tensei:acid_wolf"}}}
+			]
+		}
+		{
+			title: "God-Style Bracer"
+			icon: {id: "mushoku_tensei:sword_god_bracer"}
+			x: 0.0d
+			y: 6.0d
+			description: ["Each of the three god styles has a bracer: Sword God, Water God and North God.", "It is built around a greater magic stone, a rare drop valued at 400,000 EMC. Craft one when you have hunted it."]
+			id: "6D5D3363FAA1A439"
+			dependencies: ["63E4E8ACEB1793F9"]
+			tasks: [
+				{id: "6FCC624C1B9521BD", type: "item", item: {id: "mushoku_tensei:sword_god_bracer"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "36FC55E5399D7290", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 50000L}}}
+			]
+		}
+		{
+			title: "Crimson Katana"
+			icon: {id: "mushoku_tensei:crimson_katana"}
+			x: 3.0d
+			y: 6.0d
+			description: ["A blade of Shirone style. Elegant, deadly, and not cheap to make."]
+			id: "153CA01FFAA46A74"
+			dependencies: ["6D5D3363FAA1A439"]
+			tasks: [
+				{id: "4691DD550BEFF823", type: "item", item: {id: "mushoku_tensei:crimson_katana"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "479E29EE9F0593E4", type: "item", item: {id: "equivalent_access:emc_voucher_platinum", count: 1, components: {"equivalent_access:emc": 100000L}}}
+			]
+		}
+		{
+			title: "The Executioner"
+			icon: {id: "mushoku_tensei:executioner_hood"}
+			x: 6.0d
+			y: 6.0d
+			description: ["A heavily armoured foe, and the source of the executioner armour set (worth about 300,000 EMC a piece).", "Use the sigil if you cannot find one. It spawns one next to you, once."]
+			id: "64CAFACB25D0C79F"
+			dependencies: ["7FDFD44D63CD9126"]
+			tasks: [
+				{id: "6D8CFBB2B48C6F17", type: "kill", entity: "mushoku_tensei:executioner", value: 1L}
+			]
+			rewards: [
+				{id: "4CB3336FE835E375", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 25000L}}}
+			]
+		}
+		{
+			title: "Demon Lord Axe"
+			subtitle: "Capstone"
+			icon: {id: "mushoku_tensei:demon_lord_axe"}
+			x: 9.0d
+			y: 6.0d
+			size: 1.4d
+			description: ["A weapon from a Behemoth's core. It costs about six million EMC in materials, so it is a trophy more than a purchase."]
+			id: "756612722C050310"
+			dependencies: ["64CAFACB25D0C79F"]
+			tasks: [
+				{id: "44F8133B2E698FAF", type: "item", item: {id: "mushoku_tensei:demon_lord_axe"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "786FA931928BE185", type: "item", item: {id: "equivalent_access:emc_voucher_diamond", count: 1, components: {"equivalent_access:emc": 1000000L}}}
+			]
+		}
+	]
+}

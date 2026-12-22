@@ -1,0 +1,107 @@
+{
+	id: "3107067C3EFB282B"
+	group: "472ED17B131E9B43"
+	order_index: 13
+	filename: "transcendence"
+	title: "Transcendence"
+	icon: {id: "minecraft:nether_star"}
+	default_quest_shape: "octagon"
+	default_hide_dependency_lines: false
+	images: [{x: 3.0d, y: 1.5d, width: 13.0d, height: 10.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_transcendence.png", order: -1}]
+	quests: [
+		{
+			title: "A Beacon in the Dark"
+			subtitle: "Begin"
+			icon: {id: "minecraft:beacon"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["A beacon needs a nether star, glass and obsidian, and a pyramid of metal beneath it.", "It is the symbol of a world that is yours."]
+			id: "1C90B6213BB22B32"
+			tasks: [
+				{id: "6D9A3A0C5EAE8134", type: "item", item: {id: "minecraft:beacon"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "2AAB477C2F1C1F5D", type: "item", item: {id: "equivalent_access:emc_voucher_platinum", count: 1, components: {"equivalent_access:emc": 100000L}}}
+			]
+		}
+		{
+			title: "The Tome"
+			icon: {id: "projecte:tome"}
+			x: 3.0d
+			y: 0.0d
+			description: ["The Tome of Knowledge. Everything in the world is now in your hands."]
+			id: "27A466663B649819"
+			dependencies: ["1C90B6213BB22B32"]
+			tasks: [
+				{id: "5AE02C341E4B61B0", type: "item", item: {id: "projecte:tome"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "1EF8D30A6AD0CD35", type: "item", item: {id: "equivalent_access:emc_voucher_diamond", count: 1, components: {"equivalent_access:emc": 1000000L}}}
+			]
+		}
+		{
+			title: "Wyrmfang"
+			icon: {id: "mushoku_tensei:wyrmfang"}
+			x: 6.0d
+			y: 0.0d
+			description: ["A blade made of dragon. It costs fourteen million EMC in materials."]
+			id: "780A731B740E07CB"
+			dependencies: ["1C90B6213BB22B32"]
+			tasks: [
+				{id: "609A092113789142", type: "item", item: {id: "mushoku_tensei:wyrmfang"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "0DB3C912ADDF463E", type: "item", item: {id: "equivalent_access:emc_voucher_diamond", count: 1, components: {"equivalent_access:emc": 5000000L}}}
+			]
+		}
+		{
+			title: "The Final Collector"
+			icon: {id: "projectexpansion:final_collector"}
+			x: 0.0d
+			y: 3.0d
+			description: ["Sixteen tiers up. The last collector."]
+			id: "05C06965C54609B9"
+			dependencies: ["27A466663B649819"]
+			tasks: [
+				{id: "243AF50C57E77D6A", type: "item", item: {id: "projectexpansion:final_collector"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "5DDA08371B02CDBE", type: "item", item: {id: "equivalent_access:emc_voucher_diamond", count: 1, components: {"equivalent_access:emc": 5000000L}}}
+			]
+		}
+		{
+			title: "The Labyrinth Core"
+			icon: {id: "mushoku_tensei:labyrinth_core"}
+			x: 3.0d
+			y: 3.0d
+			description: ["The rarest item in the game, valued at forty million EMC. Hold one."]
+			id: "3FD85C8AF0A5842D"
+			dependencies: ["780A731B740E07CB"]
+			tasks: [
+				{id: "1667F8D57787AE5F", type: "item", item: {id: "mushoku_tensei:labyrinth_core"}}
+			]
+			rewards: [
+				{id: "0ADA6DEA275D7914", type: "item", item: {id: "equivalent_access:emc_voucher_diamond", count: 1, components: {"equivalent_access:emc": 10000000L}}}
+			]
+		}
+		{
+			title: "Reborn Again"
+			subtitle: "The End"
+			icon: {id: "mushoku_tensei:journal"}
+			x: 6.0d
+			y: 3.0d
+			size: 1.4d
+			description: ["You reached the end of the book. A second life was only the beginning.", "Thank you for playing the beta. Tell us what to build next."]
+			id: "3C01A977D8B641EE"
+			dependencies: ["3FD85C8AF0A5842D", "05C06965C54609B9"]
+			tasks: [
+				{id: "3E57DFB85F4920C4", type: "checkmark"}
+			]
+			rewards: [
+				{id: "02FE8E37867DD17D", type: "item", item: {id: "equivalent_access:emc_voucher_diamond", count: 1, components: {"equivalent_access:emc": 10000000L}}}
+				{id: "7285541B380AFA95", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "vault"}}}
+			]
+		}
+	]
+}

@@ -1,0 +1,211 @@
+{
+	id: "2282E3E06FFF8FA2"
+	group: "472ED17B131E9B43"
+	order_index: 10
+	filename: "comfortable_life"
+	title: "A Comfortable Life"
+	icon: {id: "minecraft:red_bed"}
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	images: [{x: 4.5d, y: 4.5d, width: 16.0d, height: 16.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_comfortable_life.png", order: -1}]
+	quests: [
+		{
+			title: "A Roof Over Your Head"
+			subtitle: "Begin"
+			icon: {id: "minecraft:oak_door"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["Build a house. Anything works: a roof, four walls and a door keep most monsters out.", "Medieval-style villages and dungeons around the world are worth looting for building ideas."]
+			id: "463740EEB27DF0A7"
+			tasks: [
+				{id: "568DA9FC1BFD9CEC", type: "item", item: {id: "minecraft:oak_door"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "710D29B904679CA9", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
+			]
+		}
+		{
+			title: "Sleep Tight"
+			icon: {id: "minecraft:red_bed"}
+			x: 3.0d
+			y: 0.0d
+			description: ["Sleeping through the night skips the dark and sets your spawn point."]
+			id: "5C192487F16A740F"
+			dependencies: ["463740EEB27DF0A7"]
+			tasks: [
+				{id: "4DCCE5EA96CB8F01", type: "advancement", advancement: "minecraft:adventure/sleep_in_bed", criterion: ""}
+			]
+			rewards: [
+				{id: "4B8736D55C193130", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
+			]
+		}
+		{
+			title: "Smelting"
+			icon: {id: "minecraft:furnace"}
+			x: 6.0d
+			y: 0.0d
+			description: ["The humble furnace. You will replace it soon enough, but every empire starts here."]
+			id: "68D598408768F1D8"
+			dependencies: ["463740EEB27DF0A7"]
+			tasks: [
+				{id: "043817EBA5E3D603", type: "item", item: {id: "minecraft:furnace"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "06690610C73349AA", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
+			]
+		}
+		{
+			title: "Your First Crops"
+			icon: {id: "minecraft:wheat_seeds"}
+			x: 9.0d
+			y: 0.0d
+			description: ["Plant a seed. Food is cheap in EMC, but a farm keeps you fed without a trip to the Transmutation interface."]
+			id: "574266BB80BD82E0"
+			dependencies: ["463740EEB27DF0A7"]
+			tasks: [
+				{id: "61804608E969F645", type: "advancement", advancement: "minecraft:husbandry/plant_seed", criterion: ""}
+			]
+			rewards: [
+				{id: "1BEA43EA54F50B50", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
+			]
+		}
+		{
+			title: "Iron Age"
+			icon: {id: "minecraft:iron_ingot"}
+			x: 0.0d
+			y: 3.0d
+			description: ["Iron is worth 256 EMC and the basis of most recipes. Raw ores and ore blocks deliberately have no EMC: smelt them first."]
+			id: "67F684FB3787483A"
+			dependencies: ["68D598408768F1D8"]
+			tasks: [
+				{id: "652C38D83513F0AE", type: "item", item: {id: "minecraft:iron_ingot"}, count: 32L}
+			]
+			rewards: [
+				{id: "42F167447CA8D650", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+			]
+		}
+		{
+			title: "Animal Husbandry"
+			icon: {id: "minecraft:wheat"}
+			x: 3.0d
+			y: 3.0d
+			description: ["Breed a pair of animals. Leather, wool and food all come from a good pen."]
+			id: "2FF73F73577D7171"
+			dependencies: ["574266BB80BD82E0"]
+			tasks: [
+				{id: "6D574184CC3FABF2", type: "advancement", advancement: "minecraft:husbandry/breed_an_animal", criterion: ""}
+			]
+			rewards: [
+				{id: "65B20891C10FED78", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
+			]
+		}
+		{
+			title: "A Fair Price"
+			icon: {id: "minecraft:emerald"}
+			x: 6.0d
+			y: 3.0d
+			description: ["Trade with a villager. Emeralds are worth 16,384 EMC, so a good farm of villagers is its own little fortune."]
+			id: "41BBEAD54022F8BD"
+			dependencies: ["67F684FB3787483A"]
+			tasks: [
+				{id: "27DA62014A26905D", type: "advancement", advancement: "minecraft:adventure/trade", criterion: ""}
+			]
+			rewards: [
+				{id: "0F3B5ED83B884B17", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+			]
+		}
+		{
+			title: "Sophisticated Storage"
+			icon: {id: "sophisticatedstorage:chest"}
+			x: 9.0d
+			y: 3.0d
+			description: ["Sophisticated Storage chests and barrels can be upgraded in place. Link several with a Controller for one big inventory."]
+			id: "5B7DFC85CED30BD0"
+			dependencies: ["67F684FB3787483A"]
+			tasks: [
+				{id: "6DBA2E2A777FE102", type: "item", item: {id: "sophisticatedstorage:chest"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "6D71C9EAB218923E", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+			]
+		}
+		{
+			title: "Pack Rat"
+			icon: {id: "sophisticatedbackpacks:pickup_upgrade"}
+			x: 0.0d
+			y: 6.0d
+			description: ["Your backpack has upgrade slots. A Pickup Upgrade sucks items straight in; later add a Magnet, Restock and Feeding."]
+			id: "192FD2CCD24C20B5"
+			dependencies: ["5B7DFC85CED30BD0"]
+			tasks: [
+				{id: "133CD6C5C3E6E627", type: "item", item: {id: "sophisticatedbackpacks:pickup_upgrade"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "3C6E5C8CB0509FC6", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
+			]
+		}
+		{
+			title: "One Big Chest"
+			icon: {id: "sophisticatedstorage:controller"}
+			x: 3.0d
+			y: 6.0d
+			description: ["The controller ties every chest in range into one searchable inventory."]
+			id: "6B0F0D3B9A02F11C"
+			dependencies: ["5B7DFC85CED30BD0"]
+			tasks: [
+				{id: "5CA47580F8CC009F", type: "item", item: {id: "sophisticatedstorage:controller"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "3E8E4D61CD4725AE", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
+			]
+		}
+		{
+			title: "Home is Where the Waystone Is"
+			icon: {id: "waystones:waystone"}
+			x: 6.0d
+			y: 6.0d
+			description: ["Waystones are teleport points. Right-click one to activate it, then travel between any you have visited.", "Warp Scrolls take you to a waystone from anywhere, so a base with one is never far."]
+			id: "6E714759CA922991"
+			dependencies: ["5C192487F16A740F"]
+			tasks: [
+				{id: "24ECA9A47F44F516", type: "item", item: {id: "waystones:waystone"}, only_from_crafting: true}
+			]
+			rewards: [
+				{id: "18533E99A469F51C", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
+				{id: "5B5DEE7FAFDB1E1B", type: "item", item: {id: "waystones:warp_scroll", count: 3}}
+			]
+		}
+		{
+			title: "Claim Your Land"
+			icon: {id: "minecraft:filled_map"}
+			x: 9.0d
+			y: 6.0d
+			description: ["FTB Chunks lets you claim land so your factories are safe. Press M to open the map, drag over the chunks you want and claim them.", "Tick the box when you have claimed your base."]
+			id: "67249D933171B61F"
+			dependencies: ["6E714759CA922991"]
+			tasks: [
+				{id: "5F624A0CE40F3C4C", type: "checkmark"}
+			]
+			rewards: [
+				{id: "73A620C4D54326E8", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
+			]
+		}
+		{
+			title: "Treasure Hunter"
+			icon: {id: "minecraft:chest"}
+			x: 0.0d
+			y: 9.0d
+			size: 1.4d
+			description: ["Dungeon chests are Lootr chests: everyone who opens one gets their own loot, so no one ever steals from another player.", "Tick the box when you have opened your first dungeon chest."]
+			id: "3998366E16FBB7A0"
+			dependencies: ["6E714759CA922991"]
+			tasks: [
+				{id: "64472290FA7D9186", type: "checkmark"}
+			]
+			rewards: [
+				{id: "131438256C22C657", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
+			]
+		}
+	]
+}

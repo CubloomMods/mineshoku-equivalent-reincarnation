@@ -1,0 +1,14 @@
+# working folders (large, regenerated, or third-party)
+cache/
+test/
+dist/
+# never commit third-party or built jars
+*.jar
+# python
+__pycache__/
+*.pyc
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

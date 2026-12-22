@@ -1,0 +1,1778 @@
+{
+"equivalent_access:emc_voucher_bronze": [
+"unassigned",
+null
+],
+"equivalent_access:emc_voucher_diamond": [
+"unassigned",
+null
+],
+"equivalent_access:emc_voucher_gold": [
+"unassigned",
+null
+],
+"equivalent_access:emc_voucher_platinum": [
+"unassigned",
+null
+],
+"equivalent_access:emc_voucher_silver": [
+"unassigned",
+null
+],
+"equivalent_access:generator_deed": [
+"unassigned",
+null
+],
+"equivalent_access:knowledge_scroll": [
+"unassigned",
+null
+],
+"equivalent_access:summon_sigil": [
+"unassigned",
+null
+],
+"equivalent_access:surveyor_compass": [
+"unassigned",
+null
+],
+"ftblibrary:icon_item": [
+"excluded",
+null
+],
+"ftbquests:barrier": [
+"excluded",
+null
+],
+"ftbquests:book": [
+"excluded",
+null
+],
+"ftbquests:custom_icon": [
+"excluded",
+null
+],
+"ftbquests:detector": [
+"excluded",
+null
+],
+"ftbquests:loot_crate_opener": [
+"excluded",
+null
+],
+"ftbquests:lootcrate": [
+"excluded",
+null
+],
+"ftbquests:missing_item": [
+"excluded",
+null
+],
+"ftbquests:screen_1": [
+"excluded",
+null
+],
+"ftbquests:screen_3": [
+"excluded",
+null
+],
+"ftbquests:screen_5": [
+"excluded",
+null
+],
+"ftbquests:screen_7": [
+"excluded",
+null
+],
+"ftbquests:stage_barrier": [
+"excluded",
+null
+],
+"ftbquests:task_screen_configurator": [
+"excluded",
+null
+],
+"lootr:decorated_pot": [
+"excluded",
+null
+],
+"lootr:lootr_barrel": [
+"excluded",
+null
+],
+"lootr:lootr_chest": [
+"excluded",
+null
+],
+"lootr:lootr_inventory": [
+"excluded",
+null
+],
+"lootr:lootr_shulker": [
+"excluded",
+null
+],
+"lootr:lootr_trapped_chest": [
+"excluded",
+null
+],
+"lootr:suspicious_gravel": [
+"excluded",
+null
+],
+"lootr:suspicious_sand": [
+"excluded",
+null
+],
+"lootr:trophy": [
+"excluded",
+null
+],
+"minecraft:air": [
+"pattern",
+256
+],
+"minecraft:allay_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:amethyst_cluster": [
+"excluded",
+null
+],
+"minecraft:ancient_debris": [
+"explicit",
+32768
+],
+"minecraft:armadillo_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:axolotl_bucket": [
+"pattern",
+256
+],
+"minecraft:axolotl_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:barrier": [
+"excluded",
+null
+],
+"minecraft:bat_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:bedrock": [
+"excluded",
+null
+],
+"minecraft:bee_nest": [
+"excluded",
+null
+],
+"minecraft:bee_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:blaze_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:bogged_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:breeze_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:brown_mushroom_block": [
+"explicit",
+32
+],
+"minecraft:budding_amethyst": [
+"excluded",
+null
+],
+"minecraft:bundle": [
+"excluded",
+null
+],
+"minecraft:camel_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:cat_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:cave_spider_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:chain_command_block": [
+"excluded",
+null
+],
+"minecraft:chicken_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:coal_ore": [
+"excluded",
+null
+],
+"minecraft:cod_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:command_block": [
+"excluded",
+null
+],
+"minecraft:command_block_minecart": [
+"excluded",
+null
+],
+"minecraft:copper_ore": [
+"excluded",
+null
+],
+"minecraft:cow_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:creeper_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:dead_brain_coral": [
+"explicit",
+16
+],
+"minecraft:dead_brain_coral_block": [
+"explicit",
+64
+],
+"minecraft:dead_brain_coral_fan": [
+"explicit",
+16
+],
+"minecraft:dead_bubble_coral": [
+"explicit",
+16
+],
+"minecraft:dead_bubble_coral_block": [
+"explicit",
+64
+],
+"minecraft:dead_bubble_coral_fan": [
+"explicit",
+16
+],
+"minecraft:dead_fire_coral": [
+"explicit",
+16
+],
+"minecraft:dead_fire_coral_block": [
+"explicit",
+64
+],
+"minecraft:dead_fire_coral_fan": [
+"explicit",
+16
+],
+"minecraft:dead_horn_coral": [
+"explicit",
+16
+],
+"minecraft:dead_horn_coral_block": [
+"explicit",
+64
+],
+"minecraft:dead_horn_coral_fan": [
+"explicit",
+16
+],
+"minecraft:dead_tube_coral": [
+"explicit",
+16
+],
+"minecraft:dead_tube_coral_block": [
+"explicit",
+64
+],
+"minecraft:dead_tube_coral_fan": [
+"explicit",
+16
+],
+"minecraft:debug_stick": [
+"excluded",
+null
+],
+"minecraft:deepslate_coal_ore": [
+"excluded",
+null
+],
+"minecraft:deepslate_copper_ore": [
+"excluded",
+null
+],
+"minecraft:deepslate_diamond_ore": [
+"excluded",
+null
+],
+"minecraft:deepslate_emerald_ore": [
+"excluded",
+null
+],
+"minecraft:deepslate_gold_ore": [
+"excluded",
+null
+],
+"minecraft:deepslate_iron_ore": [
+"excluded",
+null
+],
+"minecraft:deepslate_lapis_ore": [
+"excluded",
+null
+],
+"minecraft:deepslate_redstone_ore": [
+"excluded",
+null
+],
+"minecraft:diamond_ore": [
+"excluded",
+null
+],
+"minecraft:dolphin_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:donkey_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:dragon_head": [
+"excluded",
+null
+],
+"minecraft:drowned_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:elder_guardian_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:elytra": [
+"explicit",
+65536
+],
+"minecraft:emerald_ore": [
+"excluded",
+null
+],
+"minecraft:end_portal_frame": [
+"excluded",
+null
+],
+"minecraft:ender_dragon_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:enderman_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:endermite_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:evoker_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:experience_bottle": [
+"explicit",
+1024
+],
+"minecraft:farmland": [
+"pattern",
+256
+],
+"minecraft:fox_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:frog_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:frogspawn": [
+"excluded",
+null
+],
+"minecraft:ghast_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:gilded_blackstone": [
+"pattern",
+256
+],
+"minecraft:glass_pane": [
+"explicit",
+1
+],
+"minecraft:glow_squid_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:goat_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:gold_ore": [
+"excluded",
+null
+],
+"minecraft:guardian_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:hoglin_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:horse_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:husk_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:infested_chiseled_stone_bricks": [
+"excluded",
+null
+],
+"minecraft:infested_cobblestone": [
+"excluded",
+null
+],
+"minecraft:infested_cracked_stone_bricks": [
+"excluded",
+null
+],
+"minecraft:infested_deepslate": [
+"excluded",
+null
+],
+"minecraft:infested_mossy_stone_bricks": [
+"excluded",
+null
+],
+"minecraft:infested_stone": [
+"excluded",
+null
+],
+"minecraft:infested_stone_bricks": [
+"excluded",
+null
+],
+"minecraft:iron_golem_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:iron_ore": [
+"excluded",
+null
+],
+"minecraft:jigsaw": [
+"excluded",
+null
+],
+"minecraft:knowledge_book": [
+"excluded",
+null
+],
+"minecraft:lapis_ore": [
+"excluded",
+null
+],
+"minecraft:large_amethyst_bud": [
+"excluded",
+null
+],
+"minecraft:light": [
+"excluded",
+null
+],
+"minecraft:llama_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:magma_cube_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:medium_amethyst_bud": [
+"excluded",
+null
+],
+"minecraft:mooshroom_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:mule_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:mushroom_stem": [
+"explicit",
+32
+],
+"minecraft:nether_gold_ore": [
+"excluded",
+null
+],
+"minecraft:nether_quartz_ore": [
+"excluded",
+null
+],
+"minecraft:ocelot_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:ominous_bottle": [
+"excluded",
+null
+],
+"minecraft:ominous_trial_key": [
+"excluded",
+null
+],
+"minecraft:panda_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:parrot_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:petrified_oak_slab": [
+"excluded",
+null
+],
+"minecraft:phantom_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:pig_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:piglin_brute_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:piglin_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:pillager_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:player_head": [
+"excluded",
+null
+],
+"minecraft:polar_bear_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:pufferfish_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:rabbit_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:ravager_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:raw_copper": [
+"excluded",
+null
+],
+"minecraft:raw_copper_block": [
+"excluded",
+null
+],
+"minecraft:raw_gold": [
+"excluded",
+null
+],
+"minecraft:raw_gold_block": [
+"excluded",
+null
+],
+"minecraft:raw_iron": [
+"excluded",
+null
+],
+"minecraft:raw_iron_block": [
+"excluded",
+null
+],
+"minecraft:red_mushroom_block": [
+"explicit",
+32
+],
+"minecraft:redstone_ore": [
+"excluded",
+null
+],
+"minecraft:reinforced_deepslate": [
+"excluded",
+null
+],
+"minecraft:repeating_command_block": [
+"excluded",
+null
+],
+"minecraft:salmon_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:sheep_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:shulker_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:silverfish_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:skeleton_horse_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:skeleton_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:slime_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:small_amethyst_bud": [
+"excluded",
+null
+],
+"minecraft:sniffer_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:snow_golem_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:spawner": [
+"excluded",
+null
+],
+"minecraft:spider_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:squid_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:stray_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:strider_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:structure_block": [
+"excluded",
+null
+],
+"minecraft:structure_void": [
+"excluded",
+null
+],
+"minecraft:tadpole_bucket": [
+"pattern",
+256
+],
+"minecraft:tadpole_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:totem_of_undying": [
+"explicit",
+16384
+],
+"minecraft:trader_llama_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:trial_key": [
+"excluded",
+null
+],
+"minecraft:trial_spawner": [
+"excluded",
+null
+],
+"minecraft:tropical_fish_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:turtle_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:vault": [
+"excluded",
+null
+],
+"minecraft:vex_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:villager_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:vindicator_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:wandering_trader_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:warden_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:witch_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:wither_skeleton_skull": [
+"excluded",
+null
+],
+"minecraft:wither_skeleton_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:wither_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:wolf_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:zoglin_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:zombie_horse_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:zombie_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:zombie_villager_spawn_egg": [
+"excluded",
+null
+],
+"minecraft:zombified_piglin_spawn_egg": [
+"excluded",
+null
+],
+"moonlight:placeable_item": [
+"excluded",
+null
+],
+"moonlight:spawn_box": [
+"excluded",
+null
+],
+"mushoku_tensei:acid_wolf_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:almond_anaconda_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:archmage_staff": [
+"explicit",
+500000
+],
+"mushoku_tensei:armor_strap": [
+"pattern",
+256
+],
+"mushoku_tensei:assault_dog_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:asura_knight_crest": [
+"excluded",
+null
+],
+"mushoku_tensei:axe_head": [
+"pattern",
+256
+],
+"mushoku_tensei:battleaxe_head": [
+"pattern",
+256
+],
+"mushoku_tensei:behemoth_core": [
+"explicit",
+6000000
+],
+"mushoku_tensei:behemoth_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:bestiary": [
+"excluded",
+null
+],
+"mushoku_tensei:binding": [
+"pattern",
+512
+],
+"mushoku_tensei:black_iron_block": [
+"explicit",
+3456
+],
+"mushoku_tensei:black_iron_ingot": [
+"explicit",
+384
+],
+"mushoku_tensei:black_iron_nugget": [
+"explicit",
+43
+],
+"mushoku_tensei:blue_dragon_pearl": [
+"explicit",
+10000000
+],
+"mushoku_tensei:blue_dragon_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:boots_shell": [
+"pattern",
+256
+],
+"mushoku_tensei:chest_shell": [
+"pattern",
+256
+],
+"mushoku_tensei:cut_diamond": [
+"pattern",
+9000
+],
+"mushoku_tensei:cut_emerald": [
+"pattern",
+9000
+],
+"mushoku_tensei:dagger_blade": [
+"pattern",
+256
+],
+"mushoku_tensei:dagger_sheath": [
+"pattern",
+256
+],
+"mushoku_tensei:dagger_sheath_body": [
+"pattern",
+256
+],
+"mushoku_tensei:deepslate_mithril_ore": [
+"excluded",
+null
+],
+"mushoku_tensei:double_dagger_sheath": [
+"pattern",
+256
+],
+"mushoku_tensei:double_sword_scabbard": [
+"pattern",
+256
+],
+"mushoku_tensei:dragon_bone": [
+"explicit",
+800000
+],
+"mushoku_tensei:dragon_scale_blue": [
+"explicit",
+1500000
+],
+"mushoku_tensei:dragon_scale_earth": [
+"explicit",
+1500000
+],
+"mushoku_tensei:dragon_scale_red": [
+"explicit",
+1500000
+],
+"mushoku_tensei:dragon_scale_snow_dragon": [
+"explicit",
+1500000
+],
+"mushoku_tensei:dragon_scale_snow_drake": [
+"explicit",
+1500000
+],
+"mushoku_tensei:dragon_scale_wyvern": [
+"explicit",
+1500000
+],
+"mushoku_tensei:earth_dragon_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:elder_treant_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:engineering_treatise": [
+"excluded",
+null
+],
+"mushoku_tensei:excavator_head": [
+"pattern",
+256
+],
+"mushoku_tensei:executioner_boots": [
+"explicit",
+300000
+],
+"mushoku_tensei:executioner_cuirass": [
+"explicit",
+300000
+],
+"mushoku_tensei:executioner_greaves": [
+"explicit",
+300000
+],
+"mushoku_tensei:executioner_hood": [
+"explicit",
+300000
+],
+"mushoku_tensei:executioner_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:fenris_fang": [
+"explicit",
+8000000
+],
+"mushoku_tensei:fenris_wolf_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:fitting_plate": [
+"pattern",
+256
+],
+"mushoku_tensei:forged_axe": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_battleaxe": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_boots": [
+"pattern",
+2560
+],
+"mushoku_tensei:forged_chestplate": [
+"pattern",
+2560
+],
+"mushoku_tensei:forged_dagger": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_excavator": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_greatsword": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_halberd": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_helmet": [
+"pattern",
+2560
+],
+"mushoku_tensei:forged_hoe": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_leggings": [
+"pattern",
+2560
+],
+"mushoku_tensei:forged_pickaxe": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_scythe": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_shovel": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_spear": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_sword": [
+"pattern",
+3072
+],
+"mushoku_tensei:forged_war_hammer": [
+"pattern",
+3072
+],
+"mushoku_tensei:frame": [
+"pattern",
+512
+],
+"mushoku_tensei:ghislaine_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:giant_tortoise_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:gigantic_jaw_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:goblin_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:gold_cast": [
+"pattern",
+256
+],
+"mushoku_tensei:greater_magic_stone": [
+"explicit",
+400000
+],
+"mushoku_tensei:greatsword_blade": [
+"pattern",
+256
+],
+"mushoku_tensei:greatsword_scabbard": [
+"pattern",
+256
+],
+"mushoku_tensei:greatsword_sheath": [
+"pattern",
+256
+],
+"mushoku_tensei:guard": [
+"pattern",
+512
+],
+"mushoku_tensei:guild_emblem": [
+"excluded",
+null
+],
+"mushoku_tensei:halberd_head": [
+"pattern",
+256
+],
+"mushoku_tensei:hammer_head": [
+"pattern",
+256
+],
+"mushoku_tensei:helmet_shell": [
+"pattern",
+256
+],
+"mushoku_tensei:high_magic_stone": [
+"explicit",
+1500000
+],
+"mushoku_tensei:hoe_head": [
+"pattern",
+256
+],
+"mushoku_tensei:hot_metal": [
+"pattern",
+1024
+],
+"mushoku_tensei:ice_blade": [
+"explicit",
+25000000
+],
+"mushoku_tensei:imbued_gem": [
+"explicit",
+2000000
+],
+"mushoku_tensei:inscribed_plate": [
+"pattern",
+256
+],
+"mushoku_tensei:journal": [
+"excluded",
+null
+],
+"mushoku_tensei:katana_saya": [
+"pattern",
+512
+],
+"mushoku_tensei:katana_scabbard": [
+"pattern",
+256
+],
+"mushoku_tensei:kishirika_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:labyrinth_circle": [
+"explicit",
+30000000
+],
+"mushoku_tensei:labyrinth_core": [
+"explicit",
+40000000
+],
+"mushoku_tensei:legs_shell": [
+"pattern",
+256
+],
+"mushoku_tensei:lesser_magic_stone": [
+"explicit",
+100000
+],
+"mushoku_tensei:luster_grizzly_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:mage_boots": [
+"pattern",
+1024
+],
+"mushoku_tensei:mage_hat": [
+"pattern",
+1024
+],
+"mushoku_tensei:mage_robe": [
+"pattern",
+1024
+],
+"mushoku_tensei:mage_skirt": [
+"pattern",
+1024
+],
+"mushoku_tensei:magic_steel_block": [
+"explicit",
+55296
+],
+"mushoku_tensei:magic_steel_ingot": [
+"explicit",
+6144
+],
+"mushoku_tensei:magic_steel_nugget": [
+"explicit",
+683
+],
+"mushoku_tensei:magic_stone_dust": [
+"explicit",
+128
+],
+"mushoku_tensei:mana_crystal": [
+"explicit",
+1000000
+],
+"mushoku_tensei:merchant_coin": [
+"excluded",
+null
+],
+"mushoku_tensei:millis_knight_crest": [
+"excluded",
+null
+],
+"mushoku_tensei:mithril_block": [
+"explicit",
+36864
+],
+"mushoku_tensei:mithril_ingot": [
+"explicit",
+4096
+],
+"mushoku_tensei:mithril_nugget": [
+"explicit",
+455
+],
+"mushoku_tensei:mithril_ore": [
+"excluded",
+null
+],
+"mushoku_tensei:orsted_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:pax_coyote_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:pickaxe_head": [
+"pattern",
+256
+],
+"mushoku_tensei:ranoa_badge": [
+"excluded",
+null
+],
+"mushoku_tensei:raw_mithril": [
+"excluded",
+null
+],
+"mushoku_tensei:red_dragon_heartstone": [
+"explicit",
+12000000
+],
+"mushoku_tensei:red_dragon_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:sand_cast": [
+"pattern",
+256
+],
+"mushoku_tensei:scabbard_fittings": [
+"pattern",
+256
+],
+"mushoku_tensei:scythe_blade": [
+"pattern",
+256
+],
+"mushoku_tensei:secret_door": [
+"excluded",
+null
+],
+"mushoku_tensei:secret_switch": [
+"excluded",
+null
+],
+"mushoku_tensei:shovel_head": [
+"pattern",
+256
+],
+"mushoku_tensei:snow_dragon_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:snow_drake_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:spear_head": [
+"pattern",
+256
+],
+"mushoku_tensei:spell_tome": [
+"excluded",
+null
+],
+"mushoku_tensei:steel_block": [
+"explicit",
+4608
+],
+"mushoku_tensei:steel_ingot": [
+"explicit",
+512
+],
+"mushoku_tensei:steel_nugget": [
+"explicit",
+57
+],
+"mushoku_tensei:succubus_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:sword_blade": [
+"pattern",
+256
+],
+"mushoku_tensei:sword_scabbard": [
+"pattern",
+256
+],
+"mushoku_tensei:sword_sheath": [
+"pattern",
+256
+],
+"mushoku_tensei:terminate_boar_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:tool_rod": [
+"pattern",
+256
+],
+"mushoku_tensei:training_dummy": [
+"excluded",
+null
+],
+"mushoku_tensei:treant_heartwood": [
+"explicit",
+8000000
+],
+"mushoku_tensei:treatise": [
+"excluded",
+null
+],
+"mushoku_tensei:twin_death_scorpion_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:wing_goat_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:wyvern_spawn_egg": [
+"excluded",
+null
+],
+"projecte:tome": [
+"pattern",
+1000000
+],
+"projectexpansion:deepslate_ianthium_ore": [
+"excluded",
+null
+],
+"projectexpansion:ianthium_ore": [
+"excluded",
+null
+],
+"projectexpansion:raw_ianthium": [
+"excluded",
+null
+],
+"projectexpansion:raw_ianthium_block": [
+"excluded",
+null
+],
+"sophisticatedbackpacks:advanced_alchemy_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_compacting_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_deposit_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_feeding_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_filter_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_jukebox_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_magnet_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_mob_catcher_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_pickup_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_pump_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_refill_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_restock_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_tool_swapper_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:advanced_void_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:auto_blasting_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:auto_smelting_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:auto_smoking_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:battery_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:copper_backpack": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:diamond_backpack": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:gold_backpack": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:infinity_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:iron_backpack": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:magnet_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:netherite_backpack": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:pump_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:sleeping_bag_preview": [
+"excluded",
+null
+],
+"sophisticatedbackpacks:survival_infinity_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:tank_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedbackpacks:xp_pump_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedcore:xp_bucket": [
+"excluded",
+null
+],
+"sophisticatedstorage:advanced_alchemy_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:advanced_compacting_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:advanced_feeding_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:advanced_filter_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:advanced_hopper_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:advanced_jukebox_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:advanced_magnet_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:advanced_pickup_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:advanced_pump_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:advanced_void_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:auto_blasting_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:auto_smelting_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:auto_smoking_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:copper_barrel": [
+"pattern",
+2048
+],
+"sophisticatedstorage:copper_chest": [
+"pattern",
+2048
+],
+"sophisticatedstorage:copper_shulker_box": [
+"pattern",
+2048
+],
+"sophisticatedstorage:copper_tank": [
+"pattern",
+2048
+],
+"sophisticatedstorage:debug_tool": [
+"excluded",
+null
+],
+"sophisticatedstorage:diamond_barrel": [
+"pattern",
+2048
+],
+"sophisticatedstorage:diamond_chest": [
+"pattern",
+2048
+],
+"sophisticatedstorage:diamond_shulker_box": [
+"pattern",
+2048
+],
+"sophisticatedstorage:diamond_tank": [
+"pattern",
+2048
+],
+"sophisticatedstorage:gold_barrel": [
+"pattern",
+2048
+],
+"sophisticatedstorage:gold_chest": [
+"pattern",
+2048
+],
+"sophisticatedstorage:gold_shulker_box": [
+"pattern",
+2048
+],
+"sophisticatedstorage:gold_tank": [
+"pattern",
+2048
+],
+"sophisticatedstorage:inaccessible_slot": [
+"excluded",
+null
+],
+"sophisticatedstorage:infinity_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:iron_barrel": [
+"pattern",
+2048
+],
+"sophisticatedstorage:iron_chest": [
+"pattern",
+2048
+],
+"sophisticatedstorage:iron_shulker_box": [
+"pattern",
+2048
+],
+"sophisticatedstorage:iron_tank": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_copper_barrel_1": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_copper_barrel_2": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_copper_barrel_3": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_copper_barrel_4": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_diamond_barrel_1": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_diamond_barrel_2": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_diamond_barrel_3": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_diamond_barrel_4": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_gold_barrel_1": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_gold_barrel_2": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_gold_barrel_3": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_gold_barrel_4": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_iron_barrel_1": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_iron_barrel_2": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_iron_barrel_3": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_iron_barrel_4": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_netherite_barrel_1": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_netherite_barrel_2": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_netherite_barrel_3": [
+"pattern",
+2048
+],
+"sophisticatedstorage:limited_netherite_barrel_4": [
+"pattern",
+2048
+],
+"sophisticatedstorage:magnet_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:netherite_barrel": [
+"pattern",
+2048
+],
+"sophisticatedstorage:netherite_chest": [
+"pattern",
+2048
+],
+"sophisticatedstorage:netherite_shulker_box": [
+"pattern",
+2048
+],
+"sophisticatedstorage:netherite_tank": [
+"pattern",
+2048
+],
+"sophisticatedstorage:survival_infinity_upgrade": [
+"pattern",
+4096
+],
+"sophisticatedstorage:xp_pump_upgrade": [
+"pattern",
+4096
+],
+"waystones:attuned_shard": [
+"pattern",
+512
+],
+"waystones:bound_scroll": [
+"excluded",
+null
+],
+"waystones:crumbling_attuned_shard": [
+"pattern",
+512
+],
+"waystones:deepslate_shard": [
+"pattern",
+512
+]
+}
