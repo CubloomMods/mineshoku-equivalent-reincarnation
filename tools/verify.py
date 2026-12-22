@@ -22,7 +22,8 @@ IGNORED_DIRS = {'cache', 'test', 'dist', '.git', '.step-build', '__pycache__'}
 DEFAULT_GENERATORS = (
     ('tools/quests/build.py', ('pack/overrides/config/ftbquests', 'pack/overrides/config/equivalent_access',
                                'pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_*.png')),
-    ('tools/library/make_library.py', ('pack/overrides/config/equivalent_access/shops',)),
+    ('tools/library/make_library.py', ('pack/overrides/config/equivalent_access/shops/library.json',)),
+    ('tools/training/make_training.py', ('pack/overrides/config/equivalent_access/shops/training.json',)),
     ('tools/quests/outline.py', ('docs/QUEST_BOOK.md',)),
 )
 

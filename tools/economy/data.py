@@ -56,6 +56,20 @@ SUMMONABLE = ('goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon'
               'snow_drake', 'wyvern', 'executioner', 'gigantic_jaw', 'twin_death_scorpion', 'terminate_boar', 'succubus',
               'almond_anaconda', 'giant_tortoise', 'luster_grizzly', 'acid_wolf', 'assault_dog', 'pax_coyote', 'wing_goat')
 
+# Training: Summoning Sigils are sold again and again for practice. What they summon drops nothing (summon.json `noLoot`), so the only way
+# to profit from one is the Guild bounty a quest pays for killing it; a sigil therefore costs the bounty times TRAINING_BOUNTY_MARGIN, and at
+# least TRAINING_FLOOR_EMC.
+SUMMON_NO_LOOT = True
+TRAINING_FLOOR_EMC = 500
+TRAINING_BOUNTY_MARGIN = 1.5
+TRAINING_CATEGORIES = (   # (id, shop tab name, icon, creatures)
+    ('beasts', 'Beasts', 'minecraft:bone', ('goblin', 'terminate_boar', 'acid_wolf', 'assault_dog', 'pax_coyote', 'wing_goat', 'luster_grizzly',
+                                            'giant_tortoise', 'almond_anaconda', 'gigantic_jaw', 'twin_death_scorpion')),
+    ('monsters', 'Monsters', 'minecraft:iron_sword', ('succubus', 'executioner', 'snow_drake', 'wyvern')),
+    ('dragons', 'Dragons and Beasts', 'minecraft:dragon_breath', ('red_dragon', 'blue_dragon', 'earth_dragon', 'snow_dragon', 'behemoth',
+                                                                   'fenris_wolf', 'elder_treant')),
+)
+
 # Library: Study buys the Knowledge a rank needs and each spell is bought separately, both gated by Mineshoku's own thresholds
 # (mineshoku/native_rules.py). Study charges `per_knowledge` for each point still missing; a spell costs `spell_price`. These are the first
 # inputs of the price model, to be tuned by simulation, not solved to hit a target hour.

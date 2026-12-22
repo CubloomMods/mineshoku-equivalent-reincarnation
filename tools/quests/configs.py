@@ -2,7 +2,7 @@
 import json
 
 from economy.data import (BASE_EMC_PER_MINUTE, EMC_MILESTONES, GENERATORS, HIDDEN_CHAT, INCOME_INTERVAL_TICKS, KNOWLEDGE_SETS,
-                          LOCATOR_EMC_COST, LOCATOR_SEARCH_RADIUS_CHUNKS, SUMMONABLE)
+                          LOCATOR_EMC_COST, LOCATOR_SEARCH_RADIUS_CHUNKS, SUMMON_NO_LOOT, SUMMONABLE)
 from mineshoku.conditions import fact_ids
 from mineshoku.native_rules import FactIds
 from quests.ids import quest_id
@@ -56,7 +56,7 @@ def write_all(out_dir, chapters, registry, problems):
         'knowledge_sets.json': KNOWLEDGE_SETS,
         'generators.json': {'generators': [g.to_config() for g in GENERATORS]},
         'milestones.json': milestones_file(chapters, problems),
-        'summon.json': {'allowed': ['mushoku_tensei:' + e for e in SUMMONABLE]},
+        'summon.json': {'allowed': ['mushoku_tensei:' + e for e in SUMMONABLE], 'noLoot': SUMMON_NO_LOOT},
         'locator.json': {'emcCost': LOCATOR_EMC_COST, 'searchRadiusChunks': LOCATOR_SEARCH_RADIUS_CHUNKS},
         'income.json': {'baseEmcPerMinute': BASE_EMC_PER_MINUTE, 'intervalTicks': INCOME_INTERVAL_TICKS},
         'chat_filters.json': {'hide': list(HIDDEN_CHAT)},

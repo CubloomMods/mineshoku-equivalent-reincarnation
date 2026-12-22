@@ -1,0 +1,48 @@
+"""Writes pack/overrides/config/equivalent_access/shops/training.json: Summoning Sigils for practice, sold as often as you like.
+
+What a sigil summons drops nothing (summon.json `noLoot`), so a sigil is worth what it costs to fight: its price is only the Guild bounty a
+quest pays for the kill (times a margin) or a small floor (economy/training.py).
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from economy.data import SUMMONABLE, TRAINING_CATEGORIES
+from economy.training import TrainingPrices
+from quests.chapters import ALL
+from repo import EA_CONFIG_DIR
+
+
+def display_name(creature):
+    return creature.replace('_', ' ').title()
+
+
+def build(chapters=ALL, categories=TRAINING_CATEGORIES, summonable=SUMMONABLE):
+    prices = TrainingPrices(chapters)
+    entries = []
+    for category, _, _, creatures in categories:
+        for creature in creatures:
+            entry = {'id': creature, 'category': category, 'name': display_name(creature), 'note': 'Sigil', 'limit': 0,
+                     'price': prices.price(creature),
+                     'details': ['Summons one next to you, to practise on.', 'It drops nothing.'],
+                     'stack': {'id': 'equivalent_access:summon_sigil', 'count': 1,
+                               'components': {'equivalent_access:summon': 'mushoku_tensei:' + creature}}}
+            if prices.bounty(creature):
+                entry['details'].append('A quest pays a bounty for killing one, so it costs more.')
+            entries.append(entry)
+    return {'id': 'training', 'title': 'Training', 'icon': 'minecraft:iron_sword', 'order': 25,
+            'categories': [{'id': c, 'name': n, 'icon': i} for c, n, i, _ in categories], 'entries': entries}
+
+
+def main():
+    shop = build()
+    out = EA_CONFIG_DIR / 'shops'
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'training.json').write_text(json.dumps(shop, indent=1), encoding='utf-8', newline='\n')
+    print('%d sigils in %d tabs' % (len(shop['entries']), len(shop['categories'])))
+
+
+if __name__ == '__main__':
+    main()

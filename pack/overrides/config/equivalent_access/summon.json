@@ -22,5 +22,6 @@
     "mushoku_tensei:assault_dog",
     "mushoku_tensei:pax_coyote",
     "mushoku_tensei:wing_goat"
-  ]
+  ],
+  "noLoot": true
 }
