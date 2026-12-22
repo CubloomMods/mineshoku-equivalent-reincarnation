@@ -43,5 +43,7 @@ The numbers come from Mineshoku (`tools/mineshoku/native_rules.py`, checked agai
 ## Training (`tools/training/`)
 Summoning Sigils for practice are sold in the Training shop, as often as a player likes. What a sigil summons drops nothing (`summon.json` `noLoot`, an Equivalent Access option), so a sigil cannot be farmed. Its only possible profit is a Guild bounty a quest pays for the kill, so its price is that bounty times a margin (`economy/training.py`), and a small floor otherwise. Every creature of `SUMMONABLE` is sold; none is a story character.
 
+The **Training Hall** (`tools/training/hall.py`, written by `make_hall.py` into `pack/overrides/kubejs/data/equivalent_reincarnation/`) is a small stone hall of vanilla blocks (placeholder art) placed by a KubeJS data pack on open ground (`structure_set` random spread). The Swordsman chapter's quest `hall` asks the player to walk in and pays a compass to it; `quests/registry.py` lists it as an own structure because it is not in the structure dump. `training/nbt.py` writes the template reproducibly, so `verify.py` covers it.
+
 ## Testing
 Isolated instances under `test/` (never your own Minecraft). See tools/README.md.
