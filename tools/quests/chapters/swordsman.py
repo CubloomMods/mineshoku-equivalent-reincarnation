@@ -2,6 +2,7 @@ from economy.ladder import RANKS
 from mineshoku import conditions as when
 from quests.registry import load_technique_ids
 from ..dsl import Book
+from training.hall import HALL
 from ..model import Chapter, Check, Compass, Custom, Detection, Give, Item, Kill, Structure, Voucher
 
 TOUKI = 'mushoku_tensei:touki'
@@ -32,6 +33,10 @@ class SwordsmanChapter(Chapter):
               tasks=[Item('mushoku_tensei:training_dummy', 1, crafted=True)], desc=[
                   'A dummy of sticks, hay and planks teaches discipline. It will not take your hits until your body is conditioned.',
                   'Craft one and set it up somewhere safe.'])
+        b.add('hall', 'The Training Hall', 'minecraft:hay_block', 0, 1, ['blade'], tasks=[Structure(HALL)], desc=[
+            'Halls where swordsmen practise stand on open ground here and there. Walk into one and you will find room to fight without risk of losing a village.',
+            'The Training shop in the Codex sells Summoning Sigils for practice, as many as you like. What they summon drops nothing, so they are for learning, not for profit. Use the compass to find a hall.'],
+            rewards=[Compass(HALL)])
         b.add('moves', 'Dodge, Guard, Parry', 'minecraft:shield', 3, 0, tasks=[Check()], desc=[
             'Three skills no amount of numbers replace. Dodge with "{key.mushoku_tensei.dodge}". Guard with "{key.mushoku_tensei.guard}", and tap it just before a hit lands to parry.',
             'Practise on something that cannot hurt you much, such as a zombie, until the timing feels natural. The game cannot see these, so tick the box when you can do all three.'])

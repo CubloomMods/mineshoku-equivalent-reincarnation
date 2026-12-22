@@ -3,11 +3,15 @@ import json
 
 from lib.registry import Registry
 from repo import DATA
+from training.hall import HALL
 
 # Items from our own add-on are not in the item dump but are real.
 OWN_ITEMS = frozenset({'equivalent_access:emc_voucher_' + t for t in ('bronze', 'silver', 'gold', 'platinum', 'diamond')}
                       | {'equivalent_access:knowledge_scroll', 'equivalent_access:generator_deed',
                          'equivalent_access:summon_sigil', 'equivalent_access:surveyor_compass'})
+
+# Structures of this pack's own data pack (tools/training/hall.py) are not in the structure dump but are real.
+OWN_STRUCTURES = frozenset({HALL})
 
 # Removed on purpose (adventure focus, no machine mods). Their ids must never appear in the dumps.
 REMOVED_MOD_NAMESPACES = ('create', 'mekanism', 'mekanismgenerators', 'industrialforegoing', 'titanium', 'mysticalagriculture',
@@ -15,7 +19,7 @@ REMOVED_MOD_NAMESPACES = ('create', 'mekanism', 'mekanismgenerators', 'industria
 
 
 def load_registry(data_dir=DATA):
-    return Registry.load(data_dir, extra_items=OWN_ITEMS, removed_namespaces=REMOVED_MOD_NAMESPACES)
+    return Registry.load(data_dir, extra_items=OWN_ITEMS, removed_namespaces=REMOVED_MOD_NAMESPACES, extra_structures=OWN_STRUCTURES)
 
 
 def load_spell_ids(data_dir=DATA):

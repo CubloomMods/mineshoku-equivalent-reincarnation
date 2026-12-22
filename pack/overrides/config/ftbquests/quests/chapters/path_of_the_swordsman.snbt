@@ -52,6 +52,21 @@
 			]
 		}
 		{
+			title: "The Training Hall"
+			icon: {id: "minecraft:hay_block"}
+			x: 0.0d
+			y: 3.0d
+			description: ["Halls where swordsmen practise stand on open ground here and there. Walk into one and you will find room to fight without risk of losing a village.", "The Training shop in the Codex sells Summoning Sigils for practice, as many as you like. What they summon drops nothing, so they are for learning, not for profit. Use the compass to find a hall."]
+			id: "6078492C518D0BA2"
+			dependencies: ["363BA25759A25756"]
+			tasks: [
+				{id: "580A801DE9BFA4D1", type: "structure", structure: "equivalent_reincarnation:training_hall"}
+			]
+			rewards: [
+				{id: "6B19F29E62CD8D1F", type: "item", item: {id: "equivalent_access:surveyor_compass", count: 1, components: {"equivalent_access:locate": "equivalent_reincarnation:training_hall"}}}
+			]
+		}
+		{
 			title: "Dodge, Guard, Parry"
 			icon: {id: "minecraft:shield"}
 			x: 9.0d
