@@ -6,6 +6,8 @@ Priority: EXCLUDE > EXPLICIT > REF-rules > PATTERN tiers > NAMESPACE default (he
 Items that ProjectE already derives from recipes (baseline) are left untouched unless in EXPLICIT/FORCE.
 """
 import json,re,sys,collections
+sys.path.insert(0,'tools')
+from economy.data import CONJURED_ITEMS   # items a spell can create: never worth EMC
 items=json.load(open('tools/data/all_items.json'))['items']
 LEVEL=int(sys.argv[1]) if len(sys.argv)>1 else 2   # -1 = explicit only
 import os
@@ -119,7 +121,7 @@ drop=set(json.load(open('tools/data/emc_pattern_drop.json'))) if os.path.exists(
 prev=json.load(open('cache/entries_prev.json')) if LEVEL>0 and os.path.exists('cache/entries_prev.json') else {}
 entries={}; report=collections.Counter(); src={}
 for it in items:
-    if EXCLUDE.search(it): report['excluded']+=1; src[it]=('excluded',None); continue
+    if EXCLUDE.search(it) or it in CONJURED_ITEMS: report['excluded']+=1; src[it]=('excluded',None); continue
     sp=special(it)
     if it in EXPLICIT: entries[it]=EXPLICIT[it]; src[it]=('explicit',EXPLICIT[it]); report['explicit']+=1; continue
     if sp is not None: entries[it]=sp; src[it]=('rule',sp); report['rule']+=1; continue

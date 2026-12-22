@@ -128,8 +128,8 @@ null
 null
 ],
 "minecraft:air": [
-"pattern",
-256
+"excluded",
+null
 ],
 "minecraft:allay_spawn_egg": [
 "excluded",
@@ -1144,8 +1144,8 @@ null
 1024
 ],
 "mushoku_tensei:ice_blade": [
-"explicit",
-25000000
+"excluded",
+null
 ],
 "mushoku_tensei:imbued_gem": [
 "explicit",

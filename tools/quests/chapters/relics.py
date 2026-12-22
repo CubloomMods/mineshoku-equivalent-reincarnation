@@ -24,7 +24,6 @@ class RelicsChapter(Chapter):
         ('fang', 'Fenris Fang', 'mushoku_tensei:fenris_fang', 1, 'A fang of the great wolf. Worth eight million EMC.', 800_000),
         ('pearl', 'Dragon Pearl', 'mushoku_tensei:blue_dragon_pearl', 1, 'A pearl from a blue dragon. Worth ten million EMC.', 1_000_000),
         ('heart', 'Dragon Heartstone', 'mushoku_tensei:red_dragon_heartstone', 1, 'A heartstone of the red dragon. Worth twelve million EMC.', 1_200_000),
-        ('blade', 'Ice Blade', 'mushoku_tensei:ice_blade', 1, 'A blade of frozen magic. Worth 25 million EMC.', 2_500_000),
         ('labyrinth', 'The Labyrinth Core', 'mushoku_tensei:labyrinth_core', 1, 'The core of a labyrinth. Worth 40 million EMC: the rarest thing in the game.', 4_000_000),
     ]
 

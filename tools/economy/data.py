@@ -41,6 +41,11 @@ KNOWLEDGE_SETS = {
 # otherwise they would complete the moment the player logs in.
 STARTING_ITEMS = frozenset({'ftbquests:book', 'mushoku_tensei:journal', 'mushoku_tensei:bestiary'})
 
+# Items a SPELL can conjure into the caster's hand. They look like rare drops (no recipe, a huge ProjectE value would be derived from the
+# rarity tables), but anyone can make one for a few mana, so they must never have EMC and never be a quest task or reward.
+# Found by reading Mineshoku: IceBladeItem.make() is called by the Ice Blade spell (Elementary Water) and melts after a while.
+CONJURED_ITEMS = frozenset({'mushoku_tensei:ice_blade'})
+
 # Creatures a Summoning Sigil may call (fightable monsters and dragons; NOT the story characters Orsted/Ghislaine/Kishirika)
 SUMMONABLE = ('goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon', 'red_dragon', 'earth_dragon', 'snow_dragon',
               'snow_drake', 'wyvern', 'executioner', 'gigantic_jaw', 'twin_death_scorpion', 'terminate_boar', 'succubus',

@@ -44,7 +44,6 @@ BANDS = [
         'mushoku_tensei:red_dragon_heartstone': 12_000_000,
     }),
     Band('end', {     # labyrinth bosses / legendary: 15M - 50M
-        'mushoku_tensei:ice_blade': 25_000_000,
         'mushoku_tensei:labyrinth_circle': 30_000_000,
         'mushoku_tensei:labyrinth_core': 40_000_000,
     }),

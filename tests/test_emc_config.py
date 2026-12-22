@@ -29,6 +29,19 @@ class CustomEmcFileTest(unittest.TestCase):
             self.assertIsInstance(e['emc'], int)
             self.assertGreater(e['emc'], 0, e['id'])
 
+    def test_nothing_a_spell_can_conjure_has_emc(self):
+        """Ice Blade makes the real ice_blade item in your hand for a few mana; at 25 million EMC it would be an unlimited money printer."""
+        from economy.data import CONJURED_ITEMS
+        for e in CUSTOM:
+            self.assertNotIn(e['id'], CONJURED_ITEMS)
+
+    def test_the_rarity_table_does_not_price_conjured_items(self):
+        from economy.data import CONJURED_ITEMS
+        from repo import ROOT
+        text = (ROOT / 'tools' / 'economy' / 'emc_rarity.py').read_text(encoding='utf-8')
+        for item in CONJURED_ITEMS:
+            self.assertNotIn("'%s'" % item, text)
+
     def test_our_own_items_have_no_emc(self):
         """Vouchers, deeds, scrolls and sigils are worth EMC when bought or earned; burning them back must pay nothing."""
         for e in CUSTOM:

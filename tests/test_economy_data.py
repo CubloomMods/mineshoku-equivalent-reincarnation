@@ -76,6 +76,11 @@ class MilestoneAndSigilDataTest(unittest.TestCase):
         for e in data.SUMMONABLE:
             self.assertIn('mushoku_tensei:' + e, entities, e)
 
+    def test_conjured_items_are_real_items_nobody_can_pay_for(self):
+        items = set(json.loads((ROOT / 'tools/data/all_items.json').read_text())['items'])
+        self.assertTrue(data.CONJURED_ITEMS)
+        self.assertLessEqual(data.CONJURED_ITEMS, items)
+
     def test_summonable_has_no_duplicates(self):
         self.assertEqual(len(data.SUMMONABLE), len(set(data.SUMMONABLE)))
 

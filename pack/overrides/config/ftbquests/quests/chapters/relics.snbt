@@ -189,27 +189,12 @@
 			]
 		}
 		{
-			title: "Ice Blade"
-			icon: {id: "mushoku_tensei:ice_blade"}
-			x: 0.0d
-			y: 9.0d
-			description: ["A blade of frozen magic. Worth 25 million EMC.", "These items have no recipe: you can only get them by finding or fighting. Hold one to complete this quest."]
-			id: "34CC72916A153F3B"
-			tasks: [
-				{id: "20E49CB45B519FDC", type: "item", item: {id: "mushoku_tensei:ice_blade"}}
-			]
-			rewards: [
-				{id: "65242D808AE973DF", type: "item", item: {id: "equivalent_access:emc_voucher_diamond", count: 1, components: {"equivalent_access:emc": 2500000L}}}
-			]
-		}
-		{
 			title: "The Labyrinth Core"
 			icon: {id: "mushoku_tensei:labyrinth_core"}
-			x: 3.0d
+			x: 0.0d
 			y: 9.0d
 			description: ["The core of a labyrinth. Worth 40 million EMC: the rarest thing in the game.", "These items have no recipe: you can only get them by finding or fighting. Hold one to complete this quest."]
 			id: "613C1BD00B237F59"
-			dependencies: ["34CC72916A153F3B"]
 			tasks: [
 				{id: "713076D39245E576", type: "item", item: {id: "mushoku_tensei:labyrinth_core"}}
 			]

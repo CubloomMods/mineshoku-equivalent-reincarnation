@@ -58,6 +58,14 @@ class ValidatorTest(unittest.TestCase):
         self.assertEqual(len(validate([quest(tasks=[M.Stat('minecraft:not_a_stat')])])), 1)
         self.assertEqual(validate([quest(tasks=[M.Stat('minecraft:jump')])]), [])
 
+    def test_a_spell_conjured_item_is_neither_a_task_nor_a_reward(self):
+        problems = Problems()
+        QuestValidator(small_registry(), problems, conjured=frozenset({'minecraft:stone'})).check_chapter(
+            FakeChapter(), [quest(tasks=[M.Item('minecraft:stone')], rewards=[M.Give('minecraft:stone')])])
+        found = list(problems)
+        self.assertEqual(len(found), 2)
+        self.assertTrue(all('conjured by a spell' in line for line in found))
+
     def test_teach_rewards_must_name_a_real_spell(self):
         problems = Problems()
         v = QuestValidator(small_registry(), problems, spells=frozenset({'mushoku_tensei:water_ball'}))
