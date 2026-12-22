@@ -63,7 +63,7 @@ class ExchangeChapter(Chapter):
               tasks=[Item('projecte:red_matter', 1)], desc=[
                   'Red Matter is the second tier. It is required for later machines and for the strongest tools.'],
               rewards=[Voucher(50_000)])
-        # milestones: EMC held. These quests complete themselves, see MILESTONES in tools/quests/build.py
+        # milestones: EMC held. These quests complete themselves, see EMC_MILESTONES in tools/economy/data.py
         b.add('wealth1', 'Pocket Change', 'minecraft:iron_ingot', 0, 3, ['collector'], tasks=[Custom()], desc=[
             'Reach 2,500 EMC in your account. Your soul recalls how to shape iron, copper and coal.',
             'This quest completes by itself when you reach the amount. The recipes it teaches still cost EMC to create.'],

@@ -8,6 +8,8 @@ import json, hashlib, os, sys, re, zlib
 sys.path.insert(0, 'tools')
 from quests import model as QM
 from quests.chapters import ALL as NEW_CHAPTERS
+from economy.data import (BASE_EMC_PER_MINUTE, EMC_MILESTONES, GENERATORS, INCOME_INTERVAL_TICKS, KNOWLEDGE_SETS, LOCATOR_EMC_COST,
+                          LOCATOR_SEARCH_RADIUS_CHUNKS, SUMMONABLE)
 
 ITEMS = set(json.load(open('tools/data/all_items.json'))['items'])
 OUT = 'pack/overrides/config/ftbquests/quests'
@@ -214,40 +216,6 @@ def check_kit_overlap():
     return bad
 
 
-# EMC milestones: (id, emc threshold, knowledge set, chapter key, quest key, chat message)
-MILESTONES = [
-    ('pocket_change', 2500, 'tier_iron', 'equivalent_exchange', 'wealth1', 'Your soul remembers how to work iron, copper and coal.'),
-    ('modest_savings', 25000, 'tier_gold', 'equivalent_exchange', 'wealth2', 'You remember gold, redstone, lapis and quartz.'),
-    ('small_fortune', 250000, 'tier_gems', 'equivalent_exchange', 'wealth3', 'You now know gems and precious metals. Saving up for them is another matter.'),
-]
-
-KNOWLEDGE_SETS = {
-    'starter': ['minecraft:cobblestone', 'minecraft:dirt', 'minecraft:sand', 'minecraft:gravel', 'minecraft:oak_log',
-                'minecraft:oak_planks', 'minecraft:stick', 'minecraft:torch'],
-    'tier_iron': ['minecraft:coal', 'minecraft:charcoal', 'minecraft:iron_ingot', 'minecraft:copper_ingot'],
-    'tier_gold': ['minecraft:gold_ingot', 'minecraft:redstone', 'minecraft:lapis_lazuli', 'minecraft:quartz'],
-    'tier_gems': ['minecraft:diamond', 'minecraft:emerald', 'minecraft:netherite_scrap'],
-}
-
-
-# Creatures a Summoning Sigil may call (fightable monsters and dragons; NOT the story characters Orsted/Ghislaine/Kishirika)
-SUMMONABLE = ['goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon', 'red_dragon', 'earth_dragon', 'snow_dragon', 'snow_drake', 'wyvern',
-              'executioner', 'gigantic_jaw', 'twin_death_scorpion', 'terminate_boar', 'succubus', 'almond_anaconda', 'giant_tortoise',
-              'luster_grizzly', 'acid_wolf', 'assault_dog', 'pax_coyote', 'wing_goat']
-LOCATOR_EMC_COST = 500
-
-# Virtual generators for the Ledger: (id, name, icon, base cost, EMC per minute each, cost growth per owned). First draft; retune after play.
-GENERATORS = [
-    ('workshop', "Apprentice's Workshop", 'minecraft:crafting_table', 500, 20, 1.25),
-    ('farmstead', 'Farmstead', 'minecraft:wheat', 8_000, 120, 1.25),
-    ('smithy', 'Smithy', 'minecraft:anvil', 120_000, 1_000, 1.25),
-    ('tower', "Alchemist's Tower", 'minecraft:brewing_stand', 2_000_000, 9_000, 1.25),
-    ('spring', 'Mana Spring', 'mushoku_tensei:high_magic_stone', 30_000_000, 80_000, 1.25),
-    ('hall', 'Guild Hall', 'minecraft:emerald', 500_000_000, 700_000, 1.25),
-    ('vault', 'Labyrinth Vault', 'mushoku_tensei:labyrinth_core', 8_000_000_000, 6_000_000, 1.25),
-]
-
-
 def validate_tasks():
     structs = set(open('tools/data/structure_ids.txt').read().split())
     ents = set(open('tools/data/entity_ids.txt').read().split())
@@ -271,7 +239,7 @@ def validate_rewards():
             for r in row[8]:
                 if isinstance(r, QM.Sigil) and r.entity.split(':')[1] not in SUMMONABLE:
                     problems.append('%s/%s: sigil %s is not in SUMMONABLE' % (key, row[0], r.entity))
-                if isinstance(r, QM.Deed) and r.generator not in {g[0] for g in GENERATORS}:
+                if isinstance(r, QM.Deed) and r.generator not in {g.id for g in GENERATORS}:
                     problems.append('%s/%s: deed for unknown generator %s' % (key, row[0], r.generator))
                 if isinstance(r, QM.Compass) and not r.target.startswith('#') and r.target not in known:
                     problems.append('%s/%s: compass target %s is not a known structure' % (key, row[0], r.target))
@@ -287,24 +255,24 @@ def write_equivalent_access_config():
                 problems.append('unknown item in knowledge set ' + i)
     json.dump(KNOWLEDGE_SETS, open(d + '/knowledge_sets.json', 'w', encoding='utf-8', newline='\n'), indent=2)
     ms = []
-    for mid, emc, kset, ch, qk, msg in MILESTONES:
-        if kset not in KNOWLEDGE_SETS:
-            problems.append('milestone %s: unknown set %s' % (mid, kset))
-        ms.append({'id': mid, 'stat': 'emc', 'emc': emc, 'knowledge': kset, 'message': msg,
-                   'commands': ['ftbquests change_progress %%player%% complete %s' % hid('quest:%s:%s' % (ch, qk))]})
+    for m in EMC_MILESTONES:
+        if m.knowledge_set not in KNOWLEDGE_SETS:
+            problems.append('milestone %s: unknown set %s' % (m.id, m.knowledge_set))
+        ms.append({'id': m.id, 'stat': 'emc', 'emc': m.emc, 'knowledge': m.knowledge_set, 'message': m.message,
+                   'commands': ['ftbquests change_progress %%player%% complete %s' % hid('quest:%s:%s' % (m.chapter, m.quest))]})
     for c in NEW_CHAPTERS:
         for mid, stat, value, qk, msg in c.milestones():
             ms.append({'id': mid, 'stat': stat, 'emc': value, 'message': msg,
                        'commands': ['ftbquests change_progress %%player%% complete %s' % hid('quest:%s:%s' % (c.key, qk))]})
     for g in GENERATORS:
-        if g[2] not in ITEMS:
-            problems.append('generator %s: unknown icon %s' % (g[0], g[2]))
-    json.dump({'generators': [{'id': g[0], 'name': g[1], 'icon': g[2], 'baseCost': g[3], 'incomePerMinute': g[4], 'costGrowth': g[5]} for g in GENERATORS]},
+        if g.icon not in ITEMS:
+            problems.append('generator %s: unknown icon %s' % (g.id, g.icon))
+    json.dump({'generators': [g.to_config() for g in GENERATORS]},
               open(d + '/generators.json', 'w', encoding='utf-8', newline='\n'), indent=2)
     json.dump({'milestones': ms}, open(d + '/milestones.json', 'w', encoding='utf-8', newline='\n'), indent=2)
     json.dump({'allowed': ['mushoku_tensei:' + e for e in SUMMONABLE]}, open(d + '/summon.json', 'w', encoding='utf-8', newline='\n'), indent=2)
-    json.dump({'emcCost': LOCATOR_EMC_COST, 'searchRadiusChunks': 100}, open(d + '/locator.json', 'w', encoding='utf-8', newline='\n'), indent=2)
-    json.dump({'baseEmcPerMinute': 10, 'intervalTicks': 10}, open(d + '/income.json', 'w', encoding='utf-8', newline='\n'), indent=2)
+    json.dump({'emcCost': LOCATOR_EMC_COST, 'searchRadiusChunks': LOCATOR_SEARCH_RADIUS_CHUNKS}, open(d + '/locator.json', 'w', encoding='utf-8', newline='\n'), indent=2)
+    json.dump({'baseEmcPerMinute': BASE_EMC_PER_MINUTE, 'intervalTicks': INCOME_INTERVAL_TICKS}, open(d + '/income.json', 'w', encoding='utf-8', newline='\n'), indent=2)
 
 
 def main():

@@ -1,19 +1,16 @@
 """Writes pack/overrides/config/equivalent_access/shops/library.json: every Mineshoku spell tome and treatise, priced by rank.
 
 Inputs : tools/data/spells.json (dumped from the game's spell registry), tools/data/spell_names.json (Mineshoku's English lang)
-Prices : PRICE_BY_RANK / TREATISE_PRICE (EMC). Sized against a simulated efficient player: Elementary around hour 2,
-         Intermediate ~7 h, Advanced ~20 h, Saint ~45 h, King ~90 h, Emperor ~200 h, God beyond 300 h.
+Prices : tools/economy/data.py (SPELL_RANKS, TREATISE_TIERS), in EMC.
 Unlocks: a shop entry unlocks when the player's income (EMC/min) reaches UNLOCK_INCOME for its rank, so early players
          only see what suits their stage.  Mineshoku still demands the Knowledge to LEARN a tome, so buying never skips study.
 """
-import json, os
+import json, os, sys
+sys.path.insert(0, 'tools')
+from economy.data import SPELL_RANKS, TREATISE_TIERS
 
-RANKS = ['elementary', 'intermediate', 'advanced', 'saint', 'king', 'emperor', 'god']
-PRICE_BY_RANK = [15_000, 150_000, 1_500_000, 15_000_000, 150_000_000, 1_500_000_000, 15_000_000_000]
-UNLOCK_INCOME = [0, 100, 1_000, 10_000, 100_000, 1_000_000, 5_000_000]
-TREATISE_PRICE = [5_000, 25_000, 250_000, 2_500_000, 25_000_000]            # tiers 1..5
-TREATISE_GAIN = [10, 40, 120, 250, 500]                                       # Progression.TREATISE_KNOWLEDGE
-TREATISE_NEEDS = [0, 5, 25, 100, 250]                                         # Progression.TREATISE_PREREQUISITE
+RANKS = [r.name for r in SPELL_RANKS]
+
 SCHOOLS = [('water', 'Water', 'minecraft:water_bucket'), ('fire', 'Fire', 'minecraft:blaze_powder'),
            ('earth', 'Earth', 'minecraft:dirt'), ('wind', 'Wind', 'minecraft:feather'),
            ('healing', 'Healing', 'minecraft:golden_apple'), ('detoxification', 'Detox', 'minecraft:milk_bucket'),
@@ -28,8 +25,8 @@ def spell_name(sid):
     return names.get('spell.' + sid.replace(':', '.'), sid.split(':')[1].replace('_', ' ').title())
 
 
-def unlock(rank_index):
-    return {'stat': 'income', 'value': UNLOCK_INCOME[rank_index]} if UNLOCK_INCOME[rank_index] else None
+def unlock(income):
+    return {'stat': 'income', 'value': income} if income else None
 
 
 entries = []
@@ -37,19 +34,19 @@ for sch, label, icon in SCHOOLS:
     rows = []
     for t in range(5):   # treatises sort just before the tomes of the rank their tier unlocks
         e = {'id': 'treatise_%s_%d' % (sch, t + 1), 'category': sch, 'name': '%s Treatise %d' % (label, t + 1),
-             'note': '+%d knowledge' % TREATISE_GAIN[t], 'price': TREATISE_PRICE[t],
+             'note': '+%d knowledge' % TREATISE_TIERS[t].knowledge_gain, 'price': TREATISE_TIERS[t].price,
              'stack': {'id': 'mushoku_tensei:treatise', 'count': 1,
                        'components': {'mushoku_tensei:school': sch, 'mushoku_tensei:tier': t + 1}}}
-        if unlock(t): e['unlock'] = unlock(t)
+        if unlock(TREATISE_TIERS[t].unlock_income): e['unlock'] = unlock(TREATISE_TIERS[t].unlock_income)
         rows.append((t, 0, e['name'], e))
     for sp in spells:
         if sp['school'] != sch:
             continue
         ri = RANKS.index(sp['rank'])
         e = {'id': sp['id'].split(':')[1], 'category': sch, 'name': spell_name(sp['id']),
-             'note': sp['rank'].title(), 'price': PRICE_BY_RANK[ri],
+             'note': sp['rank'].title(), 'price': SPELL_RANKS[ri].tome_price,
              'stack': {'id': 'mushoku_tensei:spell_tome', 'count': 1, 'components': {'mushoku_tensei:spell': sp['id']}}}
-        if unlock(ri): e['unlock'] = unlock(ri)
+        if unlock(SPELL_RANKS[ri].unlock_income): e['unlock'] = unlock(SPELL_RANKS[ri].unlock_income)
         rows.append((ri, 1, e['name'], e))
     rows.sort(key=lambda r: (r[0], r[1], r[2]))
     entries += [r[3] for r in rows]
