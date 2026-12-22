@@ -22,7 +22,9 @@ what surprised you. Run `python tools/economy/simulate.py` for the pacing the nu
 - [ ] Codex > Training: a sigil row stays locked ("Unlocked by defeating Goblin once") until you have defeated that creature, also with a spell. Then it can be bought as often as you like.
 - [ ] A summoned creature drops what a wild one does, stones included (rank B or C always a greater stone, E or F a lesser one half of the time).
 - [ ] Does the price feel fair? Sigils cost 1.2 times the expected drops, stones included. Buying one should lose a little EMC on average and win big now and then; only the dragon scale counts are assumed (`SCALES_PER_KILL`), so count what a few dragons really drop.
-- [ ] The Places tab sells a replacement compass for every place the book has handed one out for; the Codex tabs fit the window (icons only, names on hover).
+- [ ] The Places tab sells a replacement compass for every place the book has handed one out for (1,000 early, 5,000 middle, 25,000 dangerous), with names that fit; the Codex tabs fit the window (icons only, names on hover).
+- [ ] Detected quest tasks show a bar ("12 / 50"): Conditioning while you fight, Discipline on the dummy, Knowledge and Proficiency while you study and cast, EMC held, generators, income. A goal that is not a count (win the Trial, turn the aura on) shows 0 / 1. Does the bar move within about 5 seconds, and does the quest still complete by itself at the end?
+- [ ] The rank quests (Advanced and up) show only the proficiency bar; check that this is not confusing.
 - [ ] The Training Hall appears on open ground (plains, forest, taiga, savanna), `The Training Hall` quest completes inside it, and its compass leads there.
 - [ ] No quest hands out a Summoning Sigil, and the first spell comes with a basic mage staff.
 - [ ] Every detected quest shows its own goal and icon instead of "Custom".
