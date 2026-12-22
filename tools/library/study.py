@@ -32,8 +32,7 @@ class StudyBuilder:
         rank, name = self.ranks[index], self.label[school]
         return {'id': 'study_%s_%s' % (school, rank.name), 'category': school, 'name': 'Study: %s' % rank.name.title(),
                 'note': 'Study', 'limit': 0,
-                'details': ['%s Knowledge up to %d' % (name, rank.knowledge), 'You pay only for the Knowledge you are missing:',
-                            'treatises you read and casting both lower the price.'],
+                'details': ['%s Knowledge up to %d' % (name, rank.knowledge)],
                 'price': {'perMissing': rank.per_knowledge, 'fact': FactIds.knowledge(school), 'target': rank.knowledge},
                 'stack': {'id': 'mushoku_tensei:treatise', 'count': 1,
                           'components': {'mushoku_tensei:school': school, 'mushoku_tensei:tier': min(index + 1, ICON_TIERS)}},

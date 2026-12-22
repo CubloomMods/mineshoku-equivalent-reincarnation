@@ -195,7 +195,7 @@
 			icon: {id: "minecraft:iron_ingot"}
 			x: 0.0d
 			y: 9.0d
-			description: ["Reach 2,500 EMC in your account. Your soul recalls how to shape iron, copper and coal.", "This quest completes by itself when you reach the amount. The recipes it teaches still cost EMC to create."]
+			description: ["Reach 2,500 EMC in your account. Your soul recalls how to shape iron, copper and coal.", "The recipes it teaches still cost EMC to create."]
 			id: "31BADA9444E8E9A6"
 			tasks: [
 				{id: "3F0CD40DEF3307D0", type: "custom", title: "Hold 2,500 EMC", icon: {id: "minecraft:iron_ingot"}}

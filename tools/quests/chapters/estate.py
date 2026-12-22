@@ -44,7 +44,7 @@ class EstateChapter(Chapter):
             prev = None
             for i, (value, key, title, icon, desc, reward) in enumerate(rows):
                 out.append(Quest(key, title, icon, x, i * 3, [prev] if prev else [], tasks=[Custom(desc.rstrip('.'))],
-                                 desc=[desc, self.NOTES[stat], 'This quest completes by itself.'], rewards=[reward]))
+                                 desc=[desc, self.NOTES[stat]], rewards=[reward]))
                 prev = key
         return out
 

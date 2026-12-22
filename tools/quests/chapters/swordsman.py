@@ -8,7 +8,6 @@ from ..model import Chapter, Check, Compass, Custom, Detection, Give, Item, Kill
 TOUKI = 'mushoku_tensei:touki'
 STYLE_SKILLS = ('mushoku_tensei:sword_god_style', 'mushoku_tensei:water_god_style', 'mushoku_tensei:north_god_style')
 CONDITIONING, DISCIPLINE = 50, 100           # Mineshoku's own targets (ToukiManager)
-DETECTED = 'This quest completes by itself when it happens.'
 
 
 class SwordsmanChapter(Chapter):
@@ -29,7 +28,7 @@ class SwordsmanChapter(Chapter):
             rewards=[Compass(HALL)], subtitle='Begin')
         b.add('conditioning', 'Conditioning', 'minecraft:iron_boots', 1, 0, tasks=[Custom('Condition your body (50)')], desc=[
             'Before the Battle Aura can wake, the body has to be ready. Kill hostile monsters in melee: each kill counts when you were hurt in the last ten seconds, and half as much when you were not.',
-            'Kills in quick succession count less, so keep moving between fights. Reach %d.' % CONDITIONING, DETECTED],
+            'Kills in quick succession count less, so keep moving between fights. Reach %d.' % CONDITIONING],
             rewards=[Give('minecraft:cooked_beef', 16)])
         b.add('dummy', 'The Training Dummy', 'mushoku_tensei:training_dummy', 2, 0,
               tasks=[Item('mushoku_tensei:training_dummy', 1, crafted=True)], desc=[
@@ -45,22 +44,22 @@ class SwordsmanChapter(Chapter):
         # --- the awakening
         b.add('discipline', 'Discipline', 'mushoku_tensei:grip_gloves', 1, 1, ['conditioning', 'dummy'], tasks=[Custom('Strike the dummy (100)')], desc=[
             'Strike the training dummy again and again. Each hit counts fully when you are rested and less as you tire, so rest between rounds.',
-            'It is repetition that counts, not damage. Reach %d.' % DISCIPLINE, DETECTED],
+            'It is repetition that counts, not damage. Reach %d.' % DISCIPLINE],
             rewards=[Give('mushoku_tensei:grip_gloves')])
         b.add('trial', 'The Trial', 'minecraft:totem_of_undying', 1, 2, ['discipline'], tasks=[Custom('Win a fight you should have lost')], desc=[
             'The aura wakes when you win a fight you should have lost: kill a hostile monster with at least ten hearts of health while you are at or below a quarter of your own.',
-            'It is dangerous. Pick a fight you can win, keep food and a way out, and do not trust luck. When it works you will see a message.', DETECTED],
+            'It is dangerous. Pick a fight you can win, keep food and a way out, and do not trust luck. When it works you will see a message.'],
             rewards=[Give('mushoku_tensei:might_ring')])
         b.add('aura', 'Battle Aura', 'mushoku_tensei:might_ring', 1, 3, ['trial'], tasks=[Custom('Turn your Battle Aura on')], desc=[
             'The aura is yours. Turn it on with "{key.mushoku_tensei.toggle_touki}" and change its intensity with "{key.mushoku_tensei.cycle_touki_intensity}".',
-            'It strengthens and protects you while it burns, drains Touki as it does, and recovers when it is off. Turn it on now.', DETECTED])
+            'It strengthens and protects you while it burns, drains Touki as it does, and recovers when it is off. Turn it on now.'])
         b.add('aura_rank', 'Aura Rank', 'minecraft:experience_bottle', 0, 4, ['aura'], tasks=[Custom('Reach Touki rank Intermediate')], desc=[
-            'Hitting and being hit with the aura on raises your Touki rank. At 25 you reach Intermediate: a higher intensity, and the forms a teacher keeps for those who are ready.', DETECTED])
+            'Hitting and being hit with the aura on raises your Touki rank. At 25 you reach Intermediate: a higher intensity, and the forms a teacher keeps for those who are ready.'])
         b.add('styles', 'Sword Styles', 'minecraft:iron_sword', 1, 4, ['aura'], tasks=[Custom('Grow a sword style')], desc=[
             'Fight with a sword and the aura on and a style grows from how you fight: strike whoever just struck you and it is the Water God style; fight while falling or below half health and it is the North God style; otherwise it is the Sword God style.',
-            'At 15 proficiency in a style you learn it. Ghislaine in the Training Hall can speed up the Sword God style.', DETECTED])
+            'At 15 proficiency in a style you learn it. Ghislaine in the Training Hall can speed up the Sword God style.'])
         b.add('technique', 'First Technique', 'minecraft:iron_sword', 1, 5, ['styles'], tasks=[Custom('Learn a technique')], desc=[
-            'A style teaches techniques as its proficiency grows. Use one with "{key.mushoku_tensei.use_technique}" and change between them with "{key.mushoku_tensei.cycle_technique}". Each costs Touki and needs a Touki rank.', DETECTED])
+            'A style teaches techniques as its proficiency grows. Use one with "{key.mushoku_tensei.use_technique}" and change between them with "{key.mushoku_tensei.cycle_technique}". Each costs Touki and needs a Touki rank.'])
         # --- hunting
         b.add('goblin_village', 'Goblin Village', 'minecraft:zombie_head', 3, 1, ['blade'],
               tasks=[Kill('mushoku_tensei:goblin', 10)], desc=[

@@ -66,7 +66,7 @@ class ExchangeChapter(Chapter):
         # milestones: EMC held. These quests complete themselves, see EMC_MILESTONES in tools/economy/data.py
         b.add('wealth1', 'Pocket Change', 'minecraft:iron_ingot', 0, 3, [], tasks=[Custom('Hold 2,500 EMC')], desc=[
             'Reach 2,500 EMC in your account. Your soul recalls how to shape iron, copper and coal.',
-            'This quest completes by itself when you reach the amount. The recipes it teaches still cost EMC to create.'],
+            'The recipes it teaches still cost EMC to create.'],
             rewards=[Deed('workshop')])
         b.add('wealth2', 'Modest Savings', 'minecraft:gold_ingot', 1, 3, ['wealth1'], tasks=[Custom('Hold 25,000 EMC')], desc=[
             'Reach 25,000 EMC. You remember gold, redstone, lapis and quartz.'], rewards=[Deed('farmstead')])

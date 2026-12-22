@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from economy.data import COMPASS_PLACES
+from economy.data import COMPASS_PLACES, LOCATOR_EMC_COST
 from quests import model as M
 from quests.chapters import ALL
 from repo import EA_CONFIG_DIR
@@ -31,7 +31,7 @@ def place(target):
 def build(chapters=ALL):
     entries = [{'id': target.replace('#', 'tag_').replace(':', '__'), 'category': 'places', 'name': place(target)[0], 'note': 'Compass',
                 'limit': 0, 'price': place(target)[1],
-                'details': ['Points at the nearest one when you right-click it.', 'Each use costs EMC.'],
+                'details': ['Use: %s EMC' % format(LOCATOR_EMC_COST, ',')],
                 'stack': {'id': 'equivalent_access:surveyor_compass', 'count': 1, 'components': {'equivalent_access:locate': target}}}
                for target in targets(chapters)]
     return {'id': 'locator', 'title': 'Places', 'icon': 'minecraft:compass', 'order': 30,

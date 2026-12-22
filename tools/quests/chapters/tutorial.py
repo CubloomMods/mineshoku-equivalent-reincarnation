@@ -45,7 +45,7 @@ class TutorialChapter(Chapter):
             Quest('income', 'Your First Generator', 'minecraft:crafting_table', 0, 6, [], tasks=[Custom('Own a generator')], desc=[
                 'Your soul earns a little EMC every minute just by being alive. Generators earn more, and they exist only in your Codex: nothing is placed in the world.',
                 'Open the Codex ("{key.equivalent_access.open_codex}" key), switch to the Estate tab and buy an Apprentice\'s Workshop with your vouchers. Each one you own earns EMC every minute, and the next one costs a little more.',
-                'This quest completes by itself when you own your first generator. Achievements in The Estate chapter reward growing your income.'],
+                'Achievements in The Estate chapter reward growing your income.'],
                 rewards=[Voucher(100)]),
             Quest('compass', 'Finding Places', 'minecraft:compass', 3, 6, ['income'], desc=[
                 'A Surveyor\'s Compass finds the nearest structure of one kind. Right-click it and it tells you the direction and distance. Each search costs 500 EMC.',

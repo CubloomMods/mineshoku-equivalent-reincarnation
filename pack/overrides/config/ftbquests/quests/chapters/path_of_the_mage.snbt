@@ -30,7 +30,7 @@
 			icon: {id: "mushoku_tensei:treatise"}
 			x: 0.0d
 			y: 3.0d
-			description: ["Open your Codex (\"{key.equivalent_access.open_codex}\" key), pick the Library tab and choose a school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Its first row is Study: Elementary. Buy it to raise that school's Knowledge to 10.", "You pay only for the Knowledge you are missing. A treatise you find or buy from a librarian (tiers 1 to 3 for 8, 16 and 32 emeralds, school at random) adds Knowledge too and makes the Study cheaper.", "You choose your first school now; every other school is studied separately.", "This quest completes by itself when it happens."]
+			description: ["Open your Codex (\"{key.equivalent_access.open_codex}\" key), pick the Library tab and choose a school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Its first row is Study: Elementary. Buy it to raise that school's Knowledge to 10.", "You pay only for the Knowledge you are missing. A treatise you find or buy from a librarian (tiers 1 to 3 for 8, 16 and 32 emeralds, school at random) adds Knowledge too and makes the Study cheaper.", "You choose your first school now; every other school is studied separately."]
 			id: "6B8D180880A9468D"
 			tasks: [
 				{id: "3039B231F5402C57", type: "custom", title: "Study a school up to 10 Knowledge", icon: {id: "mushoku_tensei:treatise"}}
@@ -43,7 +43,7 @@
 			icon: {id: "mushoku_tensei:spell_tome"}
 			x: 0.0d
 			y: 6.0d
-			description: ["With 10 Knowledge you can learn an Elementary spell. Buy one in the same school from the Library: buying it teaches it to you directly.", "A spell shows what it still needs in its row: the Proficiency of its rank and the Knowledge for it. Open your player information screen (\"{key.mushoku_tensei.open_player_info}\") to see your spells, and select one.", "A mage casts with a staff in hand, so here is a plain one to start with.", "This quest completes by itself when it happens."]
+			description: ["With 10 Knowledge you can learn an Elementary spell. Buy one in the same school from the Library: buying it teaches it to you directly.", "A spell shows what it still needs in its row: the Proficiency of its rank and the Knowledge for it. Open your player information screen (\"{key.mushoku_tensei.open_player_info}\") to see your spells, and select one.", "A mage casts with a staff in hand, so here is a plain one to start with."]
 			id: "06E0EF81107EDEBF"
 			dependencies: ["6B8D180880A9468D"]
 			tasks: [
@@ -58,7 +58,7 @@
 			icon: {id: "minecraft:fire_charge"}
 			x: 0.0d
 			y: 9.0d
-			description: ["Cast it: use \"{key.mushoku_tensei.cast_spell}\" (hold to charge for more power, release to cast). Magic costs mana and takes a chant.", "Every spell that lands raises the Proficiency of its school. Casting spells below your rank teaches less, so move up when you can.", "This quest completes by itself when it happens."]
+			description: ["Cast it: use \"{key.mushoku_tensei.cast_spell}\" (hold to charge for more power, release to cast). Magic costs mana and takes a chant.", "Every spell that lands raises the Proficiency of its school. Casting spells below your rank teaches less, so move up when you can."]
 			id: "4B1DB5463EFAAE94"
 			dependencies: ["06E0EF81107EDEBF"]
 			tasks: [
@@ -87,7 +87,7 @@
 			icon: {id: "minecraft:clock"}
 			x: 3.0d
 			y: 12.0d
-			description: ["With 10 Proficiency in a school you may chant a spell of it in a shorter form. Press \"{key.mushoku_tensei.cycle_chant_mode}\" to change how you chant.", "A short chant is quicker and costs a little power; the full chant is slow but strongest.", "This quest completes by itself when it happens."]
+			description: ["With 10 Proficiency in a school you may chant a spell of it in a shorter form. Press \"{key.mushoku_tensei.cycle_chant_mode}\" to change how you chant.", "A short chant is quicker and costs a little power; the full chant is slow but strongest."]
 			id: "6242FFE12F7C2776"
 			dependencies: ["4B1DB5463EFAAE94"]
 			tasks: [
@@ -101,7 +101,7 @@
 			icon: {id: "minecraft:experience_bottle"}
 			x: 6.0d
 			y: 12.0d
-			description: ["Casting also teaches you, a little: it adds Knowledge to a school until it reaches 30, and no further. After that, only study adds more.", "Reach 30 Knowledge in any school.", "This quest completes by itself when it happens."]
+			description: ["Casting also teaches you, a little: it adds Knowledge to a school until it reaches 30, and no further. After that, only study adds more.", "Reach 30 Knowledge in any school."]
 			id: "42DFC7C8C20A36C4"
 			dependencies: ["4B1DB5463EFAAE94"]
 			tasks: [
@@ -115,7 +115,7 @@
 			icon: {id: "minecraft:experience_bottle"}
 			x: 0.0d
 			y: 12.0d
-			description: ["At 25 Proficiency in a school you reach Intermediate rank in it, and a message tells you so. Only practice earns it: no amount of EMC buys Proficiency.", "Elementary spells are enough to get there.", "This quest completes by itself when it happens."]
+			description: ["At 25 Proficiency in a school you reach Intermediate rank in it, and a message tells you so. Only practice earns it: no amount of EMC buys Proficiency.", "Elementary spells are enough to get there."]
 			id: "5FC192BAF3679B81"
 			dependencies: ["4B1DB5463EFAAE94"]
 			tasks: [
@@ -129,7 +129,7 @@
 			icon: {id: "mushoku_tensei:treatise"}
 			x: 0.0d
 			y: 15.0d
-			description: ["Intermediate spells need 40 Knowledge in their school, and the Intermediate tab of your Magic screen opens at the same number.", "Casting alone stops teaching at 30, so the rest comes from study: the Library's Study: Intermediate sells exactly the missing points (it needs Intermediate Proficiency first), and treatises of tier 2 or more add 40 at once.", "Treatises turn up in dungeon, mineshaft and temple chests and are sold by librarians.", "This quest completes by itself when it happens."]
+			description: ["Intermediate spells need 40 Knowledge in their school, and the Intermediate tab of your Magic screen opens at the same number.", "Casting alone stops teaching at 30, so the rest comes from study: the Library's Study: Intermediate sells exactly the missing points (it needs Intermediate Proficiency first), and treatises of tier 2 or more add 40 at once.", "Treatises turn up in dungeon, mineshaft and temple chests and are sold by librarians."]
 			id: "3749CAC6173217DD"
 			dependencies: ["5FC192BAF3679B81"]
 			tasks: [
@@ -143,7 +143,7 @@
 			icon: {id: "minecraft:feather"}
 			x: 3.0d
 			y: 15.0d
-			description: ["With 40 Proficiency in a school you learn to cast without a chant. It is the strongest way to cast, and the whole point of practice.", "Reach 40 Proficiency in any school.", "This quest completes by itself when it happens."]
+			description: ["With 40 Proficiency in a school you learn to cast without a chant. It is the strongest way to cast, and the whole point of practice.", "Reach 40 Proficiency in any school."]
 			id: "1DC997861F4CD84B"
 			dependencies: ["5FC192BAF3679B81"]
 			tasks: [
@@ -172,7 +172,7 @@
 			icon: {id: "minecraft:enchanted_book"}
 			x: 0.0d
 			y: 18.0d
-			description: ["Advanced magic needs 100 Proficiency and 120 Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library's Study and from treatises.", "Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.", "This quest completes by itself when it happens."]
+			description: ["Advanced magic needs 100 Proficiency and 120 Knowledge in a school."]
 			id: "68A45FD24B63DA25"
 			dependencies: ["3749CAC6173217DD"]
 			tasks: [
@@ -186,7 +186,7 @@
 			icon: {id: "minecraft:enchanted_book"}
 			x: 0.0d
 			y: 21.0d
-			description: ["Saint magic needs 250 Proficiency and 300 Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library's Study and from treatises.", "Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.", "This quest completes by itself when it happens."]
+			description: ["Saint magic needs 250 Proficiency and 300 Knowledge in a school."]
 			id: "6A51B52210C87D89"
 			dependencies: ["68A45FD24B63DA25"]
 			tasks: [
@@ -200,7 +200,7 @@
 			icon: {id: "minecraft:enchanted_book"}
 			x: 0.0d
 			y: 24.0d
-			description: ["King magic needs 500 Proficiency and 600 Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library's Study and from treatises.", "Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.", "This quest completes by itself when it happens."]
+			description: ["King magic needs 500 Proficiency and 600 Knowledge in a school."]
 			id: "3A2FB88D9A84C177"
 			dependencies: ["6A51B52210C87D89"]
 			tasks: [
@@ -214,7 +214,7 @@
 			icon: {id: "minecraft:enchanted_book"}
 			x: 0.0d
 			y: 27.0d
-			description: ["Emperor magic needs 1000 Proficiency and 1200 Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library's Study and from treatises.", "Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.", "This quest completes by itself when it happens."]
+			description: ["Emperor magic needs 1000 Proficiency and 1200 Knowledge in a school."]
 			id: "6DB5571B45EDBC98"
 			dependencies: ["3A2FB88D9A84C177"]
 			tasks: [
@@ -228,7 +228,7 @@
 			icon: {id: "minecraft:enchanted_book"}
 			x: 0.0d
 			y: 30.0d
-			description: ["God magic needs 2000 Proficiency and 2500 Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library's Study and from treatises.", "Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.", "This quest completes by itself when it happens."]
+			description: ["God magic needs 2000 Proficiency and 2500 Knowledge in a school."]
 			id: "138963E2EB48ADED"
 			dependencies: ["6DB5571B45EDBC98"]
 			tasks: [

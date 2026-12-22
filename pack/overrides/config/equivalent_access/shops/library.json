@@ -80,9 +80,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Water Knowledge up to 10",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Water Knowledge up to 10"
    ],
    "price": {
     "perMissing": 60,
@@ -369,9 +367,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Water Knowledge up to 40",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Water Knowledge up to 40"
    ],
    "price": {
     "perMissing": 120,
@@ -960,9 +956,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Water Knowledge up to 120",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Water Knowledge up to 120"
    ],
    "price": {
     "perMissing": 300,
@@ -1263,9 +1257,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Water Knowledge up to 300",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Water Knowledge up to 300"
    ],
    "price": {
     "perMissing": 800,
@@ -1370,9 +1362,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Water Knowledge up to 600",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Water Knowledge up to 600"
    ],
    "price": {
     "perMissing": 2000,
@@ -1489,9 +1479,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Water Knowledge up to 1200",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Water Knowledge up to 1200"
    ],
    "price": {
     "perMissing": 4000,
@@ -1596,9 +1584,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Water Knowledge up to 2500",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Water Knowledge up to 2500"
    ],
    "price": {
     "perMissing": 8000,
@@ -1657,9 +1643,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Fire Knowledge up to 10",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Fire Knowledge up to 10"
    ],
    "price": {
     "perMissing": 60,
@@ -1786,9 +1770,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Fire Knowledge up to 40",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Fire Knowledge up to 40"
    ],
    "price": {
     "perMissing": 120,
@@ -2169,9 +2151,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Fire Knowledge up to 120",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Fire Knowledge up to 120"
    ],
    "price": {
     "perMissing": 300,
@@ -2334,9 +2314,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Fire Knowledge up to 300",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Fire Knowledge up to 300"
    ],
    "price": {
     "perMissing": 800,
@@ -2441,9 +2419,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Fire Knowledge up to 600",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Fire Knowledge up to 600"
    ],
    "price": {
     "perMissing": 2000,
@@ -2502,9 +2478,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Fire Knowledge up to 1200",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Fire Knowledge up to 1200"
    ],
    "price": {
     "perMissing": 4000,
@@ -2563,9 +2537,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Fire Knowledge up to 2500",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Fire Knowledge up to 2500"
    ],
    "price": {
     "perMissing": 8000,
@@ -2624,9 +2596,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Earth Knowledge up to 10",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Earth Knowledge up to 10"
    ],
    "price": {
     "perMissing": 60,
@@ -2713,9 +2683,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Earth Knowledge up to 40",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Earth Knowledge up to 40"
    ],
    "price": {
     "perMissing": 120,
@@ -3120,9 +3088,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Earth Knowledge up to 120",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Earth Knowledge up to 120"
    ],
    "price": {
     "perMissing": 300,
@@ -3331,9 +3297,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Earth Knowledge up to 300",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Earth Knowledge up to 300"
    ],
    "price": {
     "perMissing": 800,
@@ -3450,9 +3414,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Earth Knowledge up to 600",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Earth Knowledge up to 600"
    ],
    "price": {
     "perMissing": 2000,
@@ -3511,9 +3473,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Earth Knowledge up to 1200",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Earth Knowledge up to 1200"
    ],
    "price": {
     "perMissing": 4000,
@@ -3572,9 +3532,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Earth Knowledge up to 2500",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Earth Knowledge up to 2500"
    ],
    "price": {
     "perMissing": 8000,
@@ -3633,9 +3591,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Wind Knowledge up to 10",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Wind Knowledge up to 10"
    ],
    "price": {
     "perMissing": 60,
@@ -3722,9 +3678,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Wind Knowledge up to 40",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Wind Knowledge up to 40"
    ],
    "price": {
     "perMissing": 120,
@@ -3967,9 +3921,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Wind Knowledge up to 120",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Wind Knowledge up to 120"
    ],
    "price": {
     "perMissing": 300,
@@ -4120,9 +4072,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Wind Knowledge up to 300",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Wind Knowledge up to 300"
    ],
    "price": {
     "perMissing": 800,
@@ -4273,9 +4223,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Wind Knowledge up to 600",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Wind Knowledge up to 600"
    ],
    "price": {
     "perMissing": 2000,
@@ -4334,9 +4282,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Wind Knowledge up to 1200",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Wind Knowledge up to 1200"
    ],
    "price": {
     "perMissing": 4000,
@@ -4395,9 +4341,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Wind Knowledge up to 2500",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Wind Knowledge up to 2500"
    ],
    "price": {
     "perMissing": 8000,
@@ -4456,9 +4400,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Healing Knowledge up to 10",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Healing Knowledge up to 10"
    ],
    "price": {
     "perMissing": 60,
@@ -4585,9 +4527,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Healing Knowledge up to 40",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Healing Knowledge up to 40"
    ],
    "price": {
     "perMissing": 120,
@@ -4692,9 +4632,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Healing Knowledge up to 120",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Healing Knowledge up to 120"
    ],
    "price": {
     "perMissing": 300,
@@ -4799,9 +4737,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Healing Knowledge up to 300",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Healing Knowledge up to 300"
    ],
    "price": {
     "perMissing": 800,
@@ -4860,9 +4796,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Healing Knowledge up to 600",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Healing Knowledge up to 600"
    ],
    "price": {
     "perMissing": 2000,
@@ -4921,9 +4855,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Healing Knowledge up to 1200",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Healing Knowledge up to 1200"
    ],
    "price": {
     "perMissing": 4000,
@@ -4982,9 +4914,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Healing Knowledge up to 2500",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Healing Knowledge up to 2500"
    ],
    "price": {
     "perMissing": 8000,
@@ -5043,9 +4973,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Detox Knowledge up to 10",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Detox Knowledge up to 10"
    ],
    "price": {
     "perMissing": 60,
@@ -5132,9 +5060,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Detox Knowledge up to 40",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Detox Knowledge up to 40"
    ],
    "price": {
     "perMissing": 120,
@@ -5239,9 +5165,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Detox Knowledge up to 120",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Detox Knowledge up to 120"
    ],
    "price": {
     "perMissing": 300,
@@ -5346,9 +5270,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Detox Knowledge up to 300",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Detox Knowledge up to 300"
    ],
    "price": {
     "perMissing": 800,
@@ -5453,9 +5375,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Detox Knowledge up to 600",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Detox Knowledge up to 600"
    ],
    "price": {
     "perMissing": 2000,
@@ -5560,9 +5480,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Detox Knowledge up to 1200",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Detox Knowledge up to 1200"
    ],
    "price": {
     "perMissing": 4000,
@@ -5667,9 +5585,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Detox Knowledge up to 2500",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Detox Knowledge up to 2500"
    ],
    "price": {
     "perMissing": 8000,
@@ -5774,9 +5690,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Barrier Knowledge up to 10",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Barrier Knowledge up to 10"
    ],
    "price": {
     "perMissing": 60,
@@ -5863,9 +5777,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Barrier Knowledge up to 40",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Barrier Knowledge up to 40"
    ],
    "price": {
     "perMissing": 120,
@@ -5970,9 +5882,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Barrier Knowledge up to 120",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Barrier Knowledge up to 120"
    ],
    "price": {
     "perMissing": 300,
@@ -6031,9 +5941,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Barrier Knowledge up to 300",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Barrier Knowledge up to 300"
    ],
    "price": {
     "perMissing": 800,
@@ -6138,9 +6046,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Barrier Knowledge up to 600",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Barrier Knowledge up to 600"
    ],
    "price": {
     "perMissing": 2000,
@@ -6245,9 +6151,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Barrier Knowledge up to 1200",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Barrier Knowledge up to 1200"
    ],
    "price": {
     "perMissing": 4000,
@@ -6306,9 +6210,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Barrier Knowledge up to 2500",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Barrier Knowledge up to 2500"
    ],
    "price": {
     "perMissing": 8000,
@@ -6413,9 +6315,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Summoning Knowledge up to 10",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Summoning Knowledge up to 10"
    ],
    "price": {
     "perMissing": 60,
@@ -6502,9 +6402,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Summoning Knowledge up to 40",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Summoning Knowledge up to 40"
    ],
    "price": {
     "perMissing": 120,
@@ -6609,9 +6507,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Summoning Knowledge up to 120",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Summoning Knowledge up to 120"
    ],
    "price": {
     "perMissing": 300,
@@ -6716,9 +6612,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Summoning Knowledge up to 300",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Summoning Knowledge up to 300"
    ],
    "price": {
     "perMissing": 800,
@@ -6823,9 +6717,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Summoning Knowledge up to 600",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Summoning Knowledge up to 600"
    ],
    "price": {
     "perMissing": 2000,
@@ -6930,9 +6822,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Summoning Knowledge up to 1200",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Summoning Knowledge up to 1200"
    ],
    "price": {
     "perMissing": 4000,
@@ -6991,9 +6881,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Summoning Knowledge up to 2500",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Summoning Knowledge up to 2500"
    ],
    "price": {
     "perMissing": 8000,
@@ -7052,9 +6940,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Unique Knowledge up to 10",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Unique Knowledge up to 10"
    ],
    "price": {
     "perMissing": 60,
@@ -7141,9 +7027,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Unique Knowledge up to 40",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Unique Knowledge up to 40"
    ],
    "price": {
     "perMissing": 120,
@@ -7248,9 +7132,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Unique Knowledge up to 120",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Unique Knowledge up to 120"
    ],
    "price": {
     "perMissing": 300,
@@ -7355,9 +7237,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Unique Knowledge up to 300",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Unique Knowledge up to 300"
    ],
    "price": {
     "perMissing": 800,
@@ -7508,9 +7388,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Unique Knowledge up to 600",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Unique Knowledge up to 600"
    ],
    "price": {
     "perMissing": 2000,
@@ -7569,9 +7447,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Unique Knowledge up to 1200",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Unique Knowledge up to 1200"
    ],
    "price": {
     "perMissing": 4000,
@@ -7688,9 +7564,7 @@
    "note": "Study",
    "limit": 0,
    "details": [
-    "Unique Knowledge up to 2500",
-    "You pay only for the Knowledge you are missing:",
-    "treatises you read and casting both lower the price."
+    "Unique Knowledge up to 2500"
    ],
    "price": {
     "perMissing": 8000,

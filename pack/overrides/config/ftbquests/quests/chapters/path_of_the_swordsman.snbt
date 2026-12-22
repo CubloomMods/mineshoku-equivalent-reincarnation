@@ -30,7 +30,7 @@
 			icon: {id: "minecraft:iron_boots"}
 			x: 3.0d
 			y: 0.0d
-			description: ["Before the Battle Aura can wake, the body has to be ready. Kill hostile monsters in melee: each kill counts when you were hurt in the last ten seconds, and half as much when you were not.", "Kills in quick succession count less, so keep moving between fights. Reach 50.", "This quest completes by itself when it happens."]
+			description: ["Before the Battle Aura can wake, the body has to be ready. Kill hostile monsters in melee: each kill counts when you were hurt in the last ten seconds, and half as much when you were not.", "Kills in quick succession count less, so keep moving between fights. Reach 50."]
 			id: "1CC4333EB5063DB8"
 			tasks: [
 				{id: "6826E4E7503929F0", type: "custom", title: "Condition your body (50)", icon: {id: "minecraft:iron_boots"}}
@@ -84,7 +84,7 @@
 			icon: {id: "mushoku_tensei:grip_gloves"}
 			x: 3.0d
 			y: 3.0d
-			description: ["Strike the training dummy again and again. Each hit counts fully when you are rested and less as you tire, so rest between rounds.", "It is repetition that counts, not damage. Reach 100.", "This quest completes by itself when it happens."]
+			description: ["Strike the training dummy again and again. Each hit counts fully when you are rested and less as you tire, so rest between rounds.", "It is repetition that counts, not damage. Reach 100."]
 			id: "1EA5AA63D0A0CDDA"
 			dependencies: ["1CC4333EB5063DB8", "005CB4D8E3DCB5C5"]
 			tasks: [
@@ -99,7 +99,7 @@
 			icon: {id: "minecraft:totem_of_undying"}
 			x: 3.0d
 			y: 6.0d
-			description: ["The aura wakes when you win a fight you should have lost: kill a hostile monster with at least ten hearts of health while you are at or below a quarter of your own.", "It is dangerous. Pick a fight you can win, keep food and a way out, and do not trust luck. When it works you will see a message.", "This quest completes by itself when it happens."]
+			description: ["The aura wakes when you win a fight you should have lost: kill a hostile monster with at least ten hearts of health while you are at or below a quarter of your own.", "It is dangerous. Pick a fight you can win, keep food and a way out, and do not trust luck. When it works you will see a message."]
 			id: "45D6ACDC8A9D1F8E"
 			dependencies: ["1EA5AA63D0A0CDDA"]
 			tasks: [
@@ -114,7 +114,7 @@
 			icon: {id: "mushoku_tensei:might_ring"}
 			x: 3.0d
 			y: 9.0d
-			description: ["The aura is yours. Turn it on with \"{key.mushoku_tensei.toggle_touki}\" and change its intensity with \"{key.mushoku_tensei.cycle_touki_intensity}\".", "It strengthens and protects you while it burns, drains Touki as it does, and recovers when it is off. Turn it on now.", "This quest completes by itself when it happens."]
+			description: ["The aura is yours. Turn it on with \"{key.mushoku_tensei.toggle_touki}\" and change its intensity with \"{key.mushoku_tensei.cycle_touki_intensity}\".", "It strengthens and protects you while it burns, drains Touki as it does, and recovers when it is off. Turn it on now."]
 			id: "4F3E4C49E2C4D191"
 			dependencies: ["45D6ACDC8A9D1F8E"]
 			tasks: [
@@ -128,7 +128,7 @@
 			icon: {id: "minecraft:experience_bottle"}
 			x: 0.0d
 			y: 12.0d
-			description: ["Hitting and being hit with the aura on raises your Touki rank. At 25 you reach Intermediate: a higher intensity, and the forms a teacher keeps for those who are ready.", "This quest completes by itself when it happens."]
+			description: ["Hitting and being hit with the aura on raises your Touki rank. At 25 you reach Intermediate: a higher intensity, and the forms a teacher keeps for those who are ready."]
 			id: "65B5B337C93E587D"
 			dependencies: ["4F3E4C49E2C4D191"]
 			tasks: [
@@ -142,7 +142,7 @@
 			icon: {id: "minecraft:iron_sword"}
 			x: 3.0d
 			y: 12.0d
-			description: ["Fight with a sword and the aura on and a style grows from how you fight: strike whoever just struck you and it is the Water God style; fight while falling or below half health and it is the North God style; otherwise it is the Sword God style.", "At 15 proficiency in a style you learn it. Ghislaine in the Training Hall can speed up the Sword God style.", "This quest completes by itself when it happens."]
+			description: ["Fight with a sword and the aura on and a style grows from how you fight: strike whoever just struck you and it is the Water God style; fight while falling or below half health and it is the North God style; otherwise it is the Sword God style.", "At 15 proficiency in a style you learn it. Ghislaine in the Training Hall can speed up the Sword God style."]
 			id: "23C9103ED3C14F17"
 			dependencies: ["4F3E4C49E2C4D191"]
 			tasks: [
@@ -156,7 +156,7 @@
 			icon: {id: "minecraft:iron_sword"}
 			x: 3.0d
 			y: 15.0d
-			description: ["A style teaches techniques as its proficiency grows. Use one with \"{key.mushoku_tensei.use_technique}\" and change between them with \"{key.mushoku_tensei.cycle_technique}\". Each costs Touki and needs a Touki rank.", "This quest completes by itself when it happens."]
+			description: ["A style teaches techniques as its proficiency grows. Use one with \"{key.mushoku_tensei.use_technique}\" and change between them with \"{key.mushoku_tensei.cycle_technique}\". Each costs Touki and needs a Touki rank."]
 			id: "63E4E8ACEB1793F9"
 			dependencies: ["23C9103ED3C14F17"]
 			tasks: [

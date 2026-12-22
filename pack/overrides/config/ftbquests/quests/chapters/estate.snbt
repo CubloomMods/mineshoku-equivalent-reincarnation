@@ -15,7 +15,7 @@
 			x: 0.0d
 			y: 0.0d
 			size: 1.4d
-			description: ["Own 3 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			description: ["Own 3 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own."]
 			id: "0D17D49902F6166C"
 			tasks: [
 				{id: "72855E50EAAC5F19", type: "custom", title: "Own 3 generators in total", icon: {id: "minecraft:crafting_table"}}
@@ -29,7 +29,7 @@
 			icon: {id: "minecraft:anvil"}
 			x: 0.0d
 			y: 3.0d
-			description: ["Own 10 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			description: ["Own 10 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own."]
 			id: "66C03C475280434C"
 			dependencies: ["0D17D49902F6166C"]
 			tasks: [
@@ -44,7 +44,7 @@
 			icon: {id: "minecraft:brewing_stand"}
 			x: 0.0d
 			y: 6.0d
-			description: ["Own 25 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			description: ["Own 25 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own."]
 			id: "3D57B0626FC33FF7"
 			dependencies: ["66C03C475280434C"]
 			tasks: [
@@ -59,7 +59,7 @@
 			icon: {id: "minecraft:beacon"}
 			x: 0.0d
 			y: 9.0d
-			description: ["Own 50 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			description: ["Own 50 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own."]
 			id: "7DC4C48EACCDEC68"
 			dependencies: ["3D57B0626FC33FF7"]
 			tasks: [
@@ -74,7 +74,7 @@
 			icon: {id: "minecraft:gold_nugget"}
 			x: 3.0d
 			y: 0.0d
-			description: ["Reach an income of 100 EMC per minute.", "Income is your base income plus every generator you own.", "This quest completes by itself."]
+			description: ["Reach an income of 100 EMC per minute.", "Income is your base income plus every generator you own."]
 			id: "43F55DF744D81AB7"
 			tasks: [
 				{id: "200B5607F88F56A2", type: "custom", title: "Reach an income of 100 EMC per minute", icon: {id: "minecraft:gold_nugget"}}
@@ -88,7 +88,7 @@
 			icon: {id: "minecraft:gold_ingot"}
 			x: 3.0d
 			y: 3.0d
-			description: ["Reach an income of 1,000 EMC per minute.", "Income is your base income plus every generator you own.", "This quest completes by itself."]
+			description: ["Reach an income of 1,000 EMC per minute.", "Income is your base income plus every generator you own."]
 			id: "475273A2F417EC3D"
 			dependencies: ["43F55DF744D81AB7"]
 			tasks: [
@@ -103,7 +103,7 @@
 			icon: {id: "minecraft:gold_block"}
 			x: 3.0d
 			y: 6.0d
-			description: ["Reach an income of 10,000 EMC per minute.", "Income is your base income plus every generator you own.", "This quest completes by itself."]
+			description: ["Reach an income of 10,000 EMC per minute.", "Income is your base income plus every generator you own."]
 			id: "23CD183F3C3E59DB"
 			dependencies: ["475273A2F417EC3D"]
 			tasks: [
@@ -118,7 +118,7 @@
 			icon: {id: "minecraft:emerald_block"}
 			x: 3.0d
 			y: 9.0d
-			description: ["Reach an income of 100,000 EMC per minute.", "Income is your base income plus every generator you own.", "This quest completes by itself."]
+			description: ["Reach an income of 100,000 EMC per minute.", "Income is your base income plus every generator you own."]
 			id: "001112BC3812B006"
 			dependencies: ["23CD183F3C3E59DB"]
 			tasks: [
@@ -133,7 +133,7 @@
 			icon: {id: "minecraft:paper"}
 			x: 6.0d
 			y: 0.0d
-			description: ["Earn 10,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items.", "This quest completes by itself."]
+			description: ["Earn 10,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items."]
 			id: "01F50C685EC3810D"
 			tasks: [
 				{id: "653FA95341A7223B", type: "custom", title: "Earn 10,000 EMC in total from your income", icon: {id: "minecraft:paper"}}
@@ -147,7 +147,7 @@
 			icon: {id: "minecraft:writable_book"}
 			x: 6.0d
 			y: 3.0d
-			description: ["Earn 250,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items.", "This quest completes by itself."]
+			description: ["Earn 250,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items."]
 			id: "61732BCD2DC4C626"
 			dependencies: ["01F50C685EC3810D"]
 			tasks: [
@@ -162,7 +162,7 @@
 			icon: {id: "minecraft:enchanted_book"}
 			x: 6.0d
 			y: 6.0d
-			description: ["Earn 5,000,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items.", "This quest completes by itself."]
+			description: ["Earn 5,000,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items."]
 			id: "5EF95BACD9283966"
 			dependencies: ["61732BCD2DC4C626"]
 			tasks: [
@@ -178,7 +178,7 @@
 			x: 6.0d
 			y: 9.0d
 			size: 1.4d
-			description: ["Earn 250,000,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items.", "This quest completes by itself."]
+			description: ["Earn 250,000,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items."]
 			id: "516E59658A231A91"
 			dependencies: ["5EF95BACD9283966"]
 			tasks: [
