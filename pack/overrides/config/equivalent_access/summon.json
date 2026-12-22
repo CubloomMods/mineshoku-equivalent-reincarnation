@@ -23,28 +23,5 @@
     "mushoku_tensei:pax_coyote",
     "mushoku_tensei:wing_goat"
   ],
-  "noLoot": false,
-  "lootCuts": [
-    {
-      "entities": [
-        "mushoku_tensei:goblin",
-        "mushoku_tensei:terminate_boar",
-        "mushoku_tensei:acid_wolf",
-        "mushoku_tensei:assault_dog",
-        "mushoku_tensei:pax_coyote",
-        "mushoku_tensei:wing_goat",
-        "mushoku_tensei:luster_grizzly",
-        "mushoku_tensei:giant_tortoise",
-        "mushoku_tensei:almond_anaconda",
-        "mushoku_tensei:gigantic_jaw",
-        "mushoku_tensei:twin_death_scorpion"
-      ],
-      "items": [
-        "mushoku_tensei:lesser_magic_stone",
-        "mushoku_tensei:greater_magic_stone",
-        "mushoku_tensei:high_magic_stone"
-      ],
-      "keep": 0.25
-    }
-  ]
+  "noLoot": false
 }

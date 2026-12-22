@@ -27,14 +27,14 @@
    "name": "Goblin",
    "note": "Sigil",
    "limit": 0,
-   "price": 2710,
+   "price": 60310,
    "unlock": {
     "stat": "killed:mushoku_tensei:goblin",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -51,14 +51,14 @@
    "name": "Terminate Boar",
    "note": "Sigil",
    "limit": 0,
-   "price": 2630,
+   "price": 320230,
    "unlock": {
     "stat": "killed:mushoku_tensei:terminate_boar",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -75,14 +75,14 @@
    "name": "Acid Wolf",
    "note": "Sigil",
    "limit": 0,
-   "price": 2611,
+   "price": 480211,
    "unlock": {
     "stat": "killed:mushoku_tensei:acid_wolf",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -99,14 +99,14 @@
    "name": "Assault Dog",
    "note": "Sigil",
    "limit": 0,
-   "price": 2611,
+   "price": 60211,
    "unlock": {
     "stat": "killed:mushoku_tensei:assault_dog",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -123,14 +123,14 @@
    "name": "Pax Coyote",
    "note": "Sigil",
    "limit": 0,
-   "price": 2611,
+   "price": 480211,
    "unlock": {
     "stat": "killed:mushoku_tensei:pax_coyote",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -147,14 +147,14 @@
    "name": "Wing Goat",
    "note": "Sigil",
    "limit": 0,
-   "price": 2630,
+   "price": 500,
    "unlock": {
     "stat": "killed:mushoku_tensei:wing_goat",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -171,14 +171,14 @@
    "name": "Luster Grizzly",
    "note": "Sigil",
    "limit": 0,
-   "price": 2962,
+   "price": 480562,
    "unlock": {
     "stat": "killed:mushoku_tensei:luster_grizzly",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -195,14 +195,14 @@
    "name": "Giant Tortoise",
    "note": "Sigil",
    "limit": 0,
-   "price": 2784,
+   "price": 60384,
    "unlock": {
     "stat": "killed:mushoku_tensei:giant_tortoise",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -219,14 +219,14 @@
    "name": "Almond Anaconda",
    "note": "Sigil",
    "limit": 0,
-   "price": 2575,
+   "price": 480175,
    "unlock": {
     "stat": "killed:mushoku_tensei:almond_anaconda",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -243,14 +243,14 @@
    "name": "Gigantic Jaw",
    "note": "Sigil",
    "limit": 0,
-   "price": 42499,
+   "price": 1840099,
    "unlock": {
     "stat": "killed:mushoku_tensei:gigantic_jaw",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -267,14 +267,14 @@
    "name": "Twin Death Scorpion",
    "note": "Sigil",
    "limit": 0,
-   "price": 2659,
+   "price": 480259,
    "unlock": {
     "stat": "killed:mushoku_tensei:twin_death_scorpion",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot, with far fewer magic stones.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -291,14 +291,14 @@
    "name": "Succubus",
    "note": "Sigil",
    "limit": 0,
-   "price": 63002,
+   "price": 483002,
    "unlock": {
     "stat": "killed:mushoku_tensei:succubus",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself."
    ],
    "stack": {
@@ -315,14 +315,14 @@
    "name": "Executioner",
    "note": "Sigil",
    "limit": 0,
-   "price": 60787,
+   "price": 480787,
    "unlock": {
     "stat": "killed:mushoku_tensei:executioner",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -340,14 +340,14 @@
    "name": "Snow Drake",
    "note": "Sigil",
    "limit": 0,
-   "price": 104901,
+   "price": 9164901,
    "unlock": {
     "stat": "killed:mushoku_tensei:snow_drake",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -365,14 +365,14 @@
    "name": "Wyvern",
    "note": "Sigil",
    "limit": 0,
-   "price": 60729,
+   "price": 4200729,
    "unlock": {
     "stat": "killed:mushoku_tensei:wyvern",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -390,14 +390,14 @@
    "name": "Red Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 657350,
+   "price": 11877350,
    "unlock": {
     "stat": "killed:mushoku_tensei:red_dragon",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -415,14 +415,14 @@
    "name": "Blue Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 655507,
+   "price": 11875507,
    "unlock": {
     "stat": "killed:mushoku_tensei:blue_dragon",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -440,14 +440,14 @@
    "name": "Earth Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 654585,
+   "price": 11874585,
    "unlock": {
     "stat": "killed:mushoku_tensei:earth_dragon",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -465,14 +465,14 @@
    "name": "Snow Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 699778,
+   "price": 14619778,
    "unlock": {
     "stat": "killed:mushoku_tensei:snow_dragon",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -490,14 +490,14 @@
    "name": "Behemoth",
    "note": "Sigil",
    "limit": 0,
-   "price": 620467,
+   "price": 1820467,
    "unlock": {
     "stat": "killed:mushoku_tensei:behemoth",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -515,14 +515,14 @@
    "name": "Fenris Wolf",
    "note": "Sigil",
    "limit": 0,
-   "price": 750000,
+   "price": 1820265,
    "unlock": {
     "stat": "killed:mushoku_tensei:fenris_wolf",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],
@@ -540,14 +540,14 @@
    "name": "Elder Treant",
    "note": "Sigil",
    "limit": 0,
-   "price": 750000,
+   "price": 1820140,
    "unlock": {
     "stat": "killed:mushoku_tensei:elder_treant",
     "value": 1
    },
    "details": [
     "Summons one next to you.",
-    "It drops its usual loot.",
+    "It drops its usual loot, stones included.",
     "Sold once you have defeated one yourself.",
     "A quest pays a bounty for the kill, so it costs more."
    ],

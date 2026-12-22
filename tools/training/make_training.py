@@ -1,7 +1,7 @@
 """Writes pack/overrides/config/equivalent_access/shops/training.json: Summoning Sigils for practice, sold as often as you like.
 
-A sigil is sold only to a player who has defeated that creature before. What it summons keeps its normal loot (weak creatures drop magic stones
-far less often, summon.json `lootCuts`), so its price is a little above what it is expected to drop (economy/training.py).
+A sigil is sold only to a player who has defeated that creature before. What it summons keeps its normal loot, magic stones
+included, so its price is a little above what it is expected to drop (economy/training.py, economy/drops.py).
 """
 import json
 import sys
@@ -22,17 +22,18 @@ def display_name(creature):
     return creature.replace('_', ' ').title()
 
 
-def build(chapters=ALL, categories=TRAINING_CATEGORIES, summonable=SUMMONABLE, loot=None, emc=None):
+def build(chapters=ALL, categories=TRAINING_CATEGORIES, summonable=SUMMONABLE, loot=None, emc=None, ranks=None):
     loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8')) if loot is None else loot
     emc = EmcValues.load() if emc is None else emc
-    prices = TrainingPrices(chapters, loot=loot, emc=emc, tab_of={c: tab for tab, _, _, creatures in categories for c in creatures})
+    ranks = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8')) if ranks is None else ranks
+    prices = TrainingPrices(chapters, loot=loot, emc=emc, ranks=ranks)
     entries = []
     for category, _, _, creatures in categories:
         for creature in creatures:
             entry = {'id': creature, 'category': category, 'name': display_name(creature), 'note': 'Sigil', 'limit': 0,
                      'price': prices.price(creature),
                      'unlock': {'stat': 'killed:mushoku_tensei:' + creature, 'value': TRAINING_UNLOCK_KILLS},
-                     'details': ['Summons one next to you.', 'It drops its usual loot.' if category != 'beasts' else 'It drops its usual loot, with far fewer magic stones.',
+                     'details': ['Summons one next to you.', 'It drops its usual loot, stones included.',
                                  'Sold once you have defeated one yourself.'],
                      'stack': {'id': 'equivalent_access:summon_sigil', 'count': 1,
                                'components': {'equivalent_access:summon': 'mushoku_tensei:' + creature}}}

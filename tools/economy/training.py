@@ -1,5 +1,6 @@
 """What a training sigil costs: a little more than the creature is expected to drop, and never less than the Guild bounty a quest pays for it."""
-from economy.data import (TRAINING_BOUNTY_MARGIN, TRAINING_FLOOR_EMC, TRAINING_MARGIN, TRAINING_RARE_ALLOWANCE)
+from economy.data import TRAINING_BOUNTY_MARGIN, TRAINING_FLOOR_EMC, TRAINING_MARGIN
+from economy.drops import expected_code_drops
 from quests import model as M
 
 
@@ -17,10 +18,9 @@ def table_value(pools, emc):
 
 class TrainingPrices:
     def __init__(self, chapters, floor=TRAINING_FLOOR_EMC, margin=TRAINING_BOUNTY_MARGIN, loot=None, emc=None, loot_margin=TRAINING_MARGIN,
-                 allowance=None, tab_of=None):
+                 ranks=None):
         self.floor, self.margin, self.loot_margin = floor, margin, loot_margin
-        self.loot, self.emc = loot or {}, emc
-        self.allowance, self.tab_of = allowance if allowance is not None else TRAINING_RARE_ALLOWANCE, tab_of or {}
+        self.loot, self.emc, self.ranks = loot or {}, emc, ranks or {}
         self._bounty = {}
         for chapter in chapters:
             for quest in chapter.quests():
@@ -34,10 +34,12 @@ class TrainingPrices:
         return self._bounty.get('mushoku_tensei:' + creature, 0)
 
     def expected_loot(self, creature):
-        """Expected EMC of one kill: the loot table plus the allowance for rare drops of the creature's tab."""
+        """Expected EMC of one kill: the loot table plus what Mineshoku adds in code by the rank the creature rolls."""
+        if not self.emc:
+            return 0
         pools = self.loot.get('mushoku_tensei:' + creature)
-        table = table_value(pools, self.emc) if pools and self.emc else 0
-        return table + self.allowance.get(self.tab_of.get(creature), 0)
+        entry = self.ranks.get('mushoku_tensei:' + creature)
+        return (table_value(pools, self.emc) if pools else 0) + (expected_code_drops(creature, entry, self.emc) if entry else 0)
 
     def price(self, creature):
         return max(self.floor, int(self.bounty(creature) * self.margin), int(self.expected_loot(creature) * self.loot_margin))

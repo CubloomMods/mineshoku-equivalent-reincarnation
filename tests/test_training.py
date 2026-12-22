@@ -3,14 +3,15 @@ import unittest
 
 import support
 from support import M
-from economy.data import (MAGIC_STONES, SUMMONABLE, TRAINING_BOUNTY_MARGIN, TRAINING_CATEGORIES, TRAINING_FLOOR_EMC, TRAINING_UNLOCK_KILLS,
-                          WEAK_STONE_KEEP)
+from economy.data import (SUMMONABLE, TRAINING_BOUNTY_MARGIN, TRAINING_CATEGORIES, TRAINING_FLOOR_EMC, TRAINING_MARGIN, TRAINING_UNLOCK_KILLS)
+from economy.drops import GREATER as STONE_GREATER, HIGH as STONE_HIGH, LESSER as STONE_LESSER
 from economy.emc_values import EmcValues
 from economy.training import TrainingPrices, table_value
 from quests.chapters import ALL
-from repo import EA_CONFIG_DIR
+from repo import DATA, EA_CONFIG_DIR
 from training.make_training import build
 
+RANKS = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8'))
 SHOP = build()
 ENTRIES = {e['id']: e for e in SHOP['entries']}
 SUMMON = json.loads((EA_CONFIG_DIR / 'summon.json').read_text(encoding='utf-8'))
@@ -48,7 +49,7 @@ class PricesTest(unittest.TestCase):
 
 
 class LootPriceTest(unittest.TestCase):
-    EMC = EmcValues({'m:gem': 1_000, 'm:bone': 10})
+    EMC = EmcValues({'m:gem': 1_000, 'm:bone': 10, STONE_LESSER: 100_000, STONE_GREATER: 400_000, STONE_HIGH: 1_500_000})
     POOLS = [{'rolls': 1, 'entries': [{'item': 'm:gem', 'weight': 1, 'min': 1, 'max': 3}]},
              {'rolls': 2, 'entries': [{'item': 'm:bone', 'weight': 3, 'min': 0, 'max': 2}, {'item': None, 'weight': 1, 'min': 0, 'max': 0}]}]
 
@@ -58,17 +59,36 @@ class LootPriceTest(unittest.TestCase):
 
     def test_the_price_follows_the_loot_when_that_is_more_than_the_bounty(self):
         prices = TrainingPrices([Chapter([hunt('mushoku_tensei:x', 100)])], floor=1, margin=1.5, loot={'mushoku_tensei:x': self.POOLS},
-                                emc=self.EMC, loot_margin=1.2, allowance={'t': 1000}, tab_of={'x': 't'})
-        self.assertEqual(prices.price('x'), int((2015 + 1000) * 1.2))
+                                emc=self.EMC, loot_margin=1.2)
+        self.assertEqual(prices.price('x'), int(2015 * 1.2))
+
+    def test_the_stones_a_creature_drops_in_code_are_in_the_price(self):
+        ranks = {'mushoku_tensei:e': {'min': 'E', 'max': 'E', 'shape': 'BIPED'}, 'mushoku_tensei:b': {'min': 'B', 'max': 'B', 'shape': 'BIPED'}}
+        prices = TrainingPrices([Chapter([])], floor=1, emc=self.EMC, ranks=ranks, loot_margin=1.0)
+        self.assertEqual((prices.price('e'), prices.price('b')), (50_000, 400_000))
 
     def test_the_bounty_still_sets_a_minimum(self):
         prices = TrainingPrices([Chapter([hunt('mushoku_tensei:x', 1_000_000)])], floor=1, margin=1.5, loot={'mushoku_tensei:x': self.POOLS},
                                 emc=self.EMC, loot_margin=1.2)
         self.assertEqual(prices.price('x'), 1_500_000)
 
-    def test_a_creature_without_a_table_costs_the_floor_or_the_allowance(self):
-        prices = TrainingPrices([Chapter([])], floor=500, allowance={'t': 10_000}, tab_of={'y': 't'}, emc=self.EMC)
-        self.assertEqual((prices.price('nothing'), prices.price('y')), (500, 12_000))
+    def test_without_emc_values_only_the_floor_and_bounty_count(self):
+        prices = TrainingPrices([Chapter([hunt('mushoku_tensei:x', 1_000)])], floor=500, margin=1.5)
+        self.assertEqual((prices.expected_loot('x'), prices.price('x')), (0, 1_500))
+
+    def test_kills_of_other_mods_and_rewards_that_are_not_vouchers_do_not_count(self):
+        quest = M.Quest('q', 'Q', 'minecraft:stone', 0, 0, tasks=[M.Kill('minecraft:zombie')], rewards=[M.Give('minecraft:bread', 1)])
+        self.assertEqual(TrainingPrices([Chapter([quest])]).bounty('zombie'), 0)
+
+    def test_a_creature_without_data_costs_the_floor(self):
+        self.assertEqual(TrainingPrices([Chapter([])], floor=500, emc=self.EMC).price('nothing'), 500)
+
+    def test_a_sigil_never_costs_less_than_the_creature_is_expected_to_drop(self):
+        loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
+        emc = EmcValues.load()
+        prices = TrainingPrices(ALL, loot=loot, emc=emc, ranks=RANKS)
+        for creature in SUMMONABLE:
+            self.assertGreaterEqual(ENTRIES[creature]['price'], prices.expected_loot(creature) * TRAINING_MARGIN - 1, creature)
 
 
 class ShopTest(unittest.TestCase):
@@ -104,24 +124,26 @@ class ShopTest(unittest.TestCase):
         for creature, entry in ENTRIES.items():
             self.assertEqual(entry['unlock'], {'stat': 'killed:mushoku_tensei:' + creature, 'value': TRAINING_UNLOCK_KILLS}, creature)
 
+    def test_the_bounty_line_appears_only_for_creatures_a_quest_pays_for(self):
+        prices = TrainingPrices(ALL)
+        for creature, entry in ENTRIES.items():
+            self.assertEqual(any('bounty' in line for line in entry['details']), prices.bounty(creature) > 0, creature)
+
+    def test_at_least_one_kill_unlocks_a_sigil(self):
+        self.assertGreaterEqual(TRAINING_UNLOCK_KILLS, 1)
+
     def test_the_tooltip_promises_the_usual_loot(self):
         for entry in ENTRIES.values():
             self.assertTrue(any('usual loot' in line for line in entry['details']))
 
 
 class SummonPolicyTest(unittest.TestCase):
-    def test_what_the_shop_sells_may_be_summoned_and_drops_nothing(self):
+    def test_what_the_shop_sells_may_be_summoned(self):
         self.assertEqual(sorted(SUMMON['allowed']), sorted('mushoku_tensei:' + c for c in SUMMONABLE))
-        self.assertIs(SUMMON['noLoot'], False)
 
-    def test_weak_creatures_drop_fewer_stones_when_summoned_and_strong_ones_do_not(self):
-        (cut,) = SUMMON['lootCuts']
-        self.assertEqual(sorted(cut['items']), sorted(MAGIC_STONES))
-        self.assertEqual(cut['keep'], WEAK_STONE_KEEP)
-        weak = {c for tab, _, _, creatures in TRAINING_CATEGORIES if tab == 'beasts' for c in creatures}
-        self.assertEqual(sorted(cut['entities']), sorted('mushoku_tensei:' + c for c in weak))
-        for strong in ('red_dragon', 'behemoth', 'executioner'):
-            self.assertNotIn('mushoku_tensei:' + strong, cut['entities'])
+    def test_summons_keep_all_their_loot(self):
+        self.assertNotIn('lootCuts', SUMMON)
+        self.assertIs(SUMMON['noLoot'], False)
 
     def test_the_committed_shop_is_what_the_generator_writes(self):
         committed = json.loads((EA_CONFIG_DIR / 'shops' / 'training.json').read_text(encoding='utf-8'))
