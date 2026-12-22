@@ -20,8 +20,8 @@ what surprised you. Run `python tools/economy/simulate.py` for the pacing the nu
 
 ## Training
 - [ ] Codex > Training: a sigil row stays locked ("Unlocked by defeating Goblin once") until you have defeated that creature, also with a spell. Then it can be bought as often as you like.
-- [ ] A summoned creature drops what a wild one does, stones included (rank B or C always a greater stone, E or F a lesser one half of the time).
-- [ ] Does the price feel fair? Sigils cost 1.2 times the expected drops, stones included. Buying one should lose a little EMC on average and win big now and then; only the dragon scale counts are assumed (`SCALES_PER_KILL`), so count what a few dragons really drop.
+- [ ] A summoned creature drops its normal loot table, but a stone, dragon bone or scale only a fifth as often as a wild one (a goblin: a lesser stone one time in ten). Count over 30 goblin summons: about 3 stones.
+- [ ] Does the price feel fair? Sigils cost 70% of the expected drops at the summon's reduced rate. Buying one should win a little EMC on average if you win the fight, and a lot now and then; only the dragon scale counts are assumed (`SCALES_PER_KILL`), so count what a few dragons really drop.
 - [ ] The Places tab sells a replacement compass for every place the book has handed one out for (1,000 early, 5,000 middle, 25,000 dangerous), with names that fit; the Codex tabs fit the window (icons only, names on hover).
 - [ ] Detected quest tasks show a bar ("12 / 50"): Conditioning while you fight, Discipline on the dummy, Knowledge and Proficiency while you study and cast, EMC held, generators, income. A goal that is not a count (win the Trial, turn the aura on) shows 0 / 1. Does the bar move within about 5 seconds, and does the quest still complete by itself at the end?
 - [ ] The rank quests (Advanced and up) show only the proficiency bar; check that this is not confusing.

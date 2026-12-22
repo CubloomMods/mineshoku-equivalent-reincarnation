@@ -57,14 +57,16 @@ SUMMONABLE = ('goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon'
               'snow_drake', 'wyvern', 'executioner', 'gigantic_jaw', 'twin_death_scorpion', 'terminate_boar', 'succubus',
               'almond_anaconda', 'giant_tortoise', 'luster_grizzly', 'acid_wolf', 'assault_dog', 'pax_coyote', 'wing_goat')
 
-# Training: Summoning Sigils are sold again and again, each one only to a player who has defeated that creature once. What a sigil summons
-# keeps its normal loot, stones included, so a sigil is a gamble that costs a little more than the creature is expected to drop (loot table
-# plus what Mineshoku adds in code, economy/drops.py) times TRAINING_MARGIN, and never less than the Guild bounty a quest pays for the kill
-# times TRAINING_BOUNTY_MARGIN. Buying a sigil therefore never makes EMC on average.
+# Training: Summoning Sigils are sold again and again, each one only to a player who has defeated that creature once. A summon keeps its
+# normal loot table, but what Mineshoku adds in code (magic stones, dragon bones and scales) drops only SUMMON_CODE_DROP_KEEP as often as from
+# a wild creature (summon.json `lootCuts`). A sigil costs TRAINING_MARGIN times what that reduced drop rate is expected to give, so a sigil
+# is always a small win on average, and a hard fight to collect it: summoning is a way to farm EMC, but a slower one than the wild. Never
+# less than the Guild bounty a quest pays for the kill times TRAINING_BOUNTY_MARGIN, so a sigil cannot farm quest bounties.
 SUMMON_NO_LOOT = False
+SUMMON_CODE_DROP_KEEP = 0.2     # a wild goblin drops a lesser stone half of the time, a summoned one one time in ten
 TRAINING_FLOOR_EMC = 500
 TRAINING_BOUNTY_MARGIN = 1.5
-TRAINING_MARGIN = 1.2
+TRAINING_MARGIN = 0.7
 TRAINING_UNLOCK_KILLS = 1
 # Locator: a lost Surveyor's Compass can be bought again for any place the book has given one for. The price follows how far and how
 # dangerous the place is (early 1,000, middle 5,000, dangerous 25,000) and the name is short enough for a shop row (COMPASS_NAME_MAX).

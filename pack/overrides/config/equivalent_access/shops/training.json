@@ -27,7 +27,7 @@
    "name": "Goblin",
    "note": "Sigil",
    "limit": 0,
-   "price": 60310,
+   "price": 7181,
    "unlock": {
     "stat": "killed:mushoku_tensei:goblin",
     "value": 1
@@ -51,7 +51,7 @@
    "name": "Terminate Boar",
    "note": "Sigil",
    "limit": 0,
-   "price": 320230,
+   "price": 37467,
    "unlock": {
     "stat": "killed:mushoku_tensei:terminate_boar",
     "value": 1
@@ -75,7 +75,7 @@
    "name": "Acid Wolf",
    "note": "Sigil",
    "limit": 0,
-   "price": 480211,
+   "price": 56123,
    "unlock": {
     "stat": "killed:mushoku_tensei:acid_wolf",
     "value": 1
@@ -99,7 +99,7 @@
    "name": "Assault Dog",
    "note": "Sigil",
    "limit": 0,
-   "price": 60211,
+   "price": 7123,
    "unlock": {
     "stat": "killed:mushoku_tensei:assault_dog",
     "value": 1
@@ -123,7 +123,7 @@
    "name": "Pax Coyote",
    "note": "Sigil",
    "limit": 0,
-   "price": 480211,
+   "price": 56123,
    "unlock": {
     "stat": "killed:mushoku_tensei:pax_coyote",
     "value": 1
@@ -171,7 +171,7 @@
    "name": "Luster Grizzly",
    "note": "Sigil",
    "limit": 0,
-   "price": 480562,
+   "price": 56327,
    "unlock": {
     "stat": "killed:mushoku_tensei:luster_grizzly",
     "value": 1
@@ -195,7 +195,7 @@
    "name": "Giant Tortoise",
    "note": "Sigil",
    "limit": 0,
-   "price": 60384,
+   "price": 7223,
    "unlock": {
     "stat": "killed:mushoku_tensei:giant_tortoise",
     "value": 1
@@ -219,7 +219,7 @@
    "name": "Almond Anaconda",
    "note": "Sigil",
    "limit": 0,
-   "price": 480175,
+   "price": 56102,
    "unlock": {
     "stat": "killed:mushoku_tensei:almond_anaconda",
     "value": 1
@@ -243,7 +243,7 @@
    "name": "Gigantic Jaw",
    "note": "Sigil",
    "limit": 0,
-   "price": 1840099,
+   "price": 233391,
    "unlock": {
     "stat": "killed:mushoku_tensei:gigantic_jaw",
     "value": 1
@@ -267,7 +267,7 @@
    "name": "Twin Death Scorpion",
    "note": "Sigil",
    "limit": 0,
-   "price": 480259,
+   "price": 56151,
    "unlock": {
     "stat": "killed:mushoku_tensei:twin_death_scorpion",
     "value": 1
@@ -291,7 +291,7 @@
    "name": "Succubus",
    "note": "Sigil",
    "limit": 0,
-   "price": 483002,
+   "price": 57751,
    "unlock": {
     "stat": "killed:mushoku_tensei:succubus",
     "value": 1
@@ -315,7 +315,7 @@
    "name": "Executioner",
    "note": "Sigil",
    "limit": 0,
-   "price": 480787,
+   "price": 56459,
    "unlock": {
     "stat": "killed:mushoku_tensei:executioner",
     "value": 1
@@ -340,7 +340,7 @@
    "name": "Snow Drake",
    "note": "Sigil",
    "limit": 0,
-   "price": 9164901,
+   "price": 1090192,
    "unlock": {
     "stat": "killed:mushoku_tensei:snow_drake",
     "value": 1
@@ -365,7 +365,7 @@
    "name": "Wyvern",
    "note": "Sigil",
    "limit": 0,
-   "price": 4200729,
+   "price": 490425,
    "unlock": {
     "stat": "killed:mushoku_tensei:wyvern",
     "value": 1
@@ -390,7 +390,7 @@
    "name": "Red Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 11877350,
+   "price": 1412454,
    "unlock": {
     "stat": "killed:mushoku_tensei:red_dragon",
     "value": 1
@@ -415,7 +415,7 @@
    "name": "Blue Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 11875507,
+   "price": 1411379,
    "unlock": {
     "stat": "killed:mushoku_tensei:blue_dragon",
     "value": 1
@@ -440,7 +440,7 @@
    "name": "Earth Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 11874585,
+   "price": 1410841,
    "unlock": {
     "stat": "killed:mushoku_tensei:earth_dragon",
     "value": 1
@@ -465,7 +465,7 @@
    "name": "Snow Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 14619778,
+   "price": 1752203,
    "unlock": {
     "stat": "killed:mushoku_tensei:snow_dragon",
     "value": 1
@@ -490,7 +490,7 @@
    "name": "Behemoth",
    "note": "Sigil",
    "limit": 0,
-   "price": 1820467,
+   "price": 375000,
    "unlock": {
     "stat": "killed:mushoku_tensei:behemoth",
     "value": 1
@@ -515,7 +515,7 @@
    "name": "Fenris Wolf",
    "note": "Sigil",
    "limit": 0,
-   "price": 1820265,
+   "price": 750000,
    "unlock": {
     "stat": "killed:mushoku_tensei:fenris_wolf",
     "value": 1
@@ -540,7 +540,7 @@
    "name": "Elder Treant",
    "note": "Sigil",
    "limit": 0,
-   "price": 1820140,
+   "price": 750000,
    "unlock": {
     "stat": "killed:mushoku_tensei:elder_treant",
     "value": 1

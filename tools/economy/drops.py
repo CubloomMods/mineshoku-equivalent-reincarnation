@@ -17,6 +17,11 @@ VANILLA_LESSER_STONE_CHANCE = 0.05
 # [assumed] Expected dragon scales per dragon kill, by the rank rolled. The mod's table (DragonScale.dropCount) gives 0 to 14 by stage.
 SCALES_PER_KILL = {'C': 1.0, 'B': 1.0, 'A': 3.0, 'S': 6.0}
 
+# What Mineshoku adds in code, as items: the stones, dragon bones and every dragon scale.
+CODE_DROP_ITEMS = (LESSER, GREATER, HIGH, DRAGON_BONE, 'mushoku_tensei:dragon_scale_wyvern', 'mushoku_tensei:dragon_scale_red',
+                   'mushoku_tensei:dragon_scale_blue', 'mushoku_tensei:dragon_scale_earth', 'mushoku_tensei:dragon_scale_snow_drake',
+                   'mushoku_tensei:dragon_scale_snow_dragon')
+
 # scale item by creature kind (DragonScale.of)
 SCALE_ITEM = {'wyvern': 'wyvern', 'red_dragon': 'red', 'blue_dragon': 'blue', 'earth_dragon': 'earth', 'snow_drake': 'snow_drake',
               'snow_dragon': 'snow_dragon'}

@@ -3,8 +3,8 @@ import unittest
 
 import support
 from support import M
-from economy.data import (SUMMONABLE, TRAINING_BOUNTY_MARGIN, TRAINING_CATEGORIES, TRAINING_FLOOR_EMC, TRAINING_MARGIN, TRAINING_UNLOCK_KILLS)
-from economy.drops import GREATER as STONE_GREATER, HIGH as STONE_HIGH, LESSER as STONE_LESSER
+from economy.data import (SUMMON_CODE_DROP_KEEP, SUMMONABLE, TRAINING_BOUNTY_MARGIN, TRAINING_CATEGORIES, TRAINING_FLOOR_EMC, TRAINING_MARGIN, TRAINING_UNLOCK_KILLS)
+from economy.drops import CODE_DROP_ITEMS, GREATER as STONE_GREATER, HIGH as STONE_HIGH, LESSER as STONE_LESSER
 from economy.emc_values import EmcValues
 from economy.training import TrainingPrices, table_value
 from quests.chapters import ALL
@@ -64,8 +64,18 @@ class LootPriceTest(unittest.TestCase):
 
     def test_the_stones_a_creature_drops_in_code_are_in_the_price(self):
         ranks = {'mushoku_tensei:e': {'min': 'E', 'max': 'E', 'shape': 'BIPED'}, 'mushoku_tensei:b': {'min': 'B', 'max': 'B', 'shape': 'BIPED'}}
-        prices = TrainingPrices([Chapter([])], floor=1, emc=self.EMC, ranks=ranks, loot_margin=1.0)
+        prices = TrainingPrices([Chapter([])], floor=1, emc=self.EMC, ranks=ranks, loot_margin=1.0, code_keep=1.0)
         self.assertEqual((prices.price('e'), prices.price('b')), (50_000, 400_000))
+
+    def test_a_summon_drops_the_code_drops_less_often_and_the_price_follows_that_rate(self):
+        ranks = {'mushoku_tensei:e': {'min': 'E', 'max': 'E', 'shape': 'BIPED'}}
+        prices = TrainingPrices([Chapter([])], floor=1, emc=self.EMC, ranks=ranks, loot_margin=0.7, code_keep=0.2)
+        # a wild kill is worth 50,000; a summoned one 10,000; the sigil costs 70% of that
+        self.assertEqual(prices.price('e'), 7_000)
+
+    def test_the_loot_table_is_not_thinned_for_a_summon(self):
+        prices = TrainingPrices([Chapter([])], floor=1, emc=self.EMC, loot={'mushoku_tensei:x': self.POOLS}, loot_margin=1.0, code_keep=0.2)
+        self.assertAlmostEqual(prices.expected_loot('x'), 2015)
 
     def test_the_bounty_still_sets_a_minimum(self):
         prices = TrainingPrices([Chapter([hunt('mushoku_tensei:x', 1_000_000)])], floor=1, margin=1.5, loot={'mushoku_tensei:x': self.POOLS},
@@ -141,9 +151,20 @@ class SummonPolicyTest(unittest.TestCase):
     def test_what_the_shop_sells_may_be_summoned(self):
         self.assertEqual(sorted(SUMMON['allowed']), sorted('mushoku_tensei:' + c for c in SUMMONABLE))
 
-    def test_summons_keep_all_their_loot(self):
-        self.assertNotIn('lootCuts', SUMMON)
+    def test_summons_keep_their_loot_but_what_the_mod_adds_in_code_drops_less_often(self):
         self.assertIs(SUMMON['noLoot'], False)
+        (cut,) = SUMMON['lootCuts']
+        self.assertEqual(sorted(cut['entities']), sorted('mushoku_tensei:' + c for c in SUMMONABLE))
+        self.assertEqual(sorted(cut['items']), sorted(CODE_DROP_ITEMS))
+        self.assertEqual(cut['keep'], SUMMON_CODE_DROP_KEEP)
+
+    def test_a_sigil_is_a_win_on_average_never_a_loss(self):
+        loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
+        prices = TrainingPrices(ALL, loot=loot, emc=EmcValues.load(), ranks=RANKS)
+        for creature in SUMMONABLE:
+            bounty_floor = prices.bounty(creature) * TRAINING_BOUNTY_MARGIN
+            if ENTRIES[creature]['price'] > max(TRAINING_FLOOR_EMC, bounty_floor):
+                self.assertLess(ENTRIES[creature]['price'], prices.expected_loot(creature), creature)
 
     def test_the_committed_shop_is_what_the_generator_writes(self):
         committed = json.loads((EA_CONFIG_DIR / 'shops' / 'training.json').read_text(encoding='utf-8'))

@@ -1,5 +1,6 @@
-"""What a training sigil costs: a little more than the creature is expected to drop, and never less than the Guild bounty a quest pays for it."""
-from economy.data import TRAINING_BOUNTY_MARGIN, TRAINING_FLOOR_EMC, TRAINING_MARGIN
+"""What a training sigil costs: a little less than the creature is expected to drop as a summon (where Mineshoku's code drops come less often),
+so a sigil is a small win on average, and never less than the Guild bounty a quest pays for it."""
+from economy.data import SUMMON_CODE_DROP_KEEP, TRAINING_BOUNTY_MARGIN, TRAINING_FLOOR_EMC, TRAINING_MARGIN
 from economy.drops import expected_code_drops
 from quests import model as M
 
@@ -18,8 +19,8 @@ def table_value(pools, emc):
 
 class TrainingPrices:
     def __init__(self, chapters, floor=TRAINING_FLOOR_EMC, margin=TRAINING_BOUNTY_MARGIN, loot=None, emc=None, loot_margin=TRAINING_MARGIN,
-                 ranks=None):
-        self.floor, self.margin, self.loot_margin = floor, margin, loot_margin
+                 ranks=None, code_keep=SUMMON_CODE_DROP_KEEP):
+        self.floor, self.margin, self.loot_margin, self.code_keep = floor, margin, loot_margin, code_keep
         self.loot, self.emc, self.ranks = loot or {}, emc, ranks or {}
         self._bounty = {}
         for chapter in chapters:
@@ -34,12 +35,12 @@ class TrainingPrices:
         return self._bounty.get('mushoku_tensei:' + creature, 0)
 
     def expected_loot(self, creature):
-        """Expected EMC of one kill: the loot table plus what Mineshoku adds in code by the rank the creature rolls."""
+        """Expected EMC of one kill of a summon: the loot table plus what Mineshoku adds in code by the rank the creature rolls, at the reduced rate."""
         if not self.emc:
             return 0
         pools = self.loot.get('mushoku_tensei:' + creature)
         entry = self.ranks.get('mushoku_tensei:' + creature)
-        return (table_value(pools, self.emc) if pools else 0) + (expected_code_drops(creature, entry, self.emc) if entry else 0)
+        return (table_value(pools, self.emc) if pools else 0) + (self.code_keep * expected_code_drops(creature, entry, self.emc) if entry else 0)
 
     def price(self, creature):
         return max(self.floor, int(self.bounty(creature) * self.margin), int(self.expected_loot(creature) * self.loot_margin))
