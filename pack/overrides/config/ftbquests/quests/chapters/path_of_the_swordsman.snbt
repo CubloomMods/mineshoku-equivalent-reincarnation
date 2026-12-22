@@ -22,7 +22,7 @@
 				{id: "2ACA98226BD53E5F", type: "item", item: {id: "minecraft:stone_sword"}, only_from_crafting: true}
 			]
 			rewards: [
-				{id: "0CC1618E999D94AD", type: "item", item: {id: "equivalent_access:surveyor_compass", count: 1, components: {"equivalent_access:locate": "equivalent_reincarnation:training_hall"}}}
+				{id: "0CC1618E999D94AD", type: "item", item: {id: "equivalent_access:surveyor_compass", count: 1, components: {"equivalent_access:locate": "steadings:training_hall"}}}
 			]
 		}
 		{
@@ -57,11 +57,11 @@
 			icon: {id: "minecraft:hay_block"}
 			x: 0.0d
 			y: 3.0d
-			description: ["Halls where swordsmen practise stand on open ground here and there. Walk into one and you will find room to fight without risk of losing a village.", "Follow the compass from \"Take Up a Blade\". If you lose it, the Codex sells another.", "The Training shop in the Codex sells Summoning Sigils of the creatures you have defeated."]
+			description: ["Halls where swordsmen practise stand on open ground here and there. Follow the compass from \"Take Up a Blade\"; if you lose it, the Codex sells another.", "Ghislaine, the Sword King, waits inside. Once your Battle Aura is awake, hold a sword and right-click her: she teaches the Sword God Style up to 100 proficiency for iron or gold ingots, and wants a minute of rest between lessons. Higher forms need an Intermediate aura.", "The Training shop in the Codex sells Summoning Sigils of the creatures you have defeated."]
 			id: "6078492C518D0BA2"
 			dependencies: ["363BA25759A25756"]
 			tasks: [
-				{id: "580A801DE9BFA4D1", type: "structure", structure: "equivalent_reincarnation:training_hall"}
+				{id: "580A801DE9BFA4D1", type: "structure", structure: "steadings:training_hall"}
 			]
 			rewards: [
 			]
@@ -142,7 +142,7 @@
 			icon: {id: "minecraft:iron_sword"}
 			x: 3.0d
 			y: 12.0d
-			description: ["Fight with a sword and the aura on and a style grows from how you fight: strike whoever just struck you and it is the Water God style; fight while falling or below half health and it is the North God style; otherwise it is the Sword God style.", "At 15 proficiency in a style you learn it. A teacher can speed up the Sword God style, but nobody has to find one.", "This quest completes by itself when it happens."]
+			description: ["Fight with a sword and the aura on and a style grows from how you fight: strike whoever just struck you and it is the Water God style; fight while falling or below half health and it is the North God style; otherwise it is the Sword God style.", "At 15 proficiency in a style you learn it. Ghislaine in the Training Hall can speed up the Sword God style.", "This quest completes by itself when it happens."]
 			id: "23C9103ED3C14F17"
 			dependencies: ["4F3E4C49E2C4D191"]
 			tasks: [

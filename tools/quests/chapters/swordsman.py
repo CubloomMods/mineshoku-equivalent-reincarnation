@@ -2,7 +2,7 @@ from economy.ladder import RANKS
 from mineshoku import conditions as when
 from quests.registry import load_technique_ids
 from ..dsl import Book
-from training.hall import HALL
+from steadings.landmarks import HALL
 from ..model import Chapter, Check, Compass, Custom, Detection, Give, Item, Kill, Structure, Voucher
 
 TOUKI = 'mushoku_tensei:touki'
@@ -36,8 +36,8 @@ class SwordsmanChapter(Chapter):
                   'A dummy of sticks, hay and planks teaches discipline. It will not take your hits until your body is conditioned.',
                   'Craft one and set it up somewhere safe.'])
         b.add('hall', 'The Training Hall', 'minecraft:hay_block', 0, 1, ['blade'], tasks=[Structure(HALL)], desc=[
-            'Halls where swordsmen practise stand on open ground here and there. Walk into one and you will find room to fight without risk of losing a village.',
-            'Follow the compass from "Take Up a Blade". If you lose it, the Codex sells another.',
+            'Halls where swordsmen practise stand on open ground here and there. Follow the compass from "Take Up a Blade"; if you lose it, the Codex sells another.',
+            'Ghislaine, the Sword King, waits inside. Once your Battle Aura is awake, hold a sword and right-click her: she teaches the Sword God Style up to 100 proficiency for iron or gold ingots, and wants a minute of rest between lessons. Higher forms need an Intermediate aura.',
             'The Training shop in the Codex sells Summoning Sigils of the creatures you have defeated.'])
         b.add('moves', 'Dodge, Guard, Parry', 'minecraft:shield', 3, 0, tasks=[Check()], desc=[
             'Three skills no amount of numbers replace. Dodge with "{key.mushoku_tensei.dodge}". Guard with "{key.mushoku_tensei.guard}", and tap it just before a hit lands to parry.',
@@ -58,7 +58,7 @@ class SwordsmanChapter(Chapter):
             'Hitting and being hit with the aura on raises your Touki rank. At 25 you reach Intermediate: a higher intensity, and the forms a teacher keeps for those who are ready.', DETECTED])
         b.add('styles', 'Sword Styles', 'minecraft:iron_sword', 1, 4, ['aura'], tasks=[Custom('Grow a sword style')], desc=[
             'Fight with a sword and the aura on and a style grows from how you fight: strike whoever just struck you and it is the Water God style; fight while falling or below half health and it is the North God style; otherwise it is the Sword God style.',
-            'At 15 proficiency in a style you learn it. A teacher can speed up the Sword God style, but nobody has to find one.', DETECTED])
+            'At 15 proficiency in a style you learn it. Ghislaine in the Training Hall can speed up the Sword God style.', DETECTED])
         b.add('technique', 'First Technique', 'minecraft:iron_sword', 1, 5, ['styles'], tasks=[Custom('Learn a technique')], desc=[
             'A style teaches techniques as its proficiency grows. Use one with "{key.mushoku_tensei.use_technique}" and change between them with "{key.mushoku_tensei.cycle_technique}". Each costs Touki and needs a Touki rank.', DETECTED])
         # --- hunting

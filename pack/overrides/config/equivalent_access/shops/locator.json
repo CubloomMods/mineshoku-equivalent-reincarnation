@@ -50,7 +50,7 @@
    }
   },
   {
-   "id": "equivalent_reincarnation__training_hall",
+   "id": "steadings__training_hall",
    "category": "places",
    "name": "Training Hall",
    "note": "Compass",
@@ -64,7 +64,7 @@
     "id": "equivalent_access:surveyor_compass",
     "count": 1,
     "components": {
-     "equivalent_access:locate": "equivalent_reincarnation:training_hall"
+     "equivalent_access:locate": "steadings:training_hall"
     }
    }
   },

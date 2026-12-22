@@ -25,7 +25,7 @@ DEFAULT_GENERATORS = (
     ('tools/library/make_library.py', ('pack/overrides/config/equivalent_access/shops/library.json',)),
     ('tools/locator/make_locator.py', ('pack/overrides/config/equivalent_access/shops/locator.json',)),
     ('tools/training/make_training.py', ('pack/overrides/config/equivalent_access/shops/training.json',)),
-    ('tools/training/make_hall.py', ('pack/overrides/kubejs/data/equivalent_reincarnation',)),
+    ('tools/steadings/make_residents.py', ('pack/overrides/config/steadings/residents.json',)),
     ('tools/quests/outline.py', ('docs/QUEST_BOOK.md',)),
 )
 
