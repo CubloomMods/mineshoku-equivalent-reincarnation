@@ -25,6 +25,9 @@ class FakeChapter:
     def detections(self):
         return []
 
+    def quests(self):
+        return demo_quests()
+
 
 def demo_quests():
     return [M.Quest('first', 'First', 'minecraft:stone', 0, 0, tasks=[M.Check()], desc=['Say "hi"\\there']),

@@ -14,7 +14,9 @@ from repo import EA_CONFIG_DIR
 
 class ConfigsTest(unittest.TestCase):
     def test_chapter_milestones_complete_their_quest_with_a_safe_id(self):
-        milestones = configs.build_milestones([FakeChapter()], Problems())
+        problems = Problems()
+        milestones = configs.build_milestones([FakeChapter()], problems)
+        self.assertTrue(any('demo/last' in text for text in problems), 'the demo quest has no custom task for a progress bar')
         mine = [m for m in milestones if m['id'] == 'demo_income'][0]
         self.assertEqual((mine['stat'], mine['emc']), ('income', 500))
         quest_id = mine['commands'][0].split()[-1]

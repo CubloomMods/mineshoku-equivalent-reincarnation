@@ -5,11 +5,27 @@ from economy.data import (BASE_EMC_PER_MINUTE, EMC_MILESTONES, GENERATORS, HIDDE
                           LOCATOR_EMC_COST, LOCATOR_SEARCH_RADIUS_CHUNKS, SUMMON_NO_LOOT, SUMMONABLE)
 from mineshoku.conditions import fact_ids
 from mineshoku.native_rules import FactIds
-from quests.ids import quest_id
+from quests import model as M
+from quests.ids import hid, quest_id
 
 
 def _complete_quest_command(chapter_key, quest_key):
     return 'ftbquests change_progress %%player%% complete %s' % quest_id(chapter_key, quest_key)
+
+
+def task_code(chapters, chapter_key, quest_key, problems=None):
+    """The code FTB Quests gives the custom task of this quest (the one a milestone completes), or None when the quest has no such task."""
+    for chapter in chapters:
+        if chapter.key != chapter_key:
+            continue
+        for quest in chapter.quests():
+            if quest.key == quest_key:
+                for n, task in enumerate(quest.tasks):
+                    if isinstance(task, M.Custom):
+                        return hid('task:%s:%s:%d' % (chapter_key, quest_key, n))
+    if problems is not None:
+        problems.add('milestone for %s/%s: the quest has no custom task to show progress on' % (chapter_key, quest_key))
+    return None
 
 
 def build_milestones(chapters, problems):
@@ -18,15 +34,18 @@ def build_milestones(chapters, problems):
         if m.knowledge_set not in KNOWLEDGE_SETS:
             problems.add('milestone %s: unknown knowledge set %s' % (m.id, m.knowledge_set))
         milestones.append({'id': m.id, 'stat': 'emc', 'emc': m.emc, 'knowledge': m.knowledge_set, 'message': m.message,
+                           'task': task_code(chapters, m.chapter, m.quest, problems),
                            'commands': [_complete_quest_command(m.chapter, m.quest)]})
     for chapter in chapters:
         for mid, stat, value, quest_key, message in chapter.milestones():
             milestones.append({'id': mid, 'stat': stat, 'emc': value, 'message': message,
+                               'task': task_code(chapters, chapter.key, quest_key, problems),
                                'commands': [_complete_quest_command(chapter.key, quest_key)]})
         for detection in chapter.detections():
             for n, conditions in enumerate(detection.alternatives):
                 milestone = {'id': '%s_%d' % (detection.id, n + 1) if len(detection.alternatives) > 1 else detection.id,
-                             'requires': list(conditions), 'commands': [_complete_quest_command(chapter.key, detection.quest)]}
+                             'requires': list(conditions), 'task': task_code(chapters, chapter.key, detection.quest, problems),
+                             'commands': [_complete_quest_command(chapter.key, detection.quest)]}
                 if detection.message:
                     milestone['message'] = detection.message
                 milestones.append(milestone)

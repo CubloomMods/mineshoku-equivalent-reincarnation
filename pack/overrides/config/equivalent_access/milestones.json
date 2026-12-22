@@ -33,6 +33,7 @@
       "emc": 2500,
       "knowledge": "tier_iron",
       "message": "Your soul remembers how to work iron, copper and coal.",
+      "task": "3F0CD40DEF3307D0",
       "commands": [
         "ftbquests change_progress %player% complete 31BADA9444E8E9A6"
       ]
@@ -43,6 +44,7 @@
       "emc": 25000,
       "knowledge": "tier_gold",
       "message": "You remember gold, redstone, lapis and quartz.",
+      "task": "0A77183F1923BE8B",
       "commands": [
         "ftbquests change_progress %player% complete 1DB92E4BD60924FF"
       ]
@@ -53,6 +55,7 @@
       "emc": 250000,
       "knowledge": "tier_gems",
       "message": "You now know gems and precious metals. Saving up for them is another matter.",
+      "task": "1F7FCF70A5A4E796",
       "commands": [
         "ftbquests change_progress %player% complete 30D64A3DEB3C5853"
       ]
@@ -62,6 +65,7 @@
       "stat": "generators",
       "emc": 1,
       "message": "You now own a generator. It earns EMC every minute, even while you explore.",
+      "task": "56145BD4FB7AAB50",
       "commands": [
         "ftbquests change_progress %player% complete 2777562B308E6E5F"
       ]
@@ -71,6 +75,7 @@
       "stat": "generators",
       "emc": 3,
       "message": "Achievement: Small Business",
+      "task": "72855E50EAAC5F19",
       "commands": [
         "ftbquests change_progress %player% complete 0D17D49902F6166C"
       ]
@@ -80,6 +85,7 @@
       "stat": "generators",
       "emc": 10,
       "message": "Achievement: Property Mogul",
+      "task": "19DFF13E0129DDF6",
       "commands": [
         "ftbquests change_progress %player% complete 66C03C475280434C"
       ]
@@ -89,6 +95,7 @@
       "stat": "generators",
       "emc": 25,
       "message": "Achievement: Estate Owner",
+      "task": "2D4C199C9BDD1CD9",
       "commands": [
         "ftbquests change_progress %player% complete 3D57B0626FC33FF7"
       ]
@@ -98,6 +105,7 @@
       "stat": "generators",
       "emc": 50,
       "message": "Achievement: Landed Gentry",
+      "task": "56B0550533751E11",
       "commands": [
         "ftbquests change_progress %player% complete 7DC4C48EACCDEC68"
       ]
@@ -107,6 +115,7 @@
       "stat": "income",
       "emc": 100,
       "message": "Achievement: A Steady Stream",
+      "task": "200B5607F88F56A2",
       "commands": [
         "ftbquests change_progress %player% complete 43F55DF744D81AB7"
       ]
@@ -116,6 +125,7 @@
       "stat": "income",
       "emc": 1000,
       "message": "Achievement: Cash Flow",
+      "task": "2ADC7F3F8EB4068E",
       "commands": [
         "ftbquests change_progress %player% complete 475273A2F417EC3D"
       ]
@@ -125,6 +135,7 @@
       "stat": "income",
       "emc": 10000,
       "message": "Achievement: Golden Goose",
+      "task": "7B835ED6DF12432E",
       "commands": [
         "ftbquests change_progress %player% complete 23CD183F3C3E59DB"
       ]
@@ -134,6 +145,7 @@
       "stat": "income",
       "emc": 100000,
       "message": "Achievement: Economic Engine",
+      "task": "53DE31CC13EE6C9C",
       "commands": [
         "ftbquests change_progress %player% complete 001112BC3812B006"
       ]
@@ -143,6 +155,7 @@
       "stat": "earned",
       "emc": 10000,
       "message": "Achievement: First Fortune",
+      "task": "653FA95341A7223B",
       "commands": [
         "ftbquests change_progress %player% complete 01F50C685EC3810D"
       ]
@@ -152,6 +165,7 @@
       "stat": "earned",
       "emc": 250000,
       "message": "Achievement: Old Money",
+      "task": "18E6979E1F5F45D9",
       "commands": [
         "ftbquests change_progress %player% complete 61732BCD2DC4C626"
       ]
@@ -161,6 +175,7 @@
       "stat": "earned",
       "emc": 5000000,
       "message": "Achievement: Dynasty",
+      "task": "67D85195F54F305E",
       "commands": [
         "ftbquests change_progress %player% complete 5EF95BACD9283966"
       ]
@@ -170,6 +185,7 @@
       "stat": "earned",
       "emc": 250000000,
       "message": "Achievement: Beyond Money",
+      "task": "2EDE87DBFA62F9BA",
       "commands": [
         "ftbquests change_progress %player% complete 516E59658A231A91"
       ]
@@ -182,6 +198,7 @@
           "min": 10
         }
       ],
+      "task": "3039B231F5402C57",
       "commands": [
         "ftbquests change_progress %player% complete 6B8D180880A9468D"
       ]
@@ -194,6 +211,7 @@
           "min": 10
         }
       ],
+      "task": "3039B231F5402C57",
       "commands": [
         "ftbquests change_progress %player% complete 6B8D180880A9468D"
       ]
@@ -206,6 +224,7 @@
           "min": 10
         }
       ],
+      "task": "3039B231F5402C57",
       "commands": [
         "ftbquests change_progress %player% complete 6B8D180880A9468D"
       ]
@@ -218,6 +237,7 @@
           "min": 10
         }
       ],
+      "task": "3039B231F5402C57",
       "commands": [
         "ftbquests change_progress %player% complete 6B8D180880A9468D"
       ]
@@ -230,6 +250,7 @@
           "min": 10
         }
       ],
+      "task": "3039B231F5402C57",
       "commands": [
         "ftbquests change_progress %player% complete 6B8D180880A9468D"
       ]
@@ -242,6 +263,7 @@
           "min": 10
         }
       ],
+      "task": "3039B231F5402C57",
       "commands": [
         "ftbquests change_progress %player% complete 6B8D180880A9468D"
       ]
@@ -254,6 +276,7 @@
           "min": 10
         }
       ],
+      "task": "3039B231F5402C57",
       "commands": [
         "ftbquests change_progress %player% complete 6B8D180880A9468D"
       ]
@@ -266,6 +289,7 @@
           "min": 10
         }
       ],
+      "task": "3039B231F5402C57",
       "commands": [
         "ftbquests change_progress %player% complete 6B8D180880A9468D"
       ]
@@ -278,6 +302,7 @@
           "min": 10
         }
       ],
+      "task": "3039B231F5402C57",
       "commands": [
         "ftbquests change_progress %player% complete 6B8D180880A9468D"
       ]
@@ -378,6 +403,7 @@
           ]
         }
       ],
+      "task": "49638EEA0D2A8503",
       "commands": [
         "ftbquests change_progress %player% complete 06E0EF81107EDEBF"
       ]
@@ -390,6 +416,7 @@
           "min": 0.1
         }
       ],
+      "task": "32E12DA2F9B65089",
       "commands": [
         "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
       ]
@@ -402,6 +429,7 @@
           "min": 0.1
         }
       ],
+      "task": "32E12DA2F9B65089",
       "commands": [
         "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
       ]
@@ -414,6 +442,7 @@
           "min": 0.1
         }
       ],
+      "task": "32E12DA2F9B65089",
       "commands": [
         "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
       ]
@@ -426,6 +455,7 @@
           "min": 0.1
         }
       ],
+      "task": "32E12DA2F9B65089",
       "commands": [
         "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
       ]
@@ -438,6 +468,7 @@
           "min": 0.1
         }
       ],
+      "task": "32E12DA2F9B65089",
       "commands": [
         "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
       ]
@@ -450,6 +481,7 @@
           "min": 0.1
         }
       ],
+      "task": "32E12DA2F9B65089",
       "commands": [
         "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
       ]
@@ -462,6 +494,7 @@
           "min": 0.1
         }
       ],
+      "task": "32E12DA2F9B65089",
       "commands": [
         "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
       ]
@@ -474,6 +507,7 @@
           "min": 0.1
         }
       ],
+      "task": "32E12DA2F9B65089",
       "commands": [
         "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
       ]
@@ -486,6 +520,7 @@
           "min": 0.1
         }
       ],
+      "task": "32E12DA2F9B65089",
       "commands": [
         "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
       ]
@@ -498,6 +533,7 @@
           "min": 10
         }
       ],
+      "task": "682207F979660505",
       "commands": [
         "ftbquests change_progress %player% complete 6242FFE12F7C2776"
       ]
@@ -510,6 +546,7 @@
           "min": 10
         }
       ],
+      "task": "682207F979660505",
       "commands": [
         "ftbquests change_progress %player% complete 6242FFE12F7C2776"
       ]
@@ -522,6 +559,7 @@
           "min": 10
         }
       ],
+      "task": "682207F979660505",
       "commands": [
         "ftbquests change_progress %player% complete 6242FFE12F7C2776"
       ]
@@ -534,6 +572,7 @@
           "min": 10
         }
       ],
+      "task": "682207F979660505",
       "commands": [
         "ftbquests change_progress %player% complete 6242FFE12F7C2776"
       ]
@@ -546,6 +585,7 @@
           "min": 10
         }
       ],
+      "task": "682207F979660505",
       "commands": [
         "ftbquests change_progress %player% complete 6242FFE12F7C2776"
       ]
@@ -558,6 +598,7 @@
           "min": 10
         }
       ],
+      "task": "682207F979660505",
       "commands": [
         "ftbquests change_progress %player% complete 6242FFE12F7C2776"
       ]
@@ -570,6 +611,7 @@
           "min": 10
         }
       ],
+      "task": "682207F979660505",
       "commands": [
         "ftbquests change_progress %player% complete 6242FFE12F7C2776"
       ]
@@ -582,6 +624,7 @@
           "min": 10
         }
       ],
+      "task": "682207F979660505",
       "commands": [
         "ftbquests change_progress %player% complete 6242FFE12F7C2776"
       ]
@@ -594,6 +637,7 @@
           "min": 10
         }
       ],
+      "task": "682207F979660505",
       "commands": [
         "ftbquests change_progress %player% complete 6242FFE12F7C2776"
       ]
@@ -606,6 +650,7 @@
           "min": 30
         }
       ],
+      "task": "3D372376A2117BD0",
       "commands": [
         "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
       ]
@@ -618,6 +663,7 @@
           "min": 30
         }
       ],
+      "task": "3D372376A2117BD0",
       "commands": [
         "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
       ]
@@ -630,6 +676,7 @@
           "min": 30
         }
       ],
+      "task": "3D372376A2117BD0",
       "commands": [
         "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
       ]
@@ -642,6 +689,7 @@
           "min": 30
         }
       ],
+      "task": "3D372376A2117BD0",
       "commands": [
         "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
       ]
@@ -654,6 +702,7 @@
           "min": 30
         }
       ],
+      "task": "3D372376A2117BD0",
       "commands": [
         "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
       ]
@@ -666,6 +715,7 @@
           "min": 30
         }
       ],
+      "task": "3D372376A2117BD0",
       "commands": [
         "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
       ]
@@ -678,6 +728,7 @@
           "min": 30
         }
       ],
+      "task": "3D372376A2117BD0",
       "commands": [
         "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
       ]
@@ -690,6 +741,7 @@
           "min": 30
         }
       ],
+      "task": "3D372376A2117BD0",
       "commands": [
         "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
       ]
@@ -702,6 +754,7 @@
           "min": 30
         }
       ],
+      "task": "3D372376A2117BD0",
       "commands": [
         "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
       ]
@@ -714,6 +767,7 @@
           "min": 25
         }
       ],
+      "task": "69077F2DCF7ED793",
       "commands": [
         "ftbquests change_progress %player% complete 5FC192BAF3679B81"
       ]
@@ -726,6 +780,7 @@
           "min": 25
         }
       ],
+      "task": "69077F2DCF7ED793",
       "commands": [
         "ftbquests change_progress %player% complete 5FC192BAF3679B81"
       ]
@@ -738,6 +793,7 @@
           "min": 25
         }
       ],
+      "task": "69077F2DCF7ED793",
       "commands": [
         "ftbquests change_progress %player% complete 5FC192BAF3679B81"
       ]
@@ -750,6 +806,7 @@
           "min": 25
         }
       ],
+      "task": "69077F2DCF7ED793",
       "commands": [
         "ftbquests change_progress %player% complete 5FC192BAF3679B81"
       ]
@@ -762,6 +819,7 @@
           "min": 25
         }
       ],
+      "task": "69077F2DCF7ED793",
       "commands": [
         "ftbquests change_progress %player% complete 5FC192BAF3679B81"
       ]
@@ -774,6 +832,7 @@
           "min": 25
         }
       ],
+      "task": "69077F2DCF7ED793",
       "commands": [
         "ftbquests change_progress %player% complete 5FC192BAF3679B81"
       ]
@@ -786,6 +845,7 @@
           "min": 25
         }
       ],
+      "task": "69077F2DCF7ED793",
       "commands": [
         "ftbquests change_progress %player% complete 5FC192BAF3679B81"
       ]
@@ -798,6 +858,7 @@
           "min": 25
         }
       ],
+      "task": "69077F2DCF7ED793",
       "commands": [
         "ftbquests change_progress %player% complete 5FC192BAF3679B81"
       ]
@@ -810,6 +871,7 @@
           "min": 25
         }
       ],
+      "task": "69077F2DCF7ED793",
       "commands": [
         "ftbquests change_progress %player% complete 5FC192BAF3679B81"
       ]
@@ -822,6 +884,7 @@
           "min": 40
         }
       ],
+      "task": "16BD908F8FC4A477",
       "commands": [
         "ftbquests change_progress %player% complete 3749CAC6173217DD"
       ]
@@ -834,6 +897,7 @@
           "min": 40
         }
       ],
+      "task": "16BD908F8FC4A477",
       "commands": [
         "ftbquests change_progress %player% complete 3749CAC6173217DD"
       ]
@@ -846,6 +910,7 @@
           "min": 40
         }
       ],
+      "task": "16BD908F8FC4A477",
       "commands": [
         "ftbquests change_progress %player% complete 3749CAC6173217DD"
       ]
@@ -858,6 +923,7 @@
           "min": 40
         }
       ],
+      "task": "16BD908F8FC4A477",
       "commands": [
         "ftbquests change_progress %player% complete 3749CAC6173217DD"
       ]
@@ -870,6 +936,7 @@
           "min": 40
         }
       ],
+      "task": "16BD908F8FC4A477",
       "commands": [
         "ftbquests change_progress %player% complete 3749CAC6173217DD"
       ]
@@ -882,6 +949,7 @@
           "min": 40
         }
       ],
+      "task": "16BD908F8FC4A477",
       "commands": [
         "ftbquests change_progress %player% complete 3749CAC6173217DD"
       ]
@@ -894,6 +962,7 @@
           "min": 40
         }
       ],
+      "task": "16BD908F8FC4A477",
       "commands": [
         "ftbquests change_progress %player% complete 3749CAC6173217DD"
       ]
@@ -906,6 +975,7 @@
           "min": 40
         }
       ],
+      "task": "16BD908F8FC4A477",
       "commands": [
         "ftbquests change_progress %player% complete 3749CAC6173217DD"
       ]
@@ -918,6 +988,7 @@
           "min": 40
         }
       ],
+      "task": "16BD908F8FC4A477",
       "commands": [
         "ftbquests change_progress %player% complete 3749CAC6173217DD"
       ]
@@ -933,6 +1004,7 @@
           ]
         }
       ],
+      "task": "573F18B770859940",
       "commands": [
         "ftbquests change_progress %player% complete 1DC997861F4CD84B"
       ]
@@ -949,6 +1021,7 @@
           "min": 120
         }
       ],
+      "task": "384EFC9BBE25CEF5",
       "commands": [
         "ftbquests change_progress %player% complete 68A45FD24B63DA25"
       ]
@@ -965,6 +1038,7 @@
           "min": 120
         }
       ],
+      "task": "384EFC9BBE25CEF5",
       "commands": [
         "ftbquests change_progress %player% complete 68A45FD24B63DA25"
       ]
@@ -981,6 +1055,7 @@
           "min": 120
         }
       ],
+      "task": "384EFC9BBE25CEF5",
       "commands": [
         "ftbquests change_progress %player% complete 68A45FD24B63DA25"
       ]
@@ -997,6 +1072,7 @@
           "min": 120
         }
       ],
+      "task": "384EFC9BBE25CEF5",
       "commands": [
         "ftbquests change_progress %player% complete 68A45FD24B63DA25"
       ]
@@ -1013,6 +1089,7 @@
           "min": 120
         }
       ],
+      "task": "384EFC9BBE25CEF5",
       "commands": [
         "ftbquests change_progress %player% complete 68A45FD24B63DA25"
       ]
@@ -1029,6 +1106,7 @@
           "min": 120
         }
       ],
+      "task": "384EFC9BBE25CEF5",
       "commands": [
         "ftbquests change_progress %player% complete 68A45FD24B63DA25"
       ]
@@ -1045,6 +1123,7 @@
           "min": 120
         }
       ],
+      "task": "384EFC9BBE25CEF5",
       "commands": [
         "ftbquests change_progress %player% complete 68A45FD24B63DA25"
       ]
@@ -1061,6 +1140,7 @@
           "min": 120
         }
       ],
+      "task": "384EFC9BBE25CEF5",
       "commands": [
         "ftbquests change_progress %player% complete 68A45FD24B63DA25"
       ]
@@ -1077,6 +1157,7 @@
           "min": 120
         }
       ],
+      "task": "384EFC9BBE25CEF5",
       "commands": [
         "ftbquests change_progress %player% complete 68A45FD24B63DA25"
       ]
@@ -1093,6 +1174,7 @@
           "min": 300
         }
       ],
+      "task": "24D30E55A69504B2",
       "commands": [
         "ftbquests change_progress %player% complete 6A51B52210C87D89"
       ]
@@ -1109,6 +1191,7 @@
           "min": 300
         }
       ],
+      "task": "24D30E55A69504B2",
       "commands": [
         "ftbquests change_progress %player% complete 6A51B52210C87D89"
       ]
@@ -1125,6 +1208,7 @@
           "min": 300
         }
       ],
+      "task": "24D30E55A69504B2",
       "commands": [
         "ftbquests change_progress %player% complete 6A51B52210C87D89"
       ]
@@ -1141,6 +1225,7 @@
           "min": 300
         }
       ],
+      "task": "24D30E55A69504B2",
       "commands": [
         "ftbquests change_progress %player% complete 6A51B52210C87D89"
       ]
@@ -1157,6 +1242,7 @@
           "min": 300
         }
       ],
+      "task": "24D30E55A69504B2",
       "commands": [
         "ftbquests change_progress %player% complete 6A51B52210C87D89"
       ]
@@ -1173,6 +1259,7 @@
           "min": 300
         }
       ],
+      "task": "24D30E55A69504B2",
       "commands": [
         "ftbquests change_progress %player% complete 6A51B52210C87D89"
       ]
@@ -1189,6 +1276,7 @@
           "min": 300
         }
       ],
+      "task": "24D30E55A69504B2",
       "commands": [
         "ftbquests change_progress %player% complete 6A51B52210C87D89"
       ]
@@ -1205,6 +1293,7 @@
           "min": 300
         }
       ],
+      "task": "24D30E55A69504B2",
       "commands": [
         "ftbquests change_progress %player% complete 6A51B52210C87D89"
       ]
@@ -1221,6 +1310,7 @@
           "min": 300
         }
       ],
+      "task": "24D30E55A69504B2",
       "commands": [
         "ftbquests change_progress %player% complete 6A51B52210C87D89"
       ]
@@ -1237,6 +1327,7 @@
           "min": 600
         }
       ],
+      "task": "544D7F19FBCAA13D",
       "commands": [
         "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
       ]
@@ -1253,6 +1344,7 @@
           "min": 600
         }
       ],
+      "task": "544D7F19FBCAA13D",
       "commands": [
         "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
       ]
@@ -1269,6 +1361,7 @@
           "min": 600
         }
       ],
+      "task": "544D7F19FBCAA13D",
       "commands": [
         "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
       ]
@@ -1285,6 +1378,7 @@
           "min": 600
         }
       ],
+      "task": "544D7F19FBCAA13D",
       "commands": [
         "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
       ]
@@ -1301,6 +1395,7 @@
           "min": 600
         }
       ],
+      "task": "544D7F19FBCAA13D",
       "commands": [
         "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
       ]
@@ -1317,6 +1412,7 @@
           "min": 600
         }
       ],
+      "task": "544D7F19FBCAA13D",
       "commands": [
         "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
       ]
@@ -1333,6 +1429,7 @@
           "min": 600
         }
       ],
+      "task": "544D7F19FBCAA13D",
       "commands": [
         "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
       ]
@@ -1349,6 +1446,7 @@
           "min": 600
         }
       ],
+      "task": "544D7F19FBCAA13D",
       "commands": [
         "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
       ]
@@ -1365,6 +1463,7 @@
           "min": 600
         }
       ],
+      "task": "544D7F19FBCAA13D",
       "commands": [
         "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
       ]
@@ -1381,6 +1480,7 @@
           "min": 1200
         }
       ],
+      "task": "36C7DDE0B06C5936",
       "commands": [
         "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
       ]
@@ -1397,6 +1497,7 @@
           "min": 1200
         }
       ],
+      "task": "36C7DDE0B06C5936",
       "commands": [
         "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
       ]
@@ -1413,6 +1514,7 @@
           "min": 1200
         }
       ],
+      "task": "36C7DDE0B06C5936",
       "commands": [
         "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
       ]
@@ -1429,6 +1531,7 @@
           "min": 1200
         }
       ],
+      "task": "36C7DDE0B06C5936",
       "commands": [
         "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
       ]
@@ -1445,6 +1548,7 @@
           "min": 1200
         }
       ],
+      "task": "36C7DDE0B06C5936",
       "commands": [
         "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
       ]
@@ -1461,6 +1565,7 @@
           "min": 1200
         }
       ],
+      "task": "36C7DDE0B06C5936",
       "commands": [
         "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
       ]
@@ -1477,6 +1582,7 @@
           "min": 1200
         }
       ],
+      "task": "36C7DDE0B06C5936",
       "commands": [
         "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
       ]
@@ -1493,6 +1599,7 @@
           "min": 1200
         }
       ],
+      "task": "36C7DDE0B06C5936",
       "commands": [
         "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
       ]
@@ -1509,6 +1616,7 @@
           "min": 1200
         }
       ],
+      "task": "36C7DDE0B06C5936",
       "commands": [
         "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
       ]
@@ -1525,6 +1633,7 @@
           "min": 2500
         }
       ],
+      "task": "06DDF5FEC7CA0C76",
       "commands": [
         "ftbquests change_progress %player% complete 138963E2EB48ADED"
       ]
@@ -1541,6 +1650,7 @@
           "min": 2500
         }
       ],
+      "task": "06DDF5FEC7CA0C76",
       "commands": [
         "ftbquests change_progress %player% complete 138963E2EB48ADED"
       ]
@@ -1557,6 +1667,7 @@
           "min": 2500
         }
       ],
+      "task": "06DDF5FEC7CA0C76",
       "commands": [
         "ftbquests change_progress %player% complete 138963E2EB48ADED"
       ]
@@ -1573,6 +1684,7 @@
           "min": 2500
         }
       ],
+      "task": "06DDF5FEC7CA0C76",
       "commands": [
         "ftbquests change_progress %player% complete 138963E2EB48ADED"
       ]
@@ -1589,6 +1701,7 @@
           "min": 2500
         }
       ],
+      "task": "06DDF5FEC7CA0C76",
       "commands": [
         "ftbquests change_progress %player% complete 138963E2EB48ADED"
       ]
@@ -1605,6 +1718,7 @@
           "min": 2500
         }
       ],
+      "task": "06DDF5FEC7CA0C76",
       "commands": [
         "ftbquests change_progress %player% complete 138963E2EB48ADED"
       ]
@@ -1621,6 +1735,7 @@
           "min": 2500
         }
       ],
+      "task": "06DDF5FEC7CA0C76",
       "commands": [
         "ftbquests change_progress %player% complete 138963E2EB48ADED"
       ]
@@ -1637,6 +1752,7 @@
           "min": 2500
         }
       ],
+      "task": "06DDF5FEC7CA0C76",
       "commands": [
         "ftbquests change_progress %player% complete 138963E2EB48ADED"
       ]
@@ -1653,6 +1769,7 @@
           "min": 2500
         }
       ],
+      "task": "06DDF5FEC7CA0C76",
       "commands": [
         "ftbquests change_progress %player% complete 138963E2EB48ADED"
       ]
@@ -1665,6 +1782,7 @@
           "min": 50
         }
       ],
+      "task": "6826E4E7503929F0",
       "commands": [
         "ftbquests change_progress %player% complete 1CC4333EB5063DB8"
       ]
@@ -1677,6 +1795,7 @@
           "min": 100
         }
       ],
+      "task": "214671E4E7FB665C",
       "commands": [
         "ftbquests change_progress %player% complete 1EA5AA63D0A0CDDA"
       ]
@@ -1692,6 +1811,7 @@
           ]
         }
       ],
+      "task": "0743232EDC8868F6",
       "commands": [
         "ftbquests change_progress %player% complete 45D6ACDC8A9D1F8E"
       ]
@@ -1704,6 +1824,7 @@
           "min": 1
         }
       ],
+      "task": "0142687374C93B1D",
       "commands": [
         "ftbquests change_progress %player% complete 4F3E4C49E2C4D191"
       ]
@@ -1716,6 +1837,7 @@
           "min": 25
         }
       ],
+      "task": "58CBEE3851152888",
       "commands": [
         "ftbquests change_progress %player% complete 65B5B337C93E587D"
       ]
@@ -1733,6 +1855,7 @@
           ]
         }
       ],
+      "task": "588D266B3804F3E8",
       "commands": [
         "ftbquests change_progress %player% complete 23C9103ED3C14F17"
       ]
@@ -1752,6 +1875,7 @@
           ]
         }
       ],
+      "task": "638E2928A6BAD806",
       "commands": [
         "ftbquests change_progress %player% complete 63E4E8ACEB1793F9"
       ]
