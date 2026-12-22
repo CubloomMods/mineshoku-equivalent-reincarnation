@@ -9,7 +9,7 @@ from economy.emc_values import EmcValues
 from economy.training import TrainingPrices, table_value
 from quests.chapters import ALL
 from repo import DATA, EA_CONFIG_DIR
-from training.make_training import build, compact, drop_lines, item_name
+from training.make_training import build, drop_lines, item_name
 
 RANKS = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8'))
 SHOP = build()
@@ -134,17 +134,8 @@ class ShopTest(unittest.TestCase):
         for creature, entry in ENTRIES.items():
             self.assertEqual(entry['unlock'], {'stat': 'killed:mushoku_tensei:' + creature, 'value': TRAINING_UNLOCK_KILLS}, creature)
 
-    def test_the_bounty_line_appears_only_for_creatures_a_quest_pays_for(self):
-        prices = TrainingPrices(ALL)
-        for creature, entry in ENTRIES.items():
-            self.assertEqual(any('bounty' in line for line in entry['details']), prices.bounty(creature) > 0, creature)
-
     def test_at_least_one_kill_unlocks_a_sigil(self):
         self.assertGreaterEqual(TRAINING_UNLOCK_KILLS, 1)
-
-    def test_the_tooltip_promises_the_usual_loot(self):
-        for entry in ENTRIES.values():
-            self.assertTrue(any('usual loot' in line for line in entry['details']))
 
 
 class TooltipTest(unittest.TestCase):
@@ -152,27 +143,28 @@ class TooltipTest(unittest.TestCase):
 
     def test_a_goblin_says_how_often_it_may_drop_a_stone(self):
         lines = drop_lines('goblin', RANKS['mushoku_tensei:goblin'], self.EMC)
-        self.assertEqual(lines, ['Lesser Magic Stone (100k EMC): up to 10% of the time'])
+        self.assertEqual(lines, ['Lesser Magic Stone: up to 10%'])
 
     def test_a_creature_whose_rank_never_drops_anything_lists_nothing(self):
         self.assertEqual(drop_lines('wing_goat', RANKS['mushoku_tensei:wing_goat'], self.EMC), [])
 
     def test_a_range_of_ranks_gives_a_share_of_the_time(self):
         lines = drop_lines('terminate_boar', RANKS['mushoku_tensei:terminate_boar'], self.EMC)
-        self.assertEqual(lines, ['Greater Magic Stone (400k EMC): up to 13% of the time'])
+        self.assertEqual(lines, ['Greater Magic Stone: up to 13%'])
 
     def test_a_dragon_lists_its_valuable_parts_most_valuable_first(self):
         lines = drop_lines('red_dragon', RANKS['mushoku_tensei:red_dragon'], self.EMC)
-        self.assertEqual([l.split(' (')[0] for l in lines], ['High Magic Stone', 'Red Dragon Scale', 'Dragon Bone'])
+        self.assertEqual([l.split(':')[0] for l in lines], ['High Magic Stone', 'Red Dragon Scale', 'Dragon Bone'])
 
-    def test_money_and_names_read_plainly(self):
-        self.assertEqual((compact(100_000), compact(1_500_000), compact(2_018_000), compact(7_181), compact(2_000_000)), ('100k', '1.5M', '2M', '7,181', '2M'))
+    def test_names_read_plainly(self):
         self.assertEqual((item_name('mushoku_tensei:dragon_scale_snow_drake'), item_name('mushoku_tensei:dragon_scale_blue'),
                           item_name('mushoku_tensei:greater_magic_stone')), ('Snow Drake Scale', 'Blue Dragon Scale', 'Greater Magic Stone'))
 
-    def test_every_sigil_states_the_average_value_of_a_kill(self):
+    def test_a_tooltip_is_only_the_chances_and_each_line_is_short(self):
         for entry in ENTRIES.values():
-            self.assertTrue(any(line.startswith('Worth about ') for line in entry['details']), entry['id'])
+            self.assertLessEqual(len(entry['details']), 3, entry['id'])
+            for line in entry['details']:
+                self.assertRegex(line, r'^[A-Za-z ]+: up to \d+%$', entry['id'])
 
 
 class SummonPolicyTest(unittest.TestCase):
