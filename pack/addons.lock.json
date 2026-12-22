@@ -2,5 +2,9 @@
   "equivalent_access": {
     "repo": "https://github.com/CubloomMods/equivalent-access.git",
     "commit": "c7e6b7b00f38238d407a84d14126a077d084cc4f"
+  },
+  "steadings": {
+    "repo": "https://github.com/CubloomMods/Steadings.git",
+    "commit": "c35fa4c54bc5b221a74027fec8d1afa33ee91d2c"
   }
 }

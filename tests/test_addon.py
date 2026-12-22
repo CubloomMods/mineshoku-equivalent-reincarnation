@@ -181,17 +181,64 @@ class PinTest(unittest.TestCase):
             self.assertEqual(sorted(read_lock(lock)), ['equivalent_access', 'other'])
 
 
+class SeveralAddonsTest(unittest.TestCase):
+    PINS = {'equivalent_access': SourcePin('equivalent_access', 'r1', COMMIT), 'steadings': SourcePin('steadings', 'r2', OTHER)}
+
+    def test_own_mods_lists_one_jar_per_pin_in_key_order(self):
+        self.assertEqual(addon.own_mods(self.PINS), ['cache/own/equivalent_access.jar', 'cache/own/steadings.jar'])
+        self.assertEqual(addon.own_mods({}), [])
+
+    def test_without_a_key_every_add_on_is_chosen(self):
+        self.assertEqual([p.key for p in addon.chosen(self.PINS, None)], ['equivalent_access', 'steadings'])
+
+    def test_a_key_chooses_one_add_on(self):
+        self.assertEqual([p.key for p in addon.chosen(self.PINS, 'steadings')], ['steadings'])
+
+    def test_an_unknown_key_is_refused_and_the_pinned_ones_are_named(self):
+        with self.assertRaises(SourceError) as caught:
+            addon.chosen(self.PINS, 'nope')
+        self.assertIn('equivalent_access, steadings', str(caught.exception))
+
+    def test_pinning_one_key_leaves_the_other_pin_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = Path(tmp) / 'lock.json'
+            write_lock(lock, self.PINS)
+            addon.pin_commit('c' * 40, 'r2', lock=lock, key='steadings')
+            pins = read_lock(lock)
+            self.assertEqual(pins['equivalent_access'].commit, COMMIT)
+            self.assertEqual(pins['steadings'].commit, 'c' * 40)
+
+    def test_every_pinned_add_on_has_a_known_repository(self):
+        for key in read_lock(ROOT / 'pack' / 'addons.lock.json'):
+            self.assertIn(key, addon.REPOS)
+
+    def test_a_source_directory_for_several_add_ons_needs_a_key(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = Path(tmp) / 'lock.json'
+            write_lock(lock, self.PINS)
+            original = addon.LOCK
+            addon.LOCK = lock
+            try:
+                self.assertEqual(addon.main(['fetch', '--source', 'somewhere']), 1)
+                self.assertEqual(addon.main(['verify', '--key', 'nope']), 1)
+            finally:
+                addon.LOCK = original
+
+
 class PackPinTest(unittest.TestCase):
     """packwright.json and the lock file must name the same jar, and the real lock must be a valid pin."""
 
-    def test_the_pack_installs_exactly_the_jar_the_tool_builds(self):
+    def test_the_pack_installs_exactly_the_jars_the_tool_builds(self):
         own = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))['ownMods']
-        self.assertEqual(own, ['cache/own/equivalent_access.jar'])
+        self.assertEqual(sorted(own), addon.own_mods(read_lock(ROOT / 'pack' / 'addons.lock.json')))
 
-    def test_the_committed_lock_is_a_valid_pin(self):
-        pin = read_lock(ROOT / 'pack' / 'addons.lock.json')['equivalent_access']
-        self.assertRegex(pin.commit, r'^[0-9a-f]{40}$')
-        self.assertTrue(pin.repo.endswith('equivalent-access.git'), pin.repo)
+    def test_the_committed_lock_pins_both_add_ons_to_full_commits(self):
+        pins = read_lock(ROOT / 'pack' / 'addons.lock.json')
+        self.assertEqual(sorted(pins), ['equivalent_access', 'steadings'])
+        for pin in pins.values():
+            self.assertRegex(pin.commit, r'^[0-9a-f]{40}$')
+        self.assertTrue(pins['equivalent_access'].repo.endswith('equivalent-access.git'))
+        self.assertTrue(pins['steadings'].repo.endswith('Steadings.git'))
 
 
 if __name__ == '__main__':

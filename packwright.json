@@ -11,7 +11,7 @@
   "overrides": "pack/overrides",
   "cache": "cache",
   "dist": "dist",
-  "ownMods": ["cache/own/equivalent_access.jar"],
+  "ownMods": ["cache/own/equivalent_access.jar", "cache/own/steadings.jar"],
   "inventoryFile": "docs/MOD_INVENTORY.md",
   "categories": {
     "core": "Mineshoku and its two required dependencies",

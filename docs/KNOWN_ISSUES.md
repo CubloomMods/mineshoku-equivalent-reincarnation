@@ -40,4 +40,4 @@ Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not 
 ## Tooling
 18. The EMC generator needs files that are not in the repository: the downloaded mod jars (`cache/jars`, from `packwright fetch`) and the
     converged ProjectE mapping (`cache/fin3_emc.json`). With them it reproduces the committed `custom_emc.json` exactly.
-19. **The add-on has no release yet.** The pack pins the add-on's source commit (`pack/addons.lock.json`) and CI builds it with Gradle, so CI stays red until that commit is pushed to `equivalent-access`. At the first release the pin returns to a URL and a SHA-256. Neither GitHub workflow has run on GitHub yet; their steps were run by hand in clean copies.
+19. **The add-ons have no release yet.** The pack pins the source commits of Equivalent Access and Steadings (`pack/addons.lock.json`) and CI builds them with Gradle, so CI stays red until those commits are pushed to `equivalent-access` and `Steadings`. At the first release the pin returns to a URL and a SHA-256. Neither GitHub workflow has run on GitHub yet; their steps were run by hand in clean copies.

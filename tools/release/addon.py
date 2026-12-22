@@ -1,10 +1,12 @@
-"""The pack's own add-on, pinned by the Git commit it is built from (pack/addons.lock.json) until it has a published release.
+"""The pack's own add-ons (equivalent_access, steadings), each pinned by the Git commit it is built from (pack/addons.lock.json) until it
+has a published release.
 
-  python tools/release/addon.py fetch [--source DIR] [--offline]   build the pinned commit into cache/own (skipped when already built)
-  python tools/release/addon.py verify                              exit 1 unless cache/own holds a build of the pinned commit
-  python tools/release/addon.py pin --source DIR                    pin the commit a clean local checkout is at
-  python tools/release/addon.py pin --commit SHA [--repo URL]       pin a commit that is already pushed
+  python tools/release/addon.py fetch [--key K] [--source DIR] [--offline]   build the pinned commits into cache/own (skipped when built)
+  python tools/release/addon.py verify [--key K]                            exit 1 unless cache/own holds a build of each pinned commit
+  python tools/release/addon.py pin --key K --source DIR                    pin the commit a clean local checkout is at
+  python tools/release/addon.py pin --key K --commit SHA [--repo URL]       pin a commit that is already pushed
 
+`--key` picks one add-on (default for `pin`: equivalent_access); `fetch --source` needs it as soon as more than one add-on is pinned.
 `fetch` without --source clones the pinned repository into cache/src (the commit must be pushed); with --source it uses your checkout,
 which must be exactly the pinned commit and have no local changes. The built jar is stored as cache/own/<key>.jar next to a
 `<key>.commit` file that records what it was built from.
@@ -21,8 +23,10 @@ from repo import ROOT
 LOCK = ROOT / 'pack' / 'addons.lock.json'
 CACHE = ROOT / 'cache' / 'own'
 SOURCES = ROOT / 'cache' / 'src'
-KEY = 'equivalent_access'
-DEFAULT_REPO = 'https://github.com/CubloomMods/equivalent-access.git'
+KEY = 'equivalent_access'     # the add-on `pin` means without --key
+REPOS = {'equivalent_access': 'https://github.com/CubloomMods/equivalent-access.git',
+         'steadings': 'https://github.com/CubloomMods/Steadings.git'}
+DEFAULT_REPO = REPOS[KEY]
 
 
 class Addon:
@@ -80,24 +84,46 @@ def option(args, name):
     return args[args.index(name) + 1] if name in args and args.index(name) + 1 < len(args) else None
 
 
+def own_mods(pins):
+    """What packwright.json's ownMods must list for these pins."""
+    return ['cache/own/%s.jar' % key for key in sorted(pins)]
+
+
+def chosen(pins, key):
+    """The pins a command acts on: all of them, or the one named by --key (an unknown key is an error)."""
+    if key is None:
+        return list(pins.values())
+    if key not in pins:
+        raise SourceError('no add-on %r is pinned (pinned: %s)' % (key, ', '.join(sorted(pins)) or 'none'))
+    return [pins[key]]
+
+
 def main(argv):
     if not argv or argv[0] not in ('fetch', 'verify', 'pin'):
         print(__doc__)
         return 2
     command, args = argv[0], argv[1:]
+    key = option(args, '--key')
     try:
         if command == 'pin':
+            key = key or KEY
+            repo = option(args, '--repo') or REPOS.get(key)
+            if repo is None:
+                raise SourceError('no repository known for %r: pass --repo URL' % key)
             if option(args, '--source'):
-                pin = pin_source(option(args, '--source'), option(args, '--repo') or DEFAULT_REPO)
+                pin = pin_source(option(args, '--source'), repo, key=key)
             elif option(args, '--commit'):
-                pin = pin_commit(option(args, '--commit'), option(args, '--repo') or DEFAULT_REPO)
+                pin = pin_commit(option(args, '--commit'), repo, key=key)
             else:
                 print(__doc__)
                 return 2
             print('pinned %s at %s' % (pin.key, pin.commit))
-            print('ownMods in packwright.json must be ["cache/own/%s.jar"]' % pin.key)
+            print('ownMods in packwright.json must be %s' % own_mods(read_lock(LOCK)))
             return 0
-        for pin in read_lock(LOCK).values():
+        pins = read_lock(LOCK)
+        if option(args, '--source') and key is None and len(pins) > 1:
+            raise SourceError('--source needs --key when several add-ons are pinned (%s)' % ', '.join(sorted(pins)))
+        for pin in chosen(pins, key):
             addon = Addon(pin, gradle=GradleJar(extra_args=['--offline'] if '--offline' in args else []))
             if command == 'fetch':
                 print('%s -> %s' % (pin.key, addon.fetch(option(args, '--source'))))
