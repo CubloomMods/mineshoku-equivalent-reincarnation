@@ -15,20 +15,17 @@ class EstateChapter(Chapter):
     TRACKS = [
         ('generators', 0, [
             (3, 'small_business', 'Small Business', 'minecraft:crafting_table', 'Own 3 generators in total.', Voucher(500)),
-            (10, 'property_mogul', 'Property Mogul', 'minecraft:anvil', 'Own 10 generators in total.', Voucher(5_000)),
-            (25, 'estate_owner', 'Estate Owner', 'minecraft:brewing_stand', 'Own 25 generators in total.', Voucher(50_000)),
+            (25, 'estate_owner', 'Estate Owner', 'minecraft:brewing_stand', 'Own 25 generators in total.', Voucher(55_000)),
             (50, 'landed_gentry', 'Landed Gentry', 'minecraft:beacon', 'Own 50 generators in total.', Voucher(500_000)),
         ]),
         ('income', 3, [
             (100, 'steady_stream', 'A Steady Stream', 'minecraft:gold_nugget', 'Reach an income of 100 EMC per minute.', Voucher(1_000)),
-            (1_000, 'cash_flow', 'Cash Flow', 'minecraft:gold_ingot', 'Reach an income of 1,000 EMC per minute.', Voucher(10_000)),
-            (10_000, 'golden_goose', 'Golden Goose', 'minecraft:gold_block', 'Reach an income of 10,000 EMC per minute.', Voucher(100_000)),
+            (10_000, 'golden_goose', 'Golden Goose', 'minecraft:gold_block', 'Reach an income of 10,000 EMC per minute.', Voucher(110_000)),
             (100_000, 'economic_engine', 'Economic Engine', 'minecraft:emerald_block', 'Reach an income of 100,000 EMC per minute.', Voucher(1_000_000)),
         ]),
         ('earned', 6, [
             (10_000, 'first_fortune', 'First Fortune', 'minecraft:paper', 'Earn 10,000 EMC in total from your income.', Deed('workshop')),
-            (250_000, 'old_money', 'Old Money', 'minecraft:writable_book', 'Earn 250,000 EMC in total from your income.', Deed('farmstead')),
-            (5_000_000, 'dynasty', 'Dynasty', 'minecraft:enchanted_book', 'Earn 5,000,000 EMC in total from your income.', Deed('tower')),
+            (5_000_000, 'dynasty', 'Dynasty', 'minecraft:enchanted_book', 'Earn 5,000,000 EMC in total from your income.', [Deed('farmstead'), Deed('tower')]),
             (250_000_000, 'beyond_money', 'Beyond Money', 'minecraft:nether_star', 'Earn 250,000,000 EMC in total from your income.', Deed('vault')),
         ]),
     ]
@@ -44,7 +41,7 @@ class EstateChapter(Chapter):
             prev = None
             for i, (value, key, title, icon, desc, reward) in enumerate(rows):
                 out.append(Quest(key, title, icon, x, i * 3, [prev] if prev else [], tasks=[Custom(desc.rstrip('.'))],
-                                 desc=[desc, self.NOTES[stat]], rewards=[reward]))
+                                 desc=[desc, self.NOTES[stat]], rewards=reward if isinstance(reward, list) else [reward]))
                 prev = key
         return out
 

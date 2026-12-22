@@ -48,12 +48,6 @@ class MageChapter(Chapter):
               tasks=[Kill('mushoku_tensei:goblin', 3)], desc=[
                   'Goblins are weak and numerous: the traditional first opponent. Defeat three with spells.',
                   'Identify them with your journal to learn what they are weak against.'], rewards=[Give('minecraft:cooked_beef', 8)])
-        b.add('short_chant', 'Shorter Chants', 'minecraft:clock', 1, 4, ['first_cast'], tasks=[Custom('Reach 10 Proficiency in a school')], desc=[
-            'With 10 Proficiency in a school you may chant a spell of it in a shorter form. Press "{key.mushoku_tensei.cycle_chant_mode}" to change how you chant.',
-            'A short chant is quicker and costs a little power; the full chant is slow but strongest.'])
-        b.add('practice', 'Casting Teaches', 'minecraft:experience_bottle', 2, 4, ['first_cast'], tasks=[Custom('Reach 30 Knowledge in a school')], desc=[
-            'Casting also teaches you, a little: it adds Knowledge to a school until it reaches 30, and no further. After that, only study adds more.',
-            'Reach 30 Knowledge in any school.'])
         # --- ranks
         b.add('intermediate', 'Intermediate Rank', 'minecraft:experience_bottle', 0, 4, ['first_cast'], tasks=[Custom('Reach 25 Proficiency in a school')], desc=[
             'At 25 Proficiency in a school you reach Intermediate rank in it, and a message tells you so. Only practice earns it: no amount of EMC buys Proficiency.',
@@ -63,7 +57,7 @@ class MageChapter(Chapter):
             'Casting alone stops teaching at 30, so the rest comes from study: the Library\'s Study: Intermediate sells exactly the missing points (it needs Intermediate Proficiency first), and treatises of tier 2 or more add 40 at once.',
             'Treatises turn up in dungeon, mineshaft and temple chests and are sold by librarians.'])
         b.add('chantless', 'Chantless Casting', 'minecraft:feather', 1, 5, ['intermediate'], tasks=[Custom('Reach 40 Proficiency in a school')], desc=[
-            'With 40 Proficiency in a school you learn to cast without a chant. It is the strongest way to cast, and the whole point of practice.',
+            'With 10 Proficiency you may chant shorter ("{key.mushoku_tensei.cycle_chant_mode}"); with 40 you cast without a chant. It is the strongest way to cast, and the whole point of practice.',
             'Reach 40 Proficiency in any school.'])
         b.add('tome', 'A Spell Tome', 'mushoku_tensei:spell_tome', 2, 5, ['intermediate'],
               tasks=[Item('mushoku_tensei:spell_tome', 1)], desc=[
@@ -78,16 +72,9 @@ class MageChapter(Chapter):
         b.add('staff', 'A Proper Staff', 'mushoku_tensei:mage_staff', 4, 0,
               tasks=[Item('mushoku_tensei:mage_staff', 1, crafted=True)], desc=[
                   'A staff focuses your mana. The one you were given came as a gift: craft one yourself to learn what it takes, because every better staff starts from the same recipe.'])
-        b.add('robes', 'Dress the Part', 'mushoku_tensei:mage_robe', 5, 0, ['staff'],
-              tasks=[Item('mushoku_tensei:mage_robe', 1)], desc=[
-                  'Mage robes protect your body and your mana. Craft them or earn them on the way.'])
         b.add('ink', 'Circle Ink', 'mushoku_tensei:circle_ink', 4, 1, ['staff'],
               tasks=[Item('mushoku_tensei:circle_ink', 4, crafted=True)], desc=[
                   'Magic circles are drawn with ink. Many circles, many scrolls, much ink.'])
-        b.add('healing_scroll', 'A Healing Circle', 'mushoku_tensei:healing_circle_scroll', 5, 1, ['ink'],
-              tasks=[Item('mushoku_tensei:healing_circle_scroll', 1, crafted=True)], desc=[
-                  'A circle scroll holds a spell on paper so even non-casters can use it. It needs a lesser magic stone: a rare drop, so expect a hunt.',
-                  'Use the Surveyor\'s Compass if you need help finding a place to hunt.'])
         b.add('desk', 'Research Desk', 'mushoku_tensei:research_desk', 4, 2, ['ink'],
               tasks=[Item('mushoku_tensei:research_desk', 1, crafted=True), Interact('mushoku_tensei:research_desk')], desc=[
                   'The Research Desk is for circle engineering: learn circle patterns and practise drawing them. It has its own knowledge, separate from your magic Knowledge, and some patterns also need Knowledge in a school.'],
@@ -95,9 +82,6 @@ class MageChapter(Chapter):
         b.add('inscribe', 'Inscription Table', 'mushoku_tensei:inscription_table', 5, 2, ['desk'],
               tasks=[Item('mushoku_tensei:inscription_table', 1, crafted=True), Interact('mushoku_tensei:inscription_table')], desc=[
                   'Inscribe circles onto scrolls and plates. This is the workshop of a circle mage.'])
-        b.add('loom', "Tailor's Loom", 'mushoku_tensei:tailors_loom', 6, 2, ['inscribe'],
-              tasks=[Item('mushoku_tensei:tailors_loom', 1, crafted=True), Interact('mushoku_tensei:tailors_loom')], desc=[
-                  'Cloth for robes and cloaks. Mage gear starts with silk and a loom.'])
         b.add('reservoir', 'Mana Reservoir', 'mushoku_tensei:mana_reservoir', 4, 3, ['desk'],
               tasks=[Item('mushoku_tensei:mana_reservoir', 1, crafted=True)], desc=[
                   'A reservoir stores mana in the world for altars and machines, so a single mage does not have to pay for everything.'])
@@ -121,8 +105,6 @@ class MageChapter(Chapter):
         out = [Detection('mage_study', 'study', in_any_school(lambda s: when.knowledge(s, 10))),
                Detection('mage_first_spell', 'first_spell', ((when.knows_one_of_spells(spells),),)),
                Detection('mage_first_cast', 'first_cast', in_any_school(lambda s: when.proficiency(s, 0.1))),
-               Detection('mage_short_chant', 'short_chant', in_any_school(lambda s: when.proficiency(s, 10))),
-               Detection('mage_practice', 'practice', in_any_school(lambda s: when.knowledge(s, 30))),
                Detection('mage_intermediate', 'intermediate', in_any_school(lambda s: when.proficiency(s, RANK['intermediate'].proficiency))),
                Detection('mage_study_inter', 'study_inter', in_any_school(lambda s: when.knowledge(s, RANK['intermediate'].knowledge))),
                Detection('mage_chantless', 'chantless', ((when.has_skill(CHANTLESS),),))]

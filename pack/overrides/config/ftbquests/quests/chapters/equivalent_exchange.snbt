@@ -10,34 +10,18 @@
 	images: [{x: 4.5d, y: 4.5d, width: 16.0d, height: 16.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_equivalent_exchange.png", order: -1}]
 	quests: [
 		{
-			title: "Your Account"
-			subtitle: "Your account"
-			icon: {id: "equivalent_access:emc_voucher_silver"}
-			x: 0.0d
-			y: 0.0d
-			size: 1.4d
-			description: ["Open your Codex with the \"{key.equivalent_access.open_codex}\" key: it opens on the Transmutation tab. The number in the corner is your EMC, stored on you and kept when you die.", "Everything in the game has an EMC value. Hover any item to see it: tooltips and Jade both show it.", "Tick the box once you have looked at your account."]
-			id: "575A2B81E0383F72"
-			tasks: [
-				{id: "69176B3A9E641726", type: "checkmark"}
-			]
-			rewards: [
-				{id: "6E15829206837C52", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
-			]
-		}
-		{
 			title: "Learn by Burning"
 			icon: {id: "minecraft:coal"}
 			x: 3.0d
 			y: 0.0d
+			size: 1.4d
 			description: ["Hold four coal, then drop them into the Transmutation interface. They are gone, but you learn coal for good and gain its EMC.", "Anything you have learned can be created again from EMC, whenever you want. Burn one of everything you meet.", "Ores and raw materials have no EMC on purpose. Smelt first, then burn."]
 			id: "5A43EE777D834818"
-			dependencies: ["575A2B81E0383F72"]
 			tasks: [
 				{id: "7F73690111FCE6A5", type: "item", item: {id: "minecraft:coal"}, count: 4L}
 			]
 			rewards: [
-				{id: "477D9F4E3308514A", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
+				{id: "477D9F4E3308514A", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
 			]
 		}
 		{
@@ -82,22 +66,7 @@
 				{id: "26B4DE93DED5E67D", type: "item", item: {id: "projecte:alchemical_chest"}, only_from_crafting: true}
 			]
 			rewards: [
-				{id: "772B670019559A29", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
-			]
-		}
-		{
-			title: "A Bag of Holding"
-			icon: {id: "projecte:white_alchemical_bag"}
-			x: 3.0d
-			y: 3.0d
-			description: ["Alchemical Bags come in sixteen colours, and each colour is its own separate storage that follows you around.", "Open yours and the chest at home shows the same contents."]
-			id: "0333590DEA10374B"
-			dependencies: ["2ED6C22CF6D55A2C"]
-			tasks: [
-				{id: "76BF7F6CB9180164", type: "item", item: {id: "projecte:white_alchemical_bag"}, only_from_crafting: true}
-			]
-			rewards: [
-				{id: "0B911F2D7A024CD6", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+				{id: "772B670019559A29", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2000L}}}
 			]
 		}
 		{
@@ -142,22 +111,7 @@
 				{id: "3AE39FA105EBB842", type: "item", item: {id: "projecte:collector_mk1"}, only_from_crafting: true}
 			]
 			rewards: [
-				{id: "6D3A08BB5265B801", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
-			]
-		}
-		{
-			title: "Anti-Matter Relay"
-			icon: {id: "projecte:relay_mk1"}
-			x: 3.0d
-			y: 6.0d
-			description: ["Relays pass EMC along and give it a small bonus on the way. Chain collectors into relays and into a Klein Star."]
-			id: "676C56546E860ED7"
-			dependencies: ["18CAC01E3D00733F"]
-			tasks: [
-				{id: "2E037D121F3FA5FB", type: "item", item: {id: "projecte:relay_mk1"}, only_from_crafting: true}
-			]
-			rewards: [
-				{id: "1291C6018D25876A", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
+				{id: "6D3A08BB5265B801", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 10000L}}}
 			]
 		}
 		{

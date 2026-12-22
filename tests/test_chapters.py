@@ -160,8 +160,9 @@ if __name__ == '__main__':
 
 class DetectionTest(unittest.TestCase):
     """The conversions from checkbox/possession to real gameplay detection must stay in place."""
-    STATIONS = ['smithing_hearth', 'smithing_anvil', 'casting_table', 'pattern_bench', 'assembly_table', 'smeltery_controller',
-                'gem_cutting_table', 'magic_stone_refinery', 'research_desk', 'inscription_table', 'infusion_altar', 'tailors_loom']
+    # The pattern bench, gem cutting table and tailor's loom no longer have a quest of their own (the quest book was cut down).
+    STATIONS = ['smithing_hearth', 'smithing_anvil', 'casting_table', 'assembly_table', 'smeltery_controller',
+                'magic_stone_refinery', 'research_desk', 'inscription_table', 'infusion_altar']
 
     def tasks(self, chapter_key, quest_key):
         chapter = next(c for c in ALL if c.key == chapter_key)

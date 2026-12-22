@@ -30,9 +30,10 @@ First public version. NeoForge 21.1.268, Minecraft 1.21.1, 46 pinned mods, Mines
 - Rare Mineshoku drops are priced by rarity band. Spell tomes, treatises, our own items and **spell-conjured items** (the Ice Blade) have no EMC.
 
 ### Quest book
-- 14 chapters, 202 quests in four sidebar groups, every chapter a class. Detection by crafting, kills, structures, advancements, craft-station
+- 14 chapters, 172 quests in four sidebar groups, every chapter a class. Detection by crafting, kills, structures, advancements, craft-station
   use, a Lootr chest and the furnace; 27 manual checkboxes remain (12 are the Welcome guide). The Mage path and the Battle Aura awakening (Conditioning, Discipline, the Trial, aura, styles, techniques) are detected from Mineshoku's saved data.
 - Detected quest tasks show a progress bar ("12 / 50") instead of a bare colour wheel; replacement compasses are priced by danger (1,000 / 5,000 / 25,000 EMC) with short names.
+- A smaller quest book: 172 quests instead of 202. Welcome 12 to 4, Tutorial 12 to 9, Estate 12 to 9, Mage 27 to 22, Forge 16 to 12, Relics 14 to 10, Exchange 16 to 13. Every voucher and deed of a removed quest moved to the quest it was merged into, so rewards did not change.
 - Shorter text: no quest repeats "completes by itself" (the progress bar shows it), Study rows keep one line, Places rows show only the cost of using the compass, the five rank quests are one sentence with their numbers.
 - A sigil never costs more than 70% of what it is expected to give: the quest-bounty floor is gone, so Behemoth, Fenris and Treant sigils no longer lose EMC. Sigils are the combat EMC farm next to passive income and the wild.
 - Sigils are priced at 70% of the expected drops (Mineshoku's stone and dragon rules, read from the mod) at the summon's reduced rate: the code drops come a fifth as often as from a wild creature, so a sigil is a small win on average; the pacing simulation counts the real stone income.

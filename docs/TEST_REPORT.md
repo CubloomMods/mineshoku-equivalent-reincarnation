@@ -12,7 +12,7 @@ The report of the earlier 52-mod beta is in docs/history/.
 | Add-on unit tests (`./gradlew test` in equivalent-access) | all pass: requirements, purchase rules, shop parsing, row text, chat filter |
 | Reproducibility gate (`python tools/verify.py`) | every generated file equals what its generator produces |
 | Package (`packwright check` / `package`) | 45 mods pinned, 97 override files, exactly one own jar (`equivalent_access-0.1.0.jar`), about 1.8 MB |
-| Dedicated server start | reaches `Done`; FTB Quests loads 14 chapters, 202 quests, 0 reward tables, no quest errors |
+| Dedicated server start | reaches `Done`; FTB Quests loads 14 chapters, 172 quests, 0 reward tables, no quest errors |
 | `/equivalentaccess shop check library` | all 86 entries resolve (items, teach commands parse, fact paths valid) |
 | ProjectE mapping run (`emc_run.sh`) | 2,099 of 2,323 registered items valued (90.4%); 9 exploit lines, none above +15 EMC per craft |
 | Reproducible add-on jar | three clean builds, and a build in another folder, give the same SHA-256 (`5f313ca5...d5bd`) |

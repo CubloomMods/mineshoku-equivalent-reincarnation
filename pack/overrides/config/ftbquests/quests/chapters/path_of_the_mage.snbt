@@ -7,7 +7,7 @@
 	icon: {id: "mushoku_tensei:mage_staff"}
 	default_quest_shape: "circle"
 	default_hide_dependency_lines: false
-	images: [{x: 9.0d, y: 15.0d, width: 25.0d, height: 37.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_path_of_the_mage.png", order: -1}]
+	images: [{x: 7.5d, y: 15.0d, width: 22.0d, height: 37.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_path_of_the_mage.png", order: -1}]
 	quests: [
 		{
 			title: "First Notes"
@@ -83,34 +83,6 @@
 			]
 		}
 		{
-			title: "Shorter Chants"
-			icon: {id: "minecraft:clock"}
-			x: 3.0d
-			y: 12.0d
-			description: ["With 10 Proficiency in a school you may chant a spell of it in a shorter form. Press \"{key.mushoku_tensei.cycle_chant_mode}\" to change how you chant.", "A short chant is quicker and costs a little power; the full chant is slow but strongest."]
-			id: "6242FFE12F7C2776"
-			dependencies: ["4B1DB5463EFAAE94"]
-			tasks: [
-				{id: "682207F979660505", type: "custom", title: "Reach 10 Proficiency in a school", icon: {id: "minecraft:clock"}}
-			]
-			rewards: [
-			]
-		}
-		{
-			title: "Casting Teaches"
-			icon: {id: "minecraft:experience_bottle"}
-			x: 6.0d
-			y: 12.0d
-			description: ["Casting also teaches you, a little: it adds Knowledge to a school until it reaches 30, and no further. After that, only study adds more.", "Reach 30 Knowledge in any school."]
-			id: "42DFC7C8C20A36C4"
-			dependencies: ["4B1DB5463EFAAE94"]
-			tasks: [
-				{id: "3D372376A2117BD0", type: "custom", title: "Reach 30 Knowledge in a school", icon: {id: "minecraft:experience_bottle"}}
-			]
-			rewards: [
-			]
-		}
-		{
 			title: "Intermediate Rank"
 			icon: {id: "minecraft:experience_bottle"}
 			x: 0.0d
@@ -143,7 +115,7 @@
 			icon: {id: "minecraft:feather"}
 			x: 3.0d
 			y: 15.0d
-			description: ["With 40 Proficiency in a school you learn to cast without a chant. It is the strongest way to cast, and the whole point of practice.", "Reach 40 Proficiency in any school."]
+			description: ["With 10 Proficiency you may chant shorter (\"{key.mushoku_tensei.cycle_chant_mode}\"); with 40 you cast without a chant. It is the strongest way to cast, and the whole point of practice.", "Reach 40 Proficiency in any school."]
 			id: "1DC997861F4CD84B"
 			dependencies: ["5FC192BAF3679B81"]
 			tasks: [
@@ -251,20 +223,6 @@
 			]
 		}
 		{
-			title: "Dress the Part"
-			icon: {id: "mushoku_tensei:mage_robe"}
-			x: 15.0d
-			y: 0.0d
-			description: ["Mage robes protect your body and your mana. Craft them or earn them on the way."]
-			id: "024E7E947250B81A"
-			dependencies: ["0DAF3EDE1C0504B9"]
-			tasks: [
-				{id: "5B40C5233EFEF776", type: "item", item: {id: "mushoku_tensei:mage_robe"}}
-			]
-			rewards: [
-			]
-		}
-		{
 			title: "Circle Ink"
 			icon: {id: "mushoku_tensei:circle_ink"}
 			x: 12.0d
@@ -274,20 +232,6 @@
 			dependencies: ["0DAF3EDE1C0504B9"]
 			tasks: [
 				{id: "0E62BCD94CEC5027", type: "item", item: {id: "mushoku_tensei:circle_ink"}, count: 4L, only_from_crafting: true}
-			]
-			rewards: [
-			]
-		}
-		{
-			title: "A Healing Circle"
-			icon: {id: "mushoku_tensei:healing_circle_scroll"}
-			x: 15.0d
-			y: 3.0d
-			description: ["A circle scroll holds a spell on paper so even non-casters can use it. It needs a lesser magic stone: a rare drop, so expect a hunt.", "Use the Surveyor's Compass if you need help finding a place to hunt."]
-			id: "24C01E38D319AD07"
-			dependencies: ["6864DB897689DC5F"]
-			tasks: [
-				{id: "0C3F6080C83D05F7", type: "item", item: {id: "mushoku_tensei:healing_circle_scroll"}, only_from_crafting: true}
 			]
 			rewards: [
 			]
@@ -320,21 +264,6 @@
 			tasks: [
 				{id: "2BD7059DAA156899", type: "item", item: {id: "mushoku_tensei:inscription_table"}, only_from_crafting: true}
 				{id: "4B3BC7EF181D5DE8", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:inscription_table"}
-			]
-			rewards: [
-			]
-		}
-		{
-			title: "Tailor's Loom"
-			icon: {id: "mushoku_tensei:tailors_loom"}
-			x: 18.0d
-			y: 6.0d
-			description: ["Cloth for robes and cloaks. Mage gear starts with silk and a loom.", "Place it and right-click it to finish this quest."]
-			id: "797A0B24D79009B9"
-			dependencies: ["4FDC58200C832FC0"]
-			tasks: [
-				{id: "66A4B9342EF9FFD4", type: "item", item: {id: "mushoku_tensei:tailors_loom"}, only_from_crafting: true}
-				{id: "03086BDEF642F518", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:tailors_loom"}
 			]
 			rewards: [
 			]
