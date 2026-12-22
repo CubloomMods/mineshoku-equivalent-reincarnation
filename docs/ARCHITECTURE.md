@@ -28,6 +28,8 @@ outline.py   writes docs/QUEST_BOOK.md
 All paths come from `tools/repo.py`, so scripts work from any directory. `tools/verify.py` regenerates everything in a scratch copy and fails if a committed generated file differs.
 
 Quest chapters can also declare `milestones()`: stat thresholds (emc, income, generators, earned) that complete their `Custom`-task quests through `/ftbquests change_progress`.
+They can also declare `detections()`: a `Detection` completes a `Custom`-task quest from the player's saved data (Knowledge, proficiency, known spells, skills, Battle Aura progress). `configs.py` writes each alternative as a milestone with `requires` conditions (built with `mineshoku/conditions.py`) plus the `facts` block they need (`mineshoku/native_rules.py` `FactIds`), and Equivalent Access completes the quest when the conditions hold. "In any school" is one alternative per school.
+`mineshoku/` holds what Mineshoku decides (thresholds, where it saves things); nothing in Equivalent Access knows it.
 
 ## Economy tooling (`tools/economy/`)
 `emc_gen.py` assigns ProjectE values in priority order (excluded, rare table, explicit, derived by ProjectE, patterns). `emc_rarity.py` is the single table of rare-item prices; crafted items containing rare parts are never given a heuristic value (ProjectE derives them from the recipe). The iterate/converge scripts rerun ProjectE's mapper on the test server and drop any pattern value the exploit logger flags. Method and results: docs/EMC_TABLE.md, docs/EMC_BALANCING.md.

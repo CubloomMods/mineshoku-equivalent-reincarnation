@@ -7,73 +7,252 @@
 	icon: {id: "mushoku_tensei:mage_staff"}
 	default_quest_shape: "circle"
 	default_hide_dependency_lines: false
-	images: [{x: 6.0d, y: 4.5d, width: 19.0d, height: 16.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_path_of_the_mage.png", order: -1}]
+	images: [{x: 9.0d, y: 15.0d, width: 25.0d, height: 37.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_path_of_the_mage.png", order: -1}]
 	quests: [
 		{
-			title: "Your First Spell"
+			title: "First Notes"
 			subtitle: "Begin"
-			icon: {id: "mushoku_tensei:mage_hat"}
+			icon: {id: "minecraft:book"}
 			x: 0.0d
 			y: 0.0d
 			size: 1.4d
-			description: ["Your soul remembers a little magic. Tick the box and the reward is a Guild stipend, an EMC Voucher worth the Study for Elementary magic and one Elementary spell: right-click it to add its EMC.", "Then open your Codex (\"{key.equivalent_access.open_codex}\" key), pick the Library tab and spend it on Study: Elementary and an Elementary spell of any school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Choose the element you want to grow in.", "Open your player information screen (\"{key.mushoku_tensei.open_player_info}\"), select the spell, then use \"{key.mushoku_tensei.cast_spell}\" to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.", "Every cast raises that school's proficiency, and proficiency is what opens the higher ranks."]
-			id: "06E0EF81107EDEBF"
+			description: ["Magic here has two halves. Knowledge is what you understand: it comes from treatises, from study in the Library and a little from casting. Proficiency is what you can do: it comes only from casting, school by school.", "Both matter. A spell needs the Proficiency to cast its rank and the Knowledge to learn it. Craft a book, the first page of your notes. It is also what a Research Desk is made around.", "The Guild pays a stipend for it: just enough for the Study of Elementary magic and one Elementary spell."]
+			id: "502F01E37D1708CC"
 			tasks: [
-				{id: "49638EEA0D2A8503", type: "checkmark"}
+				{id: "04263A5D27BB8849", type: "item", item: {id: "minecraft:book"}, only_from_crafting: true}
 			]
 			rewards: [
-				{id: "6DD6DE52C00ABE86", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1800L}}}
+				{id: "74076B4B5A2658AB", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1800L}}}
 			]
 		}
 		{
-			title: "The Library"
+			title: "Study"
+			icon: {id: "mushoku_tensei:treatise"}
+			x: 0.0d
+			y: 3.0d
+			description: ["Open your Codex (\"{key.equivalent_access.open_codex}\" key), pick the Library tab and choose a school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Its first row is Study: Elementary. Buy it to raise that school's Knowledge to 10.", "You pay only for the Knowledge you are missing. A treatise you find or buy from a librarian (tiers 1 to 3 for 8, 16 and 32 emeralds, school at random) adds Knowledge too and makes the Study cheaper.", "You choose your first school now; every other school is studied separately.", "This quest completes by itself when it happens."]
+			id: "6B8D180880A9468D"
+			tasks: [
+				{id: "3039B231F5402C57", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Your First Spell"
 			icon: {id: "mushoku_tensei:spell_tome"}
-			x: 3.0d
-			y: 0.0d
-			description: ["Open your Codex (\"{key.equivalent_access.open_codex}\" key) and click the Library tab. Every spell is for sale there, by school, priced in EMC. Buying one teaches it to you directly.", "A spell of a higher rank needs proficiency in its school, which you earn by casting, and two spells of the rank before it. Each row says what it is still missing.", "Spend your voucher on your first spell, then tick the box."]
-			id: "387F036EF906A79D"
+			x: 0.0d
+			y: 6.0d
+			description: ["With 10 Knowledge you can learn an Elementary spell. Buy one in the same school from the Library: buying it teaches it to you directly.", "A spell shows what it still needs in its row: the Proficiency of its rank and the Knowledge for it. Open your player information screen (\"{key.mushoku_tensei.open_player_info}\") to see your spells, and select one.", "This quest completes by itself when it happens."]
+			id: "06E0EF81107EDEBF"
+			dependencies: ["6B8D180880A9468D"]
+			tasks: [
+				{id: "49638EEA0D2A8503", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "First Cast"
+			icon: {id: "minecraft:fire_charge"}
+			x: 0.0d
+			y: 9.0d
+			description: ["Cast it: use \"{key.mushoku_tensei.cast_spell}\" (hold to charge for more power, release to cast). Magic costs mana and takes a chant.", "Every spell that lands raises the Proficiency of its school. Casting spells below your rank teaches less, so move up when you can.", "This quest completes by itself when it happens."]
+			id: "4B1DB5463EFAAE94"
 			dependencies: ["06E0EF81107EDEBF"]
 			tasks: [
-				{id: "7076D294E1B97CAA", type: "checkmark"}
+				{id: "32E12DA2F9B65089", type: "custom"}
 			]
 			rewards: [
-				{id: "6AAB787984D8808E", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
-			]
-		}
-		{
-			title: "A Proper Staff"
-			icon: {id: "mushoku_tensei:mage_staff"}
-			x: 6.0d
-			y: 0.0d
-			description: ["A staff focuses your mana. Crafting one is the first step to casting properly."]
-			id: "0DAF3EDE1C0504B9"
-			dependencies: ["387F036EF906A79D"]
-			tasks: [
-				{id: "5544D8AE55982BC8", type: "item", item: {id: "mushoku_tensei:mage_staff"}, only_from_crafting: true}
-			]
-			rewards: [
-				{id: "469372E2F77B98C6", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
 			]
 		}
 		{
 			title: "Target Practice"
 			icon: {id: "minecraft:bow"}
-			x: 9.0d
-			y: 0.0d
+			x: 3.0d
+			y: 9.0d
 			description: ["Goblins are weak and numerous: the traditional first opponent. Defeat three with spells.", "Identify them with your journal to learn what they are weak against."]
 			id: "5C58EDCF45AAA3BE"
-			dependencies: ["0DAF3EDE1C0504B9"]
+			dependencies: ["4B1DB5463EFAAE94"]
 			tasks: [
 				{id: "71DD8D5FF810DAA1", type: "kill", entity: "mushoku_tensei:goblin", value: 3L}
 			]
 			rewards: [
-				{id: "1B3B95376D786EE0", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
+				{id: "1B3B95376D786EE0", type: "item", item: {id: "minecraft:golden_carrot", count: 4}}
+			]
+		}
+		{
+			title: "Shorter Chants"
+			icon: {id: "minecraft:clock"}
+			x: 3.0d
+			y: 12.0d
+			description: ["With 10 Proficiency in a school you may chant a spell of it in a shorter form. Press \"{key.mushoku_tensei.cycle_chant_mode}\" to change how you chant.", "A short chant is quicker and costs a little power; the full chant is slow but strongest.", "This quest completes by itself when it happens."]
+			id: "6242FFE12F7C2776"
+			dependencies: ["4B1DB5463EFAAE94"]
+			tasks: [
+				{id: "682207F979660505", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Casting Teaches"
+			icon: {id: "minecraft:experience_bottle"}
+			x: 6.0d
+			y: 12.0d
+			description: ["Casting also teaches you, a little: it adds Knowledge to a school until it reaches 30, and no further. After that, only study adds more.", "Reach 30 Knowledge in any school.", "This quest completes by itself when it happens."]
+			id: "42DFC7C8C20A36C4"
+			dependencies: ["4B1DB5463EFAAE94"]
+			tasks: [
+				{id: "3D372376A2117BD0", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Intermediate Rank"
+			icon: {id: "minecraft:experience_bottle"}
+			x: 0.0d
+			y: 12.0d
+			description: ["At 25 Proficiency in a school you reach Intermediate rank in it, and a message tells you so. Only practice earns it: no amount of EMC buys Proficiency.", "Elementary spells are enough to get there.", "This quest completes by itself when it happens."]
+			id: "5FC192BAF3679B81"
+			dependencies: ["4B1DB5463EFAAE94"]
+			tasks: [
+				{id: "69077F2DCF7ED793", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Study: Intermediate"
+			icon: {id: "mushoku_tensei:treatise"}
+			x: 0.0d
+			y: 15.0d
+			description: ["Intermediate spells need 40 Knowledge in their school, and the Intermediate tab of your Magic screen opens at the same number.", "Casting alone stops teaching at 30, so the rest comes from study: the Library's Study: Intermediate sells exactly the missing points (it needs Intermediate Proficiency first), and treatises of tier 2 or more add 40 at once.", "Treatises turn up in dungeon, mineshaft and temple chests and are sold by librarians.", "This quest completes by itself when it happens."]
+			id: "3749CAC6173217DD"
+			dependencies: ["5FC192BAF3679B81"]
+			tasks: [
+				{id: "16BD908F8FC4A477", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Chantless Casting"
+			icon: {id: "minecraft:feather"}
+			x: 3.0d
+			y: 15.0d
+			description: ["With 40 Proficiency in a school you learn to cast without a chant. It is the strongest way to cast, and the whole point of practice.", "Reach 40 Proficiency in any school.", "This quest completes by itself when it happens."]
+			id: "1DC997861F4CD84B"
+			dependencies: ["5FC192BAF3679B81"]
+			tasks: [
+				{id: "573F18B770859940", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "A Spell Tome"
+			subtitle: "Rare"
+			icon: {id: "mushoku_tensei:spell_tome"}
+			x: 6.0d
+			y: 15.0d
+			description: ["Spell tomes cannot be crafted, burned or transmuted. They turn up in dungeon chests, and librarian villagers sell them for emeralds.", "Read one to learn its spell for free: it still needs the school's Knowledge and Proficiency."]
+			id: "2E45030FEDD7F0DB"
+			dependencies: ["5FC192BAF3679B81"]
+			tasks: [
+				{id: "5CE97B0BFDC47B3E", type: "item", item: {id: "mushoku_tensei:spell_tome"}}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Advanced Rank"
+			icon: {id: "minecraft:enchanted_book"}
+			x: 0.0d
+			y: 18.0d
+			description: ["Advanced magic needs 100 Proficiency and 120 Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library's Study and from treatises.", "Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.", "This quest completes by itself when it happens."]
+			id: "68A45FD24B63DA25"
+			dependencies: ["3749CAC6173217DD"]
+			tasks: [
+				{id: "384EFC9BBE25CEF5", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Saint Rank"
+			icon: {id: "minecraft:enchanted_book"}
+			x: 0.0d
+			y: 21.0d
+			description: ["Saint magic needs 250 Proficiency and 300 Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library's Study and from treatises.", "Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.", "This quest completes by itself when it happens."]
+			id: "6A51B52210C87D89"
+			dependencies: ["68A45FD24B63DA25"]
+			tasks: [
+				{id: "24D30E55A69504B2", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "King Rank"
+			icon: {id: "minecraft:enchanted_book"}
+			x: 0.0d
+			y: 24.0d
+			description: ["King magic needs 500 Proficiency and 600 Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library's Study and from treatises.", "Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.", "This quest completes by itself when it happens."]
+			id: "3A2FB88D9A84C177"
+			dependencies: ["6A51B52210C87D89"]
+			tasks: [
+				{id: "544D7F19FBCAA13D", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Emperor Rank"
+			icon: {id: "minecraft:enchanted_book"}
+			x: 0.0d
+			y: 27.0d
+			description: ["Emperor magic needs 1000 Proficiency and 1200 Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library's Study and from treatises.", "Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.", "This quest completes by itself when it happens."]
+			id: "6DB5571B45EDBC98"
+			dependencies: ["3A2FB88D9A84C177"]
+			tasks: [
+				{id: "36C7DDE0B06C5936", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "God Rank"
+			icon: {id: "minecraft:enchanted_book"}
+			x: 0.0d
+			y: 30.0d
+			description: ["God magic needs 2000 Proficiency and 2500 Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library's Study and from treatises.", "Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.", "This quest completes by itself when it happens."]
+			id: "138963E2EB48ADED"
+			dependencies: ["6DB5571B45EDBC98"]
+			tasks: [
+				{id: "06DDF5FEC7CA0C76", type: "custom"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "A Proper Staff"
+			icon: {id: "mushoku_tensei:mage_staff"}
+			x: 12.0d
+			y: 0.0d
+			description: ["A staff focuses your mana. Crafting one is the first step to casting properly."]
+			id: "0DAF3EDE1C0504B9"
+			tasks: [
+				{id: "5544D8AE55982BC8", type: "item", item: {id: "mushoku_tensei:mage_staff"}, only_from_crafting: true}
+			]
+			rewards: [
 			]
 		}
 		{
 			title: "Dress the Part"
 			icon: {id: "mushoku_tensei:mage_robe"}
-			x: 12.0d
+			x: 15.0d
 			y: 0.0d
 			description: ["Mage robes protect your body and your mana. Craft them or earn them on the way."]
 			id: "024E7E947250B81A"
@@ -82,13 +261,12 @@
 				{id: "5B40C5233EFEF776", type: "item", item: {id: "mushoku_tensei:mage_robe"}}
 			]
 			rewards: [
-				{id: "3EB2ACC008CF2985", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
 			]
 		}
 		{
 			title: "Circle Ink"
 			icon: {id: "mushoku_tensei:circle_ink"}
-			x: 0.0d
+			x: 12.0d
 			y: 3.0d
 			description: ["Magic circles are drawn with ink. Many circles, many scrolls, much ink."]
 			id: "6864DB897689DC5F"
@@ -97,13 +275,12 @@
 				{id: "0E62BCD94CEC5027", type: "item", item: {id: "mushoku_tensei:circle_ink"}, count: 4L, only_from_crafting: true}
 			]
 			rewards: [
-				{id: "59A4D0FBD2BBC5FA", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
 			]
 		}
 		{
 			title: "A Healing Circle"
 			icon: {id: "mushoku_tensei:healing_circle_scroll"}
-			x: 3.0d
+			x: 15.0d
 			y: 3.0d
 			description: ["A circle scroll holds a spell on paper so even non-casters can use it. It needs a lesser magic stone: a rare drop, so expect a hunt.", "Use the Surveyor's Compass if you need help finding a place to hunt."]
 			id: "24C01E38D319AD07"
@@ -112,15 +289,14 @@
 				{id: "0C3F6080C83D05F7", type: "item", item: {id: "mushoku_tensei:healing_circle_scroll"}, only_from_crafting: true}
 			]
 			rewards: [
-				{id: "2D136D403611DA6D", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
 			]
 		}
 		{
 			title: "Research Desk"
 			icon: {id: "mushoku_tensei:research_desk"}
-			x: 6.0d
-			y: 3.0d
-			description: ["The Research Desk is for circle engineering: learn circle patterns and practise drawing them. It has its own knowledge, separate from your magic Knowledge, which comes from treatises, casting and Study in the Library.", "Place it and right-click it to finish this quest."]
+			x: 12.0d
+			y: 6.0d
+			description: ["The Research Desk is for circle engineering: learn circle patterns and practise drawing them. It has its own knowledge, separate from your magic Knowledge, and some patterns also need Knowledge in a school.", "Place it and right-click it to finish this quest."]
 			id: "1B9BDF7A42B6058B"
 			dependencies: ["6864DB897689DC5F"]
 			tasks: [
@@ -128,14 +304,15 @@
 				{id: "371FBAC3F916C01D", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:research_desk"}
 			]
 			rewards: [
-				{id: "30D678B6D7CBB893", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
+				{id: "30D678B6D7CBB893", type: "item", item: {id: "minecraft:paper", count: 16}}
+				{id: "4BE32E246EE295B4", type: "item", item: {id: "minecraft:ink_sac", count: 4}}
 			]
 		}
 		{
 			title: "Inscription Table"
 			icon: {id: "mushoku_tensei:inscription_table"}
-			x: 9.0d
-			y: 3.0d
+			x: 15.0d
+			y: 6.0d
 			description: ["Inscribe circles onto scrolls and plates. This is the workshop of a circle mage.", "Place it and right-click it to finish this quest."]
 			id: "4FDC58200C832FC0"
 			dependencies: ["1B9BDF7A42B6058B"]
@@ -144,60 +321,12 @@
 				{id: "4B3BC7EF181D5DE8", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:inscription_table"}
 			]
 			rewards: [
-				{id: "7D281F6E7B93CC34", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
-			]
-		}
-		{
-			title: "Intermediate Rank"
-			icon: {id: "minecraft:experience_bottle"}
-			x: 0.0d
-			y: 6.0d
-			description: ["Reach Intermediate rank in any school of magic. Ranks gate stronger spells, and the message tells you when you have earned one.", "Tick the box once you have reached it."]
-			id: "5FC192BAF3679B81"
-			dependencies: ["5C58EDCF45AAA3BE"]
-			tasks: [
-				{id: "69077F2DCF7ED793", type: "checkmark"}
-			]
-			rewards: [
-				{id: "609D0097C636B36B", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
-			]
-		}
-		{
-			title: "Mana Reservoir"
-			icon: {id: "mushoku_tensei:mana_reservoir"}
-			x: 3.0d
-			y: 6.0d
-			description: ["A reservoir stores mana in the world for altars and machines, so a single mage does not have to pay for everything."]
-			id: "5EB71F02E0F0AF79"
-			dependencies: ["1B9BDF7A42B6058B"]
-			tasks: [
-				{id: "14C3C0272E956B1B", type: "item", item: {id: "mushoku_tensei:mana_reservoir"}, only_from_crafting: true}
-			]
-			rewards: [
-				{id: "62696DB2E90AFA8B", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
-			]
-		}
-		{
-			title: "Infusion Altar"
-			icon: {id: "mushoku_tensei:infusion_altar"}
-			x: 6.0d
-			y: 6.0d
-			description: ["Place an altar surrounded by pedestals, put materials on them and the altar infuses them using nearby mana.", "It needs you to know the circle, and enough mana in your reservoirs.", "Place it and right-click it to finish this quest."]
-			id: "3C2CB7AE2A0E2C13"
-			dependencies: ["5EB71F02E0F0AF79"]
-			tasks: [
-				{id: "2FE5A141823F5E99", type: "item", item: {id: "mushoku_tensei:infusion_altar"}, only_from_crafting: true}
-				{id: "230B67D3A38087C6", type: "item", item: {id: "mushoku_tensei:infusion_pedestal"}, count: 4L, only_from_crafting: true}
-				{id: "57F756FBD8FAFE35", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:infusion_altar"}
-			]
-			rewards: [
-				{id: "73BDADBD89C4810D", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
 			]
 		}
 		{
 			title: "Tailor's Loom"
 			icon: {id: "mushoku_tensei:tailors_loom"}
-			x: 9.0d
+			x: 18.0d
 			y: 6.0d
 			description: ["Cloth for robes and cloaks. Mage gear starts with silk and a loom.", "Place it and right-click it to finish this quest."]
 			id: "797A0B24D79009B9"
@@ -207,45 +336,43 @@
 				{id: "03086BDEF642F518", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:tailors_loom"}
 			]
 			rewards: [
-				{id: "55FA8C7EC7B34ADA", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
 			]
 		}
 		{
-			title: "A Spell Tome"
-			subtitle: "Rare"
-			icon: {id: "mushoku_tensei:spell_tome"}
-			x: 0.0d
+			title: "Mana Reservoir"
+			icon: {id: "mushoku_tensei:mana_reservoir"}
+			x: 12.0d
 			y: 9.0d
-			description: ["Spell tomes cannot be crafted, burned or transmuted. They turn up in dungeon chests, and librarian villagers sell them for emeralds.", "Dungeons, labyrinths and bosses are where to look. The compass in the Labyrinths chapter will take you there."]
-			id: "2E45030FEDD7F0DB"
-			dependencies: ["5FC192BAF3679B81"]
+			description: ["A reservoir stores mana in the world for altars and machines, so a single mage does not have to pay for everything."]
+			id: "5EB71F02E0F0AF79"
+			dependencies: ["1B9BDF7A42B6058B"]
 			tasks: [
-				{id: "5CE97B0BFDC47B3E", type: "item", item: {id: "mushoku_tensei:spell_tome"}}
+				{id: "14C3C0272E956B1B", type: "item", item: {id: "mushoku_tensei:mana_reservoir"}, only_from_crafting: true}
 			]
 			rewards: [
-				{id: "7E5A559E5B7BD36F", type: "item", item: {id: "equivalent_access:emc_voucher_platinum", count: 1, components: {"equivalent_access:emc": 100000L}}}
 			]
 		}
 		{
-			title: "Advanced Rank"
-			icon: {id: "minecraft:enchanted_book"}
-			x: 3.0d
-			y: 9.0d
-			description: ["Advanced spells reshape the battlefield: walls of earth, storms, healing that reaches several people.", "Reach Advanced rank in any school and tick the box."]
-			id: "68A45FD24B63DA25"
-			dependencies: ["5FC192BAF3679B81"]
+			title: "Infusion Altar"
+			icon: {id: "mushoku_tensei:infusion_altar"}
+			x: 12.0d
+			y: 12.0d
+			description: ["Place an altar surrounded by pedestals, put materials on them and the altar infuses them using nearby mana.", "It needs you to know the circle, and enough mana in your reservoirs.", "Place it and right-click it to finish this quest."]
+			id: "3C2CB7AE2A0E2C13"
+			dependencies: ["5EB71F02E0F0AF79"]
 			tasks: [
-				{id: "384EFC9BBE25CEF5", type: "checkmark"}
+				{id: "2FE5A141823F5E99", type: "item", item: {id: "mushoku_tensei:infusion_altar"}, only_from_crafting: true}
+				{id: "230B67D3A38087C6", type: "item", item: {id: "mushoku_tensei:infusion_pedestal"}, count: 4L, only_from_crafting: true}
+				{id: "57F756FBD8FAFE35", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:infusion_altar"}
 			]
 			rewards: [
-				{id: "2DA941C207EF1E8B", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 25000L}}}
 			]
 		}
 		{
 			title: "Sage Staff"
 			icon: {id: "mushoku_tensei:sage_staff"}
-			x: 6.0d
-			y: 9.0d
+			x: 12.0d
+			y: 15.0d
 			description: ["A staff for a master. It needs a mana crystal, which is a rare drop worth a million EMC.", "Crafting it yourself proves you hunted the crystal."]
 			id: "599D548F5AE4D36C"
 			dependencies: ["3C2CB7AE2A0E2C13"]
@@ -253,15 +380,14 @@
 				{id: "0BC087E17488A512", type: "item", item: {id: "mushoku_tensei:sage_staff"}, only_from_crafting: true}
 			]
 			rewards: [
-				{id: "553A8C0E82426B84", type: "item", item: {id: "equivalent_access:emc_voucher_platinum", count: 1, components: {"equivalent_access:emc": 250000L}}}
 			]
 		}
 		{
 			title: "Archmage Staff"
 			subtitle: "Capstone"
 			icon: {id: "mushoku_tensei:archmage_staff"}
-			x: 9.0d
-			y: 9.0d
+			x: 12.0d
+			y: 18.0d
 			size: 1.4d
 			description: ["The staff of an archmage. It wants a greater magic stone and rare materials from the deep Overworld.", "The road is long. The reward is power."]
 			id: "2B7C8D6E616053A7"
@@ -270,8 +396,7 @@
 				{id: "6F8B1A01718E2B01", type: "item", item: {id: "mushoku_tensei:archmage_staff"}, only_from_crafting: true}
 			]
 			rewards: [
-				{id: "0B6F76380C5A678E", type: "item", item: {id: "equivalent_access:emc_voucher_diamond", count: 1, components: {"equivalent_access:emc": 1000000L}}}
-				{id: "24C0996806F120B9", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "tower"}}}
+				{id: "0B6F76380C5A678E", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "tower"}}}
 			]
 		}
 	]

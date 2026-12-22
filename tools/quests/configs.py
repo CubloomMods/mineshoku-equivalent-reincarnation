@@ -3,6 +3,8 @@ import json
 
 from economy.data import (BASE_EMC_PER_MINUTE, EMC_MILESTONES, GENERATORS, HIDDEN_CHAT, INCOME_INTERVAL_TICKS, KNOWLEDGE_SETS,
                           LOCATOR_EMC_COST, LOCATOR_SEARCH_RADIUS_CHUNKS, SUMMONABLE)
+from mineshoku.conditions import fact_ids
+from mineshoku.native_rules import FactIds
 from quests.ids import quest_id
 
 
@@ -21,7 +23,24 @@ def build_milestones(chapters, problems):
         for mid, stat, value, quest_key, message in chapter.milestones():
             milestones.append({'id': mid, 'stat': stat, 'emc': value, 'message': message,
                                'commands': [_complete_quest_command(chapter.key, quest_key)]})
+        for detection in chapter.detections():
+            for n, conditions in enumerate(detection.alternatives):
+                milestone = {'id': '%s_%d' % (detection.id, n + 1) if len(detection.alternatives) > 1 else detection.id,
+                             'requires': list(conditions), 'commands': [_complete_quest_command(chapter.key, detection.quest)]}
+                if detection.message:
+                    milestone['message'] = detection.message
+                milestones.append(milestone)
     return milestones
+
+
+def milestone_facts(milestones):
+    """The `facts` block: the saved-data paths the milestones' conditions name."""
+    return FactIds.declare(i for m in milestones for i in fact_ids(m.get('requires', ())))
+
+
+def milestones_file(chapters, problems):
+    milestones = build_milestones(chapters, problems)
+    return {'facts': milestone_facts(milestones), 'milestones': milestones}
 
 
 def write_all(out_dir, chapters, registry, problems):
@@ -36,7 +55,7 @@ def write_all(out_dir, chapters, registry, problems):
     files = {
         'knowledge_sets.json': KNOWLEDGE_SETS,
         'generators.json': {'generators': [g.to_config() for g in GENERATORS]},
-        'milestones.json': {'milestones': build_milestones(chapters, problems)},
+        'milestones.json': milestones_file(chapters, problems),
         'summon.json': {'allowed': ['mushoku_tensei:' + e for e in SUMMONABLE]},
         'locator.json': {'emcCost': LOCATOR_EMC_COST, 'searchRadiusChunks': LOCATOR_SEARCH_RADIUS_CHUNKS},
         'income.json': {'baseEmcPerMinute': BASE_EMC_PER_MINUTE, 'intervalTicks': INCOME_INTERVAL_TICKS},

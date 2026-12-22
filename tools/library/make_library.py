@@ -17,7 +17,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from economy.ladder import RANKS
-from library.gates import Conditions, LibraryFacts
+from library.gates import Conditions
+from mineshoku.native_rules import FactIds
 from library.study import StudyBuilder
 from repo import DATA, EA_CONFIG_DIR
 
@@ -48,7 +49,7 @@ class LibraryBuilder:
             if rank.proficiency:
                 out.append(self.conditions.proficiency(school, rank.proficiency))
             out.append(self.conditions.knowledge(school, rank.knowledge))
-        out.append({'lacks': LibraryFacts.SPELLS, 'value': spell['id'], 'label': 'Already learned'})
+        out.append({'lacks': FactIds.SPELLS, 'value': spell['id'], 'label': 'Already learned'})
         return out
 
     def entry(self, spell):
@@ -69,7 +70,10 @@ class LibraryBuilder:
         return rows
 
     def facts(self):
-        return LibraryFacts.declare(sid for sid, _, _ in self.schools)
+        ids = [FactIds.SPELLS, FactIds.ORIGIN]
+        for sid, _, _ in self.schools:
+            ids += [FactIds.knowledge(sid), FactIds.proficiency(sid)]
+        return FactIds.declare(ids)
 
     def build(self):
         entries = []

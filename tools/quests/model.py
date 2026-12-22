@@ -196,6 +196,16 @@ class Quest:
     subtitle: Optional[str] = None
 
 
+@dataclass(frozen=True)
+class Detection:
+    """Completes the Custom-task quest `quest` by itself when one of the `alternatives` holds. Each alternative is a tuple of conditions in
+    Equivalent Access's requirement form (mineshoku/conditions.py), so "in any school" is one alternative per school."""
+    id: str
+    quest: str
+    alternatives: tuple
+    message: str = ''
+
+
 class Chapter:
     """Base class: subclasses set the class attributes and implement quests()."""
     key = ''
@@ -210,4 +220,8 @@ class Chapter:
 
     def milestones(self):
         """Stat triggers that complete this chapter's Custom-task quests: (id, stat, value, quest_key, message)."""
+        return []
+
+    def detections(self):
+        """Things in the player's saved data that complete this chapter's Custom-task quests: a list of Detection."""
         return []

@@ -1,4 +1,26 @@
 {
+  "facts": {
+    "barrier_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.barrier",
+    "barrier_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.barrier",
+    "detoxification_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.detoxification",
+    "detoxification_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.detoxification",
+    "earth_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.earth",
+    "earth_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.earth",
+    "fire_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.fire",
+    "fire_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.fire",
+    "healing_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.healing",
+    "healing_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.healing",
+    "skills": "neoforge:attachments.\"mushoku_tensei:magic\".skills",
+    "spells": "neoforge:attachments.\"mushoku_tensei:magic\".spells",
+    "summoning_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.summoning",
+    "summoning_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.summoning",
+    "unique_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.unique",
+    "unique_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.unique",
+    "water_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.water",
+    "water_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.water",
+    "wind_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.wind",
+    "wind_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.wind"
+  },
   "milestones": [
     {
       "id": "pocket_change",
@@ -145,6 +167,1489 @@
       "message": "Achievement: Beyond Money",
       "commands": [
         "ftbquests change_progress %player% complete 516E59658A231A91"
+      ]
+    },
+    {
+      "id": "mage_study_1",
+      "requires": [
+        {
+          "fact": "water_knowledge",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6B8D180880A9468D"
+      ]
+    },
+    {
+      "id": "mage_study_2",
+      "requires": [
+        {
+          "fact": "fire_knowledge",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6B8D180880A9468D"
+      ]
+    },
+    {
+      "id": "mage_study_3",
+      "requires": [
+        {
+          "fact": "earth_knowledge",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6B8D180880A9468D"
+      ]
+    },
+    {
+      "id": "mage_study_4",
+      "requires": [
+        {
+          "fact": "wind_knowledge",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6B8D180880A9468D"
+      ]
+    },
+    {
+      "id": "mage_study_5",
+      "requires": [
+        {
+          "fact": "healing_knowledge",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6B8D180880A9468D"
+      ]
+    },
+    {
+      "id": "mage_study_6",
+      "requires": [
+        {
+          "fact": "detoxification_knowledge",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6B8D180880A9468D"
+      ]
+    },
+    {
+      "id": "mage_study_7",
+      "requires": [
+        {
+          "fact": "barrier_knowledge",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6B8D180880A9468D"
+      ]
+    },
+    {
+      "id": "mage_study_8",
+      "requires": [
+        {
+          "fact": "summoning_knowledge",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6B8D180880A9468D"
+      ]
+    },
+    {
+      "id": "mage_study_9",
+      "requires": [
+        {
+          "fact": "unique_knowledge",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6B8D180880A9468D"
+      ]
+    },
+    {
+      "id": "mage_first_spell",
+      "requires": [
+        {
+          "known": "spells",
+          "count": 1,
+          "of": [
+            "mushoku_tensei:absolute_zero",
+            "mushoku_tensei:badigadi_sealing_barrier",
+            "mushoku_tensei:blast",
+            "mushoku_tensei:blizzard_storm",
+            "mushoku_tensei:bora_blast",
+            "mushoku_tensei:burning_place",
+            "mushoku_tensei:confinement_barrier",
+            "mushoku_tensei:cumulonimbus",
+            "mushoku_tensei:deep_mist",
+            "mushoku_tensei:detoxification",
+            "mushoku_tensei:detoxification_2",
+            "mushoku_tensei:detoxification_3",
+            "mushoku_tensei:detoxification_4",
+            "mushoku_tensei:detoxification_5",
+            "mushoku_tensei:detoxification_6",
+            "mushoku_tensei:detoxification_7",
+            "mushoku_tensei:disturb_magic",
+            "mushoku_tensei:dragon_gate",
+            "mushoku_tensei:dust_storm",
+            "mushoku_tensei:earth_fortress",
+            "mushoku_tensei:earth_hedgehog",
+            "mushoku_tensei:earth_lance",
+            "mushoku_tensei:earth_pillar",
+            "mushoku_tensei:earth_wall",
+            "mushoku_tensei:electric",
+            "mushoku_tensei:ex_flame",
+            "mushoku_tensei:exodus_flame",
+            "mushoku_tensei:exorcistrate",
+            "mushoku_tensei:explosion",
+            "mushoku_tensei:fire_ball",
+            "mushoku_tensei:flame_pillar",
+            "mushoku_tensei:flame_slice",
+            "mushoku_tensei:flamethrower",
+            "mushoku_tensei:flash_over",
+            "mushoku_tensei:flood_flush",
+            "mushoku_tensei:frost_nova",
+            "mushoku_tensei:gravity_magic",
+            "mushoku_tensei:healing",
+            "mushoku_tensei:heat_hand",
+            "mushoku_tensei:heat_island",
+            "mushoku_tensei:howling",
+            "mushoku_tensei:hypnosis",
+            "mushoku_tensei:ice_blade",
+            "mushoku_tensei:ice_fortress",
+            "mushoku_tensei:ice_lance",
+            "mushoku_tensei:ice_pillar",
+            "mushoku_tensei:ice_smash",
+            "mushoku_tensei:icicle_break",
+            "mushoku_tensei:icicle_edge",
+            "mushoku_tensei:icicle_field",
+            "mushoku_tensei:lightning",
+            "mushoku_tensei:magic_shield",
+            "mushoku_tensei:magma_gush",
+            "mushoku_tensei:monster_summon",
+            "mushoku_tensei:mud_rain",
+            "mushoku_tensei:nuclear_explosion",
+            "mushoku_tensei:otherworld_summon",
+            "mushoku_tensei:physical_shield",
+            "mushoku_tensei:quagmire",
+            "mushoku_tensei:rock_bullet",
+            "mushoku_tensei:sand_cloud",
+            "mushoku_tensei:sandstorm",
+            "mushoku_tensei:shine_healing",
+            "mushoku_tensei:sonic_blast",
+            "mushoku_tensei:sonic_boom",
+            "mushoku_tensei:spirit_sealing_barrier",
+            "mushoku_tensei:spirit_summon",
+            "mushoku_tensei:squall",
+            "mushoku_tensei:stone_cannon",
+            "mushoku_tensei:summon_light_spirits",
+            "mushoku_tensei:teleportation",
+            "mushoku_tensei:time_travel",
+            "mushoku_tensei:tornado",
+            "mushoku_tensei:tornado_impact",
+            "mushoku_tensei:violent_storm",
+            "mushoku_tensei:water_arrow",
+            "mushoku_tensei:water_ball",
+            "mushoku_tensei:water_barrier",
+            "mushoku_tensei:water_cannon",
+            "mushoku_tensei:water_shield",
+            "mushoku_tensei:water_splash",
+            "mushoku_tensei:waterfall",
+            "mushoku_tensei:wind_bind",
+            "mushoku_tensei:wind_blast",
+            "mushoku_tensei:wind_slice",
+            "mushoku_tensei:x_healing"
+          ]
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 06E0EF81107EDEBF"
+      ]
+    },
+    {
+      "id": "mage_first_cast_1",
+      "requires": [
+        {
+          "fact": "water_proficiency",
+          "min": 0.1
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
+      ]
+    },
+    {
+      "id": "mage_first_cast_2",
+      "requires": [
+        {
+          "fact": "fire_proficiency",
+          "min": 0.1
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
+      ]
+    },
+    {
+      "id": "mage_first_cast_3",
+      "requires": [
+        {
+          "fact": "earth_proficiency",
+          "min": 0.1
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
+      ]
+    },
+    {
+      "id": "mage_first_cast_4",
+      "requires": [
+        {
+          "fact": "wind_proficiency",
+          "min": 0.1
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
+      ]
+    },
+    {
+      "id": "mage_first_cast_5",
+      "requires": [
+        {
+          "fact": "healing_proficiency",
+          "min": 0.1
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
+      ]
+    },
+    {
+      "id": "mage_first_cast_6",
+      "requires": [
+        {
+          "fact": "detoxification_proficiency",
+          "min": 0.1
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
+      ]
+    },
+    {
+      "id": "mage_first_cast_7",
+      "requires": [
+        {
+          "fact": "barrier_proficiency",
+          "min": 0.1
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
+      ]
+    },
+    {
+      "id": "mage_first_cast_8",
+      "requires": [
+        {
+          "fact": "summoning_proficiency",
+          "min": 0.1
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
+      ]
+    },
+    {
+      "id": "mage_first_cast_9",
+      "requires": [
+        {
+          "fact": "unique_proficiency",
+          "min": 0.1
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 4B1DB5463EFAAE94"
+      ]
+    },
+    {
+      "id": "mage_short_chant_1",
+      "requires": [
+        {
+          "fact": "water_proficiency",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6242FFE12F7C2776"
+      ]
+    },
+    {
+      "id": "mage_short_chant_2",
+      "requires": [
+        {
+          "fact": "fire_proficiency",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6242FFE12F7C2776"
+      ]
+    },
+    {
+      "id": "mage_short_chant_3",
+      "requires": [
+        {
+          "fact": "earth_proficiency",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6242FFE12F7C2776"
+      ]
+    },
+    {
+      "id": "mage_short_chant_4",
+      "requires": [
+        {
+          "fact": "wind_proficiency",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6242FFE12F7C2776"
+      ]
+    },
+    {
+      "id": "mage_short_chant_5",
+      "requires": [
+        {
+          "fact": "healing_proficiency",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6242FFE12F7C2776"
+      ]
+    },
+    {
+      "id": "mage_short_chant_6",
+      "requires": [
+        {
+          "fact": "detoxification_proficiency",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6242FFE12F7C2776"
+      ]
+    },
+    {
+      "id": "mage_short_chant_7",
+      "requires": [
+        {
+          "fact": "barrier_proficiency",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6242FFE12F7C2776"
+      ]
+    },
+    {
+      "id": "mage_short_chant_8",
+      "requires": [
+        {
+          "fact": "summoning_proficiency",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6242FFE12F7C2776"
+      ]
+    },
+    {
+      "id": "mage_short_chant_9",
+      "requires": [
+        {
+          "fact": "unique_proficiency",
+          "min": 10
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6242FFE12F7C2776"
+      ]
+    },
+    {
+      "id": "mage_practice_1",
+      "requires": [
+        {
+          "fact": "water_knowledge",
+          "min": 30
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
+      ]
+    },
+    {
+      "id": "mage_practice_2",
+      "requires": [
+        {
+          "fact": "fire_knowledge",
+          "min": 30
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
+      ]
+    },
+    {
+      "id": "mage_practice_3",
+      "requires": [
+        {
+          "fact": "earth_knowledge",
+          "min": 30
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
+      ]
+    },
+    {
+      "id": "mage_practice_4",
+      "requires": [
+        {
+          "fact": "wind_knowledge",
+          "min": 30
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
+      ]
+    },
+    {
+      "id": "mage_practice_5",
+      "requires": [
+        {
+          "fact": "healing_knowledge",
+          "min": 30
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
+      ]
+    },
+    {
+      "id": "mage_practice_6",
+      "requires": [
+        {
+          "fact": "detoxification_knowledge",
+          "min": 30
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
+      ]
+    },
+    {
+      "id": "mage_practice_7",
+      "requires": [
+        {
+          "fact": "barrier_knowledge",
+          "min": 30
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
+      ]
+    },
+    {
+      "id": "mage_practice_8",
+      "requires": [
+        {
+          "fact": "summoning_knowledge",
+          "min": 30
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
+      ]
+    },
+    {
+      "id": "mage_practice_9",
+      "requires": [
+        {
+          "fact": "unique_knowledge",
+          "min": 30
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 42DFC7C8C20A36C4"
+      ]
+    },
+    {
+      "id": "mage_intermediate_1",
+      "requires": [
+        {
+          "fact": "water_proficiency",
+          "min": 25
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 5FC192BAF3679B81"
+      ]
+    },
+    {
+      "id": "mage_intermediate_2",
+      "requires": [
+        {
+          "fact": "fire_proficiency",
+          "min": 25
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 5FC192BAF3679B81"
+      ]
+    },
+    {
+      "id": "mage_intermediate_3",
+      "requires": [
+        {
+          "fact": "earth_proficiency",
+          "min": 25
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 5FC192BAF3679B81"
+      ]
+    },
+    {
+      "id": "mage_intermediate_4",
+      "requires": [
+        {
+          "fact": "wind_proficiency",
+          "min": 25
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 5FC192BAF3679B81"
+      ]
+    },
+    {
+      "id": "mage_intermediate_5",
+      "requires": [
+        {
+          "fact": "healing_proficiency",
+          "min": 25
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 5FC192BAF3679B81"
+      ]
+    },
+    {
+      "id": "mage_intermediate_6",
+      "requires": [
+        {
+          "fact": "detoxification_proficiency",
+          "min": 25
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 5FC192BAF3679B81"
+      ]
+    },
+    {
+      "id": "mage_intermediate_7",
+      "requires": [
+        {
+          "fact": "barrier_proficiency",
+          "min": 25
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 5FC192BAF3679B81"
+      ]
+    },
+    {
+      "id": "mage_intermediate_8",
+      "requires": [
+        {
+          "fact": "summoning_proficiency",
+          "min": 25
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 5FC192BAF3679B81"
+      ]
+    },
+    {
+      "id": "mage_intermediate_9",
+      "requires": [
+        {
+          "fact": "unique_proficiency",
+          "min": 25
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 5FC192BAF3679B81"
+      ]
+    },
+    {
+      "id": "mage_study_inter_1",
+      "requires": [
+        {
+          "fact": "water_knowledge",
+          "min": 40
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3749CAC6173217DD"
+      ]
+    },
+    {
+      "id": "mage_study_inter_2",
+      "requires": [
+        {
+          "fact": "fire_knowledge",
+          "min": 40
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3749CAC6173217DD"
+      ]
+    },
+    {
+      "id": "mage_study_inter_3",
+      "requires": [
+        {
+          "fact": "earth_knowledge",
+          "min": 40
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3749CAC6173217DD"
+      ]
+    },
+    {
+      "id": "mage_study_inter_4",
+      "requires": [
+        {
+          "fact": "wind_knowledge",
+          "min": 40
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3749CAC6173217DD"
+      ]
+    },
+    {
+      "id": "mage_study_inter_5",
+      "requires": [
+        {
+          "fact": "healing_knowledge",
+          "min": 40
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3749CAC6173217DD"
+      ]
+    },
+    {
+      "id": "mage_study_inter_6",
+      "requires": [
+        {
+          "fact": "detoxification_knowledge",
+          "min": 40
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3749CAC6173217DD"
+      ]
+    },
+    {
+      "id": "mage_study_inter_7",
+      "requires": [
+        {
+          "fact": "barrier_knowledge",
+          "min": 40
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3749CAC6173217DD"
+      ]
+    },
+    {
+      "id": "mage_study_inter_8",
+      "requires": [
+        {
+          "fact": "summoning_knowledge",
+          "min": 40
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3749CAC6173217DD"
+      ]
+    },
+    {
+      "id": "mage_study_inter_9",
+      "requires": [
+        {
+          "fact": "unique_knowledge",
+          "min": 40
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3749CAC6173217DD"
+      ]
+    },
+    {
+      "id": "mage_chantless",
+      "requires": [
+        {
+          "known": "skills",
+          "count": 1,
+          "of": [
+            "mushoku_tensei:chantless_casting"
+          ]
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 1DC997861F4CD84B"
+      ]
+    },
+    {
+      "id": "mage_advanced_1",
+      "requires": [
+        {
+          "fact": "water_proficiency",
+          "min": 100
+        },
+        {
+          "fact": "water_knowledge",
+          "min": 120
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 68A45FD24B63DA25"
+      ]
+    },
+    {
+      "id": "mage_advanced_2",
+      "requires": [
+        {
+          "fact": "fire_proficiency",
+          "min": 100
+        },
+        {
+          "fact": "fire_knowledge",
+          "min": 120
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 68A45FD24B63DA25"
+      ]
+    },
+    {
+      "id": "mage_advanced_3",
+      "requires": [
+        {
+          "fact": "earth_proficiency",
+          "min": 100
+        },
+        {
+          "fact": "earth_knowledge",
+          "min": 120
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 68A45FD24B63DA25"
+      ]
+    },
+    {
+      "id": "mage_advanced_4",
+      "requires": [
+        {
+          "fact": "wind_proficiency",
+          "min": 100
+        },
+        {
+          "fact": "wind_knowledge",
+          "min": 120
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 68A45FD24B63DA25"
+      ]
+    },
+    {
+      "id": "mage_advanced_5",
+      "requires": [
+        {
+          "fact": "healing_proficiency",
+          "min": 100
+        },
+        {
+          "fact": "healing_knowledge",
+          "min": 120
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 68A45FD24B63DA25"
+      ]
+    },
+    {
+      "id": "mage_advanced_6",
+      "requires": [
+        {
+          "fact": "detoxification_proficiency",
+          "min": 100
+        },
+        {
+          "fact": "detoxification_knowledge",
+          "min": 120
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 68A45FD24B63DA25"
+      ]
+    },
+    {
+      "id": "mage_advanced_7",
+      "requires": [
+        {
+          "fact": "barrier_proficiency",
+          "min": 100
+        },
+        {
+          "fact": "barrier_knowledge",
+          "min": 120
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 68A45FD24B63DA25"
+      ]
+    },
+    {
+      "id": "mage_advanced_8",
+      "requires": [
+        {
+          "fact": "summoning_proficiency",
+          "min": 100
+        },
+        {
+          "fact": "summoning_knowledge",
+          "min": 120
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 68A45FD24B63DA25"
+      ]
+    },
+    {
+      "id": "mage_advanced_9",
+      "requires": [
+        {
+          "fact": "unique_proficiency",
+          "min": 100
+        },
+        {
+          "fact": "unique_knowledge",
+          "min": 120
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 68A45FD24B63DA25"
+      ]
+    },
+    {
+      "id": "mage_saint_1",
+      "requires": [
+        {
+          "fact": "water_proficiency",
+          "min": 250
+        },
+        {
+          "fact": "water_knowledge",
+          "min": 300
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6A51B52210C87D89"
+      ]
+    },
+    {
+      "id": "mage_saint_2",
+      "requires": [
+        {
+          "fact": "fire_proficiency",
+          "min": 250
+        },
+        {
+          "fact": "fire_knowledge",
+          "min": 300
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6A51B52210C87D89"
+      ]
+    },
+    {
+      "id": "mage_saint_3",
+      "requires": [
+        {
+          "fact": "earth_proficiency",
+          "min": 250
+        },
+        {
+          "fact": "earth_knowledge",
+          "min": 300
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6A51B52210C87D89"
+      ]
+    },
+    {
+      "id": "mage_saint_4",
+      "requires": [
+        {
+          "fact": "wind_proficiency",
+          "min": 250
+        },
+        {
+          "fact": "wind_knowledge",
+          "min": 300
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6A51B52210C87D89"
+      ]
+    },
+    {
+      "id": "mage_saint_5",
+      "requires": [
+        {
+          "fact": "healing_proficiency",
+          "min": 250
+        },
+        {
+          "fact": "healing_knowledge",
+          "min": 300
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6A51B52210C87D89"
+      ]
+    },
+    {
+      "id": "mage_saint_6",
+      "requires": [
+        {
+          "fact": "detoxification_proficiency",
+          "min": 250
+        },
+        {
+          "fact": "detoxification_knowledge",
+          "min": 300
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6A51B52210C87D89"
+      ]
+    },
+    {
+      "id": "mage_saint_7",
+      "requires": [
+        {
+          "fact": "barrier_proficiency",
+          "min": 250
+        },
+        {
+          "fact": "barrier_knowledge",
+          "min": 300
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6A51B52210C87D89"
+      ]
+    },
+    {
+      "id": "mage_saint_8",
+      "requires": [
+        {
+          "fact": "summoning_proficiency",
+          "min": 250
+        },
+        {
+          "fact": "summoning_knowledge",
+          "min": 300
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6A51B52210C87D89"
+      ]
+    },
+    {
+      "id": "mage_saint_9",
+      "requires": [
+        {
+          "fact": "unique_proficiency",
+          "min": 250
+        },
+        {
+          "fact": "unique_knowledge",
+          "min": 300
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6A51B52210C87D89"
+      ]
+    },
+    {
+      "id": "mage_king_1",
+      "requires": [
+        {
+          "fact": "water_proficiency",
+          "min": 500
+        },
+        {
+          "fact": "water_knowledge",
+          "min": 600
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
+      ]
+    },
+    {
+      "id": "mage_king_2",
+      "requires": [
+        {
+          "fact": "fire_proficiency",
+          "min": 500
+        },
+        {
+          "fact": "fire_knowledge",
+          "min": 600
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
+      ]
+    },
+    {
+      "id": "mage_king_3",
+      "requires": [
+        {
+          "fact": "earth_proficiency",
+          "min": 500
+        },
+        {
+          "fact": "earth_knowledge",
+          "min": 600
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
+      ]
+    },
+    {
+      "id": "mage_king_4",
+      "requires": [
+        {
+          "fact": "wind_proficiency",
+          "min": 500
+        },
+        {
+          "fact": "wind_knowledge",
+          "min": 600
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
+      ]
+    },
+    {
+      "id": "mage_king_5",
+      "requires": [
+        {
+          "fact": "healing_proficiency",
+          "min": 500
+        },
+        {
+          "fact": "healing_knowledge",
+          "min": 600
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
+      ]
+    },
+    {
+      "id": "mage_king_6",
+      "requires": [
+        {
+          "fact": "detoxification_proficiency",
+          "min": 500
+        },
+        {
+          "fact": "detoxification_knowledge",
+          "min": 600
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
+      ]
+    },
+    {
+      "id": "mage_king_7",
+      "requires": [
+        {
+          "fact": "barrier_proficiency",
+          "min": 500
+        },
+        {
+          "fact": "barrier_knowledge",
+          "min": 600
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
+      ]
+    },
+    {
+      "id": "mage_king_8",
+      "requires": [
+        {
+          "fact": "summoning_proficiency",
+          "min": 500
+        },
+        {
+          "fact": "summoning_knowledge",
+          "min": 600
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
+      ]
+    },
+    {
+      "id": "mage_king_9",
+      "requires": [
+        {
+          "fact": "unique_proficiency",
+          "min": 500
+        },
+        {
+          "fact": "unique_knowledge",
+          "min": 600
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 3A2FB88D9A84C177"
+      ]
+    },
+    {
+      "id": "mage_emperor_1",
+      "requires": [
+        {
+          "fact": "water_proficiency",
+          "min": 1000
+        },
+        {
+          "fact": "water_knowledge",
+          "min": 1200
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
+      ]
+    },
+    {
+      "id": "mage_emperor_2",
+      "requires": [
+        {
+          "fact": "fire_proficiency",
+          "min": 1000
+        },
+        {
+          "fact": "fire_knowledge",
+          "min": 1200
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
+      ]
+    },
+    {
+      "id": "mage_emperor_3",
+      "requires": [
+        {
+          "fact": "earth_proficiency",
+          "min": 1000
+        },
+        {
+          "fact": "earth_knowledge",
+          "min": 1200
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
+      ]
+    },
+    {
+      "id": "mage_emperor_4",
+      "requires": [
+        {
+          "fact": "wind_proficiency",
+          "min": 1000
+        },
+        {
+          "fact": "wind_knowledge",
+          "min": 1200
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
+      ]
+    },
+    {
+      "id": "mage_emperor_5",
+      "requires": [
+        {
+          "fact": "healing_proficiency",
+          "min": 1000
+        },
+        {
+          "fact": "healing_knowledge",
+          "min": 1200
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
+      ]
+    },
+    {
+      "id": "mage_emperor_6",
+      "requires": [
+        {
+          "fact": "detoxification_proficiency",
+          "min": 1000
+        },
+        {
+          "fact": "detoxification_knowledge",
+          "min": 1200
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
+      ]
+    },
+    {
+      "id": "mage_emperor_7",
+      "requires": [
+        {
+          "fact": "barrier_proficiency",
+          "min": 1000
+        },
+        {
+          "fact": "barrier_knowledge",
+          "min": 1200
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
+      ]
+    },
+    {
+      "id": "mage_emperor_8",
+      "requires": [
+        {
+          "fact": "summoning_proficiency",
+          "min": 1000
+        },
+        {
+          "fact": "summoning_knowledge",
+          "min": 1200
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
+      ]
+    },
+    {
+      "id": "mage_emperor_9",
+      "requires": [
+        {
+          "fact": "unique_proficiency",
+          "min": 1000
+        },
+        {
+          "fact": "unique_knowledge",
+          "min": 1200
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 6DB5571B45EDBC98"
+      ]
+    },
+    {
+      "id": "mage_god_1",
+      "requires": [
+        {
+          "fact": "water_proficiency",
+          "min": 2000
+        },
+        {
+          "fact": "water_knowledge",
+          "min": 2500
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 138963E2EB48ADED"
+      ]
+    },
+    {
+      "id": "mage_god_2",
+      "requires": [
+        {
+          "fact": "fire_proficiency",
+          "min": 2000
+        },
+        {
+          "fact": "fire_knowledge",
+          "min": 2500
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 138963E2EB48ADED"
+      ]
+    },
+    {
+      "id": "mage_god_3",
+      "requires": [
+        {
+          "fact": "earth_proficiency",
+          "min": 2000
+        },
+        {
+          "fact": "earth_knowledge",
+          "min": 2500
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 138963E2EB48ADED"
+      ]
+    },
+    {
+      "id": "mage_god_4",
+      "requires": [
+        {
+          "fact": "wind_proficiency",
+          "min": 2000
+        },
+        {
+          "fact": "wind_knowledge",
+          "min": 2500
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 138963E2EB48ADED"
+      ]
+    },
+    {
+      "id": "mage_god_5",
+      "requires": [
+        {
+          "fact": "healing_proficiency",
+          "min": 2000
+        },
+        {
+          "fact": "healing_knowledge",
+          "min": 2500
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 138963E2EB48ADED"
+      ]
+    },
+    {
+      "id": "mage_god_6",
+      "requires": [
+        {
+          "fact": "detoxification_proficiency",
+          "min": 2000
+        },
+        {
+          "fact": "detoxification_knowledge",
+          "min": 2500
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 138963E2EB48ADED"
+      ]
+    },
+    {
+      "id": "mage_god_7",
+      "requires": [
+        {
+          "fact": "barrier_proficiency",
+          "min": 2000
+        },
+        {
+          "fact": "barrier_knowledge",
+          "min": 2500
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 138963E2EB48ADED"
+      ]
+    },
+    {
+      "id": "mage_god_8",
+      "requires": [
+        {
+          "fact": "summoning_proficiency",
+          "min": 2000
+        },
+        {
+          "fact": "summoning_knowledge",
+          "min": 2500
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 138963E2EB48ADED"
+      ]
+    },
+    {
+      "id": "mage_god_9",
+      "requires": [
+        {
+          "fact": "unique_proficiency",
+          "min": 2000
+        },
+        {
+          "fact": "unique_knowledge",
+          "min": 2500
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 138963E2EB48ADED"
       ]
     }
   ]

@@ -14,8 +14,8 @@ from repo import ROOT
 # Ratchets: today's counts. A change that adds one must raise the number here on purpose (and say why in the commit).
 MAX_POSSESSION_TASKS = {'equivalent_exchange': 4, 'emc_empire': 1, 'path_of_the_mage': 2, 'path_of_the_swordsman': 1, 'forge': 1,
                         'relics': 13, 'comfortable_life': 1, 'adventurer': 2, 'transcendence': 1}
-# path_of_the_mage 4: first_spell (claims the free first spell), library (buy a spell), intermediate and advanced rank.
-MAX_CHECKBOX_QUESTS = {'welcome_guide': 12, 'tutorial': 8, 'equivalent_exchange': 1, 'path_of_the_mage': 4, 'path_of_the_swordsman': 4,
+# path_of_the_mage 0: every step of the magic path is detected from the player's saved data.
+MAX_CHECKBOX_QUESTS = {'welcome_guide': 12, 'tutorial': 8, 'equivalent_exchange': 1, 'path_of_the_mage': 0, 'path_of_the_swordsman': 4,
                        'labyrinths': 2, 'comfortable_life': 1, 'exploration': 1, 'transcendence': 1}
 INFORMATIONAL_CHAPTERS = {'welcome_guide'}      # a guide: ticking is the point
 VANILLA_CRAFTABLE = {'minecraft:beacon', 'minecraft:furnace', 'minecraft:oak_door'}   # recipes live in the game, not in mod jars
@@ -81,7 +81,7 @@ class FirstSpellTest(unittest.TestCase):
 
     def first_spell_rewards(self):
         chapter = next(c for c in ALL if c.key == 'path_of_the_mage')
-        return next(q for q in chapter.quests() if q.key == 'first_spell').rewards
+        return next(q for q in chapter.quests() if q.key == 'notes').rewards
 
     def test_the_reward_is_a_voucher_for_the_first_rank_study_and_one_spell(self):
         from economy.ladder import first_spell_stipend

@@ -1,9 +1,20 @@
-from economy.ladder import first_spell_stipend
+from economy.ladder import RANKS, first_spell_stipend
+from mineshoku import conditions as when
+from mineshoku.native_rules import NORMAL_SCHOOLS
+from quests.registry import load_spell_ids
 from ..dsl import Book
-from ..model import Chapter, Check, Item, Interact, Kill, Give, Voucher, Deed, Sigil, Scroll
+from ..model import Chapter, Custom, Deed, Detection, Give, Interact, Item, Kill, Voucher
 
 # The first quest pays the Study for Elementary magic and one Elementary spell, whichever school the player picks.
 FIRST_SPELL_VOUCHER = first_spell_stipend()
+CHANTLESS = 'mushoku_tensei:chantless_casting'
+RANK = {r.name: r for r in RANKS}
+DETECTED = 'This quest completes by itself when it happens.'
+
+
+def in_any_school(*conditions):
+    """One alternative per school: the quest is done when the conditions hold in any one school."""
+    return tuple(tuple(c(school) for c in conditions) for school in NORMAL_SCHOOLS)
 
 
 class MageChapter(Chapter):
@@ -16,69 +27,107 @@ class MageChapter(Chapter):
 
     def quests(self):
         b = Book()
-        b.add('first_spell', 'Your First Spell', 'mushoku_tensei:mage_hat', 0, 0, desc=[
-            'Your soul remembers a little magic. Tick the box and the reward is a Guild stipend, an EMC Voucher worth the Study for Elementary magic and one Elementary spell: right-click it to add its EMC.',
-            'Then open your Codex ("{key.equivalent_access.open_codex}" key), pick the Library tab and spend it on Study: Elementary and an Elementary spell of any school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Choose the element you want to grow in.',
-            'Open your player information screen ("{key.mushoku_tensei.open_player_info}"), select the spell, then use "{key.mushoku_tensei.cast_spell}" to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.',
-            'Every cast raises that school\'s proficiency, and proficiency is what opens the higher ranks.'],
+        # --- the first steps: Knowledge, a spell, a cast
+        b.add('notes', 'First Notes', 'minecraft:book', 0, 0, tasks=[Item('minecraft:book', 1, crafted=True)], desc=[
+            'Magic here has two halves. Knowledge is what you understand: it comes from treatises, from study in the Library and a little from casting. Proficiency is what you can do: it comes only from casting, school by school.',
+            'Both matter. A spell needs the Proficiency to cast its rank and the Knowledge to learn it. Craft a book, the first page of your notes. It is also what a Research Desk is made around.',
+            'The Guild pays a stipend for it: just enough for the Study of Elementary magic and one Elementary spell.'],
             rewards=[Voucher(FIRST_SPELL_VOUCHER)], subtitle='Begin')
-        b.add('library', 'The Library', 'mushoku_tensei:spell_tome', 1, 0, ['first_spell'], desc=[
-                  'Open your Codex ("{key.equivalent_access.open_codex}" key) and click the Library tab. Every spell is for sale there, by school, priced in EMC. Buying one teaches it to you directly.',
-                  'A spell of a higher rank needs proficiency in its school, which you earn by casting, and two spells of the rank before it. Each row says what it is still missing.',
-                  'Spend your voucher on your first spell, then tick the box.'],
-              rewards=[Voucher(1_000)])
-        b.add('staff', 'A Proper Staff', 'mushoku_tensei:mage_staff', 2, 0, ['library'],
-              tasks=[Item('mushoku_tensei:mage_staff', 1, crafted=True)], desc=[
-                  'A staff focuses your mana. Crafting one is the first step to casting properly.'], rewards=[Voucher(500)])
-        b.add('goblins', 'Target Practice', 'minecraft:bow', 3, 0, ['staff'],
+        b.add('study', 'Study', 'mushoku_tensei:treatise', 0, 1, tasks=[Custom()], desc=[
+            'Open your Codex ("{key.equivalent_access.open_codex}" key), pick the Library tab and choose a school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Its first row is Study: Elementary. Buy it to raise that school\'s Knowledge to 10.',
+            'You pay only for the Knowledge you are missing. A treatise you find or buy from a librarian (tiers 1 to 3 for 8, 16 and 32 emeralds, school at random) adds Knowledge too and makes the Study cheaper.',
+            'You choose your first school now; every other school is studied separately.', DETECTED])
+        b.add('first_spell', 'Your First Spell', 'mushoku_tensei:spell_tome', 0, 2, ['study'], tasks=[Custom()], desc=[
+            'With 10 Knowledge you can learn an Elementary spell. Buy one in the same school from the Library: buying it teaches it to you directly.',
+            'A spell shows what it still needs in its row: the Proficiency of its rank and the Knowledge for it. Open your player information screen ("{key.mushoku_tensei.open_player_info}") to see your spells, and select one.', DETECTED])
+        b.add('first_cast', 'First Cast', 'minecraft:fire_charge', 0, 3, ['first_spell'], tasks=[Custom()], desc=[
+            'Cast it: use "{key.mushoku_tensei.cast_spell}" (hold to charge for more power, release to cast). Magic costs mana and takes a chant.',
+            'Every spell that lands raises the Proficiency of its school. Casting spells below your rank teaches less, so move up when you can.', DETECTED])
+        b.add('goblins', 'Target Practice', 'minecraft:bow', 1, 3, ['first_cast'],
               tasks=[Kill('mushoku_tensei:goblin', 3)], desc=[
                   'Goblins are weak and numerous: the traditional first opponent. Defeat three with spells.',
-                  'Identify them with your journal to learn what they are weak against.'], rewards=[Voucher(500)])
-        b.add('robes', 'Dress the Part', 'mushoku_tensei:mage_robe', 4, 0, ['staff'],
+                  'Identify them with your journal to learn what they are weak against.'], rewards=[Give('minecraft:golden_carrot', 4)])
+        b.add('short_chant', 'Shorter Chants', 'minecraft:clock', 1, 4, ['first_cast'], tasks=[Custom()], desc=[
+            'With 10 Proficiency in a school you may chant a spell of it in a shorter form. Press "{key.mushoku_tensei.cycle_chant_mode}" to change how you chant.',
+            'A short chant is quicker and costs a little power; the full chant is slow but strongest.', DETECTED])
+        b.add('practice', 'Casting Teaches', 'minecraft:experience_bottle', 2, 4, ['first_cast'], tasks=[Custom()], desc=[
+            'Casting also teaches you, a little: it adds Knowledge to a school until it reaches 30, and no further. After that, only study adds more.',
+            'Reach 30 Knowledge in any school.', DETECTED])
+        # --- ranks
+        b.add('intermediate', 'Intermediate Rank', 'minecraft:experience_bottle', 0, 4, ['first_cast'], tasks=[Custom()], desc=[
+            'At 25 Proficiency in a school you reach Intermediate rank in it, and a message tells you so. Only practice earns it: no amount of EMC buys Proficiency.',
+            'Elementary spells are enough to get there.', DETECTED])
+        b.add('study_inter', 'Study: Intermediate', 'mushoku_tensei:treatise', 0, 5, ['intermediate'], tasks=[Custom()], desc=[
+            'Intermediate spells need 40 Knowledge in their school, and the Intermediate tab of your Magic screen opens at the same number.',
+            'Casting alone stops teaching at 30, so the rest comes from study: the Library\'s Study: Intermediate sells exactly the missing points (it needs Intermediate Proficiency first), and treatises of tier 2 or more add 40 at once.',
+            'Treatises turn up in dungeon, mineshaft and temple chests and are sold by librarians.', DETECTED])
+        b.add('chantless', 'Chantless Casting', 'minecraft:feather', 1, 5, ['intermediate'], tasks=[Custom()], desc=[
+            'With 40 Proficiency in a school you learn to cast without a chant. It is the strongest way to cast, and the whole point of practice.',
+            'Reach 40 Proficiency in any school.', DETECTED])
+        b.add('tome', 'A Spell Tome', 'mushoku_tensei:spell_tome', 2, 5, ['intermediate'],
+              tasks=[Item('mushoku_tensei:spell_tome', 1)], desc=[
+                  'Spell tomes cannot be crafted, burned or transmuted. They turn up in dungeon chests, and librarian villagers sell them for emeralds.',
+                  'Read one to learn its spell for free: it still needs the school\'s Knowledge and Proficiency.'], subtitle='Rare')
+        for rank, previous, col in (('advanced', 'study_inter', 0), ('saint', 'advanced', 0), ('king', 'saint', 0), ('emperor', 'king', 0), ('god', 'emperor', 0)):
+            r = RANK[rank]
+            row = 6 + ['advanced', 'saint', 'king', 'emperor', 'god'].index(rank)
+            b.add(rank, '%s Rank' % rank.title(), 'minecraft:enchanted_book', col, row, [previous], tasks=[Custom()], desc=[
+                '%s magic needs %d Proficiency and %d Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library\'s Study and from treatises.' % (rank.title(), r.proficiency, r.knowledge),
+                'Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.', DETECTED])
+        # --- the workshop
+        b.add('staff', 'A Proper Staff', 'mushoku_tensei:mage_staff', 4, 0,
+              tasks=[Item('mushoku_tensei:mage_staff', 1, crafted=True)], desc=[
+                  'A staff focuses your mana. Crafting one is the first step to casting properly.'])
+        b.add('robes', 'Dress the Part', 'mushoku_tensei:mage_robe', 5, 0, ['staff'],
               tasks=[Item('mushoku_tensei:mage_robe', 1)], desc=[
-                  'Mage robes protect your body and your mana. Craft them or earn them on the way.'], rewards=[Voucher(500)])
-        b.add('ink', 'Circle Ink', 'mushoku_tensei:circle_ink', 0, 1, ['staff'],
+                  'Mage robes protect your body and your mana. Craft them or earn them on the way.'])
+        b.add('ink', 'Circle Ink', 'mushoku_tensei:circle_ink', 4, 1, ['staff'],
               tasks=[Item('mushoku_tensei:circle_ink', 4, crafted=True)], desc=[
-                  'Magic circles are drawn with ink. Many circles, many scrolls, much ink.'], rewards=[Voucher(500)])
-        b.add('healing_scroll', 'A Healing Circle', 'mushoku_tensei:healing_circle_scroll', 1, 1, ['ink'],
+                  'Magic circles are drawn with ink. Many circles, many scrolls, much ink.'])
+        b.add('healing_scroll', 'A Healing Circle', 'mushoku_tensei:healing_circle_scroll', 5, 1, ['ink'],
               tasks=[Item('mushoku_tensei:healing_circle_scroll', 1, crafted=True)], desc=[
                   'A circle scroll holds a spell on paper so even non-casters can use it. It needs a lesser magic stone: a rare drop, so expect a hunt.',
-                  'Use the Surveyor\'s Compass if you need help finding a place to hunt.'], rewards=[Voucher(1_000)])
-        b.add('desk', 'Research Desk', 'mushoku_tensei:research_desk', 2, 1, ['ink'],
+                  'Use the Surveyor\'s Compass if you need help finding a place to hunt.'])
+        b.add('desk', 'Research Desk', 'mushoku_tensei:research_desk', 4, 2, ['ink'],
               tasks=[Item('mushoku_tensei:research_desk', 1, crafted=True), Interact('mushoku_tensei:research_desk')], desc=[
-                  'The Research Desk is for circle engineering: learn circle patterns and practise drawing them. It has its own knowledge, separate from your magic Knowledge, which comes from treatises, casting and Study in the Library.'], rewards=[Voucher(1_000)])
-        b.add('inscribe', 'Inscription Table', 'mushoku_tensei:inscription_table', 3, 1, ['desk'],
+                  'The Research Desk is for circle engineering: learn circle patterns and practise drawing them. It has its own knowledge, separate from your magic Knowledge, and some patterns also need Knowledge in a school.'],
+              rewards=[Give('minecraft:paper', 16), Give('minecraft:ink_sac', 4)])
+        b.add('inscribe', 'Inscription Table', 'mushoku_tensei:inscription_table', 5, 2, ['desk'],
               tasks=[Item('mushoku_tensei:inscription_table', 1, crafted=True), Interact('mushoku_tensei:inscription_table')], desc=[
-                  'Inscribe circles onto scrolls and plates. This is the workshop of a circle mage.'], rewards=[Voucher(1_000)])
-        b.add('intermediate', 'Intermediate Rank', 'minecraft:experience_bottle', 0, 2, ['goblins'], desc=[
-            'Reach Intermediate rank in any school of magic. Ranks gate stronger spells, and the message tells you when you have earned one.',
-            'Tick the box once you have reached it.'], rewards=[Voucher(2_500)])
-        b.add('reservoir', 'Mana Reservoir', 'mushoku_tensei:mana_reservoir', 1, 2, ['desk'],
+                  'Inscribe circles onto scrolls and plates. This is the workshop of a circle mage.'])
+        b.add('loom', "Tailor's Loom", 'mushoku_tensei:tailors_loom', 6, 2, ['inscribe'],
+              tasks=[Item('mushoku_tensei:tailors_loom', 1, crafted=True), Interact('mushoku_tensei:tailors_loom')], desc=[
+                  'Cloth for robes and cloaks. Mage gear starts with silk and a loom.'])
+        b.add('reservoir', 'Mana Reservoir', 'mushoku_tensei:mana_reservoir', 4, 3, ['desk'],
               tasks=[Item('mushoku_tensei:mana_reservoir', 1, crafted=True)], desc=[
-                  'A reservoir stores mana in the world for altars and machines, so a single mage does not have to pay for everything.'],
-              rewards=[Voucher(2_500)])
-        b.add('altar', 'Infusion Altar', 'mushoku_tensei:infusion_altar', 2, 2, ['reservoir'],
+                  'A reservoir stores mana in the world for altars and machines, so a single mage does not have to pay for everything.'])
+        b.add('altar', 'Infusion Altar', 'mushoku_tensei:infusion_altar', 4, 4, ['reservoir'],
               tasks=[Item('mushoku_tensei:infusion_altar', 1, crafted=True), Item('mushoku_tensei:infusion_pedestal', 4, crafted=True),
                      Interact('mushoku_tensei:infusion_altar')], desc=[
                   'Place an altar surrounded by pedestals, put materials on them and the altar infuses them using nearby mana.',
-                  'It needs you to know the circle, and enough mana in your reservoirs.'], rewards=[Voucher(5_000)])
-        b.add('loom', "Tailor's Loom", 'mushoku_tensei:tailors_loom', 3, 2, ['inscribe'],
-              tasks=[Item('mushoku_tensei:tailors_loom', 1, crafted=True), Interact('mushoku_tensei:tailors_loom')], desc=[
-                  'Cloth for robes and cloaks. Mage gear starts with silk and a loom.'], rewards=[Voucher(2_500)])
-        b.add('tome', 'A Spell Tome', 'mushoku_tensei:spell_tome', 0, 3, ['intermediate'],
-              tasks=[Item('mushoku_tensei:spell_tome', 1)], desc=[
-                  'Spell tomes cannot be crafted, burned or transmuted. They turn up in dungeon chests, and librarian villagers sell them for emeralds.',
-                  'Dungeons, labyrinths and bosses are where to look. The compass in the Labyrinths chapter will take you there.'],
-              rewards=[Voucher(100_000)], subtitle='Rare')
-        b.add('advanced', 'Advanced Rank', 'minecraft:enchanted_book', 1, 3, ['intermediate'], desc=[
-            'Advanced spells reshape the battlefield: walls of earth, storms, healing that reaches several people.',
-            'Reach Advanced rank in any school and tick the box.'], rewards=[Voucher(25_000)])
-        b.add('sage', 'Sage Staff', 'mushoku_tensei:sage_staff', 2, 3, ['altar'],
+                  'It needs you to know the circle, and enough mana in your reservoirs.'])
+        b.add('sage', 'Sage Staff', 'mushoku_tensei:sage_staff', 4, 5, ['altar'],
               tasks=[Item('mushoku_tensei:sage_staff', 1, crafted=True)], desc=[
                   'A staff for a master. It needs a mana crystal, which is a rare drop worth a million EMC.',
-                  'Crafting it yourself proves you hunted the crystal.'], rewards=[Voucher(250_000)])
-        b.add('archmage', 'Archmage Staff', 'mushoku_tensei:archmage_staff', 3, 3, ['sage', 'advanced'],
+                  'Crafting it yourself proves you hunted the crystal.'])
+        b.add('archmage', 'Archmage Staff', 'mushoku_tensei:archmage_staff', 4, 6, ['sage', 'advanced'],
               tasks=[Item('mushoku_tensei:archmage_staff', 1, crafted=True)], desc=[
                   'The staff of an archmage. It wants a greater magic stone and rare materials from the deep Overworld.',
-                  'The road is long. The reward is power.'], rewards=[Voucher(1_000_000), Deed('tower')], subtitle='Capstone')
+                  'The road is long. The reward is power.'], rewards=[Deed('tower')], subtitle='Capstone')
         return b.quests
+
+    def detections(self):
+        spells = load_spell_ids()
+        out = [Detection('mage_study', 'study', in_any_school(lambda s: when.knowledge(s, 10))),
+               Detection('mage_first_spell', 'first_spell', ((when.knows_one_of_spells(spells),),)),
+               Detection('mage_first_cast', 'first_cast', in_any_school(lambda s: when.proficiency(s, 0.1))),
+               Detection('mage_short_chant', 'short_chant', in_any_school(lambda s: when.proficiency(s, 10))),
+               Detection('mage_practice', 'practice', in_any_school(lambda s: when.knowledge(s, 30))),
+               Detection('mage_intermediate', 'intermediate', in_any_school(lambda s: when.proficiency(s, RANK['intermediate'].proficiency))),
+               Detection('mage_study_inter', 'study_inter', in_any_school(lambda s: when.knowledge(s, RANK['intermediate'].knowledge))),
+               Detection('mage_chantless', 'chantless', ((when.has_skill(CHANTLESS),),))]
+        for rank in ('advanced', 'saint', 'king', 'emperor', 'god'):
+            r = RANK[rank]
+            out.append(Detection('mage_' + rank, rank, in_any_school(lambda s, r=r: when.proficiency(s, r.proficiency),
+                                                                     lambda s, r=r: when.knowledge(s, r.knowledge))))
+        return out

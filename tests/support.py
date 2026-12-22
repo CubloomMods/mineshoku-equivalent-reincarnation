@@ -22,6 +22,9 @@ class FakeChapter:
     def milestones(self):
         return [('demo_income', 'income', 500, 'last', 'Well done.')]
 
+    def detections(self):
+        return []
+
 
 def demo_quests():
     return [M.Quest('first', 'First', 'minecraft:stone', 0, 0, tasks=[M.Check()], desc=['Say "hi"\\there']),

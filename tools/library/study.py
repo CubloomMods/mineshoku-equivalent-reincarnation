@@ -5,7 +5,8 @@ Knowledge from treatises or casting lowers the price. It is open from the previo
 proficiency has reached the rank's, and closes when the threshold is reached (never buys more than the rank needs). The shop checks afterwards
 that the Knowledge really is there and refunds otherwise.
 """
-from library.gates import Conditions, LibraryFacts
+from library.gates import Conditions
+from mineshoku.native_rules import FactIds
 
 STUDY_COMMAND = 'mushoku knowledge {school} set {knowledge}'
 ICON_TIERS = 5      # Mineshoku treatises come in five tiers; higher ranks show the last
@@ -23,7 +24,7 @@ class StudyBuilder:
             out.append(self.conditions.proficiency(school, rank.proficiency))
         if rank.previous_knowledge:
             out.append(self.conditions.knowledge(school, rank.previous_knowledge))
-        out.append({'fact': LibraryFacts.knowledge(school), 'below': rank.knowledge,
+        out.append({'fact': FactIds.knowledge(school), 'below': rank.knowledge,
                     'label': '%s study already done' % rank.name.title(), 'short': 'Studied'})
         return out
 
@@ -33,12 +34,12 @@ class StudyBuilder:
                 'note': 'Study', 'limit': 0,
                 'details': ['%s Knowledge up to %d' % (name, rank.knowledge), 'You pay only for the Knowledge you are missing:',
                             'treatises you read and casting both lower the price.'],
-                'price': {'perMissing': rank.per_knowledge, 'fact': LibraryFacts.knowledge(school), 'target': rank.knowledge},
+                'price': {'perMissing': rank.per_knowledge, 'fact': FactIds.knowledge(school), 'target': rank.knowledge},
                 'stack': {'id': 'mushoku_tensei:treatise', 'count': 1,
                           'components': {'mushoku_tensei:school': school, 'mushoku_tensei:tier': min(index + 1, ICON_TIERS)}},
                 'commands': [STUDY_COMMAND.format(school=school, knowledge=rank.knowledge)],
                 'requires': self.requirements(school, index),
-                'verify': [{'fact': LibraryFacts.knowledge(school), 'min': rank.knowledge, 'label': '%s Knowledge' % name}]}
+                'verify': [{'fact': FactIds.knowledge(school), 'min': rank.knowledge, 'label': '%s Knowledge' % name}]}
 
     def entries(self, school):
         return [self.entry(school, i) for i in range(len(self.ranks))]
