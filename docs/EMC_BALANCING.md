@@ -72,3 +72,8 @@ The first quest pays a stipend worth the Study for Elementary and one Elementary
 ## Risks to watch
 - Relic drops (6M to 40M each) dominate late income; a farmable boss would break the ladder. One-time summon sigils prevent that for dragons.
 - Any item a spell, recipe or quest can create must have no EMC. `tests/test_emc_config.py` and the quest validator guard the known cases.
+
+## Magic stones (measured from the mod)
+Mineshoku drops a magic stone by the rank of what you kill (`ForgingEvents.onDrops`, `tools/economy/drops.py`): rank S or A a high stone (1,500,000 EMC) every time, B or C a greater stone (400,000) every time, D nothing, E or F a lesser stone (100,000) half of the time. Any vanilla hostile mob drops a lesser stone 5% of the time. A stone burned in the Codex pays its full value, so one kill of a rank B creature is worth more than the whole Study for Advanced, and the stones, not the generators, are the largest income an active player has.
+
+The simulator (`tools/economy/data.py` `stone_hauls`) now counts them from assumed kills per hour and a rank mix per stage (30 vanilla kills an hour from the start; labyrinths 10 Mineshoku kills of E to C; later 8 to 10 of B to S). With them the top of the tree comes at about 15 hours for a specialist and 28 for a generalist (it was 20 and 35 with guessed stone rates), still inside the 40 hour target. The kills per hour are guesses: measure them.

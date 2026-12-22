@@ -3,6 +3,7 @@
 Consumers: tools/quests/build.py (generators.json, milestones.json, summon.json, locator.json, income.json, knowledge_sets.json)
            tools/library/make_library.py (shops/library.json)
 """
+from economy.drops import GREATER, HIGH, LESSER, VANILLA_LESSER_STONE_CHANCE, stone_drop
 from economy.model import ActiveStage, ChapterWindow, EmcMilestone, GeneratorSpec, Haul, Playstyle, RankPrice
 
 BASE_EMC_PER_MINUTE = 10          # income every player has before owning any generator
@@ -93,29 +94,42 @@ RANK_PRICES = (
 # pack (docs/EMC_TABLE.md); the counts per hour are assumptions about a decent player and are the numbers to replace with real
 # play data. Raw ores have no EMC here, so ores count as the ingots they smelt into.
 HAUL_EFFICIENCY = 0.5
+
+# The magic stones are worth these (pack/overrides/config/ProjectE/custom_emc.json; a test keeps the two equal).
+STONE_EMC = {LESSER: 100_000, GREATER: 400_000, HIGH: 1_500_000}
+
+
+def stone_hauls(vanilla_kills, mineshoku_kills=0, rank_mix=None):
+    """The magic stones an hour of fighting brings home, by Mineshoku's drop rules (economy/drops.py): a vanilla hostile mob drops a lesser stone
+    5% of the time, a Mineshoku creature one by the rank it rolls. `rank_mix` is the share of those kills at each rank, e.g. {'C': 1}.
+    The kills per hour and the mix are assumptions about a decent player (nothing was timed)."""
+    per_hour = {LESSER: vanilla_kills * VANILLA_LESSER_STONE_CHANCE, GREATER: 0.0, HIGH: 0.0}
+    for rank, share in (rank_mix or {}).items():
+        drop = stone_drop(rank)
+        if drop:
+            per_hour[drop[0]] += mineshoku_kills * share * drop[1]
+    return tuple(Haul(item, STONE_EMC[item], count) for item, count in per_hour.items() if count)
+
 ACTIVE_STAGES = (
     ActiveStage('surface and first caves', 0, (
         Haul('minecraft:coal', 128, 40), Haul('minecraft:iron_ingot', 256, 30), Haul('minecraft:redstone', 64, 30),
         Haul('minecraft:lapis_lazuli', 864, 3), Haul('minecraft:bone', 144, 20), Haul('minecraft:gunpowder', 192, 8),
-        Haul('minecraft:spider_eye', 128, 6), Haul('minecraft:rotten_flesh', 32, 30), Haul('minecraft:string', 12, 20))),
+        Haul('minecraft:spider_eye', 128, 6), Haul('minecraft:rotten_flesh', 32, 30), Haul('minecraft:string', 12, 20)) + stone_hauls(30)),
     ActiveStage('diamonds, the Nether and structures', 3, (
         Haul('minecraft:diamond', 8192, 6), Haul('minecraft:gold_ingot', 2048, 12), Haul('minecraft:ender_pearl', 1024, 4),
         Haul('minecraft:blaze_rod', 1536, 6), Haul('minecraft:quartz', 256, 30), Haul('minecraft:netherite_scrap', 12288, 0.5),
-        Haul('minecraft:iron_ingot', 256, 30), Haul('minecraft:coal', 128, 40))),
+        Haul('minecraft:iron_ingot', 256, 30), Haul('minecraft:coal', 128, 40)) + stone_hauls(30)),
     ActiveStage('first labyrinths', 6, (
         Haul('minecraft:diamond', 8192, 6), Haul('minecraft:gold_ingot', 2048, 12), Haul('minecraft:blaze_rod', 1536, 6),
-        Haul('mushoku_tensei:lesser_magic_stone', 100_000, 1.5), Haul('mushoku_tensei:greater_magic_stone', 400_000, 0.25),
-        Haul('mushoku_tensei:mana_crystal', 1_000_000, 0.05))),
+        Haul('mushoku_tensei:mana_crystal', 1_000_000, 0.05)) + stone_hauls(30, 10, {'E': 0.4, 'D': 0.2, 'C': 0.4})),
     ActiveStage('dragons and the great beasts', 14, (
-        Haul('mushoku_tensei:lesser_magic_stone', 100_000, 2), Haul('mushoku_tensei:greater_magic_stone', 400_000, 0.5),
         Haul('mushoku_tensei:mana_crystal', 1_000_000, 0.2), Haul('mushoku_tensei:dragon_scale_red', 1_500_000, 0.1),
         Haul('mushoku_tensei:behemoth_core', 6_000_000, 0.08), Haul('mushoku_tensei:fenris_fang', 8_000_000, 0.05),
-        Haul('minecraft:diamond', 8192, 6))),
+        Haul('minecraft:diamond', 8192, 6)) + stone_hauls(20, 8, {'B': 0.4, 'A': 0.3, 'S': 0.3})),
     ActiveStage('labyrinth cores and relic hunting', 24, (
-        Haul('mushoku_tensei:lesser_magic_stone', 100_000, 2), Haul('mushoku_tensei:greater_magic_stone', 400_000, 0.5),
         Haul('mushoku_tensei:mana_crystal', 1_000_000, 0.2), Haul('mushoku_tensei:dragon_scale_red', 1_500_000, 0.1),
         Haul('mushoku_tensei:behemoth_core', 6_000_000, 0.15), Haul('mushoku_tensei:fenris_fang', 8_000_000, 0.1),
-        Haul('mushoku_tensei:labyrinth_core', 40_000_000, 0.05))),
+        Haul('mushoku_tensei:labyrinth_core', 40_000_000, 0.05)) + stone_hauls(20, 10, {'B': 0.4, 'A': 0.3, 'S': 0.3})),
 )
 
 # Three ways through magic. The explorer has read the treatises of tiers 1 to 4 for one school (10 + 40 + 120 + 250 Knowledge) by exploring,
