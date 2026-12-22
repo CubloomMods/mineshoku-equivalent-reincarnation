@@ -12,9 +12,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from quests import art, configs, snbt
 from quests.chapters import ALL as CHAPTERS
+from economy.emc_values import EmcValues
 from quests.registry import load_registry, load_spell_ids
+from quests.reward_policy import RewardPolicy, read_ratchet
 from quests.validate import Problems, QuestValidator
-from repo import EA_CONFIG_DIR, QUEST_ART_DIR, QUEST_DIR
+from repo import DATA, EA_CONFIG_DIR, QUEST_ART_DIR, QUEST_DIR
 
 
 def write_text(path, text):
@@ -41,7 +43,17 @@ def main():
     write_text(QUEST_DIR / 'data.snbt', snbt.data_snbt())
     write_text(QUEST_DIR / 'chapter_groups.snbt', snbt.chapter_groups_snbt({c.group for c in CHAPTERS}))
 
+    report = RewardPolicy(EmcValues.load()).check(CHAPTERS)
+    ratchet = read_ratchet(DATA / 'reward_ratchet.txt')
+    for finding in report.unexpected(ratchet):
+        problems.add('reward policy: ' + finding.text)
+    for key in report.stale(ratchet):
+        problems.add('reward_ratchet.txt lists %r, which no longer happens: remove the line' % key)
+
     print('chapters', len(CHAPTERS), 'quests', sum(len(c.quests()) for c in CHAPTERS))
+    print('reward policy: %d known errors (ratchet), %d warnings' % (len(report.errors), len(report.warnings)))
+    for finding in report.warnings:
+        print('WARN:', finding.text)
     print('validation:', 'FAILED' if problems else 'OK')
     for message in problems:
         print('PROBLEM:', message)

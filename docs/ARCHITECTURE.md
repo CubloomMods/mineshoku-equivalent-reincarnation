@@ -18,6 +18,7 @@ model.py     typed Task (Check, Custom, Item[crafted], Advancement, Kill, Struct
 dsl.py       Book: grid layout helper
 snbt.py      pure formatting: chapters -> FTB Quests SNBT text, groups, parchment bounds
 registry.py  what exists in the game (items, structures, entities, dimensions) loaded from tools/data
+reward_policy.py  RewardPolicy: economy rules over the whole book (rewards that complete later quests, sigils for the next kill, valuable items); tools/data/reward_ratchet.txt lists today's errors
 validate.py  QuestValidator + Problems: unknown ids, dependencies, unsummonable sigils, unknown deeds, items owned at login that are not crafted=True
 configs.py   Equivalent Access JSON written from economy/data.py and the chapters' milestones
 art.py       deterministic parchment backgrounds

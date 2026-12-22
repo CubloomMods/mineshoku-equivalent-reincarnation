@@ -1,0 +1,12 @@
+# Reward-policy errors that exist today (tools/quests/reward_policy.py). A new error fails the build; an entry whose error is gone must be
+# removed. Rewards are being reworked step by step until this file is empty.
+completes-later: tutorial/iron -> equivalent_exchange/exchange
+sigil-shortcut: labyrinths/behemoth -> labyrinths/fenris
+sigil-shortcut: labyrinths/blue_lair -> labyrinths/blue_dragon
+sigil-shortcut: labyrinths/bosses -> labyrinths/behemoth
+sigil-shortcut: labyrinths/earth_lair -> labyrinths/earth_dragon
+sigil-shortcut: labyrinths/fenris -> labyrinths/treant
+sigil-shortcut: labyrinths/red_lair -> labyrinths/red_dragon
+sigil-shortcut: labyrinths/snow_lair -> labyrinths/snow_dragon
+sigil-shortcut: tutorial/next -> path_of_the_mage/goblins
+sigil-shortcut: tutorial/next -> path_of_the_swordsman/goblin_village

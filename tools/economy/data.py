@@ -9,6 +9,7 @@ BASE_EMC_PER_MINUTE = 10          # income every player has before owning any ge
 INCOME_INTERVAL_TICKS = 10        # income is paid this often (lossless carry), so the UI feels live
 LOCATOR_EMC_COST = 500            # Surveyor's Compass use
 LOCATOR_SEARCH_RADIUS_CHUNKS = 100
+ITEM_REWARD_WARN_EMC = 5_000       # the reward policy warns about a quest reward item worth more than this
 
 GENERATORS = (
     GeneratorSpec('workshop', "Apprentice's Workshop", 'minecraft:crafting_table', 500, 20),

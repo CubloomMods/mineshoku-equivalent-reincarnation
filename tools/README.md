@@ -32,6 +32,7 @@ The reusable code is `tools/lib/instance.py` (layout described by `InstanceLayou
 
 ## Rules the generators enforce
 - Every item id, kill entity, structure and dimension used by a quest must exist (`data/*`); the dumps must not contain ids of removed mods (`quests/registry.py`).
+- Rewards must not defeat the quest they follow: `quests/reward_policy.py` fails the build on a reward item that completes a later quest and on a sigil that summons the next required kill, except the errors listed in `data/reward_ratchet.txt` (a ratchet that only shrinks). It also prints warnings (valuable items, retry sigils).
 - Sigils must be whitelisted, deeds must name a real generator, compasses must name a real structure.
 - Every quest task is real gameplay detection unless it is a guide page or a key-press lesson: `tests/test_chapters.py` ratchets possession tasks and manual checkboxes so they cannot grow unnoticed.
 - Quest ids keep the top bit clear (FTB Quests cannot target larger ids from a command).
