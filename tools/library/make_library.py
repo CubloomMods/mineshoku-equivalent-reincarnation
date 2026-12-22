@@ -24,6 +24,8 @@ SCHOOLS = [('water', 'Water', 'minecraft:water_bucket'), ('fire', 'Fire', 'minec
            ('healing', 'Healing', 'minecraft:golden_apple'), ('detoxification', 'Detox', 'minecraft:milk_bucket'),
            ('barrier', 'Barrier', 'minecraft:shield'), ('summoning', 'Summoning', 'minecraft:ender_pearl'),
            ('unique', 'Unique', 'minecraft:nether_star')]
+# Rank names as they appear on the narrow row beside the buy button (about sixteen characters fit).
+RANK_ABBREVIATIONS = {'elementary': 'Elem.', 'intermediate': 'Inter.', 'advanced': 'Adv.', 'emperor': 'Emp.'}
 TEACH_COMMAND = 'execute as %player% run mushoku spell give {spell}'
 KNOWN_SPELLS_FACT = 'spells'
 
@@ -56,20 +58,22 @@ class LibraryBuilder:
         if rank.proficiency:
             for needed in (school, spell.get('secondary') or None):
                 if needed:
-                    out.append({'fact': needed, 'min': rank.proficiency, 'label': '%s proficiency' % self.label[needed]})
+                    out.append({'fact': needed, 'min': rank.proficiency, 'label': '%s proficiency' % self.label[needed],
+                                'short': self.label[needed]})
         previous = self.previous_rank_spells(school, rank_index)
         if previous:
             previous_rank = self.ranks[self.rank_index[previous[0]['rank']]]
-            out.append({'known': KNOWN_SPELLS_FACT, 'count': min(self.prerequisite_count, len(previous)),
-                        'of': [p['id'] for p in previous],
-                        'label': '%s %s spells' % (previous_rank.name.title(), self.label[school])})
+            count = min(self.prerequisite_count, len(previous))
+            out.append({'known': KNOWN_SPELLS_FACT, 'count': count, 'of': [p['id'] for p in previous],
+                        'label': '%s %s spells' % (previous_rank.name.title(), self.label[school]),
+                        'short': 'Know %d %s' % (count, RANK_ABBREVIATIONS.get(previous_rank.name, previous_rank.name.title()))})
         out.append({'lacks': KNOWN_SPELLS_FACT, 'value': spell['id'], 'label': 'Already learned'})
         return out
 
     def entry(self, spell):
         rank = self.ranks[self.rank_index[spell['rank']]]
         return {'id': spell['id'].split(':')[1], 'category': spell['school'], 'name': self.spell_name(spell),
-                'note': '%s, %d mana' % (spell['rank'].title(), spell['mana']), 'price': rank.price, 'limit': 1,
+                'note': spell['rank'].title(), 'details': ['Mana cost: %g' % spell['mana']], 'price': rank.price, 'limit': 1,
                 'stack': {'id': 'mushoku_tensei:spell_tome', 'count': 1, 'components': {'mushoku_tensei:spell': spell['id']}},
                 'commands': [TEACH_COMMAND.format(spell=spell['id'])],
                 'requires': self.requirements(spell)}

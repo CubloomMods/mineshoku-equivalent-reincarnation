@@ -129,6 +129,39 @@ class SkillTreeTest(unittest.TestCase):
         self.assertEqual(steps, ['god', 'emperor', 'saint', 'advanced', 'intermediate', 'elementary'])
 
 
+class NarrowRowTest(unittest.TestCase):
+    """The row beside the buy button fits about sixteen characters, so every reason has a brief form and the note is short."""
+    ROW_CHARS = 16
+
+    def test_every_requirement_has_a_brief_form_that_fits(self):
+        for sid, entry in ENTRY.items():
+            for r in entry['requires']:
+                if 'fact' in r or 'known' in r:
+                    self.assertIn('short', r, sid)
+                    self.assertLessEqual(len(r['short']), self.ROW_CHARS, '%s: %s' % (sid, r['short']))
+
+    def test_notes_are_just_the_rank_and_fit(self):
+        for sid, entry in ENTRY.items():
+            self.assertEqual(entry['note'], RANK[sid].title(), sid)
+            self.assertLessEqual(len(entry['note']), self.ROW_CHARS, sid)
+
+    def test_the_mana_cost_moved_to_the_tooltip(self):
+        mana = {s['id'].split(':')[1]: s['mana'] for s in SPELLS}
+        for sid, entry in ENTRY.items():
+            self.assertEqual(entry['details'], ['Mana cost: %g' % mana[sid]], sid)
+
+    def test_the_brief_forms_read_well(self):
+        water = next(r for r in ENTRY['water_cannon']['requires'] if 'fact' in r)
+        self.assertEqual((water['short'], water['label']), ('Water', 'Water proficiency'))
+        known = next(r for r in ENTRY['water_cannon']['requires'] if 'known' in r)
+        self.assertEqual(known['short'], 'Know 2 Elem.')
+
+    def test_every_rank_abbreviation_reads_as_a_word_not_a_cut_off_one(self):
+        shorts = {r['short'] for e in ENTRY.values() for r in e['requires'] if 'known' in r}
+        self.assertEqual(shorts, {'Know 1 Elem.', 'Know 2 Elem.', 'Know 1 Inter.', 'Know 2 Inter.', 'Know 1 Adv.', 'Know 2 Adv.',
+                                  'Know 1 Saint', 'Know 2 Saint', 'Know 1 King', 'Know 1 Emp.'})
+
+
 class BuilderMechanicsTest(unittest.TestCase):
     RANKS = (SpellRank('low', 10, 0), SpellRank('mid', 100, 5), SpellRank('high', 1000, 50))
 
@@ -142,7 +175,7 @@ class BuilderMechanicsTest(unittest.TestCase):
     def test_a_tiny_tree_gets_the_expected_requirements(self):
         shop = self.shop([self.spell('a', 'low'), self.spell('b', 'low'), self.spell('c', 'mid'), self.spell('d', 'high')])
         c = next(e for e in shop['entries'] if e['id'] == 'c')
-        self.assertEqual(c['requires'][0], {'fact': 's', 'min': 5, 'label': 'S proficiency'})
+        self.assertEqual(c['requires'][0], {'fact': 's', 'min': 5, 'label': 'S proficiency', 'short': 'S'})
         self.assertEqual(c['requires'][1]['of'], ['m:a', 'm:b'])
         self.assertEqual(c['requires'][1]['count'], 2)
         d = next(e for e in shop['entries'] if e['id'] == 'd')

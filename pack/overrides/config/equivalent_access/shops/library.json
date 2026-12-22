@@ -67,7 +67,10 @@
    "id": "ice_blade",
    "category": "water",
    "name": "Ice Blade",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -92,7 +95,10 @@
    "id": "ice_smash",
    "category": "water",
    "name": "Ice Smash",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -117,7 +123,10 @@
    "id": "water_arrow",
    "category": "water",
    "name": "Water Arrow",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -142,7 +151,10 @@
    "id": "water_ball",
    "category": "water",
    "name": "Water Ball",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -167,7 +179,10 @@
    "id": "water_shield",
    "category": "water",
    "name": "Water Shield",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -192,7 +207,10 @@
    "id": "water_splash",
    "category": "water",
    "name": "Water Splash",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -217,7 +235,10 @@
    "id": "bora_blast",
    "category": "water",
    "name": "Bora Blast",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -234,12 +255,14 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "fact": "wind",
      "min": 25,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -252,7 +275,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -265,7 +289,10 @@
    "id": "deep_mist",
    "category": "water",
    "name": "Deep Mist",
-   "note": "Intermediate, 20 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 20"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -282,12 +309,14 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "fact": "fire",
      "min": 25,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -300,7 +329,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -313,7 +343,10 @@
    "id": "flood_flush",
    "category": "water",
    "name": "Flood Flush",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -330,7 +363,8 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -343,7 +377,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -356,7 +391,10 @@
    "id": "ice_lance",
    "category": "water",
    "name": "Ice Lance",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -373,7 +411,8 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -386,7 +425,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -399,7 +439,10 @@
    "id": "ice_pillar",
    "category": "water",
    "name": "Ice Pillar",
-   "note": "Intermediate, 24 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 24"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -416,7 +459,8 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -429,7 +473,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -442,7 +487,10 @@
    "id": "icicle_break",
    "category": "water",
    "name": "Icicle Break",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -459,7 +507,8 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -472,7 +521,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -485,7 +535,10 @@
    "id": "icicle_edge",
    "category": "water",
    "name": "Icicle Edge",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -502,7 +555,8 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -515,7 +569,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -528,7 +583,10 @@
    "id": "icicle_field",
    "category": "water",
    "name": "Icicle Field",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -545,7 +603,8 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -558,7 +617,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -571,7 +631,10 @@
    "id": "water_barrier",
    "category": "water",
    "name": "Water Barrier",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -588,7 +651,8 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -601,7 +665,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -614,7 +679,10 @@
    "id": "water_cannon",
    "category": "water",
    "name": "Water Cannon",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -631,7 +699,8 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -644,7 +713,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -657,7 +727,10 @@
    "id": "waterfall",
    "category": "water",
    "name": "Waterfall",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -674,7 +747,8 @@
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -687,7 +761,8 @@
       "mushoku_tensei:water_arrow",
       "mushoku_tensei:ice_blade"
      ],
-     "label": "Elementary Water spells"
+     "label": "Elementary Water spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -700,7 +775,10 @@
    "id": "blizzard_storm",
    "category": "water",
    "name": "Blizzard Storm",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -717,7 +795,8 @@
     {
      "fact": "water",
      "min": 100,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -735,7 +814,8 @@
       "mushoku_tensei:flood_flush",
       "mushoku_tensei:bora_blast"
      ],
-     "label": "Intermediate Water spells"
+     "label": "Intermediate Water spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -748,7 +828,10 @@
    "id": "electric",
    "category": "water",
    "name": "Electric",
-   "note": "Advanced, 30 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 30"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -765,12 +848,14 @@
     {
      "fact": "water",
      "min": 100,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "fact": "wind",
      "min": 100,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -788,7 +873,8 @@
       "mushoku_tensei:flood_flush",
       "mushoku_tensei:bora_blast"
      ],
-     "label": "Intermediate Water spells"
+     "label": "Intermediate Water spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -801,7 +887,10 @@
    "id": "frost_nova",
    "category": "water",
    "name": "Frost Nova",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -818,7 +907,8 @@
     {
      "fact": "water",
      "min": 100,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -836,7 +926,8 @@
       "mushoku_tensei:flood_flush",
       "mushoku_tensei:bora_blast"
      ],
-     "label": "Intermediate Water spells"
+     "label": "Intermediate Water spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -849,7 +940,10 @@
    "id": "ice_fortress",
    "category": "water",
    "name": "Ice Fortress",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -866,7 +960,8 @@
     {
      "fact": "water",
      "min": 100,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -884,7 +979,8 @@
       "mushoku_tensei:flood_flush",
       "mushoku_tensei:bora_blast"
      ],
-     "label": "Intermediate Water spells"
+     "label": "Intermediate Water spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -897,7 +993,10 @@
    "id": "squall",
    "category": "water",
    "name": "Squall",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -914,7 +1013,8 @@
     {
      "fact": "water",
      "min": 100,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -932,7 +1032,8 @@
       "mushoku_tensei:flood_flush",
       "mushoku_tensei:bora_blast"
      ],
-     "label": "Intermediate Water spells"
+     "label": "Intermediate Water spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -945,7 +1046,10 @@
    "id": "cumulonimbus",
    "category": "water",
    "name": "Cumulonimbus",
-   "note": "Saint, 120 mana",
+   "note": "Saint",
+   "details": [
+    "Mana cost: 120"
+   ],
    "price": 940000,
    "limit": 1,
    "stack": {
@@ -962,7 +1066,8 @@
     {
      "fact": "water",
      "min": 250,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -974,7 +1079,8 @@
       "mushoku_tensei:electric",
       "mushoku_tensei:ice_fortress"
      ],
-     "label": "Advanced Water spells"
+     "label": "Advanced Water spells",
+     "short": "Know 2 Adv."
     },
     {
      "lacks": "spells",
@@ -987,7 +1093,10 @@
    "id": "lightning",
    "category": "water",
    "name": "Lightning",
-   "note": "King, 300 mana",
+   "note": "King",
+   "details": [
+    "Mana cost: 300"
+   ],
    "price": 6100000,
    "limit": 1,
    "stack": {
@@ -1004,12 +1113,14 @@
     {
      "fact": "water",
      "min": 500,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "fact": "wind",
      "min": 500,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -1017,7 +1128,8 @@
      "of": [
       "mushoku_tensei:cumulonimbus"
      ],
-     "label": "Saint Water spells"
+     "label": "Saint Water spells",
+     "short": "Know 1 Saint"
     },
     {
      "lacks": "spells",
@@ -1030,7 +1142,10 @@
    "id": "absolute_zero",
    "category": "water",
    "name": "Absolute Zero",
-   "note": "Emperor, 600 mana",
+   "note": "Emperor",
+   "details": [
+    "Mana cost: 600"
+   ],
    "price": 24000000,
    "limit": 1,
    "stack": {
@@ -1047,7 +1162,8 @@
     {
      "fact": "water",
      "min": 1000,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -1055,7 +1171,8 @@
      "of": [
       "mushoku_tensei:lightning"
      ],
-     "label": "King Water spells"
+     "label": "King Water spells",
+     "short": "Know 1 King"
     },
     {
      "lacks": "spells",
@@ -1068,7 +1185,10 @@
    "id": "fire_ball",
    "category": "fire",
    "name": "Fire Ball",
-   "note": "Elementary, 12 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 12"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -1093,7 +1213,10 @@
    "id": "heat_hand",
    "category": "fire",
    "name": "Heat Hand",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -1118,7 +1241,10 @@
    "id": "burning_place",
    "category": "fire",
    "name": "Burning Place",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1135,7 +1261,8 @@
     {
      "fact": "fire",
      "min": 25,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -1144,7 +1271,8 @@
       "mushoku_tensei:fire_ball",
       "mushoku_tensei:heat_hand"
      ],
-     "label": "Elementary Fire spells"
+     "label": "Elementary Fire spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -1157,7 +1285,10 @@
    "id": "ex_flame",
    "category": "fire",
    "name": "Ex-Flame",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1174,7 +1305,8 @@
     {
      "fact": "fire",
      "min": 25,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -1183,7 +1315,8 @@
       "mushoku_tensei:fire_ball",
       "mushoku_tensei:heat_hand"
      ],
-     "label": "Elementary Fire spells"
+     "label": "Elementary Fire spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -1196,7 +1329,10 @@
    "id": "explosion",
    "category": "fire",
    "name": "Explosion",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1213,7 +1349,8 @@
     {
      "fact": "fire",
      "min": 25,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -1222,7 +1359,8 @@
       "mushoku_tensei:fire_ball",
       "mushoku_tensei:heat_hand"
      ],
-     "label": "Elementary Fire spells"
+     "label": "Elementary Fire spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -1235,7 +1373,10 @@
    "id": "flame_pillar",
    "category": "fire",
    "name": "Flame Pillar",
-   "note": "Intermediate, 24 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 24"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1252,7 +1393,8 @@
     {
      "fact": "fire",
      "min": 25,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -1261,7 +1403,8 @@
       "mushoku_tensei:fire_ball",
       "mushoku_tensei:heat_hand"
      ],
-     "label": "Elementary Fire spells"
+     "label": "Elementary Fire spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -1274,7 +1417,10 @@
    "id": "flame_slice",
    "category": "fire",
    "name": "Flame Slice",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1291,7 +1437,8 @@
     {
      "fact": "fire",
      "min": 25,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -1300,7 +1447,8 @@
       "mushoku_tensei:fire_ball",
       "mushoku_tensei:heat_hand"
      ],
-     "label": "Elementary Fire spells"
+     "label": "Elementary Fire spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -1313,7 +1461,10 @@
    "id": "flamethrower",
    "category": "fire",
    "name": "Flamethrower",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1330,7 +1481,8 @@
     {
      "fact": "fire",
      "min": 25,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -1339,7 +1491,8 @@
       "mushoku_tensei:fire_ball",
       "mushoku_tensei:heat_hand"
      ],
-     "label": "Elementary Fire spells"
+     "label": "Elementary Fire spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -1352,7 +1505,10 @@
    "id": "heat_island",
    "category": "fire",
    "name": "Heat Island",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1369,7 +1525,8 @@
     {
      "fact": "fire",
      "min": 25,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -1378,7 +1535,8 @@
       "mushoku_tensei:fire_ball",
       "mushoku_tensei:heat_hand"
      ],
-     "label": "Elementary Fire spells"
+     "label": "Elementary Fire spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -1391,7 +1549,10 @@
    "id": "exodus_flame",
    "category": "fire",
    "name": "Exodus Flame",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -1408,7 +1569,8 @@
     {
      "fact": "fire",
      "min": 100,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -1422,7 +1584,8 @@
       "mushoku_tensei:heat_island",
       "mushoku_tensei:burning_place"
      ],
-     "label": "Intermediate Fire spells"
+     "label": "Intermediate Fire spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -1435,7 +1598,10 @@
    "id": "magma_gush",
    "category": "fire",
    "name": "Magma Gush",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -1452,12 +1618,14 @@
     {
      "fact": "fire",
      "min": 100,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "fact": "earth",
      "min": 100,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "known": "spells",
@@ -1471,7 +1639,8 @@
       "mushoku_tensei:heat_island",
       "mushoku_tensei:burning_place"
      ],
-     "label": "Intermediate Fire spells"
+     "label": "Intermediate Fire spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -1484,7 +1653,10 @@
    "id": "flash_over",
    "category": "fire",
    "name": "Flash Over",
-   "note": "Saint, 120 mana",
+   "note": "Saint",
+   "details": [
+    "Mana cost: 120"
+   ],
    "price": 940000,
    "limit": 1,
    "stack": {
@@ -1501,7 +1673,8 @@
     {
      "fact": "fire",
      "min": 250,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -1510,7 +1683,8 @@
       "mushoku_tensei:magma_gush",
       "mushoku_tensei:exodus_flame"
      ],
-     "label": "Advanced Fire spells"
+     "label": "Advanced Fire spells",
+     "short": "Know 2 Adv."
     },
     {
      "lacks": "spells",
@@ -1523,7 +1697,10 @@
    "id": "rock_bullet",
    "category": "earth",
    "name": "Rock Bullet",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -1548,7 +1725,10 @@
    "id": "earth_lance",
    "category": "earth",
    "name": "Earth Lance",
-   "note": "Intermediate, 20 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 20"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1565,7 +1745,8 @@
     {
      "fact": "earth",
      "min": 25,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "known": "spells",
@@ -1573,7 +1754,8 @@
      "of": [
       "mushoku_tensei:rock_bullet"
      ],
-     "label": "Elementary Earth spells"
+     "label": "Elementary Earth spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -1586,7 +1768,10 @@
    "id": "earth_pillar",
    "category": "earth",
    "name": "Earth Pillar",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1603,7 +1788,8 @@
     {
      "fact": "earth",
      "min": 25,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "known": "spells",
@@ -1611,7 +1797,8 @@
      "of": [
       "mushoku_tensei:rock_bullet"
      ],
-     "label": "Elementary Earth spells"
+     "label": "Elementary Earth spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -1624,7 +1811,10 @@
    "id": "earth_wall",
    "category": "earth",
    "name": "Earth Wall",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1641,7 +1831,8 @@
     {
      "fact": "earth",
      "min": 25,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "known": "spells",
@@ -1649,7 +1840,8 @@
      "of": [
       "mushoku_tensei:rock_bullet"
      ],
-     "label": "Elementary Earth spells"
+     "label": "Elementary Earth spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -1662,7 +1854,10 @@
    "id": "mud_rain",
    "category": "earth",
    "name": "Mud Rain",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1679,12 +1874,14 @@
     {
      "fact": "earth",
      "min": 25,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -1692,7 +1889,8 @@
      "of": [
       "mushoku_tensei:rock_bullet"
      ],
-     "label": "Elementary Earth spells"
+     "label": "Elementary Earth spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -1705,7 +1903,10 @@
    "id": "quagmire",
    "category": "earth",
    "name": "Quagmire",
-   "note": "Intermediate, 25 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 25"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1722,12 +1923,14 @@
     {
      "fact": "earth",
      "min": 25,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "fact": "water",
      "min": 25,
-     "label": "Water proficiency"
+     "label": "Water proficiency",
+     "short": "Water"
     },
     {
      "known": "spells",
@@ -1735,7 +1938,8 @@
      "of": [
       "mushoku_tensei:rock_bullet"
      ],
-     "label": "Elementary Earth spells"
+     "label": "Elementary Earth spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -1748,7 +1952,10 @@
    "id": "sand_cloud",
    "category": "earth",
    "name": "Sand Cloud",
-   "note": "Intermediate, 20 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 20"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1765,7 +1972,8 @@
     {
      "fact": "earth",
      "min": 25,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "known": "spells",
@@ -1773,7 +1981,8 @@
      "of": [
       "mushoku_tensei:rock_bullet"
      ],
-     "label": "Elementary Earth spells"
+     "label": "Elementary Earth spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -1786,7 +1995,10 @@
    "id": "stone_cannon",
    "category": "earth",
    "name": "Stone Cannon",
-   "note": "Intermediate, 20 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 20"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -1803,7 +2015,8 @@
     {
      "fact": "earth",
      "min": 25,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "known": "spells",
@@ -1811,7 +2024,8 @@
      "of": [
       "mushoku_tensei:rock_bullet"
      ],
-     "label": "Elementary Earth spells"
+     "label": "Elementary Earth spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -1824,7 +2038,10 @@
    "id": "dust_storm",
    "category": "earth",
    "name": "Dust Storm",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -1841,12 +2058,14 @@
     {
      "fact": "earth",
      "min": 100,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "fact": "wind",
      "min": 100,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -1860,7 +2079,8 @@
       "mushoku_tensei:sand_cloud",
       "mushoku_tensei:earth_wall"
      ],
-     "label": "Intermediate Earth spells"
+     "label": "Intermediate Earth spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -1873,7 +2093,10 @@
    "id": "earth_fortress",
    "category": "earth",
    "name": "Earth Fortress",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -1890,7 +2113,8 @@
     {
      "fact": "earth",
      "min": 100,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "known": "spells",
@@ -1904,7 +2128,8 @@
       "mushoku_tensei:sand_cloud",
       "mushoku_tensei:earth_wall"
      ],
-     "label": "Intermediate Earth spells"
+     "label": "Intermediate Earth spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -1917,7 +2142,10 @@
    "id": "earth_hedgehog",
    "category": "earth",
    "name": "Earth Hedgehog",
-   "note": "Advanced, 55 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 55"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -1934,7 +2162,8 @@
     {
      "fact": "earth",
      "min": 100,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "known": "spells",
@@ -1948,7 +2177,8 @@
       "mushoku_tensei:sand_cloud",
       "mushoku_tensei:earth_wall"
      ],
-     "label": "Intermediate Earth spells"
+     "label": "Intermediate Earth spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -1961,7 +2191,10 @@
    "id": "sandstorm",
    "category": "earth",
    "name": "Sandstorm",
-   "note": "Saint, 120 mana",
+   "note": "Saint",
+   "details": [
+    "Mana cost: 120"
+   ],
    "price": 940000,
    "limit": 1,
    "stack": {
@@ -1978,12 +2211,14 @@
     {
      "fact": "earth",
      "min": 250,
-     "label": "Earth proficiency"
+     "label": "Earth proficiency",
+     "short": "Earth"
     },
     {
      "fact": "wind",
      "min": 250,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -1993,7 +2228,8 @@
       "mushoku_tensei:earth_hedgehog",
       "mushoku_tensei:dust_storm"
      ],
-     "label": "Advanced Earth spells"
+     "label": "Advanced Earth spells",
+     "short": "Know 2 Adv."
     },
     {
      "lacks": "spells",
@@ -2006,7 +2242,10 @@
    "id": "blast",
    "category": "wind",
    "name": "Blast",
-   "note": "Elementary, 8 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 8"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -2031,7 +2270,10 @@
    "id": "sonic_boom",
    "category": "wind",
    "name": "Sonic Boom",
-   "note": "Intermediate, 18 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 18"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -2048,7 +2290,8 @@
     {
      "fact": "wind",
      "min": 25,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -2056,7 +2299,8 @@
      "of": [
       "mushoku_tensei:blast"
      ],
-     "label": "Elementary Wind spells"
+     "label": "Elementary Wind spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -2069,7 +2313,10 @@
    "id": "wind_bind",
    "category": "wind",
    "name": "Wind Bind",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -2086,7 +2333,8 @@
     {
      "fact": "wind",
      "min": 25,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -2094,7 +2342,8 @@
      "of": [
       "mushoku_tensei:blast"
      ],
-     "label": "Elementary Wind spells"
+     "label": "Elementary Wind spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -2107,7 +2356,10 @@
    "id": "wind_blast",
    "category": "wind",
    "name": "Wind Blast",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -2124,7 +2376,8 @@
     {
      "fact": "wind",
      "min": 25,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -2132,7 +2385,8 @@
      "of": [
       "mushoku_tensei:blast"
      ],
-     "label": "Elementary Wind spells"
+     "label": "Elementary Wind spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -2145,7 +2399,10 @@
    "id": "wind_slice",
    "category": "wind",
    "name": "Wind Slice",
-   "note": "Intermediate, 8 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 8"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -2162,7 +2419,8 @@
     {
      "fact": "wind",
      "min": 25,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -2170,7 +2428,8 @@
      "of": [
       "mushoku_tensei:blast"
      ],
-     "label": "Elementary Wind spells"
+     "label": "Elementary Wind spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -2183,7 +2442,10 @@
    "id": "sonic_blast",
    "category": "wind",
    "name": "Sonic Blast",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -2200,7 +2462,8 @@
     {
      "fact": "wind",
      "min": 100,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -2211,7 +2474,8 @@
       "mushoku_tensei:wind_blast",
       "mushoku_tensei:wind_bind"
      ],
-     "label": "Intermediate Wind spells"
+     "label": "Intermediate Wind spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -2224,7 +2488,10 @@
    "id": "tornado_impact",
    "category": "wind",
    "name": "Tornado Impact",
-   "note": "Advanced, 45 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 45"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -2241,7 +2508,8 @@
     {
      "fact": "wind",
      "min": 100,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -2252,7 +2520,8 @@
       "mushoku_tensei:wind_blast",
       "mushoku_tensei:wind_bind"
      ],
-     "label": "Intermediate Wind spells"
+     "label": "Intermediate Wind spells",
+     "short": "Know 2 Inter."
     },
     {
      "lacks": "spells",
@@ -2265,7 +2534,10 @@
    "id": "tornado",
    "category": "wind",
    "name": "Tornado",
-   "note": "Saint, 120 mana",
+   "note": "Saint",
+   "details": [
+    "Mana cost: 120"
+   ],
    "price": 940000,
    "limit": 1,
    "stack": {
@@ -2282,7 +2554,8 @@
     {
      "fact": "wind",
      "min": 250,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -2291,7 +2564,8 @@
       "mushoku_tensei:sonic_blast",
       "mushoku_tensei:tornado_impact"
      ],
-     "label": "Advanced Wind spells"
+     "label": "Advanced Wind spells",
+     "short": "Know 2 Adv."
     },
     {
      "lacks": "spells",
@@ -2304,7 +2578,10 @@
    "id": "violent_storm",
    "category": "wind",
    "name": "Violent Storm",
-   "note": "Saint, 120 mana",
+   "note": "Saint",
+   "details": [
+    "Mana cost: 120"
+   ],
    "price": 940000,
    "limit": 1,
    "stack": {
@@ -2321,7 +2598,8 @@
     {
      "fact": "wind",
      "min": 250,
-     "label": "Wind proficiency"
+     "label": "Wind proficiency",
+     "short": "Wind"
     },
     {
      "known": "spells",
@@ -2330,7 +2608,8 @@
       "mushoku_tensei:sonic_blast",
       "mushoku_tensei:tornado_impact"
      ],
-     "label": "Advanced Wind spells"
+     "label": "Advanced Wind spells",
+     "short": "Know 2 Adv."
     },
     {
      "lacks": "spells",
@@ -2343,7 +2622,10 @@
    "id": "exorcistrate",
    "category": "healing",
    "name": "Exorcistrate",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -2368,7 +2650,10 @@
    "id": "healing",
    "category": "healing",
    "name": "Healing",
-   "note": "Elementary, 12 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 12"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -2393,7 +2678,10 @@
    "id": "x_healing",
    "category": "healing",
    "name": "X-Healing",
-   "note": "Intermediate, 25 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 25"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -2410,7 +2698,8 @@
     {
      "fact": "healing",
      "min": 25,
-     "label": "Healing proficiency"
+     "label": "Healing proficiency",
+     "short": "Healing"
     },
     {
      "known": "spells",
@@ -2419,7 +2708,8 @@
       "mushoku_tensei:healing",
       "mushoku_tensei:exorcistrate"
      ],
-     "label": "Elementary Healing spells"
+     "label": "Elementary Healing spells",
+     "short": "Know 2 Elem."
     },
     {
      "lacks": "spells",
@@ -2432,7 +2722,10 @@
    "id": "shine_healing",
    "category": "healing",
    "name": "Shine Healing",
-   "note": "Advanced, 60 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 60"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -2449,7 +2742,8 @@
     {
      "fact": "healing",
      "min": 100,
-     "label": "Healing proficiency"
+     "label": "Healing proficiency",
+     "short": "Healing"
     },
     {
      "known": "spells",
@@ -2457,7 +2751,8 @@
      "of": [
       "mushoku_tensei:x_healing"
      ],
-     "label": "Intermediate Healing spells"
+     "label": "Intermediate Healing spells",
+     "short": "Know 1 Inter."
     },
     {
      "lacks": "spells",
@@ -2470,7 +2765,10 @@
    "id": "detoxification",
    "category": "detoxification",
    "name": "Detoxification I",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -2495,7 +2793,10 @@
    "id": "detoxification_2",
    "category": "detoxification",
    "name": "Detoxification II",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -2512,7 +2813,8 @@
     {
      "fact": "detoxification",
      "min": 25,
-     "label": "Detox proficiency"
+     "label": "Detox proficiency",
+     "short": "Detox"
     },
     {
      "known": "spells",
@@ -2520,7 +2822,8 @@
      "of": [
       "mushoku_tensei:detoxification"
      ],
-     "label": "Elementary Detox spells"
+     "label": "Elementary Detox spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -2533,7 +2836,10 @@
    "id": "detoxification_3",
    "category": "detoxification",
    "name": "Detoxification III",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -2550,7 +2856,8 @@
     {
      "fact": "detoxification",
      "min": 100,
-     "label": "Detox proficiency"
+     "label": "Detox proficiency",
+     "short": "Detox"
     },
     {
      "known": "spells",
@@ -2558,7 +2865,8 @@
      "of": [
       "mushoku_tensei:detoxification_2"
      ],
-     "label": "Intermediate Detox spells"
+     "label": "Intermediate Detox spells",
+     "short": "Know 1 Inter."
     },
     {
      "lacks": "spells",
@@ -2571,7 +2879,10 @@
    "id": "detoxification_4",
    "category": "detoxification",
    "name": "Detoxification IV",
-   "note": "Saint, 120 mana",
+   "note": "Saint",
+   "details": [
+    "Mana cost: 120"
+   ],
    "price": 940000,
    "limit": 1,
    "stack": {
@@ -2588,7 +2899,8 @@
     {
      "fact": "detoxification",
      "min": 250,
-     "label": "Detox proficiency"
+     "label": "Detox proficiency",
+     "short": "Detox"
     },
     {
      "known": "spells",
@@ -2596,7 +2908,8 @@
      "of": [
       "mushoku_tensei:detoxification_3"
      ],
-     "label": "Advanced Detox spells"
+     "label": "Advanced Detox spells",
+     "short": "Know 1 Adv."
     },
     {
      "lacks": "spells",
@@ -2609,7 +2922,10 @@
    "id": "detoxification_5",
    "category": "detoxification",
    "name": "Detoxification V",
-   "note": "King, 300 mana",
+   "note": "King",
+   "details": [
+    "Mana cost: 300"
+   ],
    "price": 6100000,
    "limit": 1,
    "stack": {
@@ -2626,7 +2942,8 @@
     {
      "fact": "detoxification",
      "min": 500,
-     "label": "Detox proficiency"
+     "label": "Detox proficiency",
+     "short": "Detox"
     },
     {
      "known": "spells",
@@ -2634,7 +2951,8 @@
      "of": [
       "mushoku_tensei:detoxification_4"
      ],
-     "label": "Saint Detox spells"
+     "label": "Saint Detox spells",
+     "short": "Know 1 Saint"
     },
     {
      "lacks": "spells",
@@ -2647,7 +2965,10 @@
    "id": "detoxification_6",
    "category": "detoxification",
    "name": "Detoxification VI",
-   "note": "Emperor, 600 mana",
+   "note": "Emperor",
+   "details": [
+    "Mana cost: 600"
+   ],
    "price": 24000000,
    "limit": 1,
    "stack": {
@@ -2664,7 +2985,8 @@
     {
      "fact": "detoxification",
      "min": 1000,
-     "label": "Detox proficiency"
+     "label": "Detox proficiency",
+     "short": "Detox"
     },
     {
      "known": "spells",
@@ -2672,7 +2994,8 @@
      "of": [
       "mushoku_tensei:detoxification_5"
      ],
-     "label": "King Detox spells"
+     "label": "King Detox spells",
+     "short": "Know 1 King"
     },
     {
      "lacks": "spells",
@@ -2685,7 +3008,10 @@
    "id": "detoxification_7",
    "category": "detoxification",
    "name": "Detoxification VII",
-   "note": "God, 1500 mana",
+   "note": "God",
+   "details": [
+    "Mana cost: 1500"
+   ],
    "price": 93000000,
    "limit": 1,
    "stack": {
@@ -2702,7 +3028,8 @@
     {
      "fact": "detoxification",
      "min": 2000,
-     "label": "Detox proficiency"
+     "label": "Detox proficiency",
+     "short": "Detox"
     },
     {
      "known": "spells",
@@ -2710,7 +3037,8 @@
      "of": [
       "mushoku_tensei:detoxification_6"
      ],
-     "label": "Emperor Detox spells"
+     "label": "Emperor Detox spells",
+     "short": "Know 1 Emp."
     },
     {
      "lacks": "spells",
@@ -2723,7 +3051,10 @@
    "id": "magic_shield",
    "category": "barrier",
    "name": "Magic Shield",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -2748,7 +3079,10 @@
    "id": "physical_shield",
    "category": "barrier",
    "name": "Physical Shield",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -2765,7 +3099,8 @@
     {
      "fact": "barrier",
      "min": 25,
-     "label": "Barrier proficiency"
+     "label": "Barrier proficiency",
+     "short": "Barrier"
     },
     {
      "known": "spells",
@@ -2773,7 +3108,8 @@
      "of": [
       "mushoku_tensei:magic_shield"
      ],
-     "label": "Elementary Barrier spells"
+     "label": "Elementary Barrier spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -2786,7 +3122,10 @@
    "id": "spirit_sealing_barrier",
    "category": "barrier",
    "name": "Spirit-Sealing Barrier",
-   "note": "Saint, 120 mana",
+   "note": "Saint",
+   "details": [
+    "Mana cost: 120"
+   ],
    "price": 940000,
    "limit": 1,
    "stack": {
@@ -2803,7 +3142,8 @@
     {
      "fact": "barrier",
      "min": 250,
-     "label": "Barrier proficiency"
+     "label": "Barrier proficiency",
+     "short": "Barrier"
     },
     {
      "known": "spells",
@@ -2811,7 +3151,8 @@
      "of": [
       "mushoku_tensei:physical_shield"
      ],
-     "label": "Intermediate Barrier spells"
+     "label": "Intermediate Barrier spells",
+     "short": "Know 1 Inter."
     },
     {
      "lacks": "spells",
@@ -2824,7 +3165,10 @@
    "id": "confinement_barrier",
    "category": "barrier",
    "name": "Confinement Barrier",
-   "note": "King, 300 mana",
+   "note": "King",
+   "details": [
+    "Mana cost: 300"
+   ],
    "price": 6100000,
    "limit": 1,
    "stack": {
@@ -2841,7 +3185,8 @@
     {
      "fact": "barrier",
      "min": 500,
-     "label": "Barrier proficiency"
+     "label": "Barrier proficiency",
+     "short": "Barrier"
     },
     {
      "known": "spells",
@@ -2849,7 +3194,8 @@
      "of": [
       "mushoku_tensei:spirit_sealing_barrier"
      ],
-     "label": "Saint Barrier spells"
+     "label": "Saint Barrier spells",
+     "short": "Know 1 Saint"
     },
     {
      "lacks": "spells",
@@ -2862,7 +3208,10 @@
    "id": "badigadi_sealing_barrier",
    "category": "barrier",
    "name": "Badigadi's Sealing Barrier",
-   "note": "God, 1500 mana",
+   "note": "God",
+   "details": [
+    "Mana cost: 1500"
+   ],
    "price": 93000000,
    "limit": 1,
    "stack": {
@@ -2879,7 +3228,8 @@
     {
      "fact": "barrier",
      "min": 2000,
-     "label": "Barrier proficiency"
+     "label": "Barrier proficiency",
+     "short": "Barrier"
     },
     {
      "known": "spells",
@@ -2887,7 +3237,8 @@
      "of": [
       "mushoku_tensei:confinement_barrier"
      ],
-     "label": "King Barrier spells"
+     "label": "King Barrier spells",
+     "short": "Know 1 King"
     },
     {
      "lacks": "spells",
@@ -2900,7 +3251,10 @@
    "id": "summon_light_spirits",
    "category": "summoning",
    "name": "Summon Light Spirits",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -2925,7 +3279,10 @@
    "id": "monster_summon",
    "category": "summoning",
    "name": "Monster Summon",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -2942,7 +3299,8 @@
     {
      "fact": "summoning",
      "min": 25,
-     "label": "Summoning proficiency"
+     "label": "Summoning proficiency",
+     "short": "Summoning"
     },
     {
      "known": "spells",
@@ -2950,7 +3308,8 @@
      "of": [
       "mushoku_tensei:summon_light_spirits"
      ],
-     "label": "Elementary Summoning spells"
+     "label": "Elementary Summoning spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -2963,7 +3322,10 @@
    "id": "spirit_summon",
    "category": "summoning",
    "name": "Spirit Summon",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -2980,7 +3342,8 @@
     {
      "fact": "summoning",
      "min": 100,
-     "label": "Summoning proficiency"
+     "label": "Summoning proficiency",
+     "short": "Summoning"
     },
     {
      "known": "spells",
@@ -2988,7 +3351,8 @@
      "of": [
       "mushoku_tensei:monster_summon"
      ],
-     "label": "Intermediate Summoning spells"
+     "label": "Intermediate Summoning spells",
+     "short": "Know 1 Inter."
     },
     {
      "lacks": "spells",
@@ -3001,7 +3365,10 @@
    "id": "dragon_gate",
    "category": "summoning",
    "name": "Dragon Gate",
-   "note": "Saint, 120 mana",
+   "note": "Saint",
+   "details": [
+    "Mana cost: 120"
+   ],
    "price": 940000,
    "limit": 1,
    "stack": {
@@ -3018,7 +3385,8 @@
     {
      "fact": "summoning",
      "min": 250,
-     "label": "Summoning proficiency"
+     "label": "Summoning proficiency",
+     "short": "Summoning"
     },
     {
      "known": "spells",
@@ -3026,7 +3394,8 @@
      "of": [
       "mushoku_tensei:spirit_summon"
      ],
-     "label": "Advanced Summoning spells"
+     "label": "Advanced Summoning spells",
+     "short": "Know 1 Adv."
     },
     {
      "lacks": "spells",
@@ -3039,7 +3408,10 @@
    "id": "otherworld_summon",
    "category": "summoning",
    "name": "Otherworld Summon",
-   "note": "King, 300 mana",
+   "note": "King",
+   "details": [
+    "Mana cost: 300"
+   ],
    "price": 6100000,
    "limit": 1,
    "stack": {
@@ -3056,7 +3428,8 @@
     {
      "fact": "summoning",
      "min": 500,
-     "label": "Summoning proficiency"
+     "label": "Summoning proficiency",
+     "short": "Summoning"
     },
     {
      "known": "spells",
@@ -3064,7 +3437,8 @@
      "of": [
       "mushoku_tensei:dragon_gate"
      ],
-     "label": "Saint Summoning spells"
+     "label": "Saint Summoning spells",
+     "short": "Know 1 Saint"
     },
     {
      "lacks": "spells",
@@ -3077,7 +3451,10 @@
    "id": "howling",
    "category": "unique",
    "name": "Howling",
-   "note": "Elementary, 10 mana",
+   "note": "Elementary",
+   "details": [
+    "Mana cost: 10"
+   ],
    "price": 8300,
    "limit": 1,
    "stack": {
@@ -3102,7 +3479,10 @@
    "id": "hypnosis",
    "category": "unique",
    "name": "Hypnosis",
-   "note": "Intermediate, 22 mana",
+   "note": "Intermediate",
+   "details": [
+    "Mana cost: 22"
+   ],
    "price": 29000,
    "limit": 1,
    "stack": {
@@ -3119,7 +3499,8 @@
     {
      "fact": "unique",
      "min": 25,
-     "label": "Unique proficiency"
+     "label": "Unique proficiency",
+     "short": "Unique"
     },
     {
      "known": "spells",
@@ -3127,7 +3508,8 @@
      "of": [
       "mushoku_tensei:howling"
      ],
-     "label": "Elementary Unique spells"
+     "label": "Elementary Unique spells",
+     "short": "Know 1 Elem."
     },
     {
      "lacks": "spells",
@@ -3140,7 +3522,10 @@
    "id": "disturb_magic",
    "category": "unique",
    "name": "Disturb Magic",
-   "note": "Advanced, 50 mana",
+   "note": "Advanced",
+   "details": [
+    "Mana cost: 50"
+   ],
    "price": 180000,
    "limit": 1,
    "stack": {
@@ -3157,7 +3542,8 @@
     {
      "fact": "unique",
      "min": 100,
-     "label": "Unique proficiency"
+     "label": "Unique proficiency",
+     "short": "Unique"
     },
     {
      "known": "spells",
@@ -3165,7 +3551,8 @@
      "of": [
       "mushoku_tensei:hypnosis"
      ],
-     "label": "Intermediate Unique spells"
+     "label": "Intermediate Unique spells",
+     "short": "Know 1 Inter."
     },
     {
      "lacks": "spells",
@@ -3178,7 +3565,10 @@
    "id": "gravity_magic",
    "category": "unique",
    "name": "Gravity Magic",
-   "note": "Saint, 120 mana",
+   "note": "Saint",
+   "details": [
+    "Mana cost: 120"
+   ],
    "price": 940000,
    "limit": 1,
    "stack": {
@@ -3195,7 +3585,8 @@
     {
      "fact": "unique",
      "min": 250,
-     "label": "Unique proficiency"
+     "label": "Unique proficiency",
+     "short": "Unique"
     },
     {
      "known": "spells",
@@ -3203,7 +3594,8 @@
      "of": [
       "mushoku_tensei:disturb_magic"
      ],
-     "label": "Advanced Unique spells"
+     "label": "Advanced Unique spells",
+     "short": "Know 1 Adv."
     },
     {
      "lacks": "spells",
@@ -3216,7 +3608,10 @@
    "id": "teleportation",
    "category": "unique",
    "name": "Teleportation",
-   "note": "Saint, 120 mana",
+   "note": "Saint",
+   "details": [
+    "Mana cost: 120"
+   ],
    "price": 940000,
    "limit": 1,
    "stack": {
@@ -3233,7 +3628,8 @@
     {
      "fact": "unique",
      "min": 250,
-     "label": "Unique proficiency"
+     "label": "Unique proficiency",
+     "short": "Unique"
     },
     {
      "known": "spells",
@@ -3241,7 +3637,8 @@
      "of": [
       "mushoku_tensei:disturb_magic"
      ],
-     "label": "Advanced Unique spells"
+     "label": "Advanced Unique spells",
+     "short": "Know 1 Adv."
     },
     {
      "lacks": "spells",
@@ -3254,7 +3651,10 @@
    "id": "nuclear_explosion",
    "category": "unique",
    "name": "Nuclear Explosion",
-   "note": "Emperor, 600 mana",
+   "note": "Emperor",
+   "details": [
+    "Mana cost: 600"
+   ],
    "price": 24000000,
    "limit": 1,
    "stack": {
@@ -3271,12 +3671,14 @@
     {
      "fact": "unique",
      "min": 1000,
-     "label": "Unique proficiency"
+     "label": "Unique proficiency",
+     "short": "Unique"
     },
     {
      "fact": "fire",
      "min": 1000,
-     "label": "Fire proficiency"
+     "label": "Fire proficiency",
+     "short": "Fire"
     },
     {
      "known": "spells",
@@ -3285,7 +3687,8 @@
       "mushoku_tensei:gravity_magic",
       "mushoku_tensei:teleportation"
      ],
-     "label": "Saint Unique spells"
+     "label": "Saint Unique spells",
+     "short": "Know 2 Saint"
     },
     {
      "lacks": "spells",
@@ -3298,7 +3701,10 @@
    "id": "time_travel",
    "category": "unique",
    "name": "Time Travel",
-   "note": "God, 1500 mana",
+   "note": "God",
+   "details": [
+    "Mana cost: 1500"
+   ],
    "price": 93000000,
    "limit": 1,
    "stack": {
@@ -3315,7 +3721,8 @@
     {
      "fact": "unique",
      "min": 2000,
-     "label": "Unique proficiency"
+     "label": "Unique proficiency",
+     "short": "Unique"
     },
     {
      "known": "spells",
@@ -3323,7 +3730,8 @@
      "of": [
       "mushoku_tensei:nuclear_explosion"
      ],
-     "label": "Emperor Unique spells"
+     "label": "Emperor Unique spells",
+     "short": "Know 1 Emp."
     },
     {
      "lacks": "spells",
