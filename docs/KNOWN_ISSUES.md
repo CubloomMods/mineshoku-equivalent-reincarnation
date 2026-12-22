@@ -21,8 +21,8 @@ Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not 
 
 ## Quest book
 9. **Interact and Stat tasks are unverified in play** (12 craft stations, Lootr chest, furnace): they load, completion was never seen.
-10. **34 manual checkbox tasks remain**; 12 are the Welcome guide, the rest cannot be detected (key presses, claiming land) or await a
-    detection source. Rank-up quests could complete themselves from the saved proficiency (not built).
+10. **27 manual checkbox tasks remain**; 12 are the Welcome guide, the rest cannot be detected (key presses, claiming land, dodge/guard/parry)
+    or await a detection source. The Mage path and the Swordsman awakening complete themselves from Mineshoku's saved data.
 11. Two stat-completed quests (Your First Generator, Pocket Change) have no connecting line from the quest above them, by design.
 12. FTB Quests shows the raw command in the tooltip of command rewards. The book no longer uses any; the `Teach` reward still exists.
 

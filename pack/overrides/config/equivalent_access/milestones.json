@@ -14,6 +14,11 @@
     "spells": "neoforge:attachments.\"mushoku_tensei:magic\".spells",
     "summoning_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.summoning",
     "summoning_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.summoning",
+    "sword_techniques": "neoforge:attachments.\"mushoku_tensei:sword\".techniques",
+    "touki_active": "neoforge:attachments.\"mushoku_tensei:touki\".active",
+    "touki_conditioning": "neoforge:attachments.\"mushoku_tensei:touki\".conditioning",
+    "touki_discipline": "neoforge:attachments.\"mushoku_tensei:touki\".discipline",
+    "touki_proficiency": "neoforge:attachments.\"mushoku_tensei:touki\".proficiency",
     "unique_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.unique",
     "unique_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.unique",
     "water_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.water",
@@ -1650,6 +1655,105 @@
       ],
       "commands": [
         "ftbquests change_progress %player% complete 138963E2EB48ADED"
+      ]
+    },
+    {
+      "id": "sword_conditioning",
+      "requires": [
+        {
+          "fact": "touki_conditioning",
+          "min": 50
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 1CC4333EB5063DB8"
+      ]
+    },
+    {
+      "id": "sword_discipline",
+      "requires": [
+        {
+          "fact": "touki_discipline",
+          "min": 100
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 1EA5AA63D0A0CDDA"
+      ]
+    },
+    {
+      "id": "sword_trial",
+      "requires": [
+        {
+          "known": "skills",
+          "count": 1,
+          "of": [
+            "mushoku_tensei:touki"
+          ]
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 45D6ACDC8A9D1F8E"
+      ]
+    },
+    {
+      "id": "sword_aura",
+      "requires": [
+        {
+          "fact": "touki_active",
+          "min": 1
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 4F3E4C49E2C4D191"
+      ]
+    },
+    {
+      "id": "sword_aura_rank",
+      "requires": [
+        {
+          "fact": "touki_proficiency",
+          "min": 25
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 65B5B337C93E587D"
+      ]
+    },
+    {
+      "id": "sword_styles",
+      "requires": [
+        {
+          "known": "skills",
+          "count": 1,
+          "of": [
+            "mushoku_tensei:north_god_style",
+            "mushoku_tensei:sword_god_style",
+            "mushoku_tensei:water_god_style"
+          ]
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 23C9103ED3C14F17"
+      ]
+    },
+    {
+      "id": "sword_technique",
+      "requires": [
+        {
+          "known": "sword_techniques",
+          "count": 1,
+          "of": [
+            "mushoku_tensei:crescent_cut",
+            "mushoku_tensei:flow",
+            "mushoku_tensei:oboro_juumonji",
+            "mushoku_tensei:swift_cut",
+            "mushoku_tensei:teardrop_bullet"
+          ]
+        }
+      ],
+      "commands": [
+        "ftbquests change_progress %player% complete 63E4E8ACEB1793F9"
       ]
     }
   ]

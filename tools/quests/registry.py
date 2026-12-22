@@ -21,3 +21,8 @@ def load_registry(data_dir=DATA):
 def load_spell_ids(data_dir=DATA):
     """Every Mineshoku spell id, from the dump of the game's spell registry."""
     return frozenset(s['id'] for s in json.loads((data_dir / 'spells.json').read_text(encoding='utf-8')))
+
+
+def load_technique_ids(data_dir=DATA):
+    """Every Mineshoku sword technique id, from tools/data/techniques.json (read from the mod's `ModTechniques`)."""
+    return frozenset(t['id'] for t in json.loads((data_dir / 'techniques.json').read_text(encoding='utf-8')))

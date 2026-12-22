@@ -22,7 +22,7 @@ hunger). **No machine mods**: they were removed on purpose, and cozy mods were r
 | Area | State |
 |---|---|
 | Mod set, lock file, ZIP (45 mods, 1 own jar) | [verified] `packwright check` / `package` |
-| Quest book: 14 chapters, 196 quests, all ids validated | [verified] server loads it; validators and tests |
+| Quest book: 14 chapters, 201 quests, all ids validated | [verified] server loads it; validators and tests |
 | Quest detection: crafting, kills, structures, advancements | [verified] loads; [played] kills/structures/crafting earlier |
 | Quest detection: Interact (12 craft stations, Lootr chest), Stat (furnace) | [assumed] loads, completion never seen |
 | EMC: 2,099 of 2,323 items valued, 9 residual exploit lines | [verified] ProjectE mapping run on the 45-mod set |

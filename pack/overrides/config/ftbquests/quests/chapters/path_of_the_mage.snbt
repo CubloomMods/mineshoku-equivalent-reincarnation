@@ -78,7 +78,7 @@
 				{id: "71DD8D5FF810DAA1", type: "kill", entity: "mushoku_tensei:goblin", value: 3L}
 			]
 			rewards: [
-				{id: "1B3B95376D786EE0", type: "item", item: {id: "minecraft:golden_carrot", count: 4}}
+				{id: "1B3B95376D786EE0", type: "item", item: {id: "minecraft:cooked_beef", count: 8}}
 			]
 		}
 		{

@@ -46,7 +46,7 @@ class MageChapter(Chapter):
         b.add('goblins', 'Target Practice', 'minecraft:bow', 1, 3, ['first_cast'],
               tasks=[Kill('mushoku_tensei:goblin', 3)], desc=[
                   'Goblins are weak and numerous: the traditional first opponent. Defeat three with spells.',
-                  'Identify them with your journal to learn what they are weak against.'], rewards=[Give('minecraft:golden_carrot', 4)])
+                  'Identify them with your journal to learn what they are weak against.'], rewards=[Give('minecraft:cooked_beef', 8)])
         b.add('short_chant', 'Shorter Chants', 'minecraft:clock', 1, 4, ['first_cast'], tasks=[Custom()], desc=[
             'With 10 Proficiency in a school you may chant a spell of it in a shorter form. Press "{key.mushoku_tensei.cycle_chant_mode}" to change how you chant.',
             'A short chant is quicker and costs a little power; the full chant is slow but strongest.', DETECTED])
