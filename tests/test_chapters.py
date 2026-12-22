@@ -1,0 +1,134 @@
+"""Structural rules for the quest book. Content choices (which quests exist) are not tested; their shape is."""
+import collections
+import glob
+import json
+import unittest
+import zipfile
+
+import support
+from support import M
+from quests.chapters import ALL
+from repo import ROOT
+
+# Ratchets: today's counts. A change that adds one must raise the number here on purpose (and say why in the commit).
+MAX_POSSESSION_TASKS = {'equivalent_exchange': 4, 'emc_empire': 1, 'path_of_the_mage': 3, 'path_of_the_swordsman': 1, 'forge': 1,
+                        'relics': 14, 'comfortable_life': 1, 'adventurer': 2, 'transcendence': 1}
+MAX_CHECKBOX_QUESTS = {'welcome_guide': 12, 'tutorial': 8, 'equivalent_exchange': 1, 'path_of_the_mage': 3, 'path_of_the_swordsman': 4,
+                       'labyrinths': 4, 'comfortable_life': 2, 'exploration': 1, 'transcendence': 1}
+INFORMATIONAL_CHAPTERS = {'welcome_guide'}      # a guide: ticking is the point
+VANILLA_CRAFTABLE = {'minecraft:beacon', 'minecraft:furnace', 'minecraft:oak_door'}   # recipes live in the game, not in mod jars
+
+
+def has_cycle(quests):
+    deps = {q.key: q.deps for q in quests}
+    state = {}
+
+    def visit(key):
+        if state.get(key) == 'done':
+            return False
+        if state.get(key) == 'open':
+            return True
+        state[key] = 'open'
+        if any(visit(d) for d in deps.get(key, [])):
+            return True
+        state[key] = 'done'
+        return False
+    return any(visit(k) for k in deps)
+
+
+class ChapterShapeTest(unittest.TestCase):
+    def test_chapter_keys_are_unique(self):
+        keys = [c.key for c in ALL]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_dependencies_are_acyclic_and_every_chapter_has_a_starting_quest(self):
+        for chapter in ALL:
+            quests = chapter.quests()
+            self.assertFalse(has_cycle(quests), chapter.key)
+            self.assertTrue(any(not q.deps for q in quests), '%s has no quest to start from' % chapter.key)
+
+    def test_no_two_quests_share_a_position(self):
+        for chapter in ALL:
+            seen = collections.defaultdict(list)
+            for q in chapter.quests():
+                seen[(q.x, q.y)].append(q.key)
+            clashes = {pos: keys for pos, keys in seen.items() if len(keys) > 1}
+            self.assertEqual(clashes, {}, chapter.key)
+
+    def test_every_quest_has_a_task_a_title_and_a_description(self):
+        for chapter in ALL:
+            for q in chapter.quests():
+                where = '%s/%s' % (chapter.key, q.key)
+                self.assertTrue(q.tasks, where)
+                self.assertTrue(q.title.strip(), where)
+                self.assertTrue(q.desc, where)
+
+    def test_custom_tasks_have_a_milestone_that_completes_them(self):
+        from quests.configs import build_milestones
+        from quests.ids import quest_id
+        from quests.validate import Problems
+        commands = ' '.join(c for m in build_milestones(ALL, Problems()) for c in m['commands'])
+        for chapter in ALL:
+            for q in chapter.quests():
+                if any(isinstance(t, M.Custom) for t in q.tasks):
+                    self.assertIn(quest_id(chapter.key, q.key), commands, '%s/%s can never complete' % (chapter.key, q.key))
+
+
+class RatchetTest(unittest.TestCase):
+    def count(self, predicate):
+        counts = collections.Counter()
+        for chapter in ALL:
+            for q in chapter.quests():
+                counts[chapter.key] += sum(1 for t in q.tasks if predicate(t))
+        return counts
+
+    def test_possession_tasks_do_not_grow(self):
+        counts = self.count(lambda t: isinstance(t, M.Item) and not t.crafted)
+        for chapter, n in counts.items():
+            if n:
+                self.assertLessEqual(n, MAX_POSSESSION_TASKS.get(chapter, 0), '%s: new "have the item" task; prefer crafted=True or a detection task' % chapter)
+
+    def test_manual_checkboxes_do_not_grow_outside_the_guide(self):
+        counts = collections.Counter()
+        for chapter in ALL:
+            counts[chapter.key] = sum(1 for q in chapter.quests() if any(isinstance(t, M.Check) for t in q.tasks))
+        for chapter, n in counts.items():
+            self.assertLessEqual(n, MAX_CHECKBOX_QUESTS.get(chapter, 0), '%s: new manual checkbox; prefer real gameplay detection' % chapter)
+
+    def test_guide_chapters_are_the_only_all_checkbox_chapters(self):
+        for chapter in ALL:
+            quests = chapter.quests()
+            if all(any(isinstance(t, M.Check) for t in q.tasks) for q in quests):
+                self.assertIn(chapter.key, INFORMATIONAL_CHAPTERS)
+
+
+@unittest.skipUnless(glob.glob(str(ROOT / 'cache' / 'jars' / '*.jar')), 'needs the mod jars (run `packwright fetch`)')
+class AchievableInSurvivalTest(unittest.TestCase):
+    @staticmethod
+    def crafting_results():
+        found = set()
+        for jar in glob.glob(str(ROOT / 'cache' / 'jars' / '*.jar')):
+            z = zipfile.ZipFile(jar)
+            for name in z.namelist():
+                if '/recipe/' in name and name.startswith('data/') and name.endswith('.json'):
+                    try:
+                        data = json.loads(z.read(name))
+                    except ValueError:
+                        continue
+                    if str(data.get('type', '')).endswith(('crafting_shaped', 'crafting_shapeless', 'generic_wood_storage')):
+                        result = data.get('result')
+                        if isinstance(result, dict):
+                            found.add(result.get('id') or result.get('item'))
+        return found
+
+    def test_every_crafted_item_task_has_a_crafting_recipe(self):
+        craftable = self.crafting_results() | VANILLA_CRAFTABLE
+        for chapter in ALL:
+            for q in chapter.quests():
+                for t in q.tasks:
+                    if isinstance(t, M.Item) and t.crafted:
+                        self.assertIn(t.item, craftable, '%s/%s: only_from_crafting item has no crafting recipe, so it can never complete' % (chapter.key, q.key))
+
+
+if __name__ == '__main__':
+    unittest.main()
