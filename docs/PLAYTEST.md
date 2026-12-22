@@ -19,10 +19,13 @@ what surprised you. Run `python tools/economy/simulate.py` for the pacing the nu
 - [ ] Time how long Conditioning (50) and Discipline (100) take with real play.
 
 ## Training
-- [ ] Codex > Training sells a sigil for every creature, as often as you like, and the price is stable between purchases.
-- [ ] A summoned creature drops nothing, also when killed by a spell or an arrow. (`/kill` removes Mineshoku mobs without drops anyway, so use real damage.)
+- [ ] Codex > Training: a sigil row stays locked ("Unlocked by defeating Goblin once") until you have defeated that creature, also with a spell. Then it can be bought as often as you like.
+- [ ] A summoned weak creature (goblin, boar, wolves) drops its normal loot but hardly ever a magic stone; a strong one (dragon, Behemoth) keeps its full loot. Count stones over 20 kills of each tier.
+- [ ] Does the price feel fair? Sigils cost a little above the expected loot, but the rare drops added in code are only an assumption (`TRAINING_RARE_ALLOWANCE`): note what a few kills of each tier really yield.
+- [ ] The Places tab sells a replacement compass for every place the book has handed one out for; the Codex tabs fit the window (icons only, names on hover).
 - [ ] The Training Hall appears on open ground (plains, forest, taiga, savanna), `The Training Hall` quest completes inside it, and its compass leads there.
-- [ ] No quest hands out a Summoning Sigil.
+- [ ] No quest hands out a Summoning Sigil, and the first spell comes with a basic mage staff.
+- [ ] Every detected quest shows its own goal and icon instead of "Custom".
 
 ## Rewards and pacing
 - [ ] The first quest pays the Study stipend; the first Elementary spell can be bought at once, in any school.

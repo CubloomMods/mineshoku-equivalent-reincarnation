@@ -1,11 +1,26 @@
-"""What a training sigil costs: nothing about the creature's loot (summoned creatures drop nothing), only the Guild bounty a quest pays for killing it."""
-from economy.data import TRAINING_BOUNTY_MARGIN, TRAINING_FLOOR_EMC
+"""What a training sigil costs: a little more than the creature is expected to drop, and never less than the Guild bounty a quest pays for it."""
+from economy.data import (TRAINING_BOUNTY_MARGIN, TRAINING_FLOOR_EMC, TRAINING_MARGIN, TRAINING_RARE_ALLOWANCE)
 from quests import model as M
 
 
+def table_value(pools, emc):
+    """Expected EMC of one kill from a dumped loot table (tools/data/mob_loot.json); `emc` is an EmcValues."""
+    total = 0.0
+    for pool in pools:
+        weight = sum(e['weight'] for e in pool['entries'])
+        if not weight:
+            continue
+        per_roll = sum(e['weight'] * (e['min'] + e['max']) / 2 * emc.of(e['item']) for e in pool['entries'] if e['item']) / weight
+        total += pool['rolls'] * per_roll
+    return total
+
+
 class TrainingPrices:
-    def __init__(self, chapters, floor=TRAINING_FLOOR_EMC, margin=TRAINING_BOUNTY_MARGIN):
-        self.floor, self.margin = floor, margin
+    def __init__(self, chapters, floor=TRAINING_FLOOR_EMC, margin=TRAINING_BOUNTY_MARGIN, loot=None, emc=None, loot_margin=TRAINING_MARGIN,
+                 allowance=None, tab_of=None):
+        self.floor, self.margin, self.loot_margin = floor, margin, loot_margin
+        self.loot, self.emc = loot or {}, emc
+        self.allowance, self.tab_of = allowance if allowance is not None else TRAINING_RARE_ALLOWANCE, tab_of or {}
         self._bounty = {}
         for chapter in chapters:
             for quest in chapter.quests():
@@ -18,5 +33,11 @@ class TrainingPrices:
         """EMC the quest book pays in all for killing this creature (the id without its namespace)."""
         return self._bounty.get('mushoku_tensei:' + creature, 0)
 
+    def expected_loot(self, creature):
+        """Expected EMC of one kill: the loot table plus the allowance for rare drops of the creature's tab."""
+        pools = self.loot.get('mushoku_tensei:' + creature)
+        table = table_value(pools, self.emc) if pools and self.emc else 0
+        return table + self.allowance.get(self.tab_of.get(creature), 0)
+
     def price(self, creature):
-        return max(self.floor, int(self.bounty(creature) * self.margin))
+        return max(self.floor, int(self.bounty(creature) * self.margin), int(self.expected_loot(creature) * self.loot_margin))

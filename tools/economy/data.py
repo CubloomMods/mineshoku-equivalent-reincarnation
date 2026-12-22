@@ -56,12 +56,20 @@ SUMMONABLE = ('goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon'
               'snow_drake', 'wyvern', 'executioner', 'gigantic_jaw', 'twin_death_scorpion', 'terminate_boar', 'succubus',
               'almond_anaconda', 'giant_tortoise', 'luster_grizzly', 'acid_wolf', 'assault_dog', 'pax_coyote', 'wing_goat')
 
-# Training: Summoning Sigils are sold again and again for practice. What they summon drops nothing (summon.json `noLoot`), so the only way
-# to profit from one is the Guild bounty a quest pays for killing it; a sigil therefore costs the bounty times TRAINING_BOUNTY_MARGIN, and at
-# least TRAINING_FLOOR_EMC.
-SUMMON_NO_LOOT = True
+# Training: Summoning Sigils are sold again and again, each one only to a player who has already defeated that creature once. What a sigil
+# summons keeps its normal loot, so a sigil is a gamble: it costs a little more than what the creature is expected to drop (TRAINING_MARGIN
+# over the loot table plus an allowance for the rare drops Mineshoku adds in code) and never less than the Guild bounty a quest pays for
+# the kill times TRAINING_BOUNTY_MARGIN. Weak creatures drop magic stones far less often as a summon (summon.json `lootCuts`).
+SUMMON_NO_LOOT = False
 TRAINING_FLOOR_EMC = 500
 TRAINING_BOUNTY_MARGIN = 1.5
+TRAINING_MARGIN = 1.2
+TRAINING_UNLOCK_KILLS = 1
+MAGIC_STONES = ('mushoku_tensei:lesser_magic_stone', 'mushoku_tensei:greater_magic_stone', 'mushoku_tensei:high_magic_stone')
+WEAK_STONE_KEEP = 0.25     # of the stones a weak creature would drop, this share survives when it was summoned
+# [assumed] Expected EMC per kill of the rare drops that are added in code and so are missing from the loot tables, per shop tab. Measure
+# and replace (docs/PLAYTEST.md).
+TRAINING_RARE_ALLOWANCE = {'beasts': 2_000, 'monsters': 50_000, 'dragons': 500_000}
 # Locator: a lost Surveyor's Compass can be bought again for any place the book has given one for.
 COMPASS_PRICE_EMC = 2_500
 
@@ -69,7 +77,7 @@ TRAINING_CATEGORIES = (   # (id, shop tab name, icon, creatures)
     ('beasts', 'Beasts', 'minecraft:bone', ('goblin', 'terminate_boar', 'acid_wolf', 'assault_dog', 'pax_coyote', 'wing_goat', 'luster_grizzly',
                                             'giant_tortoise', 'almond_anaconda', 'gigantic_jaw', 'twin_death_scorpion')),
     ('monsters', 'Monsters', 'minecraft:iron_sword', ('succubus', 'executioner', 'snow_drake', 'wyvern')),
-    ('dragons', 'Dragons and Beasts', 'minecraft:dragon_breath', ('red_dragon', 'blue_dragon', 'earth_dragon', 'snow_dragon', 'behemoth',
+    ('dragons', 'Bosses', 'minecraft:dragon_breath', ('red_dragon', 'blue_dragon', 'earth_dragon', 'snow_dragon', 'behemoth',
                                                                    'fenris_wolf', 'elder_treant')),
 )
 

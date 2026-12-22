@@ -16,7 +16,7 @@
   },
   {
    "id": "dragons",
-   "name": "Dragons and Beasts",
+   "name": "Bosses",
    "icon": "minecraft:dragon_breath"
   }
  ],
@@ -27,10 +27,15 @@
    "name": "Goblin",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 2710,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:goblin",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -46,10 +51,15 @@
    "name": "Terminate Boar",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 2630,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:terminate_boar",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -65,10 +75,15 @@
    "name": "Acid Wolf",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 2611,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:acid_wolf",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -84,10 +99,15 @@
    "name": "Assault Dog",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 2611,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:assault_dog",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -103,10 +123,15 @@
    "name": "Pax Coyote",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 2611,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:pax_coyote",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -122,10 +147,15 @@
    "name": "Wing Goat",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 2630,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:wing_goat",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -141,10 +171,15 @@
    "name": "Luster Grizzly",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 2962,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:luster_grizzly",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -160,10 +195,15 @@
    "name": "Giant Tortoise",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 2784,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:giant_tortoise",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -179,10 +219,15 @@
    "name": "Almond Anaconda",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 2575,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:almond_anaconda",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -198,10 +243,15 @@
    "name": "Gigantic Jaw",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 42499,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:gigantic_jaw",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -217,10 +267,15 @@
    "name": "Twin Death Scorpion",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 2659,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:twin_death_scorpion",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot, with far fewer magic stones.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -236,10 +291,15 @@
    "name": "Succubus",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 63002,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:succubus",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -255,11 +315,16 @@
    "name": "Executioner",
    "note": "Sigil",
    "limit": 0,
-   "price": 37500,
+   "price": 60787,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:executioner",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing.",
-    "A quest pays a bounty for killing one, so it costs more."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself.",
+    "A quest pays a bounty for the kill, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -275,11 +340,16 @@
    "name": "Snow Drake",
    "note": "Sigil",
    "limit": 0,
-   "price": 15000,
+   "price": 104901,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:snow_drake",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing.",
-    "A quest pays a bounty for killing one, so it costs more."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself.",
+    "A quest pays a bounty for the kill, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -295,11 +365,16 @@
    "name": "Wyvern",
    "note": "Sigil",
    "limit": 0,
-   "price": 15000,
+   "price": 60729,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:wyvern",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing.",
-    "A quest pays a bounty for killing one, so it costs more."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself.",
+    "A quest pays a bounty for the kill, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -315,11 +390,16 @@
    "name": "Red Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 150000,
+   "price": 657350,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:red_dragon",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing.",
-    "A quest pays a bounty for killing one, so it costs more."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself.",
+    "A quest pays a bounty for the kill, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -335,11 +415,16 @@
    "name": "Blue Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 150000,
+   "price": 655507,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:blue_dragon",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing.",
-    "A quest pays a bounty for killing one, so it costs more."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself.",
+    "A quest pays a bounty for the kill, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -355,11 +440,16 @@
    "name": "Earth Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 150000,
+   "price": 654585,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:earth_dragon",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing.",
-    "A quest pays a bounty for killing one, so it costs more."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself.",
+    "A quest pays a bounty for the kill, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -375,11 +465,16 @@
    "name": "Snow Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 150000,
+   "price": 699778,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:snow_dragon",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing.",
-    "A quest pays a bounty for killing one, so it costs more."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself.",
+    "A quest pays a bounty for the kill, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -395,11 +490,16 @@
    "name": "Behemoth",
    "note": "Sigil",
    "limit": 0,
-   "price": 375000,
+   "price": 620467,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:behemoth",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing.",
-    "A quest pays a bounty for killing one, so it costs more."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself.",
+    "A quest pays a bounty for the kill, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -416,10 +516,15 @@
    "note": "Sigil",
    "limit": 0,
    "price": 750000,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:fenris_wolf",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing.",
-    "A quest pays a bounty for killing one, so it costs more."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself.",
+    "A quest pays a bounty for the kill, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
@@ -436,10 +541,15 @@
    "note": "Sigil",
    "limit": 0,
    "price": 750000,
+   "unlock": {
+    "stat": "killed:mushoku_tensei:elder_treant",
+    "value": 1
+   },
    "details": [
-    "Summons one next to you, to practise on.",
-    "It drops nothing.",
-    "A quest pays a bounty for killing one, so it costs more."
+    "Summons one next to you.",
+    "It drops its usual loot.",
+    "Sold once you have defeated one yourself.",
+    "A quest pays a bounty for the kill, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",
