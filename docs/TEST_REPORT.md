@@ -1,44 +1,47 @@
-# Local Test Report - 0.1.0-beta
+# Test report - 0.1.0-beta (45-mod pack)
 
-Environment: Windows 11, Temurin Java 21, isolated dirs `test/server` (dedicated server) and `test/client` (portablemc NeoForge 21.1.268 client). Your own Minecraft installs/saves were never touched.
+Environment: Windows 11, Temurin Java 21, isolated instances `test/server` (dedicated server) and `test/client` (portablemc, NeoForge 21.1.268),
+both inside the repository folder. Personal Minecraft installs and saves are never touched.
+Dates are 2026-12-22 unless stated. **[verified]** = executed by a script or on the server, **[played]** = observed by the owner in a real client.
+The report of the earlier 52-mod beta is in docs/history/.
 
-## Executed and PASSED
-| Test | How | Result |
-|---|---|---|
-| Dependency resolution (server) | started server, read FML errors | Found and fixed missing: MezzConfig (JEI), Cristel Lib (Towns & Towers), Balm (Waystones). After fix: loads to `Done`. |
-| Dependency resolution (client) | real client launch | Found and fixed missing CreativeCore (AmbientSounds), which the server run could not catch (client-only mod). |
-| Dedicated server startup | 5+ full starts | `Done` every time; no registry errors; only benign warnings (Curios example slots, Moonlight colour sets, Mixin class warnings for absent mods). |
-| Clean-room install | wiped config/kubejs, extracted the packaged ZIP's `overrides/` | server starts, quests load, EMC maps, KubeJS 0 errors. |
-| Client startup | portablemc launch with all 52 mods | reaches title screen and joins a singleplayer world (Mineshoku soul/race screen shown). |
-| KubeJS scripts | server + client logs | 0 errors/warnings. (A syntax error I introduced was caught by this check and fixed.) Client log: `removed 7 recipes` = the 7 removals in `mineshoku_recipes.js`. |
-| Quest validity | FTB Quests loader log; generator validation | `Loaded 2 chapter groups, 11 chapters, 101 quests` on server and client; every item id used by tasks/rewards exists in the registry (4531 items dumped by KubeJS). |
-| Starter kit distribution | real client, then NBT of saved player | Transmutation Table x1, backpack x1, quest book x1, iron tools, 32 beef, 16 bread, torches, logs; ProjectE EMC = 8192 in the saved `projecte:knowledge`. |
-| Duplicate-reward check | reloaded the same world | no second `starter kit granted` log line, inventory unchanged (1 table). Guarded by a persistent KubeJS stage. |
-| Persistence | inspected saved player data after exit | kit and EMC present in `playerdata/*.dat`. |
-| EMC coverage | ProjectE `pregenerated_emc.json` vs registered items | 3689/4531 (81%) with EMC; remainder documented as exceptions. |
-| EMC arbitrage | ProjectE exploit logger, 5 staged passes + converge loop | fixed multi-x loops (gravel/gunpowder, slime, clay, silicon, antimatter); 31 residual lines (rounding class) documented in EMC_BALANCING.md. |
-
-## Verified by the tester (manual, real client)
-| Test | Result |
+## Automated, executed
+| What | Result |
 |---|---|
-| Quest book on a fresh world after the kit is granted | Reincarnation, A Comfortable Life, Equivalent Exchange and Path of the Swordsman show nothing pre-completed (the kit no longer auto-completes quests). Confirmed by the user in a screenshot. |
+| Pack tooling tests (`python -m unittest discover tests`) | all pass: quest model/writer/validator, economy data, price solver, simulation, Library builder, EMC exploit parser, instance manager, docs checks |
+| Add-on unit tests (`./gradlew test` in equivalent-access) | all pass: requirements, purchase rules, shop parsing, row text, chat filter |
+| Reproducibility gate (`python tools/verify.py`) | every generated file equals what its generator produces |
+| Package (`packwright check` / `package`) | 45 mods pinned, 97 override files, exactly one own jar (`equivalent_access-0.1.0.jar`), about 1.8 MB |
+| Dedicated server start | reaches `Done`; FTB Quests loads 14 chapters, 186 quests, 0 reward tables, no quest errors |
+| `/equivalentaccess shop check library` | all 86 entries resolve (items, teach commands parse, fact paths valid) |
+| ProjectE mapping run (`emc_run.sh`) | 2,099 of 2,323 registered items valued (90.4%); 9 exploit lines, none above +15 EMC per craft |
+| Item registry dumps | contain no id of a removed mod (`StaleRegistryError` otherwise) |
 
-## NOT executed / assumptions (need manual play)
-- GameTest / automated in-world gameplay tests: not implemented. A headless fake-player harness was not built.
-- Starter-kit test used the client's own player; behaviour on a dedicated server with multiple players is the same code path but was not run with a joined client.
-- My dev auto-stop script did not fire, so I closed test clients manually; clean-world-exit saves were therefore not exercised with the `/stop` path.
-- Gamerules/hunger: removed on request (the pack now uses vanilla rules); nothing to test.
-- Quest GUI rendering, task detection and reward claiming (including EMC command rewards) not exercised in-game. Reward EMC uses the same `/projecte emc add` command that the kit executed successfully.
-- Automation recipes (Create/Mekanism/IF/MA), AE2 networks, Pipez/Flux in play: only load-time recipe validity was checked.
-- Shaders, FPS/memory on your 7900X3D/7800 XT: not measured.
-- Interaction between Mineshoku combat/worldgen and structure mods (YUNG's, Towns & Towers): loads, not played.
-- Dedicated server with client-only mod behaviour; CurseForge-app import itself (the ZIP follows the documented manifest format but was not imported into the CurseForge app).
+## Played (owner, real client)
+2026-12-22, new world, Library test:
+- Claiming "Your First Spell" taught Water Ball (this reward has since changed, see below); the player screen showed Spells 1/16.
+- Library rows show price, **Learned** (green) and **Locked** with the reason in the tooltip. Buying taught the spell, charged EMC and flipped the row.
+- Intermediate spells stayed locked until Water proficiency reached 25 (two minutes of casting), and a melded spell (Bora Blast, Water + Wind)
+  stayed locked on the missing Wind proficiency. Fire reached Intermediate at about the same pace.
+- EMC milestones fired at 2,500 and 25,000 (knowledge sets), and the Estate achievements "A Steady Stream" and "Small Business".
+- `/data get entity @s neoforge:attachments` shows Mineshoku's `magic` data; `...proficiency.water 100` returned 3827 for 38.27; the known
+  spells are a list of ids. This is what the Library's requirements read.
+- Measured: about 17 proficiency per minute while casting an at-rank Elementary spell.
+- Found by playing: Ice Blade (conjured by a spell) paid a 2.5M voucher; row text cut off; a duplicate "Learned spell" chat line; two quests
+  completing while shown locked; a forced first-spell school. All fixed since, see below.
+2026-12-21: Codex Exchange and Estate tabs, tab bar, live Estate numbers, contiguous grid, burn and forget, generator prices, quest groups,
+rewards, compass and sigils.
 
+## Fixed after the last play, verified by tests and the server only
+Ice Blade removed from EMC and the Relics chapter; stat quests no longer depend on manual quests; the first spell is a voucher; brief lock text
+with the sentence in the tooltip; chat filter for the raw "Learned spell" line; `air` removed from the custom EMC file.
 
-## Equivalent Access + new onboarding (user-verified in game, 2026-12-21)
-Verified by the tester on a fresh world (screenshots):
-- Kit contains no Transmutation Table / EMC; quest "Awakening" gives an EMC Voucher (8,192) and a Knowledge Scroll (Starter).
-- Reward items show clean names/tooltips; the old `&6[Mineshoku]` toast and `/projecte ...` command tooltip are gone.
-- Voucher adds EMC; Scroll reported "Learned 110 new items"; **Y opens the Transmutation interface with nothing held**.
-- Observed EMC 14,543 = 6,351 (kit items burned by the tester) + 8,192 (voucher): arithmetic consistent, not a bug.
-Not yet verified: key conflict list for Y in Controls; title fix ("Transmutation Table" instead of "Tablet") - rebuilt, not yet seen in game.
+## Not tested (assumptions or open)
+- **In a client:** the voucher first spell, brief row text, tooltip details, the chat filter, and Interact/Stat quests (craft stations, Lootr chest,
+  furnace). They load without errors; completion has never been seen.
+- **Proficiency beyond Intermediate:** the 40-hour pacing for the high ranks is a model (anchored on the measured early rate), not observation.
+- **Active income:** the EMC-per-hour figures in `tools/economy/data.py` are assumptions about a decent player.
+- **Performance:** startup time, memory, client FPS, server TPS: never measured. The recommended 8-10 GB is a guess.
+- **Multiplayer and FTB Teams**, existing saves, shaders, a dedicated server with real clients.
+- **CurseForge app import** of the ZIP (the manifest follows the documented format; never imported).
+- **Obtainability** of the rare items listed in docs/KNOWN_ISSUES.md, and the Mineshoku sword teachers (locations and payment).

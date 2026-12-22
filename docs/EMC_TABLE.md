@@ -16,16 +16,14 @@ How every item gets its value, in one place. The generator is `tools/economy/emc
 | Bulk | 1 - 64 | dirt, cobblestone, sand, logs, planks, wool |
 | Basic materials | 128 - 2,048 | coal, copper, iron, redstone, gold ingot |
 | Gems and key metals | 4,096 - 57,344 | diamond 8,192; emerald 16,384; netherite 57,344; mithril ingot 4,096 |
-| Components | 256 - 4,096 | circuits, processors, casings, cell housings |
-| Machines | 2,048 - 65,536 | most machine blocks |
-| Late tech | 262,144 - 2,097,152 | mekasuit parts, supermassive drives, infinity tools |
+| Mineshoku parts | 384 - 55,296 | steel 512, black iron 384, magic steel 6,144 |
+| Project Expansion | very high | its collectors and matter tiers (final tier about 10^15) |
 
 ## Rare drop-only items (Mineshoku)
 Early: 100k - 500k. Mid: 0.5M - 3M. Late: 3M - 15M. End: 15M - 50M.
 
 | Band | Item | EMC |
 |---|---|---|
-| Early | Spell Tome | 250,000 |
 | Early | Lesser Magic Stone / Greater Magic Stone | 100,000 / 400,000 |
 | Early | Executioner armour pieces (each) | 300,000 |
 | Mid | Mana Crystal | 1,000,000 |
@@ -37,8 +35,9 @@ Early: 100k - 500k. Mid: 0.5M - 3M. Late: 3M - 15M. End: 15M - 50M.
 | Late | Fenris Fang, Treant Heartwood | 8,000,000 |
 | Late | Blue Dragon Pearl | 10,000,000 |
 | Late | Red Dragon Heartstone | 12,000,000 |
-| End | Ice Blade | 25,000,000 |
 | End | Labyrinth Circle / Labyrinth Core | 30,000,000 / 40,000,000 |
+
+Spell tomes and the Ice Blade are deliberately **not** here: tomes have no EMC, and the Ice Blade is conjured by a spell (`CONJURED_ITEMS`), so anyone can make one.
 
 ## Crafted from rare parts (derived, examples)
 Healing/Wind Circle Scroll about 100k; Barrier Circle Scroll about 400k; bracers about 400k; mage staffs about 1.0 - 1.4M; Demon Lord Axe about 6.0M; Mirror Blade about 3.4M; Aqua Heartia about 11.5M; Wyrmfang about 14.4M; Archmage Staff 500k (manual).

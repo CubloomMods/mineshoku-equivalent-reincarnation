@@ -1,31 +1,53 @@
-# PLAN.md - Mineshoku: Equivalent Reincarnation (0.1.0-beta)
-[x] verified by execution, [~] done, needs manual play, [ ] not done
+# PLAN - Mineshoku: Equivalent Reincarnation (0.1.0-beta)
 
-## Decisions
-- MC 1.21.1 / NeoForge 21.1.268 (Mineshoku is 1.21.1 NeoForge only).
-- Mod IDs resolved with the public CFWidget mirror (no CurseForge API key); `pack/mods.txt` -> `mods.lock.json`.
-- One digital storage system: AE2. Backpacks/Storage: Sophisticated.
-- Automation: Create, Mekanism(+Generators), Industrial Foregoing, Mystical Agriculture, Pipez, Flux Networks, Project Expansion.
-- Sodium + Iris (Oculus has no 1.21). No terrain/biome mods (Mineshoku worldgen).
-- EMC: recipe-derived + explicit foundations + staged heuristics; exploit loop; MA excluded; ores/raw 0 (ProjectE design).
-- Used a staged, reproducible generator (tools/economy/emc_gen.py) instead of hand-edited JSON.
+Legend: **[verified]** executed by a script or test, **[played]** seen working in a real client, **[assumed]** reasoned or modelled but not observed,
+**[open]** not done.
+
+## What the pack is
+A NeoForge 1.21.1 adventure modpack in the spirit of the Mushoku Tensei anime: journeys, a guild, labyrinths, dragons, and growth in
+magic and the sword. Economy: ProjectE's EMC plus our own add-on **Equivalent Access**. Vanilla rules (no custom gamerules, difficulty or
+hunger). **No machine mods**: they were removed on purpose, and cozy mods were rejected too.
+
+## Decisions (kept unless evidence says otherwise)
+- 45 pinned mods (`pack/mods.txt` -> `pack/mods.lock.json`, resolved through the CFWidget mirror). No third-party jar is redistributed.
+- EMC is the currency. The Codex (apostrophe) replaces ProjectE's Transmutation screen on the client; ProjectE's rules are untouched.
+- Spells are skills, not items: the Library teaches them directly (`mushoku spell give`), gated by Mineshoku's own rank proficiency and a
+  skill tree. Tomes and treatises are not sold and have no EMC.
+- Proficiency gain is left at Mineshoku's default. [played] about 17 per minute while casting an at-rank spell, Intermediate in about 2 minutes.
+- Pacing target: the top of the tree within about 40 online hours; one or two Elementary spells in the first hour; harder after Saint.
+- The first spell is an EMC voucher worth one Elementary spell, so the player picks the school.
+- A spell can conjure an item (Ice Blade): such items never have EMC and are never quest tasks or rewards (`CONJURED_ITEMS`).
 
 ## Status
-- [x] 1 Research, base pack (52 mods)
-- [x] 2 Server + client launch validation (missing deps found & fixed)
-- [x] 3 ProjectE + storage integrated (loads)
-- [x] 4 Starter kit / defaults (verified in a real client save)
-- [~] 5 Automation: mods present and loading; gameplay chains untested
-- [x] 6 EMC mappings + exploit pass (31 residual rounding-class lines documented)
-- [x] 7 Quests: 11 chapters / 101 quests loaded, ids validated; GUI untested
-- [~] 8 Immersion/perf configs (mods present; no tuned configs beyond defaults; no shader pack)
-- [~] 9 Integration tests: see docs/TEST_REPORT.md
-- [x] 10 Package: dist/Mineshoku-Equivalent-Reincarnation-0.1.0-beta.zip
+| Area | State |
+|---|---|
+| Mod set, lock file, ZIP (45 mods, 1 own jar) | [verified] `packwright check` / `package` |
+| Quest book: 14 chapters, 186 quests, all ids validated | [verified] server loads it; validators and tests |
+| Quest detection: crafting, kills, structures, advancements | [verified] loads; [played] kills/structures/crafting earlier |
+| Quest detection: Interact (12 craft stations, Lootr chest), Stat (furnace) | [assumed] loads, completion never seen |
+| EMC: 2,099 of 2,323 items valued, 9 residual exploit lines | [verified] ProjectE mapping run on the 45-mod set |
+| Library skill tree (86 spells), prices 8.3k ... 93M | [played] teach, charge, locks, melded rule, Learned |
+| Library row text (brief lock reason, tooltip details), chat filter, voucher first spell | [verified] tests and server; [open] not yet seen in a client |
+| Codex: Exchange, Estate, Library tabs | [played] |
+| Estate generators, milestones, vouchers, sigils, compass | [played] earlier sessions |
+| Performance (startup, FPS, TPS, memory) | [open] never measured |
+| Multiplayer and FTB Teams, existing saves, dedicated-server install | [open] |
+| CurseForge app import | [open] |
 
-## UI direction (decided)
-Follow Mineshoku's parchment/wood/gold look (docs/UI_STYLE_GUIDE.md). Done: quest-kit overlap fix (verified), style guide, widget reskin assets
-(tools/ui/make_widget_pack.py -> kubejs/assets, NOT yet seen in game). Next: pause/options/world-select via the reskin, title hub rebuild
-(auto-scale, cards, Continue), Drippy loading screen, recolor cover/logo, rebindable Transmutation key (small custom mod).
+## Next
+1. Pin the add-on to a published release and automate the build (needs a decision on the Packwright replacement; see below).
+2. Play-test the changes since the last session (voucher first spell, brief row text, chat filter, Interact/Stat quests).
+3. Replace the provisional active-income numbers (`tools/economy/data.py`, `ACTIVE_STAGES`) with measured ones, then
+   `python tools/economy/solve_prices.py --write`.
+4. Measure startup time, memory, client FPS and server TPS on the isolated instances; test multiplayer and FTB Teams.
+5. Decide on overlapping maps (Xaero's two mods and FTB Chunks) and Project Expansion's place in progression.
+6. Check where the nine rare items without a data-driven source come from (docs/KNOWN_ISSUES.md).
+7. Rank-up quests (Intermediate, Advanced) could complete themselves now that proficiency is readable.
 
-## Outstanding
-- FancyMenu custom menu (user request), shader pack, GameTest harness, CurseForge-app import test, EMC rebalance after play, independent review by a second reviewer (only a self-review was done).
+## Open questions for the owner
+- The "Packwright replacement investigation": where is it, and does it replace `packwright` for building the ZIP?
+- Their measured EMC per hour in a normal session (the pacing model uses assumptions).
+
+## Where to look
+README.md (install, build), docs/ARCHITECTURE.md (how it is organised), docs/EMC_BALANCING.md (economy), docs/TEST_REPORT.md (what was run),
+docs/KNOWN_ISSUES.md, docs/BETA_CHECKLIST.md, CHANGELOG.md, tools/README.md. Earlier-stage documents: docs/history/.

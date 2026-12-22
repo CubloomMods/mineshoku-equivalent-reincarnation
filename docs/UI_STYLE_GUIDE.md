@@ -43,7 +43,7 @@ Rule: **warm browns/golds for chrome, cool accents only for meaning** (cyan = EM
 | All vanilla-styled widgets | sprite overrides in the always-on KubeJS resource pack | planned |
 | Loading screen | Drippy Loading Screen (NeoForge's red startup window can only be resized) | planned |
 | Mineshoku inventory/HUD/journal | untouched (reference style) | n/a |
-| Quest book, Jade, AE2, Create, Sodium/Iris, JEI | per-mod themes where available, otherwise left | later |
+| Quest book, Jade, Sodium/Iris, JEI | per-mod themes where available, otherwise left | later |
 
 ## Don'ts
 - No third-party artwork, no anime character art, no Mojang logo in custom screens.

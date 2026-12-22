@@ -1,15 +1,40 @@
-# Known Issues (0.1.0-beta)
+# Known issues (0.1.0-beta)
 
-1. **No shader pack bundled.** Iris is installed; add a pack yourself. (Shader packs are separate CurseForge projects; not resolved/tested.)
-2. **No custom main menu yet.** Planned: FancyMenu with a Mineshoku-themed title screen (not added or tested).
-3. **EMC rounding residue**: nugget<->ingot loops gain <=4 EMC per craft (inherited from ProjectE integer EMC). See EMC_BALANCING.md for the full residual list.
-4. **Mystical Agriculture seeds/essences have no EMC** (deliberate). MA tools/armour/augments also have none.
-5. **Ores/raw materials have no EMC** (ProjectE design). Smelt first.
-6. **Heuristic EMC values (437 items)** are first-pass numbers for Create/Mineshoku/AE2/Mekanism gear; expect rebalancing after play.
-7. **Project Expansion final-tier items are astronomically priced** (final collector ~3.4e15 EMC), a consequence of its own recipes + ProjectE. Treat as a very-late-game goal or rebalance.
-8. Quest tasks for some Mineshoku items (staffs, bracers, katana, labyrinth core) assume they are obtainable via the mod's forging/loot; obtainability was not play-verified.
-9. Mineshoku shows its soul/race screen on every join until a choice is made (mod behaviour).
-10. Console noise: Industrial Foregoing `latex` blockstate warnings, Mixin warnings about mods that are not installed (ModernFix), Curios `example`/`feet` slot errors. All benign in testing.
-11. (Removed) The pack no longer changes gamerules, difficulty or hunger: it uses vanilla rules. Change them in-world if you want.
-12. Mekanism `antimatter` and `pellet_*` items have no EMC; the Antiprotonic Nucleosynthesizer remains functional but is gated by Mekanism progression.
-13. Mineshoku is alpha (0.1.0-alpha-m195): expect upstream bugs.
+Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not run.
+
+## Gameplay and economy
+1. **Pacing numbers are provisional.** Prices are solved from an assumed active income (mining, kills, relic drops) and generator income.
+   Relic drops dominate the late game and their rates are guesses. Rerun `python tools/economy/solve_prices.py --write` after editing
+   `ACTIVE_STAGES` with measured values. Proficiency beyond Intermediate is a model, not observed.
+2. **Nine rare items have no loot table or recipe in Mineshoku's data files** and are priced as drops: the four Executioner armour pieces,
+   Fenris Fang, Imbued Gem, Labyrinth Circle, Labyrinth Core and Treant Heartwood. They probably drop from code, but this was not
+   confirmed. (A tenth, the Ice Blade, turned out to be conjured by a spell and is now excluded.)
+3. **Six tiny exploit loops remain**, each worth a few EMC per craft, and three rounding-class lines: 2 andesite from diorite + cobblestone
+   (+15), 6 glass to 16 glass panes (+10), 9 gold nuggets to an ingot (+5), 9 iron nuggets to an ingot (+4), 9 ianthium nuggets to an ingot (+4),
+   a black iron ingot to 9 nuggets (+3). They are small next to passive income; fix them with recipe edits only if a zero-warning log matters.
+4. **Raw ores have no EMC** (deliberate: smelt them first). Spawn eggs, command blocks and other admin items have none either.
+5. **Project Expansion's top tiers are astronomically priced** (its final collector is on the order of 10^15 EMC). Not re-measured; treat
+   as a very late goal or rebalance.
+6. **The Estate was not compared with physical ProjectE and Project Expansion collectors.**
+7. Quest tasks for some Mineshoku items (staffs, bracers, katana) assume the mod's forging or loot provides them; not all were play-verified.
+8. Mineshoku is alpha (0.1.0-alpha-m195): expect upstream bugs. It shows its soul and race screen on every join until a choice is made.
+
+## Quest book
+9. **Interact and Stat tasks are unverified in play** (12 craft stations, Lootr chest, furnace): they load, completion was never seen.
+10. **34 manual checkbox tasks remain**; 12 are the Welcome guide, the rest cannot be detected (key presses, claiming land) or await a
+    detection source. Rank-up quests could complete themselves from the saved proficiency (not built).
+11. Two stat-completed quests (Your First Generator, Pocket Change) have no connecting line from the quest above them, by design.
+12. FTB Quests shows the raw command in the tooltip of command rewards. The book no longer uses any; the `Teach` reward still exists.
+
+## Mods and interface
+13. **No shader pack is bundled.** Iris is installed; add one yourself.
+14. **Three map mods overlap** (Xaero's Minimap, Xaero's World Map, FTB Chunks' map). Not reviewed.
+15. The Codex row text, tooltip details and chat filter were changed after the last play and have not been seen in a client.
+16. The chat filter hides Mineshoku's raw "Learned spell: ..." line however it is produced, including a command typed by hand.
+17. Console noise seen in testing and judged harmless: Mixin warnings about mods that are not installed, Moonlight colour-set messages,
+    Curios `example`/`feet` slot errors.
+
+## Tooling
+18. The EMC generator needs files that are not in the repository: the downloaded mod jars (`cache/jars`, from `packwright fetch`) and the
+    converged ProjectE mapping (`cache/fin3_emc.json`). With them it reproduces the committed `custom_emc.json` exactly.
+19. The add-on is built from the sibling repository `equivalent-access`; the pack pins the exact jar name, not yet a published release.
