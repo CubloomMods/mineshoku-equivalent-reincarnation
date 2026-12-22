@@ -32,10 +32,12 @@ hunger). **No machine mods**: they were removed on purpose, and cozy mods were r
 | Estate generators, milestones, vouchers, sigils, compass | [played] earlier sessions |
 | Performance (startup, FPS, TPS, memory) | [open] never measured |
 | Multiplayer and FTB Teams, existing saves, dedicated-server install | [open] |
+| Add-on pinned by SHA-256, reproducible jar, both CI workflows | [verified] steps run by hand in clean copies; [open] never run on GitHub, release unpublished |
 | CurseForge app import | [open] |
 
 ## Next
-1. Pin the add-on to a published release and automate the build (needs a decision on the Packwright replacement; see below).
+1. Publish the add-on release: push the `v0.1.0` tag of `equivalent-access` (its workflow builds, tests and attaches the jar), then re-pin with
+   `python tools/release/addon.py pin --url <asset url>` if the hash differs. Then confirm both workflows go green on GitHub.
 2. Play-test the changes since the last session (voucher first spell, brief row text, chat filter, Interact/Stat quests).
 3. Replace the provisional active-income numbers (`tools/economy/data.py`, `ACTIVE_STAGES`) with measured ones, then
    `python tools/economy/solve_prices.py --write`.

@@ -15,6 +15,8 @@ The report of the earlier 52-mod beta is in docs/history/.
 | Dedicated server start | reaches `Done`; FTB Quests loads 14 chapters, 186 quests, 0 reward tables, no quest errors |
 | `/equivalentaccess shop check library` | all 86 entries resolve (items, teach commands parse, fact paths valid) |
 | ProjectE mapping run (`emc_run.sh`) | 2,099 of 2,323 registered items valued (90.4%); 9 exploit lines, none above +15 EMC per craft |
+| Reproducible add-on jar | three clean builds, and a build in another folder, give the same SHA-256 (`5f313ca5...d5bd`) |
+| CI steps, run by hand in a clean copy with no cache and no sibling build | tests, `verify.py`, `fetch` from a local server (hash checked, a wrong pin refused with no file left), `packwright check` and `package`: all pass; `fetch` from the real URL gives a clean 404 until the release exists |
 | Item registry dumps | contain no id of a removed mod (`StaleRegistryError` otherwise) |
 
 ## Played (owner, real client)
@@ -43,5 +45,6 @@ with the sentence in the tooltip; chat filter for the raw "Learned spell" line; 
 - **Active income:** the EMC-per-hour figures in `tools/economy/data.py` are assumptions about a decent player.
 - **Performance:** startup time, memory, client FPS, server TPS: never measured. The recommended 8-10 GB is a guess.
 - **Multiplayer and FTB Teams**, existing saves, shaders, a dedicated server with real clients.
+- **GitHub Actions**: neither workflow (`equivalent-access` build and release, pack `ci`) has run on GitHub.
 - **CurseForge app import** of the ZIP (the manifest follows the documented format; never imported).
 - **Obtainability** of the rare items listed in docs/KNOWN_ISSUES.md, and the Mineshoku sword teachers (locations and payment).

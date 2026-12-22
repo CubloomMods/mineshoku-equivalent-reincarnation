@@ -1,0 +1,48 @@
+name: ci
+
+# Proves that a fresh checkout is enough: tests pass, generated files are current, the pinned add-on jar downloads and matches its hash,
+# and the CurseForge ZIP builds. No cache, no mod jars and no sibling repository are needed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Packwright builds the ZIP. It is a separate repository; the pack needs its code, not its history.
+      - uses: actions/checkout@v4
+        with:
+          repository: CubloomMods/Packwright
+          path: .packwright
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install pillow
+
+      - name: Tests
+        run: python -m unittest discover tests
+
+      - name: Generated files are up to date
+        run: python tools/verify.py
+
+      - name: Fetch the pinned add-on (fails if its hash differs)
+        run: python tools/release/addon.py fetch
+
+      - name: Check and package
+        env:
+          PYTHONPATH: .packwright
+        run: |
+          python -m packwright check
+          python -m packwright package
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modpack
+          path: dist/*.zip

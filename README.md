@@ -20,23 +20,26 @@ The ZIP contains only `manifest.json` (45 pinned mods by projectID/fileID), `mod
 - **Quest book:** 14 chapters, 186 quests. Outline in [docs/QUEST_BOOK.md](docs/QUEST_BOOK.md).
 
 ## Repositories
-This pack is one of three sibling repositories (clone them side by side):
+This pack is one of three repositories. Building the pack needs only this one plus Packwright's code: the add-on arrives as a pinned, hash-checked download.
 
 | Repo | What it is |
 |---|---|
 | **mineshoku-equivalent-reincarnation** (this one) | The pack: mod list, configs, KubeJS, generated quests and economy, and the tools that generate them. |
-| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our reusable ProjectE add-on (Codex, Estate, shops, vouchers, milestones). Needs to be built; its jar is added to the ZIP. |
+| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our reusable ProjectE add-on (Codex, Estate, shops, vouchers, milestones). Its jar is pinned here by version, URL and SHA-256 (`pack/addons.lock.json`) and added to the ZIP. |
 | [Packwright](https://github.com/CubloomMods/Packwright) | The generic tool that resolves the mod list, writes the lock file and builds the CurseForge ZIP. |
 
 ## Build from source
 Requirements: Python 3.10+, Java 21, Pillow (`pip install pillow`) for the generated art.
 ```
 git clone .../Packwright.git            && pip install -e Packwright
-git clone .../equivalent-access.git     && (cd equivalent-access && ./gradlew build)
 cd mineshoku-equivalent-reincarnation
+python tools/release/addon.py fetch     # downloads the pinned add-on jar into cache/own and checks its SHA-256
 packwright check                        # mod list, lock file and overrides agree
 packwright package                      # -> dist/Mineshoku-Equivalent-Reincarnation-<version>.zip
 ```
+The pinned add-on is a published release of the `equivalent-access` repository. **Until that release is published, `fetch` stops with a 404**; to work
+before that, build the add-on yourself and pin your build: `python tools/release/addon.py pin --from ../equivalent-access/build/libs/equivalent_access-0.1.0.jar`.
+Continuous integration (`.github/workflows/ci.yml`) runs the tests, `tools/verify.py`, `fetch` and the packaging on every push.
 To change the mod list: edit `pack/mods.txt`, then `packwright lock` (needs network). To regenerate generated content see [tools/README.md](tools/README.md).
 
 ## Repository layout
