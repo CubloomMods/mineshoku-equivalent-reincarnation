@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from economy.data import COMPASS_PRICE_EMC
+from economy.data import COMPASS_PLACES
 from quests import model as M
 from quests.chapters import ALL
 from repo import EA_CONFIG_DIR
@@ -23,14 +23,14 @@ def targets(chapters=ALL):
     return seen
 
 
-def display_name(target):
-    name = target.split(':', 1)[-1].replace('_', ' ').title()
-    return 'Any ' + name if target.startswith('#') else name
+def place(target):
+    """(name, price) of a compass target; a target the table does not know is a mistake that stops the build."""
+    return COMPASS_PLACES[target]
 
 
-def build(chapters=ALL, price=COMPASS_PRICE_EMC):
-    entries = [{'id': target.replace('#', 'tag_').replace(':', '__'), 'category': 'places', 'name': display_name(target), 'note': 'Compass',
-                'limit': 0, 'price': price,
+def build(chapters=ALL):
+    entries = [{'id': target.replace('#', 'tag_').replace(':', '__'), 'category': 'places', 'name': place(target)[0], 'note': 'Compass',
+                'limit': 0, 'price': place(target)[1],
                 'details': ['Points at the nearest one when you right-click it.', 'Each use costs EMC.'],
                 'stack': {'id': 'equivalent_access:surveyor_compass', 'count': 1, 'components': {'equivalent_access:locate': target}}}
                for target in targets(chapters)]

@@ -2,11 +2,11 @@ import json
 import unittest
 
 import support
-from economy.data import COMPASS_PRICE_EMC
+from economy.data import (COMPASS_DANGEROUS_EMC, COMPASS_EARLY_EMC, COMPASS_MIDDLE_EMC, COMPASS_NAME_MAX, COMPASS_PLACES)
 from quests import model as M
 from quests.chapters import ALL
 from repo import EA_CONFIG_DIR
-from locator.make_locator import build, display_name, targets
+from locator.make_locator import build, place, targets
 
 SHOP = build()
 
@@ -23,13 +23,33 @@ class LocatorShopTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(all(i.replace('_', '').isalnum() for i in ids), ids)
 
-    def test_a_compass_is_sold_without_limit_at_the_set_price(self):
+    def test_a_compass_is_sold_without_limit_as_a_surveyors_compass(self):
         for entry in SHOP['entries']:
-            self.assertEqual((entry['limit'], entry['price'], entry['stack']['id']), (0, COMPASS_PRICE_EMC, 'equivalent_access:surveyor_compass'))
+            self.assertEqual((entry['limit'], entry['stack']['id']), (0, 'equivalent_access:surveyor_compass'))
 
-    def test_names_are_readable(self):
-        self.assertEqual(display_name('mushoku_tensei:goblin_village'), 'Goblin Village')
-        self.assertEqual(display_name('#minecraft:village'), 'Any Village')
+    def test_every_place_the_book_names_has_a_tier_and_the_table_has_no_stray_places(self):
+        self.assertEqual(sorted(targets()), sorted(COMPASS_PLACES))
+
+    def test_names_fit_a_shop_row(self):
+        for target, (name, _) in COMPASS_PLACES.items():
+            self.assertLessEqual(len(name), COMPASS_NAME_MAX, target)
+        names = [n for n, _ in COMPASS_PLACES.values()]
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_prices_follow_the_tiers(self):
+        self.assertTrue(COMPASS_EARLY_EMC < COMPASS_MIDDLE_EMC < COMPASS_DANGEROUS_EMC)
+        self.assertEqual({p for _, p in COMPASS_PLACES.values()}, {COMPASS_EARLY_EMC, COMPASS_MIDDLE_EMC, COMPASS_DANGEROUS_EMC})
+        self.assertEqual(place('minecraft:shipwreck')[1], COMPASS_EARLY_EMC)
+        self.assertEqual(place('minecraft:ancient_city')[1], COMPASS_MIDDLE_EMC)
+        self.assertEqual(place('mushoku_tensei:labyrinth_s')[1], COMPASS_DANGEROUS_EMC)
+
+    def test_a_place_with_no_tier_stops_the_build(self):
+        with self.assertRaises(KeyError):
+            place('mod:unknown')
+
+    def test_a_dangerous_place_is_never_cheaper_than_an_early_one_in_the_shop(self):
+        price = {e['stack']['components']['equivalent_access:locate']: e['price'] for e in SHOP['entries']}
+        self.assertGreater(price['mushoku_tensei:labyrinth_s'], price['minecraft:village_plains'])
 
     def test_the_order_follows_the_book(self):
         self.assertEqual(targets()[0], '#minecraft:village')

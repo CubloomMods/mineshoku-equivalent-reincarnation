@@ -17,7 +17,7 @@
    "name": "Any Village",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 1000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -33,10 +33,10 @@
   {
    "id": "mushoku_tensei__labyrinth_e",
    "category": "places",
-   "name": "Labyrinth E",
+   "name": "E Labyrinth",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 5000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -55,7 +55,7 @@
    "name": "Training Hall",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 5000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -74,7 +74,7 @@
    "name": "Goblin Village",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 5000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -90,10 +90,10 @@
   {
    "id": "mushoku_tensei__labyrinth_d",
    "category": "places",
-   "name": "Labyrinth D",
+   "name": "D Labyrinth",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 5000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -109,10 +109,10 @@
   {
    "id": "mushoku_tensei__labyrinth_c",
    "category": "places",
-   "name": "Labyrinth C",
+   "name": "C Labyrinth",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 5000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -128,10 +128,10 @@
   {
    "id": "mushoku_tensei__red_dragon_nest",
    "category": "places",
-   "name": "Red Dragon Nest",
+   "name": "Dragon Nest",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 25000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -147,10 +147,10 @@
   {
    "id": "mushoku_tensei__labyrinth_b",
    "category": "places",
-   "name": "Labyrinth B",
+   "name": "B Labyrinth",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 25000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -166,10 +166,10 @@
   {
    "id": "mushoku_tensei__labyrinth_a",
    "category": "places",
-   "name": "Labyrinth A",
+   "name": "A Labyrinth",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 25000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -185,10 +185,10 @@
   {
    "id": "mushoku_tensei__labyrinth_s",
    "category": "places",
-   "name": "Labyrinth S",
+   "name": "S Labyrinth",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 25000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -204,10 +204,10 @@
   {
    "id": "mushoku_tensei__red_dragon_lair",
    "category": "places",
-   "name": "Red Dragon Lair",
+   "name": "Dragon Lair",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 25000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -223,10 +223,10 @@
   {
    "id": "minecraft__village_plains",
    "category": "places",
-   "name": "Village Plains",
+   "name": "Plains Village",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 1000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -245,7 +245,7 @@
    "name": "Small Dungeon",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 1000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -261,10 +261,10 @@
   {
    "id": "bettermineshafts__mineshaft_oak",
    "category": "places",
-   "name": "Mineshaft Oak",
+   "name": "Oak Mineshaft",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 1000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -283,7 +283,7 @@
    "name": "Desert Pyramid",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 1000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -299,10 +299,10 @@
   {
    "id": "minecraft__pillager_outpost",
    "category": "places",
-   "name": "Pillager Outpost",
+   "name": "Outpost",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 1000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -321,7 +321,7 @@
    "name": "Shipwreck",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 1000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -340,7 +340,7 @@
    "name": "Mansion",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 5000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -359,7 +359,7 @@
    "name": "Ancient City",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 5000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -375,10 +375,10 @@
   {
    "id": "minecraft__monument",
    "category": "places",
-   "name": "Monument",
+   "name": "Ocean Monument",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 5000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -397,7 +397,7 @@
    "name": "Trial Chambers",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 5000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -413,10 +413,10 @@
   {
    "id": "minecraft__bastion_remnant",
    "category": "places",
-   "name": "Bastion Remnant",
+   "name": "Bastion",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 25000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."
@@ -435,7 +435,7 @@
    "name": "Stronghold",
    "note": "Compass",
    "limit": 0,
-   "price": 2500,
+   "price": 25000,
    "details": [
     "Points at the nearest one when you right-click it.",
     "Each use costs EMC."

@@ -66,8 +66,35 @@ TRAINING_FLOOR_EMC = 500
 TRAINING_BOUNTY_MARGIN = 1.5
 TRAINING_MARGIN = 1.2
 TRAINING_UNLOCK_KILLS = 1
-# Locator: a lost Surveyor's Compass can be bought again for any place the book has given one for.
-COMPASS_PRICE_EMC = 2_500
+# Locator: a lost Surveyor's Compass can be bought again for any place the book has given one for. The price follows how far and how
+# dangerous the place is (early 1,000, middle 5,000, dangerous 25,000) and the name is short enough for a shop row (COMPASS_NAME_MAX).
+COMPASS_NAME_MAX = 14
+COMPASS_EARLY_EMC, COMPASS_MIDDLE_EMC, COMPASS_DANGEROUS_EMC = 1_000, 5_000, 25_000
+COMPASS_PLACES = {   # structure id or #tag: (name, price)
+    '#minecraft:village': ('Any Village', COMPASS_EARLY_EMC),
+    'minecraft:village_plains': ('Plains Village', COMPASS_EARLY_EMC),
+    'betterdungeons:small_dungeon': ('Small Dungeon', COMPASS_EARLY_EMC),
+    'bettermineshafts:mineshaft_oak': ('Oak Mineshaft', COMPASS_EARLY_EMC),
+    'minecraft:desert_pyramid': ('Desert Pyramid', COMPASS_EARLY_EMC),
+    'minecraft:pillager_outpost': ('Outpost', COMPASS_EARLY_EMC),
+    'minecraft:shipwreck': ('Shipwreck', COMPASS_EARLY_EMC),
+    'mushoku_tensei:labyrinth_e': ('E Labyrinth', COMPASS_MIDDLE_EMC),
+    'mushoku_tensei:labyrinth_d': ('D Labyrinth', COMPASS_MIDDLE_EMC),
+    'mushoku_tensei:labyrinth_c': ('C Labyrinth', COMPASS_MIDDLE_EMC),
+    'equivalent_reincarnation:training_hall': ('Training Hall', COMPASS_MIDDLE_EMC),
+    'mushoku_tensei:goblin_village': ('Goblin Village', COMPASS_MIDDLE_EMC),
+    'minecraft:mansion': ('Mansion', COMPASS_MIDDLE_EMC),
+    'minecraft:ancient_city': ('Ancient City', COMPASS_MIDDLE_EMC),
+    'minecraft:monument': ('Ocean Monument', COMPASS_MIDDLE_EMC),
+    'minecraft:trial_chambers': ('Trial Chambers', COMPASS_MIDDLE_EMC),
+    'mushoku_tensei:labyrinth_b': ('B Labyrinth', COMPASS_DANGEROUS_EMC),
+    'mushoku_tensei:labyrinth_a': ('A Labyrinth', COMPASS_DANGEROUS_EMC),
+    'mushoku_tensei:labyrinth_s': ('S Labyrinth', COMPASS_DANGEROUS_EMC),
+    'mushoku_tensei:red_dragon_nest': ('Dragon Nest', COMPASS_DANGEROUS_EMC),
+    'mushoku_tensei:red_dragon_lair': ('Dragon Lair', COMPASS_DANGEROUS_EMC),
+    'minecraft:bastion_remnant': ('Bastion', COMPASS_DANGEROUS_EMC),
+    'minecraft:stronghold': ('Stronghold', COMPASS_DANGEROUS_EMC),
+}
 
 TRAINING_CATEGORIES = (   # (id, shop tab name, icon, creatures)
     ('beasts', 'Beasts', 'minecraft:bone', ('goblin', 'terminate_boar', 'acid_wolf', 'assault_dog', 'pax_coyote', 'wing_goat', 'luster_grizzly',
