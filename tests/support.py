@@ -6,13 +6,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 
 from quests import model as M            # noqa: E402
-from quests.registry import Registry     # noqa: E402
+from lib.registry import Registry        # noqa: E402
+from quests.registry import OWN_ITEMS, load_registry  # noqa: E402,F401
 
 
 def small_registry():
     return Registry(items=frozenset({'minecraft:stone', 'minecraft:book', 'ftbquests:book'}),
                     structures=frozenset({'mushoku_tensei:labyrinth_e'}),
-                    entities=frozenset({'mushoku_tensei:goblin'}))
+                    entities=frozenset({'mushoku_tensei:goblin'}), extra_items=OWN_ITEMS)
 
 
 class FakeChapter:

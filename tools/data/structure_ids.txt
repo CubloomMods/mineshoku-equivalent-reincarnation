@@ -1,4 +1,3 @@
-ae2:meteorite
 betterdungeons:skeleton_dungeon
 betterdungeons:small_dungeon
 betterdungeons:small_nether_dungeon

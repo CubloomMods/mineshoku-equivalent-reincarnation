@@ -3,6 +3,8 @@
 # Launches the isolated test client (portablemc, test/client) into TestWorld and kills it after the timeout.
 # For a normal play session do NOT use this: start the client by hand so nothing is closed under you.
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)"
+cd "$ROOT"
+python tools/testing/instance.py guard client || exit 1   # never start over a running client
 cd "$ROOT/test/client"
 mkdir -p mc/kubejs/server_scripts
 cp "$ROOT/tools/testing/devtest/zz_test_autostop.js" mc/kubejs/server_scripts/

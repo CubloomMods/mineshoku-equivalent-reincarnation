@@ -3,7 +3,7 @@ import unittest
 import support
 from support import M, FakeChapter, small_registry
 from quests.chapters import ALL
-from quests.registry import Registry
+from quests.registry import load_registry
 from quests.validate import Problems, QuestValidator
 
 
@@ -66,7 +66,7 @@ class ValidatorTest(unittest.TestCase):
 class RealBookTest(unittest.TestCase):
     def test_the_real_quest_book_has_no_problems(self):
         problems, validator = Problems(), None
-        validator = QuestValidator(Registry.load(), problems)
+        validator = QuestValidator(load_registry(), problems)
         for chapter in ALL:
             validator.check_chapter(chapter, chapter.quests())
         self.assertEqual(list(problems), [])

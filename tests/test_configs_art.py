@@ -7,7 +7,7 @@ import support
 from support import FakeChapter, small_registry
 from quests import art, configs
 from quests.chapters import ALL
-from quests.registry import Registry
+from quests.registry import load_registry
 from quests.validate import Problems
 from repo import EA_CONFIG_DIR
 
@@ -23,7 +23,7 @@ class ConfigsTest(unittest.TestCase):
     def test_written_files_equal_the_committed_ones(self):
         with tempfile.TemporaryDirectory() as tmp:
             problems = Problems()
-            configs.write_all(Path(tmp), ALL, Registry.load(), problems)
+            configs.write_all(Path(tmp), ALL, load_registry(), problems)
             self.assertEqual(list(problems), [])
             for name in ('generators.json', 'milestones.json', 'knowledge_sets.json', 'summon.json', 'locator.json', 'income.json'):
                 fresh = json.loads((Path(tmp) / name).read_text(encoding='utf-8'))
