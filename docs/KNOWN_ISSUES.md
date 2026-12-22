@@ -12,6 +12,9 @@ Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not 
 3. **Six tiny exploit loops remain**, each worth a few EMC per craft, and three rounding-class lines: 2 andesite from diorite + cobblestone
    (+15), 6 glass to 16 glass panes (+10), 9 gold nuggets to an ingot (+5), 9 iron nuggets to an ingot (+4), 9 ianthium nuggets to an ingot (+4),
    a black iron ingot to 9 nuggets (+3). They are small next to passive income; fix them with recipe edits only if a zero-warning log matters.
+3b. **Native progression is modelled, not played.** There is no price solver: Library, Study and Training prices are inputs and the simulator reports
+   the hours. Mineshoku monsters drop magic stones by guild rank (100,000 to 1,500,000 EMC), so Training sigils drop nothing. Race caps are only a
+   note. FTB Quests accepts a quest completed by command even with open prerequisites. See docs/PLAYTEST.md.
 4. **Raw ores have no EMC** (deliberate: smelt them first). Spawn eggs, command blocks and other admin items have none either.
 5. **Project Expansion's top tiers are astronomically priced** (its final collector is on the order of 10^15 EMC). Not re-measured; treat
    as a very late goal or rebalance.

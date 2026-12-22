@@ -1,0 +1,33 @@
+# Playtest scenarios (native progression)
+
+What the scripted runs could not do: they loaded the quest book and the add-on on a server and a real client, fired the Mage and Swordsman
+detections by command, and placed and located the Training Hall. Everything below needs a person in a fresh world. Tick, and write down
+what surprised you. Run `python tools/economy/simulate.py` for the pacing the numbers below are checked against.
+
+## Library and Study (Equivalent Access shop)
+- [ ] Codex > Library: a spell row is locked until the school's proficiency and Knowledge reach the rank's thresholds (Elementary 10/0, Intermediate 40/25,
+      Advanced 120/100, Saint 300/250, King 600/500, Emperor 1200/1000, God 2500/2000), and the lock text names what is missing.
+- [ ] A Study row sells the Knowledge still missing for a rank: the price shrinks as Knowledge grows, and a second purchase cannot overspend.
+- [ ] Buying a spell teaches it at once; the purchase is refused (not charged) if a threshold was lost in between (the server re-checks).
+- [ ] The manaless origin sees the chapters and a note, and cannot buy.
+- [ ] Races limited to Intermediate or Advanced get only a note; nothing blocks the purchase (race caps are not enforced).
+
+## Detection in the real game
+- [ ] Mage chapter: quests complete by themselves when Knowledge, proficiency and spells reach their numbers; none needs a checkbox.
+- [ ] Swordsman chapter: Conditioning, Discipline, the Trial, the aura, styles and techniques complete when they happen, not before.
+      A quest completed by command can show as done while its prerequisites are open (FTB Quests behaviour).
+- [ ] Time how long Conditioning (50) and Discipline (100) take with real play.
+
+## Training
+- [ ] Codex > Training sells a sigil for every creature, as often as you like, and the price is stable between purchases.
+- [ ] A summoned creature drops nothing, also when killed by a spell or an arrow. (`/kill` removes Mineshoku mobs without drops anyway, so use real damage.)
+- [ ] The Training Hall appears on open ground (plains, forest, taiga, savanna), `The Training Hall` quest completes inside it, and its compass leads there.
+- [ ] No quest hands out a Summoning Sigil.
+
+## Rewards and pacing
+- [ ] The first quest pays the Study stipend; the first Elementary spell can be bought at once, in any school.
+- [ ] Note EMC per hour at hours 1, 3, 10 and 20. The simulator's target is the top of the tree within about 40 online hours
+      (specialist about 20 h, generalist about 35 h).
+
+## Not covered by anything
+- Multiplayer, FTB Teams, existing saves, dedicated-server install, performance, CurseForge import, GitHub CI (the add-on commit must be pushed first).
