@@ -40,7 +40,7 @@ class TutorialChapter(Chapter):
                 'Achievements in The Estate chapter reward growing your income.'],
                 rewards=[Voucher(100)]),
             Quest('compass', 'Finding Places', 'minecraft:compass', 3, 6, ['income'], desc=[
-                'A Surveyor\'s Compass finds the nearest structure of one kind. Right-click it and it tells you the direction and distance. Each search costs 500 EMC.',
+                'A Surveyor\'s Compass finds the nearest structure of one kind. Right-click it and it tells you the direction and distance.',
                 'This one is set to villages. Find one, trade, and use its beds and workstations.'],
                 rewards=[Compass('#minecraft:village')]),
             Quest('night', 'Survive the Night', 'minecraft:iron_sword', 6, 6, ['compass'], tasks=[Kill('minecraft:zombie', 3)], desc=[

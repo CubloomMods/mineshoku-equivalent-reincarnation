@@ -8,7 +8,7 @@ from economy.model import ActiveStage, ChapterWindow, EmcMilestone, GeneratorSpe
 
 BASE_EMC_PER_MINUTE = 10          # income every player has before owning any generator
 INCOME_INTERVAL_TICKS = 10        # income is paid this often (lossless carry), so the UI feels live
-LOCATOR_EMC_COST = 500            # Surveyor's Compass use
+LOCATOR_EMC_COST = 0              # Surveyor's Compass use: free. A compass is bought once (Places shop), using it is not a purchase.
 LOCATOR_SEARCH_RADIUS_CHUNKS = 100
 ITEM_REWARD_WARN_EMC = 5_000       # the reward policy warns about a quest reward item worth more than this
 

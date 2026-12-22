@@ -30,6 +30,15 @@ class QuestTextTest(unittest.TestCase):
             self.assertRegex(MAGE[rank].desc[0], r'\d+ Proficiency and \d+ Knowledge', rank)
 
 
+    def test_no_quest_says_a_compass_costs_emc_to_use(self):
+        said = [(c.key, q.key) for c in ALL for q in c.quests() for line in q.desc if 'compass' in line.lower() and ('costs' in line and 'EMC' in line)]
+        self.assertEqual(said, [])
+
+    def test_the_compass_is_free_to_use(self):
+        locator = json.loads((EA_CONFIG_DIR / 'locator.json').read_text(encoding='utf-8'))
+        self.assertEqual(locator['emcCost'], 0)
+
+
 class ShopRowTextTest(unittest.TestCase):
     def test_a_study_row_has_one_line_naming_the_goal(self):
         study = [e for e in SHOPS['library']['entries'] if e['id'].startswith('study_')]
@@ -44,9 +53,9 @@ class ShopRowTextTest(unittest.TestCase):
                 self.assertRegex(e['details'][0], r'^Mana cost: ', e['id'])
                 self.assertEqual(len(e['details']), 1, e['id'])
 
-    def test_a_place_row_gives_only_the_cost_of_using_the_compass(self):
+    def test_a_place_row_has_no_detail_lines_using_a_compass_is_free(self):
         for e in SHOPS['locator']['entries']:
-            self.assertEqual(e['details'], ['Use: 500 EMC'], e['id'])
+            self.assertEqual(e['details'], [], e['id'])
 
     def test_no_row_of_any_shop_has_more_than_three_detail_lines(self):
         for name, shop in SHOPS.items():

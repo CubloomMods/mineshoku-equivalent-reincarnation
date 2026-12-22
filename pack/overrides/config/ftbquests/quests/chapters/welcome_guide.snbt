@@ -29,7 +29,7 @@
 			icon: {id: "waystones:waystone"}
 			x: 3.0d
 			y: 0.0d
-			description: ["Dungeons, mineshafts, many village styles and Mineshoku's own labyrinths and dragon lairs wait to be explored. Waystones let you travel between places you have visited, and Lootr gives every player their own copy of dungeon loot.", "Lost? A Surveyor's Compass finds the nearest structure of one kind, for a little EMC. JEI shows recipes, Jade shows what you look at, and FTB Chunks opens its map with the \"{key.ftbchunks.map}\" key."]
+			description: ["Dungeons, mineshafts, many village styles and Mineshoku's own labyrinths and dragon lairs wait to be explored. Waystones let you travel between places you have visited, and Lootr gives every player their own copy of dungeon loot.", "Lost? A Surveyor's Compass finds the nearest structure of one kind, free to use. JEI shows recipes, Jade shows what you look at, and FTB Chunks opens its map with the \"{key.ftbchunks.map}\" key."]
 			id: "2AE6A9CFF1562274"
 			dependencies: ["1683D57155008C24"]
 			tasks: [

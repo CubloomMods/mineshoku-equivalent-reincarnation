@@ -91,7 +91,7 @@
 			icon: {id: "minecraft:compass"}
 			x: 3.0d
 			y: 6.0d
-			description: ["A Surveyor's Compass finds the nearest structure of one kind. Right-click it and it tells you the direction and distance. Each search costs 500 EMC.", "This one is set to villages. Find one, trade, and use its beds and workstations."]
+			description: ["A Surveyor's Compass finds the nearest structure of one kind. Right-click it and it tells you the direction and distance.", "This one is set to villages. Find one, trade, and use its beds and workstations."]
 			id: "4237434B0EFD5BEC"
 			dependencies: ["2777562B308E6E5F"]
 			tasks: [

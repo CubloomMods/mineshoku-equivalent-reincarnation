@@ -30,7 +30,7 @@
 			icon: {id: "mushoku_tensei:labyrinth_circle"}
 			x: 0.0d
 			y: 3.0d
-			description: ["Find and enter a Rank E labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it costs 500 EMC a search and tells you the direction and distance. Bring food, light and an escape plan."]
+			description: ["Find and enter a Rank E labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it tells you the direction and distance. Bring food, light and an escape plan."]
 			id: "3B426BF3C7CFF416"
 			dependencies: ["2A9BF5F2C285E6C5"]
 			tasks: [
@@ -46,7 +46,7 @@
 			icon: {id: "mushoku_tensei:labyrinth_circle"}
 			x: 3.0d
 			y: 3.0d
-			description: ["Find and enter a Rank D labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it costs 500 EMC a search and tells you the direction and distance. Bring food, light and an escape plan."]
+			description: ["Find and enter a Rank D labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it tells you the direction and distance. Bring food, light and an escape plan."]
 			id: "4016B9FA3D2A47EA"
 			dependencies: ["3B426BF3C7CFF416"]
 			tasks: [
@@ -63,7 +63,7 @@
 			icon: {id: "mushoku_tensei:labyrinth_circle"}
 			x: 6.0d
 			y: 3.0d
-			description: ["Find and enter a Rank C labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it costs 500 EMC a search and tells you the direction and distance. Bring food, light and an escape plan."]
+			description: ["Find and enter a Rank C labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it tells you the direction and distance. Bring food, light and an escape plan."]
 			id: "4DF3EAB15BAEDBA8"
 			dependencies: ["4016B9FA3D2A47EA"]
 			tasks: [
@@ -79,7 +79,7 @@
 			icon: {id: "mushoku_tensei:labyrinth_circle"}
 			x: 0.0d
 			y: 6.0d
-			description: ["Find and enter a Rank B labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it costs 500 EMC a search and tells you the direction and distance. Bring food, light and an escape plan."]
+			description: ["Find and enter a Rank B labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it tells you the direction and distance. Bring food, light and an escape plan."]
 			id: "7BD4F2F540978C40"
 			dependencies: ["4DF3EAB15BAEDBA8"]
 			tasks: [
@@ -95,7 +95,7 @@
 			icon: {id: "mushoku_tensei:labyrinth_circle"}
 			x: 3.0d
 			y: 6.0d
-			description: ["Find and enter a Rank A labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it costs 500 EMC a search and tells you the direction and distance. Bring food, light and an escape plan."]
+			description: ["Find and enter a Rank A labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it tells you the direction and distance. Bring food, light and an escape plan."]
 			id: "2B833138BC4BD015"
 			dependencies: ["7BD4F2F540978C40"]
 			tasks: [
@@ -111,7 +111,7 @@
 			icon: {id: "mushoku_tensei:labyrinth_circle"}
 			x: 6.0d
 			y: 6.0d
-			description: ["Find and enter a Rank S labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it costs 500 EMC a search and tells you the direction and distance. Bring food, light and an escape plan."]
+			description: ["Find and enter a Rank S labyrinth. Its guardians guard its core, and its traps teleport the careless.", "Use your compass: it tells you the direction and distance. Bring food, light and an escape plan."]
 			id: "1B03C54636095CF5"
 			dependencies: ["2B833138BC4BD015"]
 			tasks: [

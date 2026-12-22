@@ -18,7 +18,7 @@ class WelcomeChapter(Chapter):
                 'Nothing here is mandatory in order. Pick the path that sounds fun.'], subtitle='Start here'),
             Quest('world', 'The World', 'waystones:waystone', 3, 0, ['premise'], desc=[
                 'Dungeons, mineshafts, many village styles and Mineshoku\'s own labyrinths and dragon lairs wait to be explored. Waystones let you travel between places you have visited, and Lootr gives every player their own copy of dungeon loot.',
-                'Lost? A Surveyor\'s Compass finds the nearest structure of one kind, for a little EMC. JEI shows recipes, Jade shows what you look at, and FTB Chunks opens its map with the "{key.ftbchunks.map}" key.']),
+                'Lost? A Surveyor\'s Compass finds the nearest structure of one kind, free to use. JEI shows recipes, Jade shows what you look at, and FTB Chunks opens its map with the "{key.ftbchunks.map}" key.']),
             Quest('controls', 'Controls', 'minecraft:lever', 6, 0, ['world'], desc=[
                 'Open the Codex (Transmutation, Estate): the "{key.equivalent_access.open_codex}" key. Player information: "{key.mushoku_tensei.open_player_info}". Cast: "{key.mushoku_tensei.cast_spell}". Spell wheel: "{key.mushoku_tensei.cycle_spell}".',
                 'Battle Aura: "{key.mushoku_tensei.toggle_touki}" and "{key.mushoku_tensei.cycle_touki_intensity}". Sword technique: "{key.mushoku_tensei.use_technique}" and "{key.mushoku_tensei.cycle_technique}". Dodge: "{key.mushoku_tensei.dodge}". Guard: "{key.mushoku_tensei.guard}". Lock on: "{key.mushoku_tensei.lock_on}".',

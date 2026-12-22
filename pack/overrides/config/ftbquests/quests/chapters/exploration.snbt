@@ -16,7 +16,7 @@
 			x: 0.0d
 			y: 0.0d
 			size: 1.4d
-			description: ["The compass in your hand points at one kind of structure. Right-click it and it tells you the direction and distance.", "Each use costs 500 EMC, and every visit below rewards a compass for the next place. Tick the box when ready."]
+			description: ["The compass in your hand points at one kind of structure. Right-click it and it tells you the direction and distance.", "Every visit below rewards a compass for the next place. Tick the box when ready."]
 			id: "2697C9AA0CCB370F"
 			tasks: [
 				{id: "2C81DDCE0E73F2D3", type: "checkmark"}

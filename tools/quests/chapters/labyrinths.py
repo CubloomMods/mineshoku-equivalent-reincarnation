@@ -31,7 +31,7 @@ class LabyrinthsChapter(Chapter):
             b.add('labyrinth_' + g, 'Rank %s Labyrinth' % g.upper(), 'mushoku_tensei:labyrinth_circle', i % 3, 1 + i // 3,
                   [prev], tasks=[Structure('mushoku_tensei:labyrinth_' + g)], desc=[
                       'Find and enter a Rank %s labyrinth. Its guardians guard its core, and its traps teleport the careless.' % g.upper(),
-                      'Use your compass: it costs 500 EMC a search and tells you the direction and distance. Bring food, light and an escape plan.'],
+                      'Use your compass: it tells you the direction and distance. Bring food, light and an escape plan.'],
                   rewards=rewards)
             prev = 'labyrinth_' + g
         # dragons
