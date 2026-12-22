@@ -25,7 +25,8 @@ what surprised you. Run `python tools/economy/simulate.py` for the pacing the nu
 - [ ] The Places tab sells a replacement compass for every place the book has handed one out for (1,000 early, 5,000 middle, 25,000 dangerous), with names that fit; the Codex tabs fit the window (icons only, names on hover).
 - [ ] Detected quest tasks show a bar ("12 / 50"): Conditioning while you fight, Discipline on the dummy, Knowledge and Proficiency while you study and cast, EMC held, generators, income. A goal that is not a count (win the Trial, turn the aura on) shows 0 / 1. Does the bar move within about 5 seconds, and does the quest still complete by itself at the end?
 - [ ] The rank quests (Advanced and up) show only the proficiency bar; check that this is not confusing.
-- [ ] The Training Hall appears on open ground (plains, forest, taiga, savanna), `The Training Hall` quest completes inside it, and its compass leads there.
+- [ ] Create a NEW world: no "experimental settings" warning, and its `level.dat` has `confirmedExperimentalSettings` = 0 (the hall now comes from the Steadings jar, not from a data pack).
+- [ ] The Training Hall appears on open ground (many land biomes, about every 24 chunks), `The Training Hall` quest completes inside it, its compass leads there, and Ghislaine stands in the hall (right-click her with a sword in hand once your aura is awake; she wants iron or gold ingots).
 - [ ] No quest hands out a Summoning Sigil, and the first spell comes with a basic mage staff.
 - [ ] Every detected quest shows its own goal and icon instead of "Custom".
 
