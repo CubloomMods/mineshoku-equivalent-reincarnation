@@ -1,13 +1,14 @@
 # Changelog
 
 ## 0.1.0-beta (unreleased)
-First public version. NeoForge 21.1.268, Minecraft 1.21.1, 45 pinned mods, Mineshoku 0.1.0-alpha-m195 as the magic and combat core.
+First public version. NeoForge 21.1.268, Minecraft 1.21.1, 46 pinned mods, Mineshoku 0.1.0-alpha-m195 as the magic and combat core.
 
 ### The pack
 - An adventure pack: **no machine mods**. An earlier 52-mod build had Create, Mekanism, Industrial Foregoing, Mystical Agriculture,
   Applied Energistics and others; they were removed on purpose.
 - **Vanilla rules**: no custom gamerules, difficulty or hunger changes.
 - First-join kit is the Quest Book only. The first quests give a backpack and small EMC vouchers; there is no Transmutation Table to craft.
+- FTB XMod Compat is installed so that clicking a quest item opens its recipe and uses in JEI.
 - FancyMenu title hub, themed loading screens, quest-book theme in the Mineshoku parchment, wood and gold style.
 
 ### Equivalent Access (our own add-on, separate repository)

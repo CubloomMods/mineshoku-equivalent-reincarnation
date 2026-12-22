@@ -9,7 +9,7 @@ magic and the sword. Economy: ProjectE's EMC plus our own add-on **Equivalent Ac
 hunger). **No machine mods**: they were removed on purpose, and cozy mods were rejected too.
 
 ## Decisions (kept unless evidence says otherwise)
-- 45 pinned mods (`pack/mods.txt` -> `pack/mods.lock.json`, resolved through the CFWidget mirror). No third-party jar is redistributed.
+- 46 pinned mods (`pack/mods.txt` -> `pack/mods.lock.json`, resolved through the CFWidget mirror). No third-party jar is redistributed.
 - EMC is the currency. The Codex (apostrophe) replaces ProjectE's Transmutation screen on the client; ProjectE's rules are untouched.
 - Spells are skills, not items: the Library teaches them directly (`mushoku spell give`), gated by Mineshoku's own rank proficiency and a
   skill tree. Tomes and treatises are not sold and have no EMC.

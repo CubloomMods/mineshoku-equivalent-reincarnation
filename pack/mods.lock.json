@@ -165,6 +165,20 @@
   ]
  },
  {
+  "slug": "ftb-xmod-compat",
+  "title": "FTB XMod Compat",
+  "projectID": 889915,
+  "fileID": 10118842,
+  "file": "ftb-xmod-compat-neoforge-21.1.15.jar",
+  "size": 156168,
+  "type": "release",
+  "cat": "quests",
+  "sides": [
+   "Client",
+   "Server"
+  ]
+ },
+ {
   "slug": "kubejs",
   "title": "KubeJS",
   "projectID": 238086,
