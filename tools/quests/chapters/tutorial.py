@@ -42,7 +42,7 @@ class TutorialChapter(Chapter):
                 'Open your Transmutation interface and drop an item you have into it. It is gone, but you now know it forever and gained its EMC.',
                 'Anything you have learned can be created from your EMC at any time, so burn one of everything you find. Tick the box when you have done it.'],
                 rewards=[Voucher(250)]),
-            Quest('income', 'Your First Generator', 'minecraft:crafting_table', 0, 6, [], tasks=[Custom()], desc=[
+            Quest('income', 'Your First Generator', 'minecraft:crafting_table', 0, 6, [], tasks=[Custom('Own a generator')], desc=[
                 'Your soul earns a little EMC every minute just by being alive. Generators earn more, and they exist only in your Codex: nothing is placed in the world.',
                 'Open the Codex ("{key.equivalent_access.open_codex}" key), switch to the Estate tab and buy an Apprentice\'s Workshop with your vouchers. Each one you own earns EMC every minute, and the next one costs a little more.',
                 'This quest completes by itself when you own your first generator. Achievements in The Estate chapter reward growing your income.'],

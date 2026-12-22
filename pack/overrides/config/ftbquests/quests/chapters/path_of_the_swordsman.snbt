@@ -32,7 +32,7 @@
 			description: ["Before the Battle Aura can wake, the body has to be ready. Kill hostile monsters in melee: each kill counts when you were hurt in the last ten seconds, and half as much when you were not.", "Kills in quick succession count less, so keep moving between fights. Reach 50.", "This quest completes by itself when it happens."]
 			id: "1CC4333EB5063DB8"
 			tasks: [
-				{id: "6826E4E7503929F0", type: "custom"}
+				{id: "6826E4E7503929F0", type: "custom", title: "Condition your body (50)", icon: {id: "minecraft:iron_boots"}}
 			]
 			rewards: [
 				{id: "0BB458F1E59959C7", type: "item", item: {id: "minecraft:cooked_beef", count: 16}}
@@ -88,7 +88,7 @@
 			id: "1EA5AA63D0A0CDDA"
 			dependencies: ["1CC4333EB5063DB8", "005CB4D8E3DCB5C5"]
 			tasks: [
-				{id: "214671E4E7FB665C", type: "custom"}
+				{id: "214671E4E7FB665C", type: "custom", title: "Strike the dummy (100)", icon: {id: "mushoku_tensei:grip_gloves"}}
 			]
 			rewards: [
 				{id: "5DD044AD168048F8", type: "item", item: {id: "mushoku_tensei:grip_gloves"}}
@@ -103,7 +103,7 @@
 			id: "45D6ACDC8A9D1F8E"
 			dependencies: ["1EA5AA63D0A0CDDA"]
 			tasks: [
-				{id: "0743232EDC8868F6", type: "custom"}
+				{id: "0743232EDC8868F6", type: "custom", title: "Win a fight you should have lost", icon: {id: "minecraft:totem_of_undying"}}
 			]
 			rewards: [
 				{id: "700BD445A53BD498", type: "item", item: {id: "mushoku_tensei:might_ring"}}
@@ -118,7 +118,7 @@
 			id: "4F3E4C49E2C4D191"
 			dependencies: ["45D6ACDC8A9D1F8E"]
 			tasks: [
-				{id: "0142687374C93B1D", type: "custom"}
+				{id: "0142687374C93B1D", type: "custom", title: "Turn your Battle Aura on", icon: {id: "mushoku_tensei:might_ring"}}
 			]
 			rewards: [
 			]
@@ -132,7 +132,7 @@
 			id: "65B5B337C93E587D"
 			dependencies: ["4F3E4C49E2C4D191"]
 			tasks: [
-				{id: "58CBEE3851152888", type: "custom"}
+				{id: "58CBEE3851152888", type: "custom", title: "Reach Touki rank Intermediate", icon: {id: "minecraft:experience_bottle"}}
 			]
 			rewards: [
 			]
@@ -146,7 +146,7 @@
 			id: "23C9103ED3C14F17"
 			dependencies: ["4F3E4C49E2C4D191"]
 			tasks: [
-				{id: "588D266B3804F3E8", type: "custom"}
+				{id: "588D266B3804F3E8", type: "custom", title: "Grow a sword style", icon: {id: "minecraft:iron_sword"}}
 			]
 			rewards: [
 			]
@@ -160,7 +160,7 @@
 			id: "63E4E8ACEB1793F9"
 			dependencies: ["23C9103ED3C14F17"]
 			tasks: [
-				{id: "638E2928A6BAD806", type: "custom"}
+				{id: "638E2928A6BAD806", type: "custom", title: "Learn a technique", icon: {id: "minecraft:iron_sword"}}
 			]
 			rewards: [
 			]

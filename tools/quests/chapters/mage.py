@@ -33,35 +33,35 @@ class MageChapter(Chapter):
             'Both matter. A spell needs the Proficiency to cast its rank and the Knowledge to learn it. Craft a book, the first page of your notes. It is also what a Research Desk is made around.',
             'The Guild pays a stipend for it: just enough for the Study of Elementary magic and one Elementary spell.'],
             rewards=[Voucher(FIRST_SPELL_VOUCHER)], subtitle='Begin')
-        b.add('study', 'Study', 'mushoku_tensei:treatise', 0, 1, tasks=[Custom()], desc=[
+        b.add('study', 'Study', 'mushoku_tensei:treatise', 0, 1, tasks=[Custom('Study a school up to 10 Knowledge')], desc=[
             'Open your Codex ("{key.equivalent_access.open_codex}" key), pick the Library tab and choose a school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Its first row is Study: Elementary. Buy it to raise that school\'s Knowledge to 10.',
             'You pay only for the Knowledge you are missing. A treatise you find or buy from a librarian (tiers 1 to 3 for 8, 16 and 32 emeralds, school at random) adds Knowledge too and makes the Study cheaper.',
             'You choose your first school now; every other school is studied separately.', DETECTED])
-        b.add('first_spell', 'Your First Spell', 'mushoku_tensei:spell_tome', 0, 2, ['study'], tasks=[Custom()], desc=[
+        b.add('first_spell', 'Your First Spell', 'mushoku_tensei:spell_tome', 0, 2, ['study'], tasks=[Custom('Learn an Elementary spell')], desc=[
             'With 10 Knowledge you can learn an Elementary spell. Buy one in the same school from the Library: buying it teaches it to you directly.',
             'A spell shows what it still needs in its row: the Proficiency of its rank and the Knowledge for it. Open your player information screen ("{key.mushoku_tensei.open_player_info}") to see your spells, and select one.', DETECTED])
-        b.add('first_cast', 'First Cast', 'minecraft:fire_charge', 0, 3, ['first_spell'], tasks=[Custom()], desc=[
+        b.add('first_cast', 'First Cast', 'minecraft:fire_charge', 0, 3, ['first_spell'], tasks=[Custom('Cast a spell')], desc=[
             'Cast it: use "{key.mushoku_tensei.cast_spell}" (hold to charge for more power, release to cast). Magic costs mana and takes a chant.',
             'Every spell that lands raises the Proficiency of its school. Casting spells below your rank teaches less, so move up when you can.', DETECTED])
         b.add('goblins', 'Target Practice', 'minecraft:bow', 1, 3, ['first_cast'],
               tasks=[Kill('mushoku_tensei:goblin', 3)], desc=[
                   'Goblins are weak and numerous: the traditional first opponent. Defeat three with spells.',
                   'Identify them with your journal to learn what they are weak against.'], rewards=[Give('minecraft:cooked_beef', 8)])
-        b.add('short_chant', 'Shorter Chants', 'minecraft:clock', 1, 4, ['first_cast'], tasks=[Custom()], desc=[
+        b.add('short_chant', 'Shorter Chants', 'minecraft:clock', 1, 4, ['first_cast'], tasks=[Custom('Reach 10 Proficiency in a school')], desc=[
             'With 10 Proficiency in a school you may chant a spell of it in a shorter form. Press "{key.mushoku_tensei.cycle_chant_mode}" to change how you chant.',
             'A short chant is quicker and costs a little power; the full chant is slow but strongest.', DETECTED])
-        b.add('practice', 'Casting Teaches', 'minecraft:experience_bottle', 2, 4, ['first_cast'], tasks=[Custom()], desc=[
+        b.add('practice', 'Casting Teaches', 'minecraft:experience_bottle', 2, 4, ['first_cast'], tasks=[Custom('Reach 30 Knowledge in a school')], desc=[
             'Casting also teaches you, a little: it adds Knowledge to a school until it reaches 30, and no further. After that, only study adds more.',
             'Reach 30 Knowledge in any school.', DETECTED])
         # --- ranks
-        b.add('intermediate', 'Intermediate Rank', 'minecraft:experience_bottle', 0, 4, ['first_cast'], tasks=[Custom()], desc=[
+        b.add('intermediate', 'Intermediate Rank', 'minecraft:experience_bottle', 0, 4, ['first_cast'], tasks=[Custom('Reach 25 Proficiency in a school')], desc=[
             'At 25 Proficiency in a school you reach Intermediate rank in it, and a message tells you so. Only practice earns it: no amount of EMC buys Proficiency.',
             'Elementary spells are enough to get there.', DETECTED])
-        b.add('study_inter', 'Study: Intermediate', 'mushoku_tensei:treatise', 0, 5, ['intermediate'], tasks=[Custom()], desc=[
+        b.add('study_inter', 'Study: Intermediate', 'mushoku_tensei:treatise', 0, 5, ['intermediate'], tasks=[Custom('Reach 40 Knowledge in a school')], desc=[
             'Intermediate spells need 40 Knowledge in their school, and the Intermediate tab of your Magic screen opens at the same number.',
             'Casting alone stops teaching at 30, so the rest comes from study: the Library\'s Study: Intermediate sells exactly the missing points (it needs Intermediate Proficiency first), and treatises of tier 2 or more add 40 at once.',
             'Treatises turn up in dungeon, mineshaft and temple chests and are sold by librarians.', DETECTED])
-        b.add('chantless', 'Chantless Casting', 'minecraft:feather', 1, 5, ['intermediate'], tasks=[Custom()], desc=[
+        b.add('chantless', 'Chantless Casting', 'minecraft:feather', 1, 5, ['intermediate'], tasks=[Custom('Reach 40 Proficiency in a school')], desc=[
             'With 40 Proficiency in a school you learn to cast without a chant. It is the strongest way to cast, and the whole point of practice.',
             'Reach 40 Proficiency in any school.', DETECTED])
         b.add('tome', 'A Spell Tome', 'mushoku_tensei:spell_tome', 2, 5, ['intermediate'],
@@ -71,7 +71,7 @@ class MageChapter(Chapter):
         for rank, previous, col in (('advanced', 'study_inter', 0), ('saint', 'advanced', 0), ('king', 'saint', 0), ('emperor', 'king', 0), ('god', 'emperor', 0)):
             r = RANK[rank]
             row = 6 + ['advanced', 'saint', 'king', 'emperor', 'god'].index(rank)
-            b.add(rank, '%s Rank' % rank.title(), 'minecraft:enchanted_book', col, row, [previous], tasks=[Custom()], desc=[
+            b.add(rank, '%s Rank' % rank.title(), 'minecraft:enchanted_book', col, row, [previous], tasks=[Custom('Reach %s rank' % rank.title())], desc=[
                 '%s magic needs %d Proficiency and %d Knowledge in a school: Proficiency from casting spells of the rank below, Knowledge from the Library\'s Study and from treatises.' % (rank.title(), r.proficiency, r.knowledge),
                 'Treatises of tier 4 and 5 are never sold: they are found in the chests of strongholds, ancient cities, end cities and labyrinths, which is what makes exploring worth it.', DETECTED])
         # --- the workshop

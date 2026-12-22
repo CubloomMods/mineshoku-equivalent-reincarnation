@@ -64,13 +64,13 @@ class ExchangeChapter(Chapter):
                   'Red Matter is the second tier. It is required for later machines and for the strongest tools.'],
               rewards=[Voucher(50_000)])
         # milestones: EMC held. These quests complete themselves, see EMC_MILESTONES in tools/economy/data.py
-        b.add('wealth1', 'Pocket Change', 'minecraft:iron_ingot', 0, 3, [], tasks=[Custom()], desc=[
+        b.add('wealth1', 'Pocket Change', 'minecraft:iron_ingot', 0, 3, [], tasks=[Custom('Hold 2,500 EMC')], desc=[
             'Reach 2,500 EMC in your account. Your soul recalls how to shape iron, copper and coal.',
             'This quest completes by itself when you reach the amount. The recipes it teaches still cost EMC to create.'],
             rewards=[Deed('workshop')])
-        b.add('wealth2', 'Modest Savings', 'minecraft:gold_ingot', 1, 3, ['wealth1'], tasks=[Custom()], desc=[
+        b.add('wealth2', 'Modest Savings', 'minecraft:gold_ingot', 1, 3, ['wealth1'], tasks=[Custom('Hold 25,000 EMC')], desc=[
             'Reach 25,000 EMC. You remember gold, redstone, lapis and quartz.'], rewards=[Deed('farmstead')])
-        b.add('wealth3', 'A Small Fortune', 'minecraft:diamond', 2, 3, ['wealth2'], tasks=[Custom()], desc=[
+        b.add('wealth3', 'A Small Fortune', 'minecraft:diamond', 2, 3, ['wealth2'], tasks=[Custom('Hold 250,000 EMC')], desc=[
             'Reach 250,000 EMC. You now know gems and precious metals. Knowing is not the same as affording: a diamond is 8,192 EMC.'],
             rewards=[Deed('smithy')])
         b.add('tome', 'Tome of Knowledge', 'projecte:tome', 3, 3, ['red_matter', 'wealth3'],

@@ -43,7 +43,7 @@ class EstateChapter(Chapter):
         for stat, x, rows in self.TRACKS:
             prev = None
             for i, (value, key, title, icon, desc, reward) in enumerate(rows):
-                out.append(Quest(key, title, icon, x, i * 3, [prev] if prev else [], tasks=[Custom()],
+                out.append(Quest(key, title, icon, x, i * 3, [prev] if prev else [], tasks=[Custom(desc.rstrip('.'))],
                                  desc=[desc, self.NOTES[stat], 'This quest completes by itself.'], rewards=[reward]))
                 prev = key
         return out

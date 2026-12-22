@@ -198,7 +198,7 @@
 			description: ["Reach 2,500 EMC in your account. Your soul recalls how to shape iron, copper and coal.", "This quest completes by itself when you reach the amount. The recipes it teaches still cost EMC to create."]
 			id: "31BADA9444E8E9A6"
 			tasks: [
-				{id: "3F0CD40DEF3307D0", type: "custom"}
+				{id: "3F0CD40DEF3307D0", type: "custom", title: "Hold 2,500 EMC", icon: {id: "minecraft:iron_ingot"}}
 			]
 			rewards: [
 				{id: "73753EAD73E286CB", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "workshop"}}}
@@ -213,7 +213,7 @@
 			id: "1DB92E4BD60924FF"
 			dependencies: ["31BADA9444E8E9A6"]
 			tasks: [
-				{id: "0A77183F1923BE8B", type: "custom"}
+				{id: "0A77183F1923BE8B", type: "custom", title: "Hold 25,000 EMC", icon: {id: "minecraft:gold_ingot"}}
 			]
 			rewards: [
 				{id: "3D2B6150DA6647D7", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "farmstead"}}}
@@ -228,7 +228,7 @@
 			id: "30D64A3DEB3C5853"
 			dependencies: ["1DB92E4BD60924FF"]
 			tasks: [
-				{id: "1F7FCF70A5A4E796", type: "custom"}
+				{id: "1F7FCF70A5A4E796", type: "custom", title: "Hold 250,000 EMC", icon: {id: "minecraft:diamond"}}
 			]
 			rewards: [
 				{id: "18E025049780CD2B", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "smithy"}}}

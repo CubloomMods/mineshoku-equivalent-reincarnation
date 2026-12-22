@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 
 from quests.ids import hid, quest_id
-from quests.model import Ctx
+from quests.model import Ctx, Custom
 
 
 def q(text):
@@ -84,6 +84,7 @@ def _quest_lines(chapter_key, quest, is_featured):
         lines.append('\t\t\tdependencies: [' + ', '.join('"%s"' % quest_id(chapter_key, dep) for dep in quest.deps) + ']')
     lines.append('\t\t\ttasks: [')
     for n, task in enumerate(quest.tasks):
+        task = task.for_quest(quest) if isinstance(task, Custom) else task
         lines.append('\t\t\t\t' + task.snbt(hid('task:%s:%s:%d' % (chapter_key, quest.key, n)), CTX))
     lines += ['\t\t\t]', '\t\t\trewards: [']
     for n, reward in enumerate(quest.rewards):

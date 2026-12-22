@@ -33,7 +33,7 @@
 			description: ["Open your Codex (\"{key.equivalent_access.open_codex}\" key), pick the Library tab and choose a school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Its first row is Study: Elementary. Buy it to raise that school's Knowledge to 10.", "You pay only for the Knowledge you are missing. A treatise you find or buy from a librarian (tiers 1 to 3 for 8, 16 and 32 emeralds, school at random) adds Knowledge too and makes the Study cheaper.", "You choose your first school now; every other school is studied separately.", "This quest completes by itself when it happens."]
 			id: "6B8D180880A9468D"
 			tasks: [
-				{id: "3039B231F5402C57", type: "custom"}
+				{id: "3039B231F5402C57", type: "custom", title: "Study a school up to 10 Knowledge", icon: {id: "mushoku_tensei:treatise"}}
 			]
 			rewards: [
 			]
@@ -47,7 +47,7 @@
 			id: "06E0EF81107EDEBF"
 			dependencies: ["6B8D180880A9468D"]
 			tasks: [
-				{id: "49638EEA0D2A8503", type: "custom"}
+				{id: "49638EEA0D2A8503", type: "custom", title: "Learn an Elementary spell", icon: {id: "mushoku_tensei:spell_tome"}}
 			]
 			rewards: [
 			]
@@ -61,7 +61,7 @@
 			id: "4B1DB5463EFAAE94"
 			dependencies: ["06E0EF81107EDEBF"]
 			tasks: [
-				{id: "32E12DA2F9B65089", type: "custom"}
+				{id: "32E12DA2F9B65089", type: "custom", title: "Cast a spell", icon: {id: "minecraft:fire_charge"}}
 			]
 			rewards: [
 			]
@@ -90,7 +90,7 @@
 			id: "6242FFE12F7C2776"
 			dependencies: ["4B1DB5463EFAAE94"]
 			tasks: [
-				{id: "682207F979660505", type: "custom"}
+				{id: "682207F979660505", type: "custom", title: "Reach 10 Proficiency in a school", icon: {id: "minecraft:clock"}}
 			]
 			rewards: [
 			]
@@ -104,7 +104,7 @@
 			id: "42DFC7C8C20A36C4"
 			dependencies: ["4B1DB5463EFAAE94"]
 			tasks: [
-				{id: "3D372376A2117BD0", type: "custom"}
+				{id: "3D372376A2117BD0", type: "custom", title: "Reach 30 Knowledge in a school", icon: {id: "minecraft:experience_bottle"}}
 			]
 			rewards: [
 			]
@@ -118,7 +118,7 @@
 			id: "5FC192BAF3679B81"
 			dependencies: ["4B1DB5463EFAAE94"]
 			tasks: [
-				{id: "69077F2DCF7ED793", type: "custom"}
+				{id: "69077F2DCF7ED793", type: "custom", title: "Reach 25 Proficiency in a school", icon: {id: "minecraft:experience_bottle"}}
 			]
 			rewards: [
 			]
@@ -132,7 +132,7 @@
 			id: "3749CAC6173217DD"
 			dependencies: ["5FC192BAF3679B81"]
 			tasks: [
-				{id: "16BD908F8FC4A477", type: "custom"}
+				{id: "16BD908F8FC4A477", type: "custom", title: "Reach 40 Knowledge in a school", icon: {id: "mushoku_tensei:treatise"}}
 			]
 			rewards: [
 			]
@@ -146,7 +146,7 @@
 			id: "1DC997861F4CD84B"
 			dependencies: ["5FC192BAF3679B81"]
 			tasks: [
-				{id: "573F18B770859940", type: "custom"}
+				{id: "573F18B770859940", type: "custom", title: "Reach 40 Proficiency in a school", icon: {id: "minecraft:feather"}}
 			]
 			rewards: [
 			]
@@ -175,7 +175,7 @@
 			id: "68A45FD24B63DA25"
 			dependencies: ["3749CAC6173217DD"]
 			tasks: [
-				{id: "384EFC9BBE25CEF5", type: "custom"}
+				{id: "384EFC9BBE25CEF5", type: "custom", title: "Reach Advanced rank", icon: {id: "minecraft:enchanted_book"}}
 			]
 			rewards: [
 			]
@@ -189,7 +189,7 @@
 			id: "6A51B52210C87D89"
 			dependencies: ["68A45FD24B63DA25"]
 			tasks: [
-				{id: "24D30E55A69504B2", type: "custom"}
+				{id: "24D30E55A69504B2", type: "custom", title: "Reach Saint rank", icon: {id: "minecraft:enchanted_book"}}
 			]
 			rewards: [
 			]
@@ -203,7 +203,7 @@
 			id: "3A2FB88D9A84C177"
 			dependencies: ["6A51B52210C87D89"]
 			tasks: [
-				{id: "544D7F19FBCAA13D", type: "custom"}
+				{id: "544D7F19FBCAA13D", type: "custom", title: "Reach King rank", icon: {id: "minecraft:enchanted_book"}}
 			]
 			rewards: [
 			]
@@ -217,7 +217,7 @@
 			id: "6DB5571B45EDBC98"
 			dependencies: ["3A2FB88D9A84C177"]
 			tasks: [
-				{id: "36C7DDE0B06C5936", type: "custom"}
+				{id: "36C7DDE0B06C5936", type: "custom", title: "Reach Emperor rank", icon: {id: "minecraft:enchanted_book"}}
 			]
 			rewards: [
 			]
@@ -231,7 +231,7 @@
 			id: "138963E2EB48ADED"
 			dependencies: ["6DB5571B45EDBC98"]
 			tasks: [
-				{id: "06DDF5FEC7CA0C76", type: "custom"}
+				{id: "06DDF5FEC7CA0C76", type: "custom", title: "Reach God rank", icon: {id: "minecraft:enchanted_book"}}
 			]
 			rewards: [
 			]

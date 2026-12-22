@@ -24,10 +24,22 @@ class Check(Task):
         return '{id: "%s", type: "checkmark"}' % tid
 
 
+@dataclass
 class Custom(Task):
-    """Completed only by code or command (e.g. an EMC milestone); the player cannot tick it."""
+    """Completed only by code or command (e.g. an EMC milestone); the player cannot tick it.
+
+    FTB Quests shows a bare colour wheel called "Custom" for such a task, so it carries what the player should read instead: `goal` (the
+    task's title; the quest's own title when empty) and `icon` (the quest's icon when empty). The writer fills both in from the quest."""
+    goal: str = ''
+    icon: str = ''
+
     def snbt(self, tid, ctx):
-        return '{id: "%s", type: "custom"}' % tid
+        title = ', title: %s' % ctx.q(self.goal) if self.goal else ''
+        icon = ', icon: %s' % ctx.item_snbt(self.icon) if self.icon else ''
+        return '{id: "%s", type: "custom"%s%s}' % (tid, title, icon)
+
+    def for_quest(self, quest):
+        return Custom(self.goal or quest.title, self.icon or quest.icon)
 
 
 @dataclass
