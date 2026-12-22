@@ -11,6 +11,9 @@ Everything here is run from the **repository root** (`python tools/...`), never 
 | `ui/` | Menu art, loading screens, widget reskin, cover art (Pillow). | `make_menu_scene.py`, `make_menu.py`, `make_widget_pack.py`, `make_cover.py` |
 | `testing/` | The isolated test instances. `sync_*.py` install mods, `run_server.sh` runs a console session, `shot_window.py` takes window screenshots. | See below. |
 
+## Verifying generated files
+`python tools/verify.py` regenerates quests, the Library shop and the quest outline in a scratch copy and fails if any committed generated file differs (hand edits, stale files, forgotten regeneration). `python -m unittest discover tests` runs the tooling tests. Not covered by verify: `quest_theme.py` and `ui/*` (need the cached mod jar / art tooling).
+
 ## Test instances
 The pack is tested in isolated folders under `test/` (git-ignored) so it never touches your own Minecraft installs.
 1. `packwright fetch` downloads the locked jars into `cache/jars` (local testing only).
