@@ -3,7 +3,7 @@
 Consumers: tools/quests/build.py (generators.json, milestones.json, summon.json, locator.json, income.json, knowledge_sets.json)
            tools/library/make_library.py (shops/library.json)
 """
-from economy.model import EmcMilestone, GeneratorSpec, SpellRank
+from economy.model import ActiveStage, EmcMilestone, GeneratorSpec, Haul, SpellRank
 
 BASE_EMC_PER_MINUTE = 10          # income every player has before owning any generator
 INCOME_INTERVAL_TICKS = 10        # income is paid this often (lossless carry), so the UI feels live
@@ -50,17 +50,49 @@ SUMMONABLE = ('goblin', 'behemoth', 'fenris_wolf', 'elder_treant', 'blue_dragon'
 # (Progression.RANK_THRESHOLDS: 25 / 100 / 250 / 500 / 1000 / 2000); the shop refuses a spell until the player has earned it by casting.
 # Prices are placeholders until the active-income pacing step sets them from the simulation.
 SPELL_RANKS = (
-    SpellRank('elementary', 15_000, 0),
-    SpellRank('intermediate', 150_000, 25),
-    SpellRank('advanced', 1_500_000, 100),
-    SpellRank('saint', 15_000_000, 250),
-    SpellRank('king', 150_000_000, 500),
-    SpellRank('emperor', 1_500_000_000, 1_000),
-    SpellRank('god', 15_000_000_000, 2_000),
+    SpellRank('elementary', 8_300, 0),
+    SpellRank('intermediate', 29_000, 25),
+    SpellRank('advanced', 180_000, 100),
+    SpellRank('saint', 940_000, 250),
+    SpellRank('king', 6_100_000, 500),
+    SpellRank('emperor', 24_000_000, 1_000),
+    SpellRank('god', 93_000_000, 2_000),
 )
 # To buy a spell of rank R the player must already know this many spells (or all there are) of the previous rank of the same school.
 PREREQUISITE_SPELLS = 2
 
-# Design intent: online hours at which an efficient player should first afford a tome of each rank. NOT measured in play.
-# tools/economy/simulate.py compares the simulated idle player with these; see docs/EMC_BALANCING.md for the gap.
-TARGET_HOURS = {'elementary': 2, 'intermediate': 7, 'advanced': 20, 'saint': 45, 'king': 90, 'emperor': 200, 'god': 300}
+# ACTIVE income: what a player earns by playing (not by waiting), provisional until measured. The item values are ProjectE's in this
+# pack (docs/EMC_TABLE.md); the counts per hour are assumptions about a decent player and are the numbers to replace with real
+# play data. Raw ores have no EMC here, so ores count as the ingots they smelt into.
+HAUL_EFFICIENCY = 0.5
+ACTIVE_STAGES = (
+    ActiveStage('surface and first caves', 0, (
+        Haul('minecraft:coal', 128, 40), Haul('minecraft:iron_ingot', 256, 30), Haul('minecraft:redstone', 64, 30),
+        Haul('minecraft:lapis_lazuli', 864, 3), Haul('minecraft:bone', 144, 20), Haul('minecraft:gunpowder', 192, 8),
+        Haul('minecraft:spider_eye', 128, 6), Haul('minecraft:rotten_flesh', 32, 30), Haul('minecraft:string', 12, 20))),
+    ActiveStage('diamonds, the Nether and structures', 3, (
+        Haul('minecraft:diamond', 8192, 6), Haul('minecraft:gold_ingot', 2048, 12), Haul('minecraft:ender_pearl', 1024, 4),
+        Haul('minecraft:blaze_rod', 1536, 6), Haul('minecraft:quartz', 256, 30), Haul('minecraft:netherite_scrap', 12288, 0.5),
+        Haul('minecraft:iron_ingot', 256, 30), Haul('minecraft:coal', 128, 40))),
+    ActiveStage('first labyrinths', 6, (
+        Haul('minecraft:diamond', 8192, 6), Haul('minecraft:gold_ingot', 2048, 12), Haul('minecraft:blaze_rod', 1536, 6),
+        Haul('mushoku_tensei:lesser_magic_stone', 100_000, 1.5), Haul('mushoku_tensei:greater_magic_stone', 400_000, 0.25),
+        Haul('mushoku_tensei:mana_crystal', 1_000_000, 0.05))),
+    ActiveStage('dragons and the great beasts', 14, (
+        Haul('mushoku_tensei:lesser_magic_stone', 100_000, 2), Haul('mushoku_tensei:greater_magic_stone', 400_000, 0.5),
+        Haul('mushoku_tensei:mana_crystal', 1_000_000, 0.2), Haul('mushoku_tensei:dragon_scale_red', 1_500_000, 0.1),
+        Haul('mushoku_tensei:behemoth_core', 6_000_000, 0.08), Haul('mushoku_tensei:fenris_fang', 8_000_000, 0.05),
+        Haul('minecraft:diamond', 8192, 6))),
+    ActiveStage('labyrinth cores and relic hunting', 24, (
+        Haul('mushoku_tensei:lesser_magic_stone', 100_000, 2), Haul('mushoku_tensei:greater_magic_stone', 400_000, 0.5),
+        Haul('mushoku_tensei:mana_crystal', 1_000_000, 0.2), Haul('mushoku_tensei:dragon_scale_red', 1_500_000, 0.1),
+        Haul('mushoku_tensei:behemoth_core', 6_000_000, 0.15), Haul('mushoku_tensei:fenris_fang', 8_000_000, 0.1),
+        Haul('mushoku_tensei:labyrinth_core', 40_000_000, 0.05))),
+)
+
+# How the Library is paced. The player must already know FREE_FIRST_SPELLS fewer of the first rank than PREREQUISITE_SPELLS asks for:
+# the first quest teaches Water Ball. CHAIN_TARGET_HOURS says when an efficient player should first be able to afford the whole chain
+# that leads to a spell of each rank (the spell itself plus the PREREQUISITE_SPELLS spells of every rank below it). Prices are solved
+# from these by `python tools/economy/solve_prices.py` and pinned in SPELL_RANKS above; a test fails if they drift apart.
+FREE_FIRST_SPELLS = 1
+CHAIN_TARGET_HOURS = {'elementary': 0.5, 'intermediate': 2, 'advanced': 5, 'saint': 9, 'king': 17, 'emperor': 27, 'god': 40}

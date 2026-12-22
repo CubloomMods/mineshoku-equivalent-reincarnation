@@ -68,7 +68,7 @@
    "category": "water",
    "name": "Ice Blade",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -93,7 +93,7 @@
    "category": "water",
    "name": "Ice Smash",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -118,7 +118,7 @@
    "category": "water",
    "name": "Water Arrow",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -143,7 +143,7 @@
    "category": "water",
    "name": "Water Ball",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -168,7 +168,7 @@
    "category": "water",
    "name": "Water Shield",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -193,7 +193,7 @@
    "category": "water",
    "name": "Water Splash",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -218,7 +218,7 @@
    "category": "water",
    "name": "Bora Blast",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -266,7 +266,7 @@
    "category": "water",
    "name": "Deep Mist",
    "note": "Intermediate, 20 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -314,7 +314,7 @@
    "category": "water",
    "name": "Flood Flush",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -357,7 +357,7 @@
    "category": "water",
    "name": "Ice Lance",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -400,7 +400,7 @@
    "category": "water",
    "name": "Ice Pillar",
    "note": "Intermediate, 24 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -443,7 +443,7 @@
    "category": "water",
    "name": "Icicle Break",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -486,7 +486,7 @@
    "category": "water",
    "name": "Icicle Edge",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -529,7 +529,7 @@
    "category": "water",
    "name": "Icicle Field",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -572,7 +572,7 @@
    "category": "water",
    "name": "Water Barrier",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -615,7 +615,7 @@
    "category": "water",
    "name": "Water Cannon",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -658,7 +658,7 @@
    "category": "water",
    "name": "Waterfall",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -701,7 +701,7 @@
    "category": "water",
    "name": "Blizzard Storm",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -749,7 +749,7 @@
    "category": "water",
    "name": "Electric",
    "note": "Advanced, 30 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -802,7 +802,7 @@
    "category": "water",
    "name": "Frost Nova",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -850,7 +850,7 @@
    "category": "water",
    "name": "Ice Fortress",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -898,7 +898,7 @@
    "category": "water",
    "name": "Squall",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -946,7 +946,7 @@
    "category": "water",
    "name": "Cumulonimbus",
    "note": "Saint, 120 mana",
-   "price": 15000000,
+   "price": 940000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -988,7 +988,7 @@
    "category": "water",
    "name": "Lightning",
    "note": "King, 300 mana",
-   "price": 150000000,
+   "price": 6100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1031,7 +1031,7 @@
    "category": "water",
    "name": "Absolute Zero",
    "note": "Emperor, 600 mana",
-   "price": 1500000000,
+   "price": 24000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1069,7 +1069,7 @@
    "category": "fire",
    "name": "Fire Ball",
    "note": "Elementary, 12 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1094,7 +1094,7 @@
    "category": "fire",
    "name": "Heat Hand",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1119,7 +1119,7 @@
    "category": "fire",
    "name": "Burning Place",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1158,7 +1158,7 @@
    "category": "fire",
    "name": "Ex-Flame",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1197,7 +1197,7 @@
    "category": "fire",
    "name": "Explosion",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1236,7 +1236,7 @@
    "category": "fire",
    "name": "Flame Pillar",
    "note": "Intermediate, 24 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1275,7 +1275,7 @@
    "category": "fire",
    "name": "Flame Slice",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1314,7 +1314,7 @@
    "category": "fire",
    "name": "Flamethrower",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1353,7 +1353,7 @@
    "category": "fire",
    "name": "Heat Island",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1392,7 +1392,7 @@
    "category": "fire",
    "name": "Exodus Flame",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1436,7 +1436,7 @@
    "category": "fire",
    "name": "Magma Gush",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1485,7 +1485,7 @@
    "category": "fire",
    "name": "Flash Over",
    "note": "Saint, 120 mana",
-   "price": 15000000,
+   "price": 940000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1524,7 +1524,7 @@
    "category": "earth",
    "name": "Rock Bullet",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1549,7 +1549,7 @@
    "category": "earth",
    "name": "Earth Lance",
    "note": "Intermediate, 20 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1587,7 +1587,7 @@
    "category": "earth",
    "name": "Earth Pillar",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1625,7 +1625,7 @@
    "category": "earth",
    "name": "Earth Wall",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1663,7 +1663,7 @@
    "category": "earth",
    "name": "Mud Rain",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1706,7 +1706,7 @@
    "category": "earth",
    "name": "Quagmire",
    "note": "Intermediate, 25 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1749,7 +1749,7 @@
    "category": "earth",
    "name": "Sand Cloud",
    "note": "Intermediate, 20 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1787,7 +1787,7 @@
    "category": "earth",
    "name": "Stone Cannon",
    "note": "Intermediate, 20 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1825,7 +1825,7 @@
    "category": "earth",
    "name": "Dust Storm",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1874,7 +1874,7 @@
    "category": "earth",
    "name": "Earth Fortress",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1918,7 +1918,7 @@
    "category": "earth",
    "name": "Earth Hedgehog",
    "note": "Advanced, 55 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1962,7 +1962,7 @@
    "category": "earth",
    "name": "Sandstorm",
    "note": "Saint, 120 mana",
-   "price": 15000000,
+   "price": 940000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2007,7 +2007,7 @@
    "category": "wind",
    "name": "Blast",
    "note": "Elementary, 8 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2032,7 +2032,7 @@
    "category": "wind",
    "name": "Sonic Boom",
    "note": "Intermediate, 18 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2070,7 +2070,7 @@
    "category": "wind",
    "name": "Wind Bind",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2108,7 +2108,7 @@
    "category": "wind",
    "name": "Wind Blast",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2146,7 +2146,7 @@
    "category": "wind",
    "name": "Wind Slice",
    "note": "Intermediate, 8 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2184,7 +2184,7 @@
    "category": "wind",
    "name": "Sonic Blast",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2225,7 +2225,7 @@
    "category": "wind",
    "name": "Tornado Impact",
    "note": "Advanced, 45 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2266,7 +2266,7 @@
    "category": "wind",
    "name": "Tornado",
    "note": "Saint, 120 mana",
-   "price": 15000000,
+   "price": 940000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2305,7 +2305,7 @@
    "category": "wind",
    "name": "Violent Storm",
    "note": "Saint, 120 mana",
-   "price": 15000000,
+   "price": 940000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2344,7 +2344,7 @@
    "category": "healing",
    "name": "Exorcistrate",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2369,7 +2369,7 @@
    "category": "healing",
    "name": "Healing",
    "note": "Elementary, 12 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2394,7 +2394,7 @@
    "category": "healing",
    "name": "X-Healing",
    "note": "Intermediate, 25 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2433,7 +2433,7 @@
    "category": "healing",
    "name": "Shine Healing",
    "note": "Advanced, 60 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2471,7 +2471,7 @@
    "category": "detoxification",
    "name": "Detoxification I",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2496,7 +2496,7 @@
    "category": "detoxification",
    "name": "Detoxification II",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2534,7 +2534,7 @@
    "category": "detoxification",
    "name": "Detoxification III",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2572,7 +2572,7 @@
    "category": "detoxification",
    "name": "Detoxification IV",
    "note": "Saint, 120 mana",
-   "price": 15000000,
+   "price": 940000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2610,7 +2610,7 @@
    "category": "detoxification",
    "name": "Detoxification V",
    "note": "King, 300 mana",
-   "price": 150000000,
+   "price": 6100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2648,7 +2648,7 @@
    "category": "detoxification",
    "name": "Detoxification VI",
    "note": "Emperor, 600 mana",
-   "price": 1500000000,
+   "price": 24000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2686,7 +2686,7 @@
    "category": "detoxification",
    "name": "Detoxification VII",
    "note": "God, 1500 mana",
-   "price": 15000000000,
+   "price": 93000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2724,7 +2724,7 @@
    "category": "barrier",
    "name": "Magic Shield",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2749,7 +2749,7 @@
    "category": "barrier",
    "name": "Physical Shield",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2787,7 +2787,7 @@
    "category": "barrier",
    "name": "Spirit-Sealing Barrier",
    "note": "Saint, 120 mana",
-   "price": 15000000,
+   "price": 940000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2825,7 +2825,7 @@
    "category": "barrier",
    "name": "Confinement Barrier",
    "note": "King, 300 mana",
-   "price": 150000000,
+   "price": 6100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2863,7 +2863,7 @@
    "category": "barrier",
    "name": "Badigadi's Sealing Barrier",
    "note": "God, 1500 mana",
-   "price": 15000000000,
+   "price": 93000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2901,7 +2901,7 @@
    "category": "summoning",
    "name": "Summon Light Spirits",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2926,7 +2926,7 @@
    "category": "summoning",
    "name": "Monster Summon",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2964,7 +2964,7 @@
    "category": "summoning",
    "name": "Spirit Summon",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3002,7 +3002,7 @@
    "category": "summoning",
    "name": "Dragon Gate",
    "note": "Saint, 120 mana",
-   "price": 15000000,
+   "price": 940000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3040,7 +3040,7 @@
    "category": "summoning",
    "name": "Otherworld Summon",
    "note": "King, 300 mana",
-   "price": 150000000,
+   "price": 6100000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3078,7 +3078,7 @@
    "category": "unique",
    "name": "Howling",
    "note": "Elementary, 10 mana",
-   "price": 15000,
+   "price": 8300,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3103,7 +3103,7 @@
    "category": "unique",
    "name": "Hypnosis",
    "note": "Intermediate, 22 mana",
-   "price": 150000,
+   "price": 29000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3141,7 +3141,7 @@
    "category": "unique",
    "name": "Disturb Magic",
    "note": "Advanced, 50 mana",
-   "price": 1500000,
+   "price": 180000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3179,7 +3179,7 @@
    "category": "unique",
    "name": "Gravity Magic",
    "note": "Saint, 120 mana",
-   "price": 15000000,
+   "price": 940000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3217,7 +3217,7 @@
    "category": "unique",
    "name": "Teleportation",
    "note": "Saint, 120 mana",
-   "price": 15000000,
+   "price": 940000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3255,7 +3255,7 @@
    "category": "unique",
    "name": "Nuclear Explosion",
    "note": "Emperor, 600 mana",
-   "price": 1500000000,
+   "price": 24000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3299,7 +3299,7 @@
    "category": "unique",
    "name": "Time Travel",
    "note": "God, 1500 mana",
-   "price": 15000000000,
+   "price": 93000000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
