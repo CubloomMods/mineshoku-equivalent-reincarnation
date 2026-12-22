@@ -155,7 +155,7 @@
 			icon: {id: "ftbquests:book"}
 			x: 6.0d
 			y: 6.0d
-			description: ["Chapters are grouped by theme. Quests with a checkmark ask you to tick them. Others complete by doing something, like crafting an item, defeating a mob or reaching an amount of EMC.", "Rewards are real items: EMC Vouchers (bronze up to diamond), Knowledge Scrolls, Generator Deeds, compasses and one-time Summoning Sigils. Right-click to use them.", "Click the chapter list at the left to switch chapters, and press the pin icon on a quest to track it on screen."]
+			description: ["Chapters are grouped by theme. Quests with a checkmark ask you to tick them. Others complete by doing something, like crafting an item, defeating a mob or reaching an amount of EMC.", "Rewards are real items: EMC Vouchers (bronze up to diamond), Knowledge Scrolls, Generator Deeds and compasses. Right-click to use them.", "Click the chapter list at the left to switch chapters, and press the pin icon on a quest to track it on screen."]
 			id: "53192533BC75C1F1"
 			dependencies: ["09539EA58E0F64C5"]
 			tasks: [

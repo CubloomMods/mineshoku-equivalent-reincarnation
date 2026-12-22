@@ -32,6 +32,7 @@ First public version. NeoForge 21.1.268, Minecraft 1.21.1, 46 pinned mods, Mines
 ### Quest book
 - 14 chapters, 202 quests in four sidebar groups, every chapter a class. Detection by crafting, kills, structures, advancements, craft-station
   use, a Lootr chest and the furnace; 27 manual checkboxes remain (12 are the Welcome guide). The Mage path and the Battle Aura awakening (Conditioning, Discipline, the Trial, aura, styles, techniques) are detected from Mineshoku's saved data.
+- No quest hands out a Summoning Sigil any more (the Training shop sells them) and no reward completes a quest ahead of the player; the reward ratchet is empty.
 - Quests that complete from a statistic never depend on a manual quest, so none shows locked while claimable.
 
 ### Tooling

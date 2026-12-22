@@ -1,5 +1,5 @@
 from ..dsl import Book
-from ..model import Chapter, Check, Kill, Structure, Give, Voucher, Deed, Sigil, Compass
+from ..model import Chapter, Check, Kill, Structure, Give, Voucher, Deed, Compass
 
 
 class LabyrinthsChapter(Chapter):
@@ -45,13 +45,13 @@ class LabyrinthsChapter(Chapter):
               tasks=[Structure('mushoku_tensei:red_dragon_nest')], desc=[
             'Dragons nest in the high places of the world, each kind in its own land. Their scales are worth a million EMC and more.',
             'Your last compass points at a red dragon nest, a surface site in the mountains. Find it: dragons sleep in deeper lairs nearby.',
-            'Each lair visit rewards a one-time Summoning Sigil of its dragon, in case the dragon has already gone elsewhere.'], rewards=[Compass('mushoku_tensei:red_dragon_lair')])
+            'The Training shop in the Codex sells a Summoning Sigil of each dragon, for practice.'], rewards=[Compass('mushoku_tensei:red_dragon_lair')])
         col = 1
         for key, name, icon, lair, vouch in dragons:
             b.add(key + '_lair', '%s Lair' % name, icon, col, 3, ['dragons'], tasks=[Structure('mushoku_tensei:' + lair)], desc=[
                 'Find the lair of the %s. It is a hostile place: arrive well prepared.' % name,
-                'The reward is a sigil of the dragon itself. Use it only when you are ready: it is a one-time summon.'],
-                rewards=[Voucher(5_000), Sigil('mushoku_tensei:%s_dragon' % key)])
+                'Come back for the dragon itself when you are ready: the Training shop sells a sigil to practise on first.'],
+                rewards=[Voucher(5_000)])
             col += 1
         row = 4
         col = 0
@@ -65,14 +65,14 @@ class LabyrinthsChapter(Chapter):
               tasks=[Kill('mushoku_tensei:snow_drake', 1)], desc=[
             'Beyond the dragons lie older, stranger things: the Behemoth, the Fenris Wolf and the Elder Treant.',
             'First prove yourself on a lesser dragon: slay a snow drake. Check your Bestiary for where each great beast lives.',
-            'The sigils below give you one summon each.'],
-            rewards=[Sigil('mushoku_tensei:behemoth')])
+            'The Training shop sells a sigil of each, to practise on.'],
+            rewards=[Voucher(10_000)])
         b.add('behemoth', 'Slay the Behemoth', 'mushoku_tensei:behemoth_core', 1, 5, ['bosses'],
               tasks=[Kill('mushoku_tensei:behemoth', 1)], desc=['A colossus of rock and hide. Its core is worth six million EMC.'],
-              rewards=[Voucher(250_000), Sigil('mushoku_tensei:fenris_wolf')])
+              rewards=[Voucher(250_000)])
         b.add('fenris', 'Slay the Fenris Wolf', 'mushoku_tensei:fenris_fang', 2, 5, ['behemoth'],
               tasks=[Kill('mushoku_tensei:fenris_wolf', 1)], desc=['A wolf the size of a house, with a fang worth eight million EMC.'],
-              rewards=[Voucher(500_000), Sigil('mushoku_tensei:elder_treant')])
+              rewards=[Voucher(500_000)])
         b.add('treant', 'Slay the Elder Treant', 'mushoku_tensei:treant_heartwood', 3, 5, ['fenris'],
               tasks=[Kill('mushoku_tensei:elder_treant', 1)], desc=['Fire is the answer. Its heartwood is worth eight million EMC.'],
               rewards=[Voucher(500_000)])

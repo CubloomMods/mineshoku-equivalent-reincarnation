@@ -82,7 +82,7 @@
 				{id: "0C85ABD05451928F", type: "advancement", advancement: "minecraft:story/smelt_iron", criterion: ""}
 			]
 			rewards: [
-				{id: "6967230183A75382", type: "item", item: {id: "minecraft:iron_ingot", count: 8}}
+				{id: "6967230183A75382", type: "item", item: {id: "minecraft:torch", count: 16}}
 			]
 		}
 		{
@@ -181,14 +181,14 @@
 			x: 0.0d
 			y: 9.0d
 			size: 1.4d
-			description: ["You know the basics: the Transmutation key, your first generator, finding places, fighting and magic.", "From here the book branches into themes: Equivalent Exchange, magic and swordsmanship, the forge, labyrinths and dragons, and exploration. Pick any.", "As a thank-you, here is a one-time Summoning Sigil of a goblin. Use it somewhere open when you want a fight on your terms."]
+			description: ["You know the basics: the Transmutation key, your first generator, finding places, fighting and magic.", "From here the book branches into themes: Equivalent Exchange, magic and swordsmanship, the forge, labyrinths and dragons, and exploration. Pick any.", "When you want a fight on your terms, the Training shop in the Codex sells Summoning Sigils to practise on, as many as you like."]
 			id: "447EE87BC1DC66E3"
 			dependencies: ["3AB0058EFCA8ACEA"]
 			tasks: [
 				{id: "50FDB734B9EEB5CC", type: "checkmark"}
 			]
 			rewards: [
-				{id: "6480CA99FF409DB7", type: "item", item: {id: "equivalent_access:summon_sigil", count: 1, components: {"equivalent_access:summon": "mushoku_tensei:goblin"}}}
+				{id: "6480CA99FF409DB7", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
 			]
 		}
 	]

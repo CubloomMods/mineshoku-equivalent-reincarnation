@@ -275,10 +275,11 @@
    "name": "Snow Drake",
    "note": "Sigil",
    "limit": 0,
-   "price": 500,
+   "price": 15000,
    "details": [
     "Summons one next to you, to practise on.",
-    "It drops nothing."
+    "It drops nothing.",
+    "A quest pays a bounty for killing one, so it costs more."
    ],
    "stack": {
     "id": "equivalent_access:summon_sigil",

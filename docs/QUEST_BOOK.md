@@ -40,7 +40,7 @@ Tasks: advancement 2, auto (stat) 1, kill 1, tick 8
 | Survive the Night | kill zombie | Give |
 | First Magic | tick | Give |
 | The Adventurers' Guild | tick | Give, Compass |
-| The Road Ahead | tick | Sigil |
+| The Road Ahead | tick | Voucher 1,000 |
 
 ## Equivalent Exchange
 
@@ -195,17 +195,17 @@ Tasks: kill 9, structure 11, tick 2
 | Rank A Labyrinth | structure labyrinth_a | Voucher 100,000, Compass |
 | Rank S Labyrinth | structure labyrinth_s | Voucher 500,000 |
 | Where Dragons Sleep | structure red_dragon_nest | Compass |
-| Red Dragon Lair | structure red_dragon_lair | Voucher 5,000, Sigil |
-| Blue Dragon Lair | structure blue_dragon_lair | Voucher 5,000, Sigil |
-| Earth Dragon Lair | structure earth_dragon_lair | Voucher 5,000, Sigil |
-| Snow Dragon Lair | structure snow_dragon_lair | Voucher 5,000, Sigil |
+| Red Dragon Lair | structure red_dragon_lair | Voucher 5,000 |
+| Blue Dragon Lair | structure blue_dragon_lair | Voucher 5,000 |
+| Earth Dragon Lair | structure earth_dragon_lair | Voucher 5,000 |
+| Snow Dragon Lair | structure snow_dragon_lair | Voucher 5,000 |
 | Slay the Red Dragon | kill red_dragon | Voucher 100,000 |
 | Slay the Blue Dragon | kill blue_dragon | Voucher 100,000 |
 | Slay the Earth Dragon | kill earth_dragon | Voucher 100,000 |
 | Slay the Snow Dragon | kill snow_dragon | Voucher 100,000 |
-| The Great Beasts | kill snow_drake | Sigil |
-| Slay the Behemoth | kill behemoth | Voucher 250,000, Sigil |
-| Slay the Fenris Wolf | kill fenris_wolf | Voucher 500,000, Sigil |
+| The Great Beasts | kill snow_drake | Voucher 10,000 |
+| Slay the Behemoth | kill behemoth | Voucher 250,000 |
+| Slay the Fenris Wolf | kill fenris_wolf | Voucher 500,000 |
 | Slay the Elder Treant | kill elder_treant | Voucher 500,000 |
 | Wyvern Hunter | kill wyvern | Voucher 10,000 |
 | S-Rank Challenge | tick | Voucher 2,000,000, Deed |

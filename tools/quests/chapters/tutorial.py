@@ -1,5 +1,5 @@
 from ..model import (Chapter, Quest, Check, Custom, Advancement, Kill,
-                     Give, Voucher, Compass, Sigil)
+                     Give, Voucher, Compass)
 
 
 class TutorialChapter(Chapter):
@@ -37,7 +37,7 @@ class TutorialChapter(Chapter):
             Quest('iron', 'Hot Stuff', 'minecraft:iron_ingot', 3, 3, ['stone'], tasks=[Advancement('minecraft:story/smelt_iron')], desc=[
                 'Find iron ore, smelt it in a furnace and take out an iron ingot.',
                 'Remember: ores and raw materials have no EMC on purpose, so they cannot be burned for value. Smelt first, then they are worth 256 EMC each.'],
-                rewards=[Give('minecraft:iron_ingot', 8)]),
+                rewards=[Give('minecraft:torch', 16)]),
             Quest('burn', 'First Burn', 'minecraft:diamond', 0, 3, ['iron'], desc=[
                 'Open your Transmutation interface and drop an item you have into it. It is gone, but you now know it forever and gained its EMC.',
                 'Anything you have learned can be created from your EMC at any time, so burn one of everything you find. Tick the box when you have done it.'],
@@ -66,6 +66,6 @@ class TutorialChapter(Chapter):
             Quest('next', 'The Road Ahead', 'minecraft:filled_map', 0, 9, ['guild'], desc=[
                 'You know the basics: the Transmutation key, your first generator, finding places, fighting and magic.',
                 'From here the book branches into themes: Equivalent Exchange, magic and swordsmanship, the forge, labyrinths and dragons, and exploration. Pick any.',
-                'As a thank-you, here is a one-time Summoning Sigil of a goblin. Use it somewhere open when you want a fight on your terms.'],
-                rewards=[Sigil('mushoku_tensei:goblin')]),
+                'When you want a fight on your terms, the Training shop in the Codex sells Summoning Sigils to practise on, as many as you like.'],
+                rewards=[Voucher(1_000)]),
         ]

@@ -54,7 +54,7 @@ class WelcomeChapter(Chapter):
                 'The names above are the names in Options > Controls, where every key can be changed.']),
             Quest('book', 'How This Book Works', 'ftbquests:book', 6, 6, ['comfort'], desc=[
                 'Chapters are grouped by theme. Quests with a checkmark ask you to tick them. Others complete by doing something, like crafting an item, defeating a mob or reaching an amount of EMC.',
-                'Rewards are real items: EMC Vouchers (bronze up to diamond), Knowledge Scrolls, Generator Deeds, compasses and one-time Summoning Sigils. Right-click to use them.',
+                'Rewards are real items: EMC Vouchers (bronze up to diamond), Knowledge Scrolls, Generator Deeds and compasses. Right-click to use them.',
                 'Click the chapter list at the left to switch chapters, and press the pin icon on a quest to track it on screen.']),
             Quest('help', 'Where to Get Help', 'minecraft:writable_book', 9, 6, ['look'], desc=[
                 'Stuck? The Adventurers\' Guild explains requests, JEI shows how to craft anything, and every chapter explains where to go next.',
