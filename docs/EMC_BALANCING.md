@@ -59,12 +59,14 @@ Prices live in `tools/economy/data.py` (`RANK_PRICES`) and are **first inputs, n
 | Rank | EMC per Knowledge point | Spell price (EMC) |
 |---|---|---|
 | Elementary | 60 | 1,200 |
-| Intermediate | 120 | 3,000 |
-| Advanced | 300 | 20,000 |
-| Saint | 800 | 100,000 |
-| King | 2,000 | 500,000 |
-| Emperor | 4,000 | 2,000,000 |
-| God | 8,000 | 6,000,000 |
+| Intermediate | 120 | 8,000 |
+| Advanced | 300 | 80,000 |
+| Saint | 800 | 400,000 |
+| King | 2,000 | 1,600,000 |
+| Emperor | 4,000 | 6,400,000 |
+| God | 8,000 | 25,600,000 |
+
+From Saint up each rank costs four times the one before: Elementary is a goblin or two, and the higher ranks need real fights (a rank B or C kill pays a 400,000 EMC stone, a dragon several million). With these prices the top of the tree comes at about 17 hours for a specialist and 34 for a generalist, still inside the 40 hour target.
 
 The first quest pays a stipend worth the Study for Elementary and one Elementary spell. Specialising in one school is cheaper than mastering all of them because Knowledge is per school.
 `python tools/economy/simulate.py` prints the timeline.

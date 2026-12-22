@@ -26,7 +26,7 @@ hunger). **No machine mods**: they were removed on purpose, and cozy mods were r
 | Quest detection: crafting, kills, structures, advancements | [verified] loads; [played] kills/structures/crafting earlier |
 | Quest detection: Interact (12 craft stations, Lootr chest), Stat (furnace) | [assumed] loads, completion never seen |
 | EMC: 2,099 of 2,323 items valued, 9 residual exploit lines | [verified] ProjectE mapping run on the 45-mod set |
-| Library skill tree (86 spells), prices 8.3k ... 93M | [played] teach, charge, locks, melded rule, Learned |
+| Library skill tree (86 spells), prices 1.2k ... 25.6M | [played] teach, charge, locks, melded rule, Learned |
 | Library row text (brief lock reason, tooltip details), chat filter, voucher first spell | [verified] tests and server; [open] not yet seen in a client |
 | Codex: Exchange, Estate, Library tabs | [played] |
 | Estate generators, milestones, vouchers, sigils, compass | [played] earlier sessions |

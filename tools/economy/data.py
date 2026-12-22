@@ -111,12 +111,12 @@ TRAINING_CATEGORIES = (   # (id, shop tab name, icon, creatures)
 # inputs of the price model, to be tuned by simulation, not solved to hit a target hour.
 RANK_PRICES = (
     RankPrice('elementary', 60, 1_200),
-    RankPrice('intermediate', 120, 3_000),
-    RankPrice('advanced', 300, 20_000),
-    RankPrice('saint', 800, 100_000),
-    RankPrice('king', 2_000, 500_000),
-    RankPrice('emperor', 4_000, 2_000_000),
-    RankPrice('god', 8_000, 6_000_000),
+    RankPrice('intermediate', 120, 8_000),
+    RankPrice('advanced', 300, 80_000),
+    RankPrice('saint', 800, 400_000),
+    RankPrice('king', 2_000, 1_600_000),
+    RankPrice('emperor', 4_000, 6_400_000),
+    RankPrice('god', 8_000, 25_600_000),
 )
 
 # ACTIVE income: what a player earns by playing (not by waiting), provisional until measured. The item values are ProjectE's in this

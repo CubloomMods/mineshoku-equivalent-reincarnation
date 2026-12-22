@@ -427,7 +427,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -485,7 +485,7 @@
    "details": [
     "Mana cost: 20"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -543,7 +543,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -589,7 +589,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -635,7 +635,7 @@
    "details": [
     "Mana cost: 24"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -681,7 +681,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -727,7 +727,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -773,7 +773,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -819,7 +819,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -865,7 +865,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -911,7 +911,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1016,7 +1016,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1062,7 +1062,7 @@
    "details": [
     "Mana cost: 30"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1120,7 +1120,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1166,7 +1166,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1212,7 +1212,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1317,7 +1317,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 100000,
+   "price": 400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1422,7 +1422,7 @@
    "details": [
     "Mana cost: 300"
    ],
-   "price": 500000,
+   "price": 1600000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1539,7 +1539,7 @@
    "details": [
     "Mana cost: 600"
    ],
-   "price": 2000000,
+   "price": 6400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1830,7 +1830,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1876,7 +1876,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1922,7 +1922,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -1968,7 +1968,7 @@
    "details": [
     "Mana cost: 24"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2014,7 +2014,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2060,7 +2060,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2106,7 +2106,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2211,7 +2211,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2257,7 +2257,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2374,7 +2374,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 100000,
+   "price": 400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2743,7 +2743,7 @@
    "details": [
     "Mana cost: 20"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2789,7 +2789,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2835,7 +2835,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2881,7 +2881,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2939,7 +2939,7 @@
    "details": [
     "Mana cost: 25"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -2997,7 +2997,7 @@
    "details": [
     "Mana cost: 20"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3043,7 +3043,7 @@
    "details": [
     "Mana cost: 20"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3148,7 +3148,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3206,7 +3206,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3252,7 +3252,7 @@
    "details": [
     "Mana cost: 55"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3357,7 +3357,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 100000,
+   "price": 400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3738,7 +3738,7 @@
    "details": [
     "Mana cost: 18"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3784,7 +3784,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3830,7 +3830,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3876,7 +3876,7 @@
    "details": [
     "Mana cost: 8"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -3981,7 +3981,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -4027,7 +4027,7 @@
    "details": [
     "Mana cost: 45"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -4132,7 +4132,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 100000,
+   "price": 400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -4178,7 +4178,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 100000,
+   "price": 400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -4587,7 +4587,7 @@
    "details": [
     "Mana cost: 25"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -4692,7 +4692,7 @@
    "details": [
     "Mana cost: 60"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -5120,7 +5120,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -5225,7 +5225,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -5330,7 +5330,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 100000,
+   "price": 400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -5435,7 +5435,7 @@
    "details": [
     "Mana cost: 300"
    ],
-   "price": 500000,
+   "price": 1600000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -5540,7 +5540,7 @@
    "details": [
     "Mana cost: 600"
    ],
-   "price": 2000000,
+   "price": 6400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -5645,7 +5645,7 @@
    "details": [
     "Mana cost: 1500"
    ],
-   "price": 6000000,
+   "price": 25600000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -5837,7 +5837,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -6001,7 +6001,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 100000,
+   "price": 400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -6106,7 +6106,7 @@
    "details": [
     "Mana cost: 300"
    ],
-   "price": 500000,
+   "price": 1600000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -6270,7 +6270,7 @@
    "details": [
     "Mana cost: 1500"
    ],
-   "price": 6000000,
+   "price": 25600000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -6462,7 +6462,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -6567,7 +6567,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -6672,7 +6672,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 100000,
+   "price": 400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -6777,7 +6777,7 @@
    "details": [
     "Mana cost: 300"
    ],
-   "price": 500000,
+   "price": 1600000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -7087,7 +7087,7 @@
    "details": [
     "Mana cost: 22"
    ],
-   "price": 3000,
+   "price": 8000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -7192,7 +7192,7 @@
    "details": [
     "Mana cost: 50"
    ],
-   "price": 20000,
+   "price": 80000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -7297,7 +7297,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 100000,
+   "price": 400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -7343,7 +7343,7 @@
    "details": [
     "Mana cost: 120"
    ],
-   "price": 100000,
+   "price": 400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -7507,7 +7507,7 @@
    "details": [
     "Mana cost: 600"
    ],
-   "price": 2000000,
+   "price": 6400000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
@@ -7624,7 +7624,7 @@
    "details": [
     "Mana cost: 1500"
    ],
-   "price": 6000000,
+   "price": 25600000,
    "limit": 1,
    "stack": {
     "id": "mushoku_tensei:spell_tome",
