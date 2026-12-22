@@ -51,6 +51,8 @@ def first_spell_stipend(ranks=RANKS):
     return ranks[0].study_total + ranks[0].spell_price
 
 
-def path_cost(ranks, rank_index):
-    """EMC for a specialist to reach `rank_index` and buy one spell of it, buying nothing but Study and that spell."""
-    return sum(r.study_total for r in ranks[:rank_index + 1]) + ranks[rank_index].spell_price
+def path_cost(ranks, rank_index, schools=1, found_knowledge=0):
+    """EMC to reach `rank_index` and buy one spell of it in each of `schools` schools. Knowledge already found in treatises
+    (`found_knowledge` per school) is not bought."""
+    per_school = sum(r.study_price(found_knowledge) if found_knowledge else r.study_total for r in ranks[:rank_index + 1]) + ranks[rank_index].spell_price
+    return schools * per_school

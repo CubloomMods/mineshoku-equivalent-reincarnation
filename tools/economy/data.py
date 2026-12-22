@@ -3,7 +3,7 @@
 Consumers: tools/quests/build.py (generators.json, milestones.json, summon.json, locator.json, income.json, knowledge_sets.json)
            tools/library/make_library.py (shops/library.json)
 """
-from economy.model import ActiveStage, EmcMilestone, GeneratorSpec, Haul, RankPrice
+from economy.model import ActiveStage, ChapterWindow, EmcMilestone, GeneratorSpec, Haul, Playstyle, RankPrice
 
 BASE_EMC_PER_MINUTE = 10          # income every player has before owning any generator
 INCOME_INTERVAL_TICKS = 10        # income is paid this often (lossless carry), so the UI feels live
@@ -97,3 +97,18 @@ ACTIVE_STAGES = (
         Haul('mushoku_tensei:behemoth_core', 6_000_000, 0.15), Haul('mushoku_tensei:fenris_fang', 8_000_000, 0.1),
         Haul('mushoku_tensei:labyrinth_core', 40_000_000, 0.05))),
 )
+
+# Three ways through magic. The explorer has read the treatises of tiers 1 to 4 for one school (10 + 40 + 120 + 250 Knowledge) by exploring,
+# which natively come from chests and librarians; the specialist buys everything for one school; the generalist does all nine schools.
+PLAYSTYLES = (Playstyle('specialist', 1), Playstyle('generalist', 9), Playstyle('explorer', 1, found_knowledge=420))
+
+# When each chapter's quests are done (ESTIMATES, nothing was timed): chapters overlap, the first takes an hour, later ones take longer. Quest
+# rewards are paid inside the window in the order the quests unlock. tests/test_rewards.py makes sure every chapter has one.
+CHAPTER_WINDOWS = {
+    'welcome_guide': ChapterWindow(0, 1), 'tutorial': ChapterWindow(0, 1),
+    'comfortable_life': ChapterWindow(0.5, 5), 'equivalent_exchange': ChapterWindow(0.5, 24),
+    'path_of_the_mage': ChapterWindow(0.5, 24), 'path_of_the_swordsman': ChapterWindow(0.5, 24),
+    'forge': ChapterWindow(2, 22), 'exploration': ChapterWindow(1, 20), 'emc_empire': ChapterWindow(3, 30),
+    'adventurer': ChapterWindow(4, 20), 'labyrinths': ChapterWindow(5, 30), 'estate': ChapterWindow(1, 40),
+    'relics': ChapterWindow(12, 30), 'transcendence': ChapterWindow(30, 25),
+}

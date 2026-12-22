@@ -58,6 +58,16 @@ class LadderTest(unittest.TestCase):
         self.assertEqual(path_cost(RANKS, 0), RANKS[0].study_total + RANKS[0].spell_price)
         self.assertEqual(path_cost(RANKS, 2), sum(r.study_total for r in RANKS[:3]) + RANKS[2].spell_price)
 
+    def test_every_school_pays_for_itself(self):
+        self.assertEqual(path_cost(RANKS, 3, schools=9), 9 * path_cost(RANKS, 3))
+
+    def test_knowledge_found_in_treatises_is_not_bought(self):
+        have = 170        # tiers 1 to 3: past Elementary, Intermediate and Advanced
+        free = sum(r.study_price(have) for r in RANKS[:3])
+        self.assertEqual(free, 0)
+        self.assertEqual(path_cost(RANKS, 3, found_knowledge=have), RANKS[3].study_price(have) + RANKS[3].spell_price)
+        self.assertLess(path_cost(RANKS, 3, found_knowledge=have), path_cost(RANKS, 3))
+
     def test_the_path_costs_more_at_every_rank(self):
         costs = [path_cost(RANKS, i) for i in range(len(RANKS))]
         self.assertEqual(costs, sorted(set(costs)))

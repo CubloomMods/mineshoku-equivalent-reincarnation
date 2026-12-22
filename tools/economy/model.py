@@ -62,3 +62,18 @@ class ActiveStage:
     def emc_per_hour(self, efficiency):
         """`efficiency` is the share of an hour actually spent hauling (the rest is building, travelling, dying)."""
         return sum(h.emc_per_hour for h in self.hauls) * efficiency
+
+
+@dataclass(frozen=True)
+class Playstyle:
+    """One way of moving through magic: how many schools are mastered and how much Knowledge is found in treatises instead of bought."""
+    name: str
+    schools: int
+    found_knowledge: int = 0     # Knowledge already in each mastered school from treatises found by exploring
+
+
+@dataclass(frozen=True)
+class ChapterWindow:
+    """When a chapter's quests are done, in hours of play: from `start` over `duration`. An estimate of overlapping progress, not a rule."""
+    start: float
+    duration: float

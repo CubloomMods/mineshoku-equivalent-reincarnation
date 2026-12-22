@@ -45,7 +45,8 @@ Not audited: whether quest or shop rewards can be turned into more EMC than they
 ## Where EMC comes from
 - **Passive**: the base 10 EMC per minute, plus the Estate's virtual generators (first costs 500 / 8k / 120k / 2M / 30M / 500M / 8B,
   each further unit 1.25x; income per unit per minute 20 / 120 / 1k / 9k / 80k / 700k / 6M). Paid every 10 ticks. [played] numbers feel right.
-- **Active**: burning what you mine, kill and loot, and quest vouchers (about 61M EMC across the whole book; small against the top prices).
+- **Active**: burning what you mine, kill and loot.
+- **Quest rewards** (`economy/rewards.py`): vouchers and EMC-valued items as lumps and Deeds as free generators, paid inside each chapter's estimated window (`CHAPTER_WINDOWS`). The book currently pays about 58M EMC in vouchers and items, which is more than a God spell: the reward pass reworks it (`tools/data/reward_ratchet.txt`).
 - Estate versus physical ProjectE and Project Expansion collectors was **not** compared [open].
 
 ## Library pacing
@@ -53,7 +54,7 @@ The Library has 86 spells (16 Elementary, 34 Intermediate, 16 Advanced, 10 Saint
 A spell needs Mineshoku's proficiency to cast the rank and the Knowledge to learn it and see it in the Magic screen (10 / 40 / 120 / 300 / 600 / 1,200 / 2,500).
 Study sells the Knowledge up to a rank's threshold at a price per missing point, so Knowledge found in treatises or earned by casting is not paid for twice.
 Prices live in `tools/economy/data.py` (`RANK_PRICES`) and are **first inputs, not solved targets**: nothing here says when a rank must arrive.
-`python tools/economy/simulate.py` reports where the income model puts each rank for a specialist in one school (Study up to that rank plus one spell).
+`python tools/economy/simulate.py [--no-rewards]` reports where the income model, with every quest reward counted, puts each rank for three playstyles: a **specialist** (one school, Study and a spell per rank), a **generalist** (all nine schools) and an **explorer** (one school, with the Knowledge of tier 1 to 4 treatises found instead of bought). All hours are estimates.
 
 | Rank | EMC per Knowledge point | Spell price (EMC) |
 |---|---|---|
