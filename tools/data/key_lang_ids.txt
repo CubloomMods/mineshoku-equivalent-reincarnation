@@ -1,0 +1,16 @@
+# Language ids of key bindings that quest text may name as {key.<id>}. FTB Library prints the binding's name from the language file
+# (for example "Toggle Battle Aura"), so the text stays right when a player rebinds a key. The ids come from the mods' own lang files.
+key.equivalent_access.open_codex
+key.ftbchunks.map
+key.mushoku_tensei.cast_spell
+key.mushoku_tensei.cycle_chant_mode
+key.mushoku_tensei.cycle_spell
+key.mushoku_tensei.cycle_technique
+key.mushoku_tensei.cycle_touki_intensity
+key.mushoku_tensei.dodge
+key.mushoku_tensei.guard
+key.mushoku_tensei.lock_on
+key.mushoku_tensei.open_player_info
+key.mushoku_tensei.spell_shaping
+key.mushoku_tensei.toggle_touki
+key.mushoku_tensei.use_technique

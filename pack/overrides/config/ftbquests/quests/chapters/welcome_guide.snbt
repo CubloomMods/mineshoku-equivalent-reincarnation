@@ -29,7 +29,7 @@
 			icon: {id: "mushoku_tensei:mage_hat"}
 			x: 3.0d
 			y: 0.0d
-			description: ["Magic: spells have ranks (Elementary up to God) and cost mana. You chant, then cast; learn more from Spell Tomes, scrolls and teachers.", "Sword: Battle Aura (Touki) strengthens your body, and sword techniques, dodging and parrying reward good timing.", "The Adventurers' Guild gives ranked requests from F to S. Labyrinths are graded E to S. The Bestiary records every creature you identify.", "Open your player information screen to see stats, spells and skills (key K by default)."]
+			description: ["Magic: spells have ranks (Elementary up to God) and cost mana. You chant, then cast; learn more from Spell Tomes, scrolls and teachers.", "Sword: Battle Aura (Touki) strengthens your body, and sword techniques, dodging and parrying reward good timing.", "The Adventurers' Guild gives ranked requests from F to S. Labyrinths are graded E to S. The Bestiary records every creature you identify.", "Open your player information screen to see stats, spells and skills (the \"{key.mushoku_tensei.open_player_info}\" key; see Options > Controls)."]
 			id: "574D414DF3AE5C94"
 			dependencies: ["1683D57155008C24"]
 			tasks: [
@@ -99,7 +99,7 @@
 			icon: {id: "minecraft:compass"}
 			x: 6.0d
 			y: 3.0d
-			description: ["JEI shows recipes and uses. Jade tells you what you are looking at. AppleSkin shows food values. Mouse Tweaks speeds up inventory work.", "Xaero's Minimap and World Map and FTB Chunks help you navigate and protect your base. FTB Chunks opens its map with M."]
+			description: ["JEI shows recipes and uses. Jade tells you what you are looking at. AppleSkin shows food values. Mouse Tweaks speeds up inventory work.", "Xaero's Minimap and World Map and FTB Chunks help you navigate and protect your base. FTB Chunks opens its map with the \"{key.ftbchunks.map}\" key."]
 			id: "09539EA58E0F64C5"
 			dependencies: ["266862A3411A078C"]
 			tasks: [
@@ -141,7 +141,7 @@
 			icon: {id: "minecraft:lever"}
 			x: 3.0d
 			y: 6.0d
-			description: ["Open the Codex (Transmutation, Estate): apostrophe, rebindable under Equivalent Access. Player info: K. Cast spell: R (hold to charge). Spell wheel: V (hold).", "Battle Aura: B to toggle, N for intensity. Sword technique: Z to use, X to cycle. Dodge: Left Alt. Guard: C (tap just before a hit to parry). Lock on: middle mouse.", "FTB Chunks map: M. The quest book has no default key: use the button at the top left of your inventory, or the book item.", "Every key can be changed in Options > Controls."]
+			description: ["Open the Codex (Transmutation, Estate): the \"{key.equivalent_access.open_codex}\" key. Player information: \"{key.mushoku_tensei.open_player_info}\". Cast: \"{key.mushoku_tensei.cast_spell}\". Spell wheel: \"{key.mushoku_tensei.cycle_spell}\".", "Battle Aura: \"{key.mushoku_tensei.toggle_touki}\" and \"{key.mushoku_tensei.cycle_touki_intensity}\". Sword technique: \"{key.mushoku_tensei.use_technique}\" and \"{key.mushoku_tensei.cycle_technique}\". Dodge: \"{key.mushoku_tensei.dodge}\". Guard: \"{key.mushoku_tensei.guard}\". Lock on: \"{key.mushoku_tensei.lock_on}\".", "FTB Chunks map: \"{key.ftbchunks.map}\". The quest book has no default key: use the button at the top left of your inventory, or the book item.", "The names above are the names in Options > Controls, where every key can be changed."]
 			id: "7BF0C992A10CBC0E"
 			dependencies: ["2AE6A9CFF1562274"]
 			tasks: [

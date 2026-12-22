@@ -21,7 +21,7 @@ class WelcomeChapter(Chapter):
                 'Magic: spells have ranks (Elementary up to God) and cost mana. You chant, then cast; learn more from Spell Tomes, scrolls and teachers.',
                 'Sword: Battle Aura (Touki) strengthens your body, and sword techniques, dodging and parrying reward good timing.',
                 'The Adventurers\' Guild gives ranked requests from F to S. Labyrinths are graded E to S. The Bestiary records every creature you identify.',
-                'Open your player information screen to see stats, spells and skills (key K by default).']),
+                'Open your player information screen to see stats, spells and skills (the "{key.mushoku_tensei.open_player_info}" key; see Options > Controls).']),
             Quest('exchange', 'Equivalent Exchange', 'projecte:philosophers_stone', 6, 0, ['premise'], desc=[
                 'EMC is a personal currency. It is stored on YOU, not on a table, and it never drops when you die.',
                 'Drop an item into your Transmutation interface to learn it and gain its EMC. Anything you have learned can be created again for its EMC price.',
@@ -39,7 +39,7 @@ class WelcomeChapter(Chapter):
                 'Lost? A Surveyor\'s Compass finds the nearest structure of one kind. Using it costs a little EMC.']),
             Quest('comfort', 'Quality of Life', 'minecraft:compass', 6, 3, ['exchange'], desc=[
                 'JEI shows recipes and uses. Jade tells you what you are looking at. AppleSkin shows food values. Mouse Tweaks speeds up inventory work.',
-                'Xaero\'s Minimap and World Map and FTB Chunks help you navigate and protect your base. FTB Chunks opens its map with M.']),
+                'Xaero\'s Minimap and World Map and FTB Chunks help you navigate and protect your base. FTB Chunks opens its map with the "{key.ftbchunks.map}" key.']),
             Quest('look', 'Look and Feel', 'minecraft:glass', 9, 3, ['estate'], desc=[
                 'Sodium, Iris, ImmediatelyFast, Entity Culling, FerriteCore and ModernFix keep the game fast. Ambient Sounds and Sound Physics add atmosphere.',
                 'No shader pack is bundled. Install any Iris-compatible pack if you want one.']),
@@ -48,10 +48,10 @@ class WelcomeChapter(Chapter):
                 'Want it easier or harder? Change the difficulty or the game rules yourself, for example /gamerule keepInventory true, or in the world creation options.',
                 'The challenge here is building and scaling your EMC economy.']),
             Quest('controls', 'Controls Cheat Sheet', 'minecraft:lever', 3, 6, ['world'], desc=[
-                'Open the Codex (Transmutation, Estate): apostrophe, rebindable under Equivalent Access. Player info: K. Cast spell: R (hold to charge). Spell wheel: V (hold).',
-                'Battle Aura: B to toggle, N for intensity. Sword technique: Z to use, X to cycle. Dodge: Left Alt. Guard: C (tap just before a hit to parry). Lock on: middle mouse.',
-                'FTB Chunks map: M. The quest book has no default key: use the button at the top left of your inventory, or the book item.',
-                'Every key can be changed in Options > Controls.']),
+                'Open the Codex (Transmutation, Estate): the "{key.equivalent_access.open_codex}" key. Player information: "{key.mushoku_tensei.open_player_info}". Cast: "{key.mushoku_tensei.cast_spell}". Spell wheel: "{key.mushoku_tensei.cycle_spell}".',
+                'Battle Aura: "{key.mushoku_tensei.toggle_touki}" and "{key.mushoku_tensei.cycle_touki_intensity}". Sword technique: "{key.mushoku_tensei.use_technique}" and "{key.mushoku_tensei.cycle_technique}". Dodge: "{key.mushoku_tensei.dodge}". Guard: "{key.mushoku_tensei.guard}". Lock on: "{key.mushoku_tensei.lock_on}".',
+                'FTB Chunks map: "{key.ftbchunks.map}". The quest book has no default key: use the button at the top left of your inventory, or the book item.',
+                'The names above are the names in Options > Controls, where every key can be changed.']),
             Quest('book', 'How This Book Works', 'ftbquests:book', 6, 6, ['comfort'], desc=[
                 'Chapters are grouped by theme. Quests with a checkmark ask you to tick them. Others complete by doing something, like crafting an item, defeating a mob or reaching an amount of EMC.',
                 'Rewards are real items: EMC Vouchers (bronze up to diamond), Knowledge Scrolls, Generator Deeds, compasses and one-time Summoning Sigils. Right-click to use them.',

@@ -13,11 +13,11 @@ class SwordsmanChapter(Chapter):
     def quests(self):
         b = Book()
         b.add('touki', 'Battle Aura', 'mushoku_tensei:might_ring', 0, 0, desc=[
-            'Battle Aura (Touki) is a swordsman\'s magic. Toggle it with B and change its intensity with N.',
+            'Battle Aura (Touki) is a swordsman\'s magic. Toggle it with "{key.mushoku_tensei.toggle_touki}" and change its intensity with "{key.mushoku_tensei.cycle_touki_intensity}".',
             'It strengthens your body and raises your Touki rank. Keep it on while you fight.',
             'Tick the box when you have turned it on.'], rewards=[Voucher(250)], subtitle='Begin')
         b.add('guard', 'Dodge and Guard', 'minecraft:shield', 1, 0, ['touki'], desc=[
-            'Dodge with Left Alt. Hold C to guard, and tap it just before a hit lands to parry.',
+            'Dodge with "{key.mushoku_tensei.dodge}". Use "{key.mushoku_tensei.guard}" to guard, and tap it just before a hit lands to parry.',
             'Timing beats armour. Practise on something that cannot hurt you much.',
             'Tick the box once you have parried a hit.'], rewards=[Voucher(500)])
         b.add('teacher', 'Find a Teacher', 'minecraft:book', 4, 0, ['touki'], desc=[
@@ -29,7 +29,7 @@ class SwordsmanChapter(Chapter):
                   'A sword made at a forge is better than anything off a shelf. The Forge chapter shows how.',
                   'Hold one in your inventory to complete this quest.'], rewards=[Voucher(1_000)])
         b.add('technique', 'Sword Technique', 'minecraft:iron_sword', 3, 0, ['guard'], desc=[
-            'Use a sword technique with Z and cycle between them with X. Each needs a Touki rank.',
+            'Use a sword technique with "{key.mushoku_tensei.use_technique}" and cycle between them with "{key.mushoku_tensei.cycle_technique}". Each needs a Touki rank.',
             'Tick the box once you have performed one.'], rewards=[Voucher(1_000)])
         b.add('goblin_village', 'Goblin Village', 'minecraft:zombie_head', 0, 1, ['sword'],
               tasks=[Kill('mushoku_tensei:goblin', 10)], desc=[

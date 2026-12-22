@@ -27,7 +27,7 @@ class TutorialChapter(Chapter):
                 'Tick the box once you have chosen.'], rewards=[Voucher(1000)]),
             Quest('kit', 'Awakening', 'equivalent_access:knowledge_scroll', 6, 0, ['origin'], desc=[
                 'Your soul remembers something of the old world: the secret of Equivalent Exchange.',
-                'You do not need a table in your pocket. Press your Open Codex key (default: apostrophe, rebind it in Options > Controls > Equivalent Access) to open your Transmutation interface anywhere. The tabs at the top lead to your Estate and more.',
+                'You do not need a table in your pocket. Press the "{key.equivalent_access.open_codex}" key (rebind it in Options > Controls) to open your Transmutation interface anywhere. The tabs at the top lead to your Estate and more.',
                 'Claim the reward, then right-click the Voucher to bank your starting EMC. You will spend it on your first generator soon. Tick the box once you have opened the interface.'],
                 rewards=[Voucher(500)]),
             Quest('stone', 'Stone Age', 'minecraft:cobblestone', 6, 3, ['kit'], tasks=[Advancement('minecraft:story/mine_stone')], desc=[
@@ -44,7 +44,7 @@ class TutorialChapter(Chapter):
                 rewards=[Voucher(250)]),
             Quest('income', 'Your First Generator', 'minecraft:crafting_table', 0, 6, [], tasks=[Custom()], desc=[
                 'Your soul earns a little EMC every minute just by being alive. Generators earn more, and they exist only in your Codex: nothing is placed in the world.',
-                'Open the Codex (apostrophe), switch to the Estate tab and buy an Apprentice\'s Workshop with your vouchers. Each one you own earns EMC every minute, and the next one costs a little more.',
+                'Open the Codex ("{key.equivalent_access.open_codex}" key), switch to the Estate tab and buy an Apprentice\'s Workshop with your vouchers. Each one you own earns EMC every minute, and the next one costs a little more.',
                 'This quest completes by itself when you own your first generator. Achievements in The Estate chapter reward growing your income.'],
                 rewards=[Voucher(100)]),
             Quest('compass', 'Finding Places', 'minecraft:compass', 3, 6, ['income'], desc=[
@@ -55,8 +55,8 @@ class TutorialChapter(Chapter):
                 'Night brings monsters. Defeat three zombies with your stone sword. Stay near your shelter and keep some food on you.'],
                 rewards=[Give('minecraft:cooked_beef', 8)]),
             Quest('magic', 'First Magic', 'mushoku_tensei:high_magic_stone', 6, 9, ['night'], desc=[
-                'Open your player information screen (K) to see your stats and spells. Choose a spell, then press R to cast it; hold R to charge for more power.',
-                'Hold V for the spell wheel. Spells need mana and a rank in their school: elementary spells are the place to start.',
+                'Open your player information screen ("{key.mushoku_tensei.open_player_info}") to see your stats and spells. Choose a spell, then use "{key.mushoku_tensei.cast_spell}" to cast it.',
+                'The "{key.mushoku_tensei.cycle_spell}" key opens the spell wheel. Spells need mana and a rank in their school: elementary spells are the place to start.',
                 'Tick the box once you have cast a spell.'],
                 rewards=[Give('minecraft:experience_bottle', 8)]),
             Quest('guild', 'The Adventurers\' Guild', 'minecraft:emerald', 3, 9, ['magic'], desc=[

@@ -15,7 +15,7 @@
 			x: 0.0d
 			y: 0.0d
 			size: 1.4d
-			description: ["Own 3 generators in total.", "Open the Codex (default key: apostrophe) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			description: ["Own 3 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
 			id: "0D17D49902F6166C"
 			tasks: [
 				{id: "72855E50EAAC5F19", type: "custom"}
@@ -29,7 +29,7 @@
 			icon: {id: "minecraft:anvil"}
 			x: 0.0d
 			y: 3.0d
-			description: ["Own 10 generators in total.", "Open the Codex (default key: apostrophe) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			description: ["Own 10 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
 			id: "66C03C475280434C"
 			dependencies: ["0D17D49902F6166C"]
 			tasks: [
@@ -44,7 +44,7 @@
 			icon: {id: "minecraft:brewing_stand"}
 			x: 0.0d
 			y: 6.0d
-			description: ["Own 25 generators in total.", "Open the Codex (default key: apostrophe) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			description: ["Own 25 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
 			id: "3D57B0626FC33FF7"
 			dependencies: ["66C03C475280434C"]
 			tasks: [
@@ -59,7 +59,7 @@
 			icon: {id: "minecraft:beacon"}
 			x: 0.0d
 			y: 9.0d
-			description: ["Own 50 generators in total.", "Open the Codex (default key: apostrophe) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			description: ["Own 50 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
 			id: "7DC4C48EACCDEC68"
 			dependencies: ["3D57B0626FC33FF7"]
 			tasks: [

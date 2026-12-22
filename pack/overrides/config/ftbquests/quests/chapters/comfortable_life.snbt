@@ -182,7 +182,7 @@
 			icon: {id: "minecraft:filled_map"}
 			x: 9.0d
 			y: 6.0d
-			description: ["FTB Chunks lets you claim land so your factories are safe. Press M to open the map, drag over the chunks you want and claim them.", "Tick the box when you have claimed your base."]
+			description: ["FTB Chunks lets you claim land so your factories are safe. Press the \"{key.ftbchunks.map}\" key to open the map, drag over the chunks you want and claim them.", "Tick the box when you have claimed your base."]
 			id: "67249D933171B61F"
 			dependencies: ["6E714759CA922991"]
 			tasks: [

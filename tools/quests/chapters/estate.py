@@ -33,7 +33,7 @@ class EstateChapter(Chapter):
         ]),
     ]
     NOTES = {
-        'generators': 'Open the Codex (default key: apostrophe) and use the Estate tab to buy more. The price of each generator rises with every one you own.',
+        'generators': 'Open the Codex ("{key.equivalent_access.open_codex}" key) and use the Estate tab to buy more. The price of each generator rises with every one you own.',
         'income': 'Income is your base income plus every generator you own.',
         'earned': 'Only EMC from your income counts, not vouchers or burning items.',
     }

@@ -16,7 +16,7 @@
 			x: 0.0d
 			y: 0.0d
 			size: 1.4d
-			description: ["Battle Aura (Touki) is a swordsman's magic. Toggle it with B and change its intensity with N.", "It strengthens your body and raises your Touki rank. Keep it on while you fight.", "Tick the box when you have turned it on."]
+			description: ["Battle Aura (Touki) is a swordsman's magic. Toggle it with \"{key.mushoku_tensei.toggle_touki}\" and change its intensity with \"{key.mushoku_tensei.cycle_touki_intensity}\".", "It strengthens your body and raises your Touki rank. Keep it on while you fight.", "Tick the box when you have turned it on."]
 			id: "68B676F4CA446529"
 			tasks: [
 				{id: "2CD440A541E709CC", type: "checkmark"}
@@ -30,7 +30,7 @@
 			icon: {id: "minecraft:shield"}
 			x: 3.0d
 			y: 0.0d
-			description: ["Dodge with Left Alt. Hold C to guard, and tap it just before a hit lands to parry.", "Timing beats armour. Practise on something that cannot hurt you much.", "Tick the box once you have parried a hit."]
+			description: ["Dodge with \"{key.mushoku_tensei.dodge}\". Use \"{key.mushoku_tensei.guard}\" to guard, and tap it just before a hit lands to parry.", "Timing beats armour. Practise on something that cannot hurt you much.", "Tick the box once you have parried a hit."]
 			id: "596169E52EDEB681"
 			dependencies: ["68B676F4CA446529"]
 			tasks: [
@@ -75,7 +75,7 @@
 			icon: {id: "minecraft:iron_sword"}
 			x: 9.0d
 			y: 0.0d
-			description: ["Use a sword technique with Z and cycle between them with X. Each needs a Touki rank.", "Tick the box once you have performed one."]
+			description: ["Use a sword technique with \"{key.mushoku_tensei.use_technique}\" and cycle between them with \"{key.mushoku_tensei.cycle_technique}\". Each needs a Touki rank.", "Tick the box once you have performed one."]
 			id: "63E4E8ACEB1793F9"
 			dependencies: ["596169E52EDEB681"]
 			tasks: [

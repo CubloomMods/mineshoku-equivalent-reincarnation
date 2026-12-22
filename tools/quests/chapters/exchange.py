@@ -14,7 +14,7 @@ class ExchangeChapter(Chapter):
     def quests(self):
         b = Book()
         b.add('account', 'Your Account', 'equivalent_access:emc_voucher_silver', 0, 0, tasks=[Check()], desc=[
-            'Open your Codex with the apostrophe key: it opens on the Transmutation tab. The number in the corner is your EMC, stored on you and kept when you die.',
+            'Open your Codex with the "{key.equivalent_access.open_codex}" key: it opens on the Transmutation tab. The number in the corner is your EMC, stored on you and kept when you die.',
             'Everything in the game has an EMC value. Hover any item to see it: tooltips and Jade both show it.',
             'Tick the box once you have looked at your account.'], rewards=[Voucher(250)], subtitle='Your account')
         b.add('burn', 'Learn by Burning', 'minecraft:coal', 1, 0, ['account'], tasks=[Item('minecraft:coal', 4)], desc=[

@@ -18,12 +18,12 @@ class MageChapter(Chapter):
         b = Book()
         b.add('first_spell', 'Your First Spell', 'mushoku_tensei:mage_hat', 0, 0, desc=[
             'Your soul remembers a little magic. Tick the box and the reward is an EMC Voucher worth exactly one Elementary spell: right-click it to add its EMC.',
-            'Then open your Codex (apostrophe), pick the Library tab and spend it on the Elementary spell of any school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Choose the element you want to grow in.',
-            'Open your player information screen (K), select the spell, then hold R to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.',
+            'Then open your Codex ("{key.equivalent_access.open_codex}" key), pick the Library tab and spend it on the Elementary spell of any school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Choose the element you want to grow in.',
+            'Open your player information screen ("{key.mushoku_tensei.open_player_info}"), select the spell, then use "{key.mushoku_tensei.cast_spell}" to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.',
             'Every cast raises that school\'s proficiency, and proficiency is what opens the higher ranks.'],
             rewards=[Voucher(FIRST_SPELL_VOUCHER)], subtitle='Begin')
         b.add('library', 'The Library', 'mushoku_tensei:spell_tome', 1, 0, ['first_spell'], desc=[
-                  'Open your Codex (apostrophe) and click the Library tab. Every spell is for sale there, by school, priced in EMC. Buying one teaches it to you directly.',
+                  'Open your Codex ("{key.equivalent_access.open_codex}" key) and click the Library tab. Every spell is for sale there, by school, priced in EMC. Buying one teaches it to you directly.',
                   'A spell of a higher rank needs proficiency in its school, which you earn by casting, and two spells of the rank before it. Each row says what it is still missing.',
                   'Spend your voucher on your first spell, then tick the box.'],
               rewards=[Voucher(1_000)])
@@ -46,7 +46,7 @@ class MageChapter(Chapter):
                   'Use the Surveyor\'s Compass if you need help finding a place to hunt.'], rewards=[Voucher(1_000)])
         b.add('desk', 'Research Desk', 'mushoku_tensei:research_desk', 2, 1, ['ink'],
               tasks=[Item('mushoku_tensei:research_desk', 1, crafted=True), Interact('mushoku_tensei:research_desk')], desc=[
-                  'Study here to advance your magic. Research is how a mage grows beyond reading tomes.'], rewards=[Voucher(1_000)])
+                  'The Research Desk is for circle engineering: learn circle patterns and practise drawing them. It has its own knowledge, separate from your magic Knowledge, which comes from treatises, casting and Study in the Library.'], rewards=[Voucher(1_000)])
         b.add('inscribe', 'Inscription Table', 'mushoku_tensei:inscription_table', 3, 1, ['desk'],
               tasks=[Item('mushoku_tensei:inscription_table', 1, crafted=True), Interact('mushoku_tensei:inscription_table')], desc=[
                   'Inscribe circles onto scrolls and plates. This is the workshop of a circle mage.'], rewards=[Voucher(1_000)])

@@ -16,7 +16,7 @@
 			x: 0.0d
 			y: 0.0d
 			size: 1.4d
-			description: ["Your soul remembers a little magic. Tick the box and the reward is an EMC Voucher worth exactly one Elementary spell: right-click it to add its EMC.", "Then open your Codex (apostrophe), pick the Library tab and spend it on the Elementary spell of any school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Choose the element you want to grow in.", "Open your player information screen (K), select the spell, then hold R to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.", "Every cast raises that school's proficiency, and proficiency is what opens the higher ranks."]
+			description: ["Your soul remembers a little magic. Tick the box and the reward is an EMC Voucher worth exactly one Elementary spell: right-click it to add its EMC.", "Then open your Codex (\"{key.equivalent_access.open_codex}\" key), pick the Library tab and spend it on the Elementary spell of any school: Water, Fire, Earth, Wind, Healing, Detox, Barrier, Summoning or Unique. Choose the element you want to grow in.", "Open your player information screen (\"{key.mushoku_tensei.open_player_info}\"), select the spell, then use \"{key.mushoku_tensei.cast_spell}\" to charge it and release to cast. Magic costs mana and takes a chant; chantless casting comes with practice and is far stronger.", "Every cast raises that school's proficiency, and proficiency is what opens the higher ranks."]
 			id: "06E0EF81107EDEBF"
 			tasks: [
 				{id: "49638EEA0D2A8503", type: "checkmark"}
@@ -30,7 +30,7 @@
 			icon: {id: "mushoku_tensei:spell_tome"}
 			x: 3.0d
 			y: 0.0d
-			description: ["Open your Codex (apostrophe) and click the Library tab. Every spell is for sale there, by school, priced in EMC. Buying one teaches it to you directly.", "A spell of a higher rank needs proficiency in its school, which you earn by casting, and two spells of the rank before it. Each row says what it is still missing.", "Spend your voucher on your first spell, then tick the box."]
+			description: ["Open your Codex (\"{key.equivalent_access.open_codex}\" key) and click the Library tab. Every spell is for sale there, by school, priced in EMC. Buying one teaches it to you directly.", "A spell of a higher rank needs proficiency in its school, which you earn by casting, and two spells of the rank before it. Each row says what it is still missing.", "Spend your voucher on your first spell, then tick the box."]
 			id: "387F036EF906A79D"
 			dependencies: ["06E0EF81107EDEBF"]
 			tasks: [
@@ -120,7 +120,7 @@
 			icon: {id: "mushoku_tensei:research_desk"}
 			x: 6.0d
 			y: 3.0d
-			description: ["Study here to advance your magic. Research is how a mage grows beyond reading tomes.", "Place it and right-click it to finish this quest."]
+			description: ["The Research Desk is for circle engineering: learn circle patterns and practise drawing them. It has its own knowledge, separate from your magic Knowledge, which comes from treatises, casting and Study in the Library.", "Place it and right-click it to finish this quest."]
 			id: "1B9BDF7A42B6058B"
 			dependencies: ["6864DB897689DC5F"]
 			tasks: [

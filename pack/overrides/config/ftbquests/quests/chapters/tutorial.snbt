@@ -45,7 +45,7 @@
 			icon: {id: "equivalent_access:knowledge_scroll"}
 			x: 6.0d
 			y: 0.0d
-			description: ["Your soul remembers something of the old world: the secret of Equivalent Exchange.", "You do not need a table in your pocket. Press your Open Codex key (default: apostrophe, rebind it in Options > Controls > Equivalent Access) to open your Transmutation interface anywhere. The tabs at the top lead to your Estate and more.", "Claim the reward, then right-click the Voucher to bank your starting EMC. You will spend it on your first generator soon. Tick the box once you have opened the interface."]
+			description: ["Your soul remembers something of the old world: the secret of Equivalent Exchange.", "You do not need a table in your pocket. Press the \"{key.equivalent_access.open_codex}\" key (rebind it in Options > Controls) to open your Transmutation interface anywhere. The tabs at the top lead to your Estate and more.", "Claim the reward, then right-click the Voucher to bank your starting EMC. You will spend it on your first generator soon. Tick the box once you have opened the interface."]
 			id: "66779A2B3F2BAC84"
 			dependencies: ["1BA4AA6F38C0F136"]
 			tasks: [
@@ -105,7 +105,7 @@
 			icon: {id: "minecraft:crafting_table"}
 			x: 0.0d
 			y: 6.0d
-			description: ["Your soul earns a little EMC every minute just by being alive. Generators earn more, and they exist only in your Codex: nothing is placed in the world.", "Open the Codex (apostrophe), switch to the Estate tab and buy an Apprentice's Workshop with your vouchers. Each one you own earns EMC every minute, and the next one costs a little more.", "This quest completes by itself when you own your first generator. Achievements in The Estate chapter reward growing your income."]
+			description: ["Your soul earns a little EMC every minute just by being alive. Generators earn more, and they exist only in your Codex: nothing is placed in the world.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key), switch to the Estate tab and buy an Apprentice's Workshop with your vouchers. Each one you own earns EMC every minute, and the next one costs a little more.", "This quest completes by itself when you own your first generator. Achievements in The Estate chapter reward growing your income."]
 			id: "2777562B308E6E5F"
 			tasks: [
 				{id: "56145BD4FB7AAB50", type: "custom"}
@@ -149,7 +149,7 @@
 			icon: {id: "mushoku_tensei:high_magic_stone"}
 			x: 6.0d
 			y: 9.0d
-			description: ["Open your player information screen (K) to see your stats and spells. Choose a spell, then press R to cast it; hold R to charge for more power.", "Hold V for the spell wheel. Spells need mana and a rank in their school: elementary spells are the place to start.", "Tick the box once you have cast a spell."]
+			description: ["Open your player information screen (\"{key.mushoku_tensei.open_player_info}\") to see your stats and spells. Choose a spell, then use \"{key.mushoku_tensei.cast_spell}\" to cast it.", "The \"{key.mushoku_tensei.cycle_spell}\" key opens the spell wheel. Spells need mana and a rank in their school: elementary spells are the place to start.", "Tick the box once you have cast a spell."]
 			id: "69FC9FBB50344694"
 			dependencies: ["326BE8C913E4B9CC"]
 			tasks: [
