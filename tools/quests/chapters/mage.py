@@ -39,7 +39,9 @@ class MageChapter(Chapter):
             'You choose your first school now; every other school is studied separately.', DETECTED])
         b.add('first_spell', 'Your First Spell', 'mushoku_tensei:spell_tome', 0, 2, ['study'], tasks=[Custom('Learn an Elementary spell')], desc=[
             'With 10 Knowledge you can learn an Elementary spell. Buy one in the same school from the Library: buying it teaches it to you directly.',
-            'A spell shows what it still needs in its row: the Proficiency of its rank and the Knowledge for it. Open your player information screen ("{key.mushoku_tensei.open_player_info}") to see your spells, and select one.', DETECTED])
+            'A spell shows what it still needs in its row: the Proficiency of its rank and the Knowledge for it. Open your player information screen ("{key.mushoku_tensei.open_player_info}") to see your spells, and select one.',
+            'A mage casts with a staff in hand, so here is a plain one to start with.', DETECTED],
+            rewards=[Give('mushoku_tensei:mage_staff')])
         b.add('first_cast', 'First Cast', 'minecraft:fire_charge', 0, 3, ['first_spell'], tasks=[Custom('Cast a spell')], desc=[
             'Cast it: use "{key.mushoku_tensei.cast_spell}" (hold to charge for more power, release to cast). Magic costs mana and takes a chant.',
             'Every spell that lands raises the Proficiency of its school. Casting spells below your rank teaches less, so move up when you can.', DETECTED])
@@ -77,7 +79,7 @@ class MageChapter(Chapter):
         # --- the workshop
         b.add('staff', 'A Proper Staff', 'mushoku_tensei:mage_staff', 4, 0,
               tasks=[Item('mushoku_tensei:mage_staff', 1, crafted=True)], desc=[
-                  'A staff focuses your mana. Crafting one is the first step to casting properly.'])
+                  'A staff focuses your mana. The one you were given came as a gift: craft one yourself to learn what it takes, because every better staff starts from the same recipe.'])
         b.add('robes', 'Dress the Part', 'mushoku_tensei:mage_robe', 5, 0, ['staff'],
               tasks=[Item('mushoku_tensei:mage_robe', 1)], desc=[
                   'Mage robes protect your body and your mana. Craft them or earn them on the way.'])

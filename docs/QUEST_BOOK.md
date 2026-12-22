@@ -109,7 +109,7 @@ Tasks: auto (stat) 13, interact 4, item 14, kill 1
 |---|---|---|
 | First Notes | item book | Voucher 1,800 |
 | Study | auto (stat) | - |
-| Your First Spell | auto (stat) | - |
+| Your First Spell | auto (stat) | Give |
 | First Cast | auto (stat) | - |
 | Target Practice | kill goblin | Give |
 | Shorter Chants | auto (stat) | - |

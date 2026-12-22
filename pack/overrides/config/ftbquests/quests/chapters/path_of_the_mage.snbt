@@ -43,13 +43,14 @@
 			icon: {id: "mushoku_tensei:spell_tome"}
 			x: 0.0d
 			y: 6.0d
-			description: ["With 10 Knowledge you can learn an Elementary spell. Buy one in the same school from the Library: buying it teaches it to you directly.", "A spell shows what it still needs in its row: the Proficiency of its rank and the Knowledge for it. Open your player information screen (\"{key.mushoku_tensei.open_player_info}\") to see your spells, and select one.", "This quest completes by itself when it happens."]
+			description: ["With 10 Knowledge you can learn an Elementary spell. Buy one in the same school from the Library: buying it teaches it to you directly.", "A spell shows what it still needs in its row: the Proficiency of its rank and the Knowledge for it. Open your player information screen (\"{key.mushoku_tensei.open_player_info}\") to see your spells, and select one.", "A mage casts with a staff in hand, so here is a plain one to start with.", "This quest completes by itself when it happens."]
 			id: "06E0EF81107EDEBF"
 			dependencies: ["6B8D180880A9468D"]
 			tasks: [
 				{id: "49638EEA0D2A8503", type: "custom", title: "Learn an Elementary spell", icon: {id: "mushoku_tensei:spell_tome"}}
 			]
 			rewards: [
+				{id: "6DD6DE52C00ABE86", type: "item", item: {id: "mushoku_tensei:mage_staff"}}
 			]
 		}
 		{
@@ -241,7 +242,7 @@
 			icon: {id: "mushoku_tensei:mage_staff"}
 			x: 12.0d
 			y: 0.0d
-			description: ["A staff focuses your mana. Crafting one is the first step to casting properly."]
+			description: ["A staff focuses your mana. The one you were given came as a gift: craft one yourself to learn what it takes, because every better staff starts from the same recipe."]
 			id: "0DAF3EDE1C0504B9"
 			tasks: [
 				{id: "5544D8AE55982BC8", type: "item", item: {id: "mushoku_tensei:mage_staff"}, only_from_crafting: true}
