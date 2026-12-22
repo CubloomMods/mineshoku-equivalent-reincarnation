@@ -58,6 +58,19 @@ class ValidatorTest(unittest.TestCase):
         self.assertEqual(len(validate([quest(tasks=[M.Stat('minecraft:not_a_stat')])])), 1)
         self.assertEqual(validate([quest(tasks=[M.Stat('minecraft:jump')])]), [])
 
+    def test_a_stat_quest_may_not_depend_on_a_manual_quest(self):
+        manual = quest(key='manual')
+        stat_after_manual = quest(key='stat', deps=['manual'], tasks=[M.Custom()])
+        found = validate([manual, stat_after_manual])
+        self.assertEqual(len(found), 1)
+        self.assertIn('manual quest manual', found[0])
+
+    def test_a_stat_quest_may_depend_on_other_stat_quests_and_manual_ones_may_depend_on_it(self):
+        first = quest(key='first', tasks=[M.Custom()])
+        second = quest(key='second', deps=['first'], tasks=[M.Custom()])
+        after = quest(key='after', deps=['second'])
+        self.assertEqual(validate([first, second, after]), [])
+
     def test_a_spell_conjured_item_is_neither_a_task_nor_a_reward(self):
         problems = Problems()
         QuestValidator(small_registry(), problems, conjured=frozenset({'minecraft:stone'})).check_chapter(

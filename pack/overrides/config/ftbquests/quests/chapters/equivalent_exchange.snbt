@@ -197,7 +197,6 @@
 			y: 9.0d
 			description: ["Reach 2,500 EMC in your account. Your soul recalls how to shape iron, copper and coal.", "This quest completes by itself when you reach the amount. The recipes it teaches still cost EMC to create."]
 			id: "31BADA9444E8E9A6"
-			dependencies: ["18CAC01E3D00733F"]
 			tasks: [
 				{id: "3F0CD40DEF3307D0", type: "custom"}
 			]

@@ -29,12 +29,15 @@ class QuestValidator:
 
     def check_chapter(self, chapter, quests):
         keys = {quest.key for quest in quests}
+        stat_quests = {quest.key for quest in quests if any(isinstance(t, M.Custom) for t in quest.tasks)}
         self._item(chapter.key, 'chapter icon', chapter.icon)
         for quest in quests:
             where = '%s/%s' % (chapter.key, quest.key)
             for dep in quest.deps:
                 if dep not in keys:
                     self.problems.add('%s: unknown dependency %s' % (where, dep))
+                elif quest.key in stat_quests and dep not in stat_quests:
+                    self.problems.add('%s: completes itself from a statistic but depends on the manual quest %s; it could finish first and show as locked' % (where, dep))
             self._item(where, 'icon', quest.icon)
             for task in quest.tasks:
                 self._task(where, task)

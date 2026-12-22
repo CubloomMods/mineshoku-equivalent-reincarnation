@@ -107,7 +107,6 @@
 			y: 6.0d
 			description: ["Your soul earns a little EMC every minute just by being alive. Generators earn more, and they exist only in your Codex: nothing is placed in the world.", "Open the Codex (apostrophe), switch to the Estate tab and buy an Apprentice's Workshop with your vouchers. Each one you own earns EMC every minute, and the next one costs a little more.", "This quest completes by itself when you own your first generator. Achievements in The Estate chapter reward growing your income."]
 			id: "2777562B308E6E5F"
-			dependencies: ["257D3DB1D673C8D2"]
 			tasks: [
 				{id: "56145BD4FB7AAB50", type: "custom"}
 			]
