@@ -17,8 +17,11 @@ class ProcessTest(unittest.TestCase):
     NOTJAVA = ProcessInfo(13, 'notepad.exe', r'notepad.exe C:\Projects\Pack\test\client\notes.txt')
 
     def test_client_is_found_by_its_folder_regardless_of_slashes_and_case(self):
-        found = I.java_processes_in(Path('C:/Projects/Pack/test/client'), [self.CLIENT, self.OTHER, self.NOTJAVA])
-        self.assertEqual([p.pid for p in found], [10])
+        folder = Path(tempfile.gettempdir()).resolve() / 'Pack' / 'test' / 'client'    # absolute on Windows and Linux alike
+        for spelled in (str(folder).replace('/', '\\').upper(), str(folder).replace('\\', '/').lower()):
+            client = ProcessInfo(10, 'javaw.exe', 'javaw.exe -cp x --gameDir %s --username DevTester' % spelled)
+            found = I.java_processes_in(folder, [client, self.OTHER, self.NOTJAVA])
+            self.assertEqual([p.pid for p in found], [10], spelled)
 
     def test_a_players_own_minecraft_is_never_matched(self):
         self.assertEqual(I.java_processes_in(Path('C:/Projects/Pack/test/client'), [self.OTHER]), [])

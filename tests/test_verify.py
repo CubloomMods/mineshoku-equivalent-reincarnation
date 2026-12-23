@@ -61,6 +61,16 @@ class VerifierTest(unittest.TestCase):
         (self.root / 'out' / 'hand_made.txt').write_text('not generated')
         self.assertTrue(self.run_verify((('gen.py', ('out/a*.txt',)),)).ok)
 
+    def test_images_are_compared_by_their_pixels_not_their_compression(self):
+        from PIL import Image
+        for folder, colour, level in (('a', 'red', 0), ('b', 'red', 9), ('c', 'blue', 9)):
+            (self.root / folder).mkdir()
+            Image.new('RGB', (32, 32), colour).save(self.root / folder / 'art.png', compress_level=level)
+        a, b, c = (self.root / name for name in 'abc')
+        self.assertNotEqual((a / 'art.png').read_bytes(), (b / 'art.png').read_bytes())
+        self.assertEqual(verify.compare_paths(a, b, ('*.png',)), [])
+        self.assertEqual(verify.compare_paths(a, c, ('*.png',)), ['art.png: differs from generator output'])
+
     def test_single_file_ownership(self):
         report = self.run_verify((('gen.py', ('out/a.txt',)),))
         self.assertTrue(report.ok)
