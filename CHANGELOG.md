@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-beta (unreleased)
+## 0.1.0 (unreleased)
 First public version. NeoForge 21.1.268, Minecraft 1.21.1, 46 pinned mods, Mineshoku 0.1.0-alpha-m195 as the magic and combat core.
 
 ### The pack

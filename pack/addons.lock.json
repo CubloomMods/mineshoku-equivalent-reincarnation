@@ -1,10 +1,14 @@
 {
   "equivalent_access": {
-    "repo": "https://github.com/CubloomMods/equivalent-access.git",
-    "commit": "cd7696a1f960b607810bbdb8f9628556914e2f2f"
+    "name": "equivalent_access-0.1.0.jar",
+    "version": "0.1.0",
+    "url": "https://github.com/CubloomMods/equivalent-access/releases/download/v0.1.0/equivalent_access-0.1.0.jar",
+    "sha256": "10233699f7ea3fdbceeba4a34404c7a986c503aa17939b0816cbfea05b4ee612"
   },
   "steadings": {
-    "repo": "https://github.com/CubloomMods/Steadings.git",
-    "commit": "af4cb6172fb92b81692d4e0022c3d49924552548"
+    "name": "steadings-0.1.0.jar",
+    "version": "0.1.0",
+    "url": "https://github.com/CubloomMods/Steadings/releases/download/v0.1.0/steadings-0.1.0.jar",
+    "sha256": "3f7645f1218fd66673dce40829d6bf25fae3f0159bba0a0749831e09e3506824"
   }
 }

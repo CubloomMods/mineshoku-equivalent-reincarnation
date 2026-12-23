@@ -1,4 +1,4 @@
-# PLAN - Mineshoku: Equivalent Reincarnation (0.1.0-beta)
+# PLAN - Mineshoku: Equivalent Reincarnation (0.1.0)
 
 Legend: **[verified]** executed by a script or test, **[played]** seen working in a real client, **[assumed]** reasoned or modelled but not observed,
 **[open]** not done.
@@ -36,8 +36,7 @@ hunger). **No machine mods**: they were removed on purpose, and cozy mods were r
 | CurseForge app import | [open] |
 
 ## Next
-1. Push the `equivalent-access` branch that contains the pinned commit (`pack/addons.lock.json`), then confirm both workflows go green on GitHub. The first
-   release of the add-on (its own version number) replaces the commit pin with a URL and a hash.
+1. Confirm the workflow goes green on GitHub.
 2. Play-test the changes since the last session (voucher first spell, brief row text, chat filter, Interact/Stat quests).
 3. Replace the provisional active-income numbers (`tools/economy/data.py`, `ACTIVE_STAGES`) with measured ones, then re-read
    `python tools/economy/simulate.py` and adjust `RANK_PRICES`.

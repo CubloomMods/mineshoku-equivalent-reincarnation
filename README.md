@@ -1,4 +1,4 @@
-# Mineshoku: Equivalent Reincarnation  (0.1.0-beta)
+# Mineshoku: Equivalent Reincarnation  (0.1.0)
 
 *Reborn into a world of magic. Build an empire through equivalent exchange.*
 
@@ -25,21 +25,21 @@ This pack is one of three repositories. Building the pack needs only this one pl
 | Repo | What it is |
 |---|---|
 | **mineshoku-equivalent-reincarnation** (this one) | The pack: mod list, configs, KubeJS, generated quests and economy, and the tools that generate them. |
-| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our reusable ProjectE add-on (Codex, Estate, shops, vouchers, milestones). It is not released yet: the pack pins the commit it is built from (`pack/addons.lock.json`) and adds the built jar to the ZIP. |
+| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our reusable ProjectE add-on (Codex, Estate, shops, vouchers, milestones). A separate mod with its own releases: the pack pins one by URL and SHA-256 (`pack/addons.lock.json`) and adds the jar to the ZIP. |
+| [Steadings](https://github.com/CubloomMods/Steadings) | Our resident-home mod, used for the Training Hall. Released and pinned the same way. |
 | [Packwright](https://github.com/CubloomMods/Packwright) | The generic tool that resolves the mod list, writes the lock file and builds the CurseForge ZIP. |
 
 ## Build from source
-Requirements: Python 3.10+, Java 21, Pillow (`pip install pillow`) for the generated art.
+Requirements: Python 3.10+, Pillow (`pip install pillow`) for the generated art.
 ```
 git clone .../Packwright.git            && pip install -e Packwright
 cd mineshoku-equivalent-reincarnation
-python tools/release/addon.py fetch     # builds the pinned add-on commit into cache/own (clones it; needs Java 21)
+python tools/release/addon.py fetch     # downloads the pinned add-on releases into cache/own
 packwright check                        # mod list, lock file and overrides agree
 packwright package                      # -> dist/Mineshoku-Equivalent-Reincarnation-<version>.zip
 ```
-The pinned add-on is a commit of the `equivalent-access` repository, which has no release yet. `fetch` clones that commit, so it must be pushed; to work
-with a local checkout, run `python tools/release/addon.py fetch --source ../equivalent-access` (the checkout must be exactly the pinned commit and clean) and
-pin your own commit with `python tools/release/addon.py pin --source ../equivalent-access`. After the add-on's first release the pin returns to a URL and a hash (`tools/lib/pinned.py`).
+To take a new release of either add-on, run `python tools/release/addon.py pin --url <the release jar url>` and put the new jar name in
+`ownMods` in `packwright.json`.
 Continuous integration (`.github/workflows/ci.yml`) runs the tests, `tools/verify.py`, `fetch` and the packaging on every push.
 To change the mod list: edit `pack/mods.txt`, then `packwright lock` (needs network). To regenerate generated content see [tools/README.md](tools/README.md).
 

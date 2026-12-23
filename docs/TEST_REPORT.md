@@ -1,4 +1,4 @@
-# Test report - 0.1.0-beta (45-mod pack)
+# Test report - 0.1.0 (45-mod pack)
 
 Environment: Windows 11, Temurin Java 21, isolated instances `test/server` (dedicated server) and `test/client` (portablemc, NeoForge 21.1.268),
 both inside the repository folder. Personal Minecraft installs and saves are never touched.

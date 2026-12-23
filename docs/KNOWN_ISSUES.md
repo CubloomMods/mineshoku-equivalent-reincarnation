@@ -1,4 +1,4 @@
-# Known issues (0.1.0-beta)
+# Known issues (0.1.0)
 
 Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not run.
 
@@ -41,4 +41,4 @@ Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not 
 18. The EMC generator needs files that are not in the repository: the downloaded mod jars (`cache/jars`, from `packwright fetch`) and the
     converged ProjectE mapping (`cache/fin3_emc.json`). With them it reproduces the committed `custom_emc.json` exactly.
 19b. **Steadings is verified on a server only.** The hall places, Ghislaine spawns in it and `locate` finds it; the client, the experimental-settings warning at world creation and Ghislaine staying put for hours were not checked. Cristel Lib freezes a landmark's spacing the first time it sees it: after changing it in the jar delete `config/cristellib/steadings/`.
-19. **The add-ons have no release yet.** The pack pins the source commits of Equivalent Access and Steadings (`pack/addons.lock.json`) and CI builds them with Gradle, so CI stays red until those commits are pushed to `equivalent-access` and `Steadings`. At the first release the pin returns to a URL and a SHA-256. Neither GitHub workflow has run on GitHub yet; their steps were run by hand in clean copies.
+19. **The add-ons are pinned releases.** A change in Equivalent Access or Steadings reaches the pack only after that mod publishes a release and its pin is updated (`pack/addons.lock.json`). The pack workflow has not run on GitHub yet.
