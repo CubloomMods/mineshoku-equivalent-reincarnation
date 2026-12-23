@@ -29,7 +29,7 @@ class ExplorationChapter(Chapter):
         b = Book()
         b.add('compass', 'Surveyor\'s Compass', 'minecraft:compass', 0, 0, desc=[
             'The compass in your hand points at one kind of structure. Right-click it and it tells you the direction and distance.',
-            'Each use costs 500 EMC, and every visit below rewards a compass for the next place. Tick the box when ready.'],
+            'Every visit below rewards a compass for the next place. Tick the box when ready.'],
             rewards=[Compass('minecraft:village_plains')], subtitle='Begin')
         prev = 'compass'
         for i, (key, title, struct, icon, text, vouch, nxt) in enumerate(self.STOPS):

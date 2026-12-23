@@ -11,6 +11,7 @@ ftb-quests quests
 404465 quests
 ftb-teams quests
 419699 quests
+ftb-xmod-compat quests
 kubejs script
 rhino script
 1015100 world

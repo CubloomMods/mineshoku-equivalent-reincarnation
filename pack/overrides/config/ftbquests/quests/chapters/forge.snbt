@@ -23,23 +23,7 @@
 				{id: "2ACAF562FD547118", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:smithing_hearth"}
 			]
 			rewards: [
-				{id: "77792F3A8D60F23E", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
-			]
-		}
-		{
-			title: "Hammer and Tongs"
-			icon: {id: "mushoku_tensei:smithing_hammer"}
-			x: 3.0d
-			y: 0.0d
-			description: ["A smith is only as good as the tools in hand."]
-			id: "0495F663CCF4DCB1"
-			dependencies: ["22162DE8EED74640"]
-			tasks: [
-				{id: "2CB0DDBFC4922A81", type: "item", item: {id: "mushoku_tensei:smithing_hammer"}, only_from_crafting: true}
-				{id: "2A081F1CD46126C4", type: "item", item: {id: "mushoku_tensei:smithing_tongs"}, only_from_crafting: true}
-			]
-			rewards: [
-				{id: "4C047383A05DC8F8", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 250L}}}
+				{id: "77792F3A8D60F23E", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 750L}}}
 			]
 		}
 		{
@@ -49,28 +33,13 @@
 			y: 0.0d
 			description: ["The anvil is where metal is shaped into parts. Check the journal for how the hearth and anvil work together.", "Place it and right-click it to finish this quest."]
 			id: "151116146D43B968"
-			dependencies: ["0495F663CCF4DCB1"]
+			dependencies: ["22162DE8EED74640"]
 			tasks: [
 				{id: "0AD424B3A78701A2", type: "item", item: {id: "mushoku_tensei:smithing_anvil"}, only_from_crafting: true}
 				{id: "235B95E066B44F9A", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:smithing_anvil"}
 			]
 			rewards: [
-				{id: "06DFDFE976AA8CF7", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
-			]
-		}
-		{
-			title: "Bellows"
-			icon: {id: "mushoku_tensei:bellows"}
-			x: 9.0d
-			y: 0.0d
-			description: ["Bellows feed a fire. Look in your journal for what they do for the hearth."]
-			id: "5FC07B9C47B8B399"
-			dependencies: ["22162DE8EED74640"]
-			tasks: [
-				{id: "241A2CCB0EB79E5C", type: "item", item: {id: "mushoku_tensei:bellows"}, only_from_crafting: true}
-			]
-			rewards: [
-				{id: "3765E223D75C8109", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
+				{id: "06DFDFE976AA8CF7", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 750L}}}
 			]
 		}
 		{
@@ -117,24 +86,7 @@
 				{id: "2776190038BE4DBA", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:casting_table"}
 			]
 			rewards: [
-				{id: "2E7DD0F59BA86B15", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
-			]
-		}
-		{
-			title: "Patterns"
-			icon: {id: "mushoku_tensei:pattern_bench"}
-			x: 9.0d
-			y: 3.0d
-			description: ["Patterns tell a casting table what to make. The bench lets you carve your own.", "Place it and right-click it to finish this quest."]
-			id: "76F9EE729370FD73"
-			dependencies: ["0ACC0004FC1E20B8"]
-			tasks: [
-				{id: "3F834F001A7E22D9", type: "item", item: {id: "mushoku_tensei:pattern_bench"}, only_from_crafting: true}
-				{id: "2165CCF97BA4C152", type: "item", item: {id: "mushoku_tensei:blank_pattern"}, only_from_crafting: true}
-				{id: "5E9675C8DD0AA4D9", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:pattern_bench"}
-			]
-			rewards: [
-				{id: "40FA35FD719B566A", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 2500L}}}
+				{id: "2E7DD0F59BA86B15", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
 			]
 		}
 		{
@@ -201,35 +153,19 @@
 			]
 		}
 		{
-			title: "Gem Cutting"
-			icon: {id: "mushoku_tensei:gem_cutting_table"}
-			x: 0.0d
-			y: 9.0d
-			description: ["Cut raw gems into jewels fit for rings and staffs.", "Place it and right-click it to finish this quest."]
-			id: "17A8AA0EEE27592D"
-			dependencies: ["69EFD299EBACB9E8"]
-			tasks: [
-				{id: "70BB0387F6742413", type: "item", item: {id: "mushoku_tensei:gem_cutting_table"}, only_from_crafting: true}
-				{id: "41961AAA30A6A245", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:gem_cutting_table"}
-			]
-			rewards: [
-				{id: "76DE29013CEC1DE0", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
-			]
-		}
-		{
 			title: "Magic Stone Refinery"
 			icon: {id: "mushoku_tensei:magic_stone_refinery"}
 			x: 3.0d
 			y: 9.0d
 			description: ["Magic stones can be refined into finer grades. The refinery is how a mage turns a drop into a staff core.", "Place it and right-click it to finish this quest."]
 			id: "293BBDD97BA6DBE8"
-			dependencies: ["17A8AA0EEE27592D"]
+			dependencies: ["69EFD299EBACB9E8"]
 			tasks: [
 				{id: "299D46537F4C788D", type: "item", item: {id: "mushoku_tensei:magic_stone_refinery"}, only_from_crafting: true}
 				{id: "3406B8BFC52CE5AF", type: "interaction", interaction_type: "block", to_interact: "mushoku_tensei:magic_stone_refinery"}
 			]
 			rewards: [
-				{id: "78ABE1B9F6A71B38", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 10000L}}}
+				{id: "78ABE1B9F6A71B38", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 15000L}}}
 			]
 		}
 		{

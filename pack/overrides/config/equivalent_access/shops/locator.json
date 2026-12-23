@@ -1,0 +1,383 @@
+{
+ "id": "locator",
+ "title": "Places",
+ "icon": "minecraft:compass",
+ "order": 30,
+ "categories": [
+  {
+   "id": "places",
+   "name": "Places",
+   "icon": "minecraft:compass"
+  }
+ ],
+ "entries": [
+  {
+   "id": "tag_minecraft__village",
+   "category": "places",
+   "name": "Any Village",
+   "note": "Compass",
+   "limit": 0,
+   "price": 1000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "#minecraft:village"
+    }
+   }
+  },
+  {
+   "id": "mushoku_tensei__labyrinth_e",
+   "category": "places",
+   "name": "E Labyrinth",
+   "note": "Compass",
+   "limit": 0,
+   "price": 5000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "mushoku_tensei:labyrinth_e"
+    }
+   }
+  },
+  {
+   "id": "steadings__training_hall",
+   "category": "places",
+   "name": "Training Hall",
+   "note": "Compass",
+   "limit": 0,
+   "price": 5000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "steadings:training_hall"
+    }
+   }
+  },
+  {
+   "id": "mushoku_tensei__goblin_village",
+   "category": "places",
+   "name": "Goblin Village",
+   "note": "Compass",
+   "limit": 0,
+   "price": 5000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "mushoku_tensei:goblin_village"
+    }
+   }
+  },
+  {
+   "id": "mushoku_tensei__labyrinth_d",
+   "category": "places",
+   "name": "D Labyrinth",
+   "note": "Compass",
+   "limit": 0,
+   "price": 5000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "mushoku_tensei:labyrinth_d"
+    }
+   }
+  },
+  {
+   "id": "mushoku_tensei__labyrinth_c",
+   "category": "places",
+   "name": "C Labyrinth",
+   "note": "Compass",
+   "limit": 0,
+   "price": 5000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "mushoku_tensei:labyrinth_c"
+    }
+   }
+  },
+  {
+   "id": "mushoku_tensei__red_dragon_nest",
+   "category": "places",
+   "name": "Dragon Nest",
+   "note": "Compass",
+   "limit": 0,
+   "price": 25000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "mushoku_tensei:red_dragon_nest"
+    }
+   }
+  },
+  {
+   "id": "mushoku_tensei__labyrinth_b",
+   "category": "places",
+   "name": "B Labyrinth",
+   "note": "Compass",
+   "limit": 0,
+   "price": 25000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "mushoku_tensei:labyrinth_b"
+    }
+   }
+  },
+  {
+   "id": "mushoku_tensei__labyrinth_a",
+   "category": "places",
+   "name": "A Labyrinth",
+   "note": "Compass",
+   "limit": 0,
+   "price": 25000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "mushoku_tensei:labyrinth_a"
+    }
+   }
+  },
+  {
+   "id": "mushoku_tensei__labyrinth_s",
+   "category": "places",
+   "name": "S Labyrinth",
+   "note": "Compass",
+   "limit": 0,
+   "price": 25000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "mushoku_tensei:labyrinth_s"
+    }
+   }
+  },
+  {
+   "id": "mushoku_tensei__red_dragon_lair",
+   "category": "places",
+   "name": "Dragon Lair",
+   "note": "Compass",
+   "limit": 0,
+   "price": 25000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "mushoku_tensei:red_dragon_lair"
+    }
+   }
+  },
+  {
+   "id": "minecraft__village_plains",
+   "category": "places",
+   "name": "Plains Village",
+   "note": "Compass",
+   "limit": 0,
+   "price": 1000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "minecraft:village_plains"
+    }
+   }
+  },
+  {
+   "id": "betterdungeons__small_dungeon",
+   "category": "places",
+   "name": "Small Dungeon",
+   "note": "Compass",
+   "limit": 0,
+   "price": 1000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "betterdungeons:small_dungeon"
+    }
+   }
+  },
+  {
+   "id": "bettermineshafts__mineshaft_oak",
+   "category": "places",
+   "name": "Oak Mineshaft",
+   "note": "Compass",
+   "limit": 0,
+   "price": 1000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "bettermineshafts:mineshaft_oak"
+    }
+   }
+  },
+  {
+   "id": "minecraft__desert_pyramid",
+   "category": "places",
+   "name": "Desert Pyramid",
+   "note": "Compass",
+   "limit": 0,
+   "price": 1000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "minecraft:desert_pyramid"
+    }
+   }
+  },
+  {
+   "id": "minecraft__pillager_outpost",
+   "category": "places",
+   "name": "Outpost",
+   "note": "Compass",
+   "limit": 0,
+   "price": 1000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "minecraft:pillager_outpost"
+    }
+   }
+  },
+  {
+   "id": "minecraft__shipwreck",
+   "category": "places",
+   "name": "Shipwreck",
+   "note": "Compass",
+   "limit": 0,
+   "price": 1000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "minecraft:shipwreck"
+    }
+   }
+  },
+  {
+   "id": "minecraft__mansion",
+   "category": "places",
+   "name": "Mansion",
+   "note": "Compass",
+   "limit": 0,
+   "price": 5000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "minecraft:mansion"
+    }
+   }
+  },
+  {
+   "id": "minecraft__ancient_city",
+   "category": "places",
+   "name": "Ancient City",
+   "note": "Compass",
+   "limit": 0,
+   "price": 5000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "minecraft:ancient_city"
+    }
+   }
+  },
+  {
+   "id": "minecraft__monument",
+   "category": "places",
+   "name": "Ocean Monument",
+   "note": "Compass",
+   "limit": 0,
+   "price": 5000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "minecraft:monument"
+    }
+   }
+  },
+  {
+   "id": "minecraft__trial_chambers",
+   "category": "places",
+   "name": "Trial Chambers",
+   "note": "Compass",
+   "limit": 0,
+   "price": 5000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "minecraft:trial_chambers"
+    }
+   }
+  },
+  {
+   "id": "minecraft__bastion_remnant",
+   "category": "places",
+   "name": "Bastion",
+   "note": "Compass",
+   "limit": 0,
+   "price": 25000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "minecraft:bastion_remnant"
+    }
+   }
+  },
+  {
+   "id": "minecraft__stronghold",
+   "category": "places",
+   "name": "Stronghold",
+   "note": "Compass",
+   "limit": 0,
+   "price": 25000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "minecraft:stronghold"
+    }
+   }
+  }
+ ]
+}

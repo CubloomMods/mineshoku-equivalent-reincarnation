@@ -1,0 +1,673 @@
+{
+ "mushoku_tensei:acid_wolf": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:slime_ball",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:almond_anaconda": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:leather",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:string",
+     "max": 2,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:assault_dog": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:leather",
+     "max": 1,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:behemoth": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:beef",
+     "max": 8,
+     "min": 4,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:leather",
+     "max": 6,
+     "min": 3,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:diamond",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:blue_dragon": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:diamond",
+     "max": 2,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:emerald",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:prismarine_shard",
+     "max": 4,
+     "min": 2,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 4,
+     "min": 2,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:earth_dragon": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:diamond",
+     "max": 2,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:emerald",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:raw_iron",
+     "max": 5,
+     "min": 2,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 4,
+     "min": 2,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:elder_treant": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:oak_log",
+     "max": 6,
+     "min": 3,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:apple",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:emerald",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:executioner": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:iron_ingot",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:fenris_wolf": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 5,
+     "min": 2,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:diamond",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:giant_tortoise": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:beef",
+     "max": 5,
+     "min": 2,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:turtle_scute",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:gigantic_jaw": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 6,
+     "min": 3,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:emerald",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:goblin": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:rotten_flesh",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:gold_nugget",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:luster_grizzly": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:leather",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:gold_nugget",
+     "max": 3,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:pax_coyote": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:leather",
+     "max": 1,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:red_dragon": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:diamond",
+     "max": 2,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:emerald",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:blaze_rod",
+     "max": 2,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 4,
+     "min": 2,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:snow_dragon": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:diamond",
+     "max": 4,
+     "min": 2,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:emerald",
+     "max": 5,
+     "min": 2,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:blue_ice",
+     "max": 6,
+     "min": 3,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 8,
+     "min": 4,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:snow_drake": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:diamond",
+     "max": 1,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:emerald",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:blue_ice",
+     "max": 2,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 4,
+     "min": 2,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:succubus": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:gold_nugget",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:ghast_tear",
+     "max": 1,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:terminate_boar": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:porkchop",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:leather",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:twin_death_scorpion": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:spider_eye",
+     "max": 2,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:string",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:wing_goat": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:mutton",
+     "max": 2,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:feather",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ],
+ "mushoku_tensei:wyvern": [
+  {
+   "entries": [
+    {
+     "item": "minecraft:leather",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:bone",
+     "max": 3,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "minecraft:phantom_membrane",
+     "max": 2,
+     "min": 0,
+     "weight": 1
+    }
+   ],
+   "rolls": 1
+  }
+ ]
+}

@@ -137,7 +137,7 @@ pos('mc_titlescreen_accessibility_button', 58, 242)
 PW, GAP = 170, -24
 panel('hub_panel_news', GAP, 26, PW, 84)
 text('hub_text_news', 'top-right', GAP - 8, 32, PW - 16, 74,
-     "**WHAT'S NEW - 0.1.0-beta**\n- Magic, machines and EMC\n- 101 quests, 11 chapters\n- Starter kit and 8192 EMC\n- Wood and gold UI")
+     "**WHAT'S NEW - 0.1.0**\n- Magic, machines and EMC\n- 101 quests, 11 chapters\n- Starter kit and 8192 EMC\n- Wood and gold UI")
 panel('hub_panel_path', GAP, 118, PW, 84)
 text('hub_text_path', 'top-right', GAP - 8, 124, PW - 16, 74,
      "**YOUR JOURNEY**\n1. Reincarnation\n2. Equivalent Exchange\n3. Mechanical Revolution\n4. Digital Storage\n5. The EMC Empire")

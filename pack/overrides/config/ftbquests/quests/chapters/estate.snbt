@@ -7,7 +7,7 @@
 	icon: {id: "equivalent_access:generator_deed"}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	images: [{x: 3.0d, y: 4.5d, width: 13.0d, height: 16.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_estate.png", order: -1}]
+	images: [{x: 3.0d, y: 3.0d, width: 13.0d, height: 13.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_estate.png", order: -1}]
 	quests: [
 		{
 			title: "Small Business"
@@ -15,55 +15,40 @@
 			x: 0.0d
 			y: 0.0d
 			size: 1.4d
-			description: ["Own 3 generators in total.", "Open the Codex (default key: apostrophe) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			description: ["Own 3 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own."]
 			id: "0D17D49902F6166C"
 			tasks: [
-				{id: "72855E50EAAC5F19", type: "custom"}
+				{id: "72855E50EAAC5F19", type: "custom", title: "Own 3 generators in total", icon: {id: "minecraft:crafting_table"}}
 			]
 			rewards: [
 				{id: "1B97749122E42398", type: "item", item: {id: "equivalent_access:emc_voucher_bronze", count: 1, components: {"equivalent_access:emc": 500L}}}
 			]
 		}
 		{
-			title: "Property Mogul"
-			icon: {id: "minecraft:anvil"}
-			x: 0.0d
-			y: 3.0d
-			description: ["Own 10 generators in total.", "Open the Codex (default key: apostrophe) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
-			id: "66C03C475280434C"
-			dependencies: ["0D17D49902F6166C"]
-			tasks: [
-				{id: "19DFF13E0129DDF6", type: "custom"}
-			]
-			rewards: [
-				{id: "54ABB835481B9977", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 5000L}}}
-			]
-		}
-		{
 			title: "Estate Owner"
 			icon: {id: "minecraft:brewing_stand"}
 			x: 0.0d
-			y: 6.0d
-			description: ["Own 25 generators in total.", "Open the Codex (default key: apostrophe) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			y: 3.0d
+			description: ["Own 25 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own."]
 			id: "3D57B0626FC33FF7"
-			dependencies: ["66C03C475280434C"]
+			dependencies: ["0D17D49902F6166C"]
 			tasks: [
-				{id: "2D4C199C9BDD1CD9", type: "custom"}
+				{id: "2D4C199C9BDD1CD9", type: "custom", title: "Own 25 generators in total", icon: {id: "minecraft:brewing_stand"}}
 			]
 			rewards: [
-				{id: "634339FB506B32E6", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 50000L}}}
+				{id: "634339FB506B32E6", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 55000L}}}
 			]
 		}
 		{
 			title: "Landed Gentry"
 			icon: {id: "minecraft:beacon"}
 			x: 0.0d
-			y: 9.0d
-			description: ["Own 50 generators in total.", "Open the Codex (default key: apostrophe) and use the Estate tab to buy more. The price of each generator rises with every one you own.", "This quest completes by itself."]
+			y: 6.0d
+			description: ["Own 50 generators in total.", "Open the Codex (\"{key.equivalent_access.open_codex}\" key) and use the Estate tab to buy more. The price of each generator rises with every one you own."]
 			id: "7DC4C48EACCDEC68"
 			dependencies: ["3D57B0626FC33FF7"]
 			tasks: [
-				{id: "56B0550533751E11", type: "custom"}
+				{id: "56B0550533751E11", type: "custom", title: "Own 50 generators in total", icon: {id: "minecraft:beacon"}}
 			]
 			rewards: [
 				{id: "756FD8BC3DB40351", type: "item", item: {id: "equivalent_access:emc_voucher_platinum", count: 1, components: {"equivalent_access:emc": 500000L}}}
@@ -74,55 +59,40 @@
 			icon: {id: "minecraft:gold_nugget"}
 			x: 3.0d
 			y: 0.0d
-			description: ["Reach an income of 100 EMC per minute.", "Income is your base income plus every generator you own.", "This quest completes by itself."]
+			description: ["Reach an income of 100 EMC per minute.", "Income is your base income plus every generator you own."]
 			id: "43F55DF744D81AB7"
 			tasks: [
-				{id: "200B5607F88F56A2", type: "custom"}
+				{id: "200B5607F88F56A2", type: "custom", title: "Reach an income of 100 EMC per minute", icon: {id: "minecraft:gold_nugget"}}
 			]
 			rewards: [
 				{id: "070B40DF0BC01B32", type: "item", item: {id: "equivalent_access:emc_voucher_silver", count: 1, components: {"equivalent_access:emc": 1000L}}}
 			]
 		}
 		{
-			title: "Cash Flow"
-			icon: {id: "minecraft:gold_ingot"}
-			x: 3.0d
-			y: 3.0d
-			description: ["Reach an income of 1,000 EMC per minute.", "Income is your base income plus every generator you own.", "This quest completes by itself."]
-			id: "475273A2F417EC3D"
-			dependencies: ["43F55DF744D81AB7"]
-			tasks: [
-				{id: "2ADC7F3F8EB4068E", type: "custom"}
-			]
-			rewards: [
-				{id: "47A8CA2EF0B6F00F", type: "item", item: {id: "equivalent_access:emc_voucher_gold", count: 1, components: {"equivalent_access:emc": 10000L}}}
-			]
-		}
-		{
 			title: "Golden Goose"
 			icon: {id: "minecraft:gold_block"}
 			x: 3.0d
-			y: 6.0d
-			description: ["Reach an income of 10,000 EMC per minute.", "Income is your base income plus every generator you own.", "This quest completes by itself."]
+			y: 3.0d
+			description: ["Reach an income of 10,000 EMC per minute.", "Income is your base income plus every generator you own."]
 			id: "23CD183F3C3E59DB"
-			dependencies: ["475273A2F417EC3D"]
+			dependencies: ["43F55DF744D81AB7"]
 			tasks: [
-				{id: "7B835ED6DF12432E", type: "custom"}
+				{id: "7B835ED6DF12432E", type: "custom", title: "Reach an income of 10,000 EMC per minute", icon: {id: "minecraft:gold_block"}}
 			]
 			rewards: [
-				{id: "39188BCDD2751516", type: "item", item: {id: "equivalent_access:emc_voucher_platinum", count: 1, components: {"equivalent_access:emc": 100000L}}}
+				{id: "39188BCDD2751516", type: "item", item: {id: "equivalent_access:emc_voucher_platinum", count: 1, components: {"equivalent_access:emc": 110000L}}}
 			]
 		}
 		{
 			title: "Economic Engine"
 			icon: {id: "minecraft:emerald_block"}
 			x: 3.0d
-			y: 9.0d
-			description: ["Reach an income of 100,000 EMC per minute.", "Income is your base income plus every generator you own.", "This quest completes by itself."]
+			y: 6.0d
+			description: ["Reach an income of 100,000 EMC per minute.", "Income is your base income plus every generator you own."]
 			id: "001112BC3812B006"
 			dependencies: ["23CD183F3C3E59DB"]
 			tasks: [
-				{id: "53DE31CC13EE6C9C", type: "custom"}
+				{id: "53DE31CC13EE6C9C", type: "custom", title: "Reach an income of 100,000 EMC per minute", icon: {id: "minecraft:emerald_block"}}
 			]
 			rewards: [
 				{id: "04C81EA838775496", type: "item", item: {id: "equivalent_access:emc_voucher_diamond", count: 1, components: {"equivalent_access:emc": 1000000L}}}
@@ -133,56 +103,42 @@
 			icon: {id: "minecraft:paper"}
 			x: 6.0d
 			y: 0.0d
-			description: ["Earn 10,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items.", "This quest completes by itself."]
+			description: ["Earn 10,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items."]
 			id: "01F50C685EC3810D"
 			tasks: [
-				{id: "653FA95341A7223B", type: "custom"}
+				{id: "653FA95341A7223B", type: "custom", title: "Earn 10,000 EMC in total from your income", icon: {id: "minecraft:paper"}}
 			]
 			rewards: [
 				{id: "49AF311244B4EB1C", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "workshop"}}}
 			]
 		}
 		{
-			title: "Old Money"
-			icon: {id: "minecraft:writable_book"}
-			x: 6.0d
-			y: 3.0d
-			description: ["Earn 250,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items.", "This quest completes by itself."]
-			id: "61732BCD2DC4C626"
-			dependencies: ["01F50C685EC3810D"]
-			tasks: [
-				{id: "18E6979E1F5F45D9", type: "custom"}
-			]
-			rewards: [
-				{id: "209C3618CE59354D", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "farmstead"}}}
-			]
-		}
-		{
 			title: "Dynasty"
 			icon: {id: "minecraft:enchanted_book"}
 			x: 6.0d
-			y: 6.0d
-			description: ["Earn 5,000,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items.", "This quest completes by itself."]
+			y: 3.0d
+			description: ["Earn 5,000,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items."]
 			id: "5EF95BACD9283966"
-			dependencies: ["61732BCD2DC4C626"]
+			dependencies: ["01F50C685EC3810D"]
 			tasks: [
-				{id: "67D85195F54F305E", type: "custom"}
+				{id: "67D85195F54F305E", type: "custom", title: "Earn 5,000,000 EMC in total from your income", icon: {id: "minecraft:enchanted_book"}}
 			]
 			rewards: [
-				{id: "6F24F6C047AA5BE8", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "tower"}}}
+				{id: "6F24F6C047AA5BE8", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "farmstead"}}}
+				{id: "685883434D299781", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "tower"}}}
 			]
 		}
 		{
 			title: "Beyond Money"
 			icon: {id: "minecraft:nether_star"}
 			x: 6.0d
-			y: 9.0d
+			y: 6.0d
 			size: 1.4d
-			description: ["Earn 250,000,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items.", "This quest completes by itself."]
+			description: ["Earn 250,000,000 EMC in total from your income.", "Only EMC from your income counts, not vouchers or burning items."]
 			id: "516E59658A231A91"
 			dependencies: ["5EF95BACD9283966"]
 			tasks: [
-				{id: "2EDE87DBFA62F9BA", type: "custom"}
+				{id: "2EDE87DBFA62F9BA", type: "custom", title: "Earn 250,000,000 EMC in total from your income", icon: {id: "minecraft:nether_star"}}
 			]
 			rewards: [
 				{id: "13FC2F302910B105", type: "item", item: {id: "equivalent_access:generator_deed", count: 1, components: {"equivalent_access:generator": "vault"}}}

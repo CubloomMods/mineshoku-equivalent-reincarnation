@@ -2,6 +2,7 @@
 import collections
 import glob
 import json
+import re
 import unittest
 import zipfile
 
@@ -11,13 +12,13 @@ from quests.chapters import ALL
 from repo import ROOT
 
 # Ratchets: today's counts. A change that adds one must raise the number here on purpose (and say why in the commit).
-MAX_POSSESSION_TASKS = {'equivalent_exchange': 4, 'emc_empire': 1, 'path_of_the_mage': 2, 'path_of_the_swordsman': 1, 'forge': 1,
+MAX_POSSESSION_TASKS = {'equivalent_exchange': 4, 'emc_empire': 1, 'path_of_the_mage': 2, 'path_of_the_swordsman': 0, 'forge': 1,
                         'relics': 13, 'comfortable_life': 1, 'adventurer': 2, 'transcendence': 1}
-# path_of_the_mage 4: first_spell (claims the free first spell), library (buy a spell), intermediate and advanced rank.
-MAX_CHECKBOX_QUESTS = {'welcome_guide': 12, 'tutorial': 8, 'equivalent_exchange': 1, 'path_of_the_mage': 4, 'path_of_the_swordsman': 4,
+# path_of_the_mage 0: every step of the magic path is detected from the player's saved data.
+MAX_CHECKBOX_QUESTS = {'welcome_guide': 12, 'tutorial': 8, 'equivalent_exchange': 1, 'path_of_the_mage': 0, 'path_of_the_swordsman': 1,
                        'labyrinths': 2, 'comfortable_life': 1, 'exploration': 1, 'transcendence': 1}
 INFORMATIONAL_CHAPTERS = {'welcome_guide'}      # a guide: ticking is the point
-VANILLA_CRAFTABLE = {'minecraft:beacon', 'minecraft:furnace', 'minecraft:oak_door'}   # recipes live in the game, not in mod jars
+VANILLA_CRAFTABLE = {'minecraft:beacon', 'minecraft:book', 'minecraft:furnace', 'minecraft:oak_door', 'minecraft:stone_sword'}   # recipes live in the game, not in mod jars
 
 
 def has_cycle(quests):
@@ -76,20 +77,20 @@ class ChapterShapeTest(unittest.TestCase):
 
 
 class FirstSpellTest(unittest.TestCase):
-    """The first quest hands over the price of one Elementary spell, which is what the pacing model counts as free."""
+    """The first quest hands over the Study for Elementary magic and one Elementary spell, so a new player can pick any school."""
 
     def first_spell_rewards(self):
         chapter = next(c for c in ALL if c.key == 'path_of_the_mage')
-        return next(q for q in chapter.quests() if q.key == 'first_spell').rewards
+        return next(q for q in chapter.quests() if q.key == 'notes').rewards
 
-    def test_the_reward_is_a_voucher_for_exactly_one_elementary_spell(self):
-        from economy.data import FREE_FIRST_SPELLS, SPELL_RANKS
+    def test_the_reward_is_a_voucher_for_the_first_rank_study_and_one_spell(self):
+        from economy.ladder import first_spell_stipend
         self.assertEqual([type(r) for r in self.first_spell_rewards()], [M.Voucher])
-        self.assertEqual(self.first_spell_rewards()[0].emc, SPELL_RANKS[0].price * FREE_FIRST_SPELLS)
+        self.assertEqual(self.first_spell_rewards()[0].emc, first_spell_stipend())
 
-    def test_the_voucher_cannot_buy_anything_above_elementary(self):
-        from economy.data import SPELL_RANKS
-        self.assertLess(self.first_spell_rewards()[0].emc, SPELL_RANKS[1].price)
+    def test_the_voucher_cannot_pay_for_the_next_rank(self):
+        from economy.ladder import RANKS
+        self.assertLess(self.first_spell_rewards()[0].emc, RANKS[1].study_total + RANKS[1].spell_price)
 
     def test_no_quest_forces_a_school_by_teaching_a_spell(self):
         for chapter in ALL:
@@ -159,8 +160,9 @@ if __name__ == '__main__':
 
 class DetectionTest(unittest.TestCase):
     """The conversions from checkbox/possession to real gameplay detection must stay in place."""
-    STATIONS = ['smithing_hearth', 'smithing_anvil', 'casting_table', 'pattern_bench', 'assembly_table', 'smeltery_controller',
-                'gem_cutting_table', 'magic_stone_refinery', 'research_desk', 'inscription_table', 'infusion_altar', 'tailors_loom']
+    # The pattern bench, gem cutting table and tailor's loom no longer have a quest of their own (the quest book was cut down).
+    STATIONS = ['smithing_hearth', 'smithing_anvil', 'casting_table', 'assembly_table', 'smeltery_controller',
+                'magic_stone_refinery', 'research_desk', 'inscription_table', 'infusion_altar']
 
     def tasks(self, chapter_key, quest_key):
         chapter = next(c for c in ALL if c.key == chapter_key)
@@ -188,3 +190,44 @@ class DetectionTest(unittest.TestCase):
         chapter = next(c for c in ALL if c.key == 'labyrinths')
         compasses = [r.target for q in chapter.quests() for r in q.rewards if isinstance(r, M.Compass)]
         self.assertIn(nest, compasses)
+
+
+class QuestTextKeyNamesTest(unittest.TestCase):
+    """Quest text names a key binding by its language id ({key.<id>}), never by the letter, so it stays true after a rebind."""
+    ALLOWED = {line.strip() for line in (ROOT / 'tools' / 'data' / 'key_lang_ids.txt').read_text(encoding='utf-8').splitlines()
+               if line.strip() and not line.startswith('#')}
+    SUBSTITUTE = re.compile(r'\{(key\.[A-Za-z0-9_.]+)\}')
+    HARDCODED = [re.compile(p) for p in (r'(?i)\bapostrophe\b', r'\bLeft Alt\b', r'(?i)\bmiddle mouse\b',
+                                         r'\b(?:[Pp]ress|[Hh]old|[Tt]ap|[Ww]ith|[Kk]ey)\s+\(?[A-Z]\)?(?![\w\'])', r'\([A-Z]\)')]
+
+    def texts(self):
+        for chapter in ALL:
+            for quest in chapter.quests():
+                for line in [quest.title, quest.subtitle or ''] + list(quest.desc):
+                    yield '%s/%s' % (chapter.key, quest.key), line
+
+    def test_no_key_letter_or_key_name_is_written_into_the_text(self):
+        for where, line in self.texts():
+            for pattern in self.HARDCODED:
+                self.assertIsNone(pattern.search(line), '%s: %r' % (where, line))
+
+    def test_every_key_substitute_is_a_known_binding(self):
+        found = 0
+        for where, line in self.texts():
+            for key in self.SUBSTITUTE.findall(line):
+                found += 1
+                self.assertIn(key, self.ALLOWED, where)
+        self.assertGreater(found, 0)
+
+    def test_every_listed_binding_has_a_language_entry_in_its_mod(self):
+        mods = {'key.mushoku_tensei.': 'cache/jars/10372391-mushoku_tensei-0.1.0-alpha-m195.jar',
+                'key.ftbchunks.': 'cache/jars/10122163-ftb-chunks-neoforge-2101.1.25.jar'}
+        for prefix, jar in mods.items():
+            path = ROOT / jar
+            if not path.exists():
+                self.skipTest('mod jars are not fetched')
+            namespace = prefix.split('.')[1]
+            with zipfile.ZipFile(path) as z:
+                lang = json.loads(z.read('assets/%s/lang/en_us.json' % namespace).decode('utf-8'))
+            for key in (k for k in self.ALLOWED if k.startswith(prefix)):
+                self.assertIn(key, lang, key)

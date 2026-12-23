@@ -3,6 +3,12 @@
     "name": "equivalent_access-0.1.0.jar",
     "version": "0.1.0",
     "url": "https://github.com/CubloomMods/equivalent-access/releases/download/v0.1.0/equivalent_access-0.1.0.jar",
-    "sha256": "5f313ca52d307fd312313c3842efdb98db9f5581e95ff4ae501a99b7db92d5bd"
+    "sha256": "10233699f7ea3fdbceeba4a34404c7a986c503aa17939b0816cbfea05b4ee612"
+  },
+  "steadings": {
+    "name": "steadings-0.1.0.jar",
+    "version": "0.1.0",
+    "url": "https://github.com/CubloomMods/Steadings/releases/download/v0.1.0/steadings-0.1.0.jar",
+    "sha256": "3f7645f1218fd66673dce40829d6bf25fae3f0159bba0a0749831e09e3506824"
   }
 }

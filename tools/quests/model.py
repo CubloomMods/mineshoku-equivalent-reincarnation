@@ -24,10 +24,22 @@ class Check(Task):
         return '{id: "%s", type: "checkmark"}' % tid
 
 
+@dataclass
 class Custom(Task):
-    """Completed only by code or command (e.g. an EMC milestone); the player cannot tick it."""
+    """Completed only by code or command (e.g. an EMC milestone); the player cannot tick it.
+
+    FTB Quests shows a bare colour wheel called "Custom" for such a task, so it carries what the player should read instead: `goal` (the
+    task's title; the quest's own title when empty) and `icon` (the quest's icon when empty). The writer fills both in from the quest."""
+    goal: str = ''
+    icon: str = ''
+
     def snbt(self, tid, ctx):
-        return '{id: "%s", type: "custom"}' % tid
+        title = ', title: %s' % ctx.q(self.goal) if self.goal else ''
+        icon = ', icon: %s' % ctx.item_snbt(self.icon) if self.icon else ''
+        return '{id: "%s", type: "custom"%s%s}' % (tid, title, icon)
+
+    def for_quest(self, quest):
+        return Custom(self.goal or quest.title, self.icon or quest.icon)
 
 
 @dataclass
@@ -196,6 +208,16 @@ class Quest:
     subtitle: Optional[str] = None
 
 
+@dataclass(frozen=True)
+class Detection:
+    """Completes the Custom-task quest `quest` by itself when one of the `alternatives` holds. Each alternative is a tuple of conditions in
+    Equivalent Access's requirement form (mineshoku/conditions.py), so "in any school" is one alternative per school."""
+    id: str
+    quest: str
+    alternatives: tuple
+    message: str = ''
+
+
 class Chapter:
     """Base class: subclasses set the class attributes and implement quests()."""
     key = ''
@@ -210,4 +232,8 @@ class Chapter:
 
     def milestones(self):
         """Stat triggers that complete this chapter's Custom-task quests: (id, stat, value, quest_key, message)."""
+        return []
+
+    def detections(self):
+        """Things in the player's saved data that complete this chapter's Custom-task quests: a list of Detection."""
         return []

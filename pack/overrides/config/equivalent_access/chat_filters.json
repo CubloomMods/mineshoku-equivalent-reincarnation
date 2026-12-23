@@ -1,5 +1,6 @@
 {
   "hide": [
-    "^Learned spell: mushoku_tensei:"
+    "^Learned spell: mushoku_tensei:",
+    "^[A-Z]+ knowledge: [0-9.]+$"
   ]
 }

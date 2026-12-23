@@ -22,7 +22,10 @@ IGNORED_DIRS = {'cache', 'test', 'dist', '.git', '.step-build', '__pycache__'}
 DEFAULT_GENERATORS = (
     ('tools/quests/build.py', ('pack/overrides/config/ftbquests', 'pack/overrides/config/equivalent_access',
                                'pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_*.png')),
-    ('tools/library/make_library.py', ('pack/overrides/config/equivalent_access/shops',)),
+    ('tools/library/make_library.py', ('pack/overrides/config/equivalent_access/shops/library.json',)),
+    ('tools/locator/make_locator.py', ('pack/overrides/config/equivalent_access/shops/locator.json',)),
+    ('tools/training/make_training.py', ('pack/overrides/config/equivalent_access/shops/training.json',)),
+    ('tools/steadings/make_residents.py', ('pack/overrides/config/steadings/residents.json',)),
     ('tools/quests/outline.py', ('docs/QUEST_BOOK.md',)),
 )
 
@@ -47,6 +50,16 @@ def _normalised(path):
     return path.read_bytes().replace(b'\r\n', b'\n')
 
 
+def _content(path):
+    """What must match. PNGs are compared by their pixels: the same image compresses to different bytes under another zlib build
+    (Windows and Linux Pillow wheels differ)."""
+    if path.suffix == '.png':
+        from PIL import Image
+        with Image.open(path) as image:
+            return image.mode, image.size, image.convert('RGBA').tobytes()
+    return _normalised(path)
+
+
 def expand(root, pattern):
     """Maps relative path -> file for a glob pattern under root; a matched directory contributes all files below it."""
     found = {}
@@ -67,7 +80,7 @@ def compare_paths(committed_root, fresh_root, owned):
                 problems.append('%s: committed but no longer generated' % name)
             elif name not in a:
                 problems.append('%s: generated but not committed' % name)
-            elif _normalised(a[name]) != _normalised(b[name]):
+            elif _content(a[name]) != _content(b[name]):
                 problems.append('%s: differs from generator output' % name)
     return problems
 

@@ -45,33 +45,52 @@ Not audited: whether quest or shop rewards can be turned into more EMC than they
 ## Where EMC comes from
 - **Passive**: the base 10 EMC per minute, plus the Estate's virtual generators (first costs 500 / 8k / 120k / 2M / 30M / 500M / 8B,
   each further unit 1.25x; income per unit per minute 20 / 120 / 1k / 9k / 80k / 700k / 6M). Paid every 10 ticks. [played] numbers feel right.
-- **Active**: burning what you mine, kill and loot, and quest vouchers (about 61M EMC across the whole book; small against the top prices).
+- **Active**: burning what you mine, kill and loot.
+- **Quest rewards** (`economy/rewards.py`): vouchers and EMC-valued items as lumps and Deeds as free generators, paid inside each chapter's estimated window (`CHAPTER_WINDOWS`). The book currently pays about 58M EMC in vouchers and items, which is more than a God spell: the reward pass reworks it (`tools/data/reward_ratchet.txt`).
 - Estate versus physical ProjectE and Project Expansion collectors was **not** compared [open].
 
 ## Library pacing
-The Library teaches 86 spells (16 Elementary, 34 Intermediate, 16 Advanced, 10 Saint, 4 King, 3 Emperor, 3 God). A spell needs Mineshoku's own
-rank proficiency in its school (25 / 100 / 250 / 500 / 1000 / 2000; melded spells in both schools) and two known spells of the previous rank.
-Prices follow one rule: an efficient player can first afford the **whole chain** leading to a spell of a rank at that rank's target hour.
+The Library has 86 spells (16 Elementary, 34 Intermediate, 16 Advanced, 10 Saint, 4 King, 3 Emperor, 3 God) and, for each school, a Study row per rank.
+A spell needs Mineshoku's proficiency to cast the rank and the Knowledge to learn it and see it in the Magic screen (10 / 40 / 120 / 300 / 600 / 1,200 / 2,500).
+Study sells the Knowledge up to a rank's threshold at a price per missing point, so Knowledge found in treatises or earned by casting is not paid for twice.
+Prices live in `tools/economy/data.py` (`RANK_PRICES`) and are **first inputs, not solved targets**: nothing here says when a rank must arrive.
+`python tools/economy/simulate.py [--no-rewards]` reports where the income model, with every quest reward counted, puts each rank for three playstyles: a **specialist** (one school, Study and a spell per rank), a **generalist** (all nine schools) and an **explorer** (one school, with the Knowledge of tier 1 to 4 treatises found instead of bought). All hours are estimates.
 
-| Rank | Spell price (EMC) | Target hour |
+| Rank | EMC per Knowledge point | Spell price (EMC) |
 |---|---|---|
-| Elementary | 8,300 | 0.5 |
-| Intermediate | 29,000 | 2 |
-| Advanced | 180,000 | 5 |
-| Saint | 940,000 | 9 |
-| King | 6,100,000 | 17 |
-| Emperor | 24,000,000 | 27 |
-| God | 93,000,000 | 40 |
+| Elementary | 60 | 1,200 |
+| Intermediate | 120 | 8,000 |
+| Advanced | 300 | 80,000 |
+| Saint | 800 | 400,000 |
+| King | 2,000 | 1,600,000 |
+| Emperor | 4,000 | 6,400,000 |
+| God | 8,000 | 25,600,000 |
 
-The first quest hands out a voucher worth one Elementary spell, so one rank-one spell is free. Prices are solved by
-`python tools/economy/solve_prices.py` from `CHAIN_TARGET_HOURS` and the active-income model; a test fails if the pinned prices drift.
+From Saint up each rank costs four times the one before: Elementary is a goblin or two, and the higher ranks need real fights (a rank B or C kill pays a 400,000 EMC stone, a dragon several million). With these prices the top of the tree comes at about 17 hours for a specialist and 34 for a generalist, still inside the 40 hour target.
+
+The first quest pays a stipend worth the Study for Elementary and one Elementary spell. Specialising in one school is cheaper than mastering all of them because Knowledge is per school.
 `python tools/economy/simulate.py` prints the timeline.
-
-**What is assumed, not measured [assumed]:** active income per hour (11.8k, 56.8k, 191k, 840k, 2.2M for the five stages, from hauls priced with
-real ProjectE values at 50% efficiency) and how fast proficiency grows beyond Intermediate. The owner judged the prices good after one session.
-[played] proficiency: about 17 per minute early, Intermediate in about 2 minutes. [assumed] model for the top ranks: 2 to 7 hours of casting
-for God in one school, so EMC, not proficiency, is the binding gate.
 
 ## Risks to watch
 - Relic drops (6M to 40M each) dominate late income; a farmable boss would break the ladder. One-time summon sigils prevent that for dragons.
 - Any item a spell, recipe or quest can create must have no EMC. `tests/test_emc_config.py` and the quest validator guard the known cases.
+
+## Magic stones (measured from the mod)
+Mineshoku drops a magic stone by the rank of what you kill (`ForgingEvents.onDrops`, `tools/economy/drops.py`): rank S or A a high stone (1,500,000 EMC) every time, B or C a greater stone (400,000) every time, D nothing, E or F a lesser stone (100,000) half of the time. Any vanilla hostile mob drops a lesser stone 5% of the time. A stone burned in the Codex pays its full value, so one kill of a rank B creature is worth more than the whole Study for Advanced, and the stones, not the generators, are the largest income an active player has.
+
+The simulator (`tools/economy/data.py` `stone_hauls`) now counts them from assumed kills per hour and a rank mix per stage (30 vanilla kills an hour from the start; labyrinths 10 Mineshoku kills of E to C; later 8 to 10 of B to S). With them the top of the tree comes at about 15 hours for a specialist and 28 for a generalist (it was 20 and 35 with guessed stone rates), still inside the 40 hour target. The kills per hour are guesses: measure them.
+
+## Three ways to earn EMC
+- **Passive:** the base income and the Estate's generators. Slow, needs no risk.
+- **Wild combat:** the loot and magic stones of what you kill (above), plus a one-time Guild bounty from a kill quest.
+- **Summoned combat:** a Summoning Sigil from the Training shop. A sigil costs 70% of what a summoned creature is expected to drop (its stones, bones and scales come a fifth as often as in the wild), so it is never a loss on average and always a fight: it farms EMC more slowly than the wild, but at will.
+
+Kill bounties are paid once and a sigil needs a first kill, so a sigil cannot collect one. Each bounty is kept below half of what the creature is worth in the wild (`BOUNTY_VALUE_LIMIT`, tested):
+
+| Creature | Bounty | Wild kill, expected | Share |
+|---|---|---|---|
+| Executioner | 25,000 | 400,656 | 6% |
+| Snow Drake, Wyvern | 10,000 | 7.6M, 3.5M | under 1% |
+| Dragons (red, blue, earth, snow) | 100,000 | 9.9M to 12.2M | about 1% |
+| Behemoth | 250,000 | 1.52M | 16% |
+| Fenris Wolf, Elder Treant | 500,000 | 1.52M | 33% |

@@ -228,7 +228,7 @@ element {
   height = 74
   sticky_anchor = true
   source_mode = direct
-  source = **WHAT'S NEW - 0.1.0-beta**%n%- Magic, machines and EMC%n%- 101 quests, 11 chapters%n%- Starter kit and 8192 EMC%n%- Wood and gold UI
+  source = **WHAT'S NEW - 0.1.0**%n%- Magic, machines and EMC%n%- 101 quests, 11 chapters%n%- Starter kit and 8192 EMC%n%- Wood and gold UI
   interactable = false
 }
 

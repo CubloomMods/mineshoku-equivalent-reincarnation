@@ -1,0 +1,112 @@
+{
+ "mushoku_tensei:acid_wolf": {
+  "max": "C",
+  "min": "C",
+  "shape": "QUADRUPED"
+ },
+ "mushoku_tensei:almond_anaconda": {
+  "max": "B",
+  "min": "B",
+  "shape": "SERPENT"
+ },
+ "mushoku_tensei:assault_dog": {
+  "max": "E",
+  "min": "E",
+  "shape": "QUADRUPED"
+ },
+ "mushoku_tensei:behemoth": {
+  "max": "S",
+  "min": "S",
+  "shape": "QUADRUPED"
+ },
+ "mushoku_tensei:blue_dragon": {
+  "max": "S",
+  "min": "A",
+  "shape": "DRAGON"
+ },
+ "mushoku_tensei:earth_dragon": {
+  "max": "S",
+  "min": "A",
+  "shape": "DRAGON"
+ },
+ "mushoku_tensei:elder_treant": {
+  "max": "A",
+  "min": "A",
+  "shape": "BIPED"
+ },
+ "mushoku_tensei:executioner": {
+  "max": "B",
+  "min": "B",
+  "shape": "BIPED"
+ },
+ "mushoku_tensei:fenris_wolf": {
+  "max": "S",
+  "min": "S",
+  "shape": "QUADRUPED"
+ },
+ "mushoku_tensei:giant_tortoise": {
+  "max": "F",
+  "min": "F",
+  "shape": "QUADRUPED"
+ },
+ "mushoku_tensei:gigantic_jaw": {
+  "max": "A",
+  "min": "A",
+  "shape": "QUADRUPED"
+ },
+ "mushoku_tensei:goblin": {
+  "max": "E",
+  "min": "E",
+  "shape": "BIPED"
+ },
+ "mushoku_tensei:luster_grizzly": {
+  "max": "B",
+  "min": "B",
+  "shape": "QUADRUPED"
+ },
+ "mushoku_tensei:pax_coyote": {
+  "max": "C",
+  "min": "C",
+  "shape": "QUADRUPED"
+ },
+ "mushoku_tensei:red_dragon": {
+  "max": "S",
+  "min": "A",
+  "shape": "DRAGON"
+ },
+ "mushoku_tensei:snow_dragon": {
+  "max": "S",
+  "min": "S",
+  "shape": "DRAGON"
+ },
+ "mushoku_tensei:snow_drake": {
+  "max": "A",
+  "min": "A",
+  "shape": "DRAGON"
+ },
+ "mushoku_tensei:succubus": {
+  "max": "C",
+  "min": "C",
+  "shape": "BIPED"
+ },
+ "mushoku_tensei:terminate_boar": {
+  "max": "B",
+  "min": "D",
+  "shape": "QUADRUPED"
+ },
+ "mushoku_tensei:twin_death_scorpion": {
+  "max": "B",
+  "min": "B",
+  "shape": "SCORPION"
+ },
+ "mushoku_tensei:wing_goat": {
+  "max": "D",
+  "min": "D",
+  "shape": "QUADRUPED"
+ },
+ "mushoku_tensei:wyvern": {
+  "max": "B",
+  "min": "C",
+  "shape": "DRAGON"
+ }
+}

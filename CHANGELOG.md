@@ -1,13 +1,14 @@
 # Changelog
 
-## 0.1.0-beta (unreleased)
-First public version. NeoForge 21.1.268, Minecraft 1.21.1, 45 pinned mods, Mineshoku 0.1.0-alpha-m195 as the magic and combat core.
+## 0.1.0 (unreleased)
+First public version. NeoForge 21.1.268, Minecraft 1.21.1, 46 pinned mods, Mineshoku 0.1.0-alpha-m195 as the magic and combat core.
 
 ### The pack
 - An adventure pack: **no machine mods**. An earlier 52-mod build had Create, Mekanism, Industrial Foregoing, Mystical Agriculture,
   Applied Energistics and others; they were removed on purpose.
 - **Vanilla rules**: no custom gamerules, difficulty or hunger changes.
 - First-join kit is the Quest Book only. The first quests give a backpack and small EMC vouchers; there is no Transmutation Table to craft.
+- FTB XMod Compat is installed so that clicking a quest item opens its recipe and uses in JEI.
 - FancyMenu title hub, themed loading screens, quest-book theme in the Mineshoku parchment, wood and gold style.
 
 ### Equivalent Access (our own add-on, separate repository)
@@ -29,8 +30,17 @@ First public version. NeoForge 21.1.268, Minecraft 1.21.1, 45 pinned mods, Mines
 - Rare Mineshoku drops are priced by rarity band. Spell tomes, treatises, our own items and **spell-conjured items** (the Ice Blade) have no EMC.
 
 ### Quest book
-- 14 chapters, 186 quests in four sidebar groups, every chapter a class. Detection by crafting, kills, structures, advancements, craft-station
-  use, a Lootr chest and the furnace; 34 manual checkboxes remain (12 are the Welcome guide).
+- 14 chapters, 172 quests in four sidebar groups, every chapter a class. Detection by crafting, kills, structures, advancements, craft-station
+  use, a Lootr chest and the furnace; 27 manual checkboxes remain (12 are the Welcome guide). The Mage path and the Battle Aura awakening (Conditioning, Discipline, the Trial, aura, styles, techniques) are detected from Mineshoku's saved data.
+- Detected quest tasks show a progress bar ("12 / 50") instead of a bare colour wheel; replacement compasses are priced by danger (1,000 / 5,000 / 25,000 EMC) with short names.
+- Using a Surveyor's Compass is free: it was 500 EMC a search on top of buying the compass. A compass is paid for once (Places shop).
+- The Training Hall and Ghislaine (the Sword Teacher, who cannot otherwise appear in survival) come from the new mod Steadings, not from a data pack, which removes the "experimental settings" warning at world creation. Spells cost more above Elementary (Intermediate 8,000 up to God 25.6 million).
+- A smaller quest book: 172 quests instead of 202. Welcome 12 to 4, Tutorial 12 to 9, Estate 12 to 9, Mage 27 to 22, Forge 16 to 12, Relics 14 to 10, Exchange 16 to 13. Every voucher and deed of a removed quest moved to the quest it was merged into, so rewards did not change.
+- Shorter text: no quest repeats "completes by itself" (the progress bar shows it), Study rows keep one line, Places rows show only the cost of using the compass, the five rank quests are one sentence with their numbers.
+- A sigil never costs more than 70% of what it is expected to give: the quest-bounty floor is gone, so Behemoth, Fenris and Treant sigils no longer lose EMC. Sigils are the combat EMC farm next to passive income and the wild.
+- Sigils are priced at 70% of the expected drops (Mineshoku's stone and dragon rules, read from the mod) at the summon's reduced rate: the code drops come a fifth as often as from a wild creature, so a sigil is a small win on average; the pacing simulation counts the real stone income.
+- Training sigils unlock after you defeat the creature, keep their normal loot (fewer stones for weak creatures) and cost a little above the expected loot. Lost compasses are sold in a Places tab; the first spell comes with a basic staff; every detected quest shows its own goal and icon; Codex tabs fit the window.
+- No quest hands out a Summoning Sigil any more (the Training shop sells them) and no reward completes a quest ahead of the player; the reward ratchet is empty.
 - Quests that complete from a statistic never depend on a manual quest, so none shows locked while claimable.
 
 ### Tooling

@@ -39,23 +39,49 @@ class GeneratorLadderTest(unittest.TestCase):
 
 
 class LibraryPricesTest(unittest.TestCase):
-    def test_spell_prices_rise_with_rank(self):
-        prices = [r.price for r in data.SPELL_RANKS]
-        self.assertEqual(prices, sorted(set(prices)))
-
-    def test_proficiency_thresholds_are_mineshokus_own(self):
-        """Progression.RANK_THRESHOLDS in the mod: Intermediate 25, Advanced 100, Saint 250, King 500, Emperor 1000, God 2000."""
-        self.assertEqual([r.proficiency for r in data.SPELL_RANKS], [0, 25, 100, 250, 500, 1000, 2000])
-
-    def test_the_first_rank_needs_no_proficiency(self):
-        self.assertEqual(data.SPELL_RANKS[0].proficiency, 0)
-
     def test_every_rank_in_the_spell_dump_is_priced(self):
         spells = json.loads((ROOT / 'tools/data/spells.json').read_text(encoding='utf-8'))
-        self.assertLessEqual({s['rank'] for s in spells}, {r.name for r in data.SPELL_RANKS})
+        self.assertLessEqual({s['rank'] for s in spells}, {r.name for r in data.RANK_PRICES})
 
-    def test_prerequisite_count_is_small_and_positive(self):
-        self.assertIn(data.PREREQUISITE_SPELLS, (1, 2, 3))
+    def test_prices_are_positive(self):
+        for r in data.RANK_PRICES:
+            self.assertGreater(r.per_knowledge, 0, r.name)
+            self.assertGreater(r.spell_price, 0, r.name)
+
+    def test_the_chat_filter_hides_both_lines_the_library_makes_mineshoku_print(self):
+        import re
+        patterns = [re.compile(p) for p in data.HIDDEN_CHAT]
+        for line in ('Learned spell: mushoku_tensei:water_ball', 'WATER knowledge: 40.00', 'DETOXIFICATION knowledge: 12.50'):
+            self.assertTrue(any(p.search(line) for p in patterns), line)
+        for line in ('You learned Water Ball.', 'Water knowledge is great'):
+            self.assertFalse(any(p.search(line) for p in patterns), line)
+
+
+class StoneIncomeTest(unittest.TestCase):
+    def test_the_stone_values_are_the_ones_the_pack_sets(self):
+        from repo import OVERRIDES
+        custom = {e['id']: e['emc'] for e in json.loads((OVERRIDES / 'config' / 'ProjectE' / 'custom_emc.json').read_text(encoding='utf-8'))['entries']}
+        for item, emc in data.STONE_EMC.items():
+            self.assertEqual(custom[item], emc, item)
+
+    def test_vanilla_hostile_kills_drop_a_lesser_stone_one_time_in_twenty(self):
+        (haul,) = data.stone_hauls(40)
+        self.assertEqual((haul.item, haul.per_hour), ('mushoku_tensei:lesser_magic_stone', 2.0))
+
+    def test_a_rank_c_kill_always_drops_a_greater_stone(self):
+        hauls = {h.item: h.per_hour for h in data.stone_hauls(0, 10, {'C': 1})}
+        self.assertEqual(hauls, {'mushoku_tensei:greater_magic_stone': 10})
+
+    def test_a_rank_mix_adds_up_and_rank_d_adds_nothing(self):
+        hauls = {h.item: h.per_hour for h in data.stone_hauls(0, 10, {'E': 0.4, 'D': 0.2, 'S': 0.4})}
+        self.assertEqual(hauls, {'mushoku_tensei:lesser_magic_stone': 2.0, 'mushoku_tensei:high_magic_stone': 4.0})
+
+    def test_no_fighting_brings_no_stones(self):
+        self.assertEqual(data.stone_hauls(0), ())
+
+    def test_every_stage_counts_the_stones_of_its_fighting(self):
+        for stage in data.ACTIVE_STAGES:
+            self.assertTrue(any('magic_stone' in h.item for h in stage.hauls), stage.name)
 
 
 class MilestoneAndSigilDataTest(unittest.TestCase):

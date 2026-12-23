@@ -38,7 +38,7 @@ class HomeChapter(Chapter):
             'Waystones are teleport points. Right-click one to activate it, then travel between any you have visited.',
             'Warp Scrolls take you to a waystone from anywhere, so a base with one is never far.'], rewards=[Voucher(2_500), Give('waystones:warp_scroll', 3)])
         b.add('claim', 'Claim Your Land', 'minecraft:filled_map', 3, 2, ['waystone'], desc=[
-            'FTB Chunks lets you claim land so your factories are safe. Press M to open the map, drag over the chunks you want and claim them.',
+            'FTB Chunks lets you claim land so your factories are safe. Press the "{key.ftbchunks.map}" key to open the map, drag over the chunks you want and claim them.',
             'Tick the box when you have claimed your base.'], rewards=[Voucher(2_500)])
         b.add('lootr', 'Treasure Hunter', 'minecraft:chest', 0, 3, ['waystone'],
               tasks=[Interact('lootr:lootr_chest', hint='')], desc=[

@@ -33,11 +33,11 @@ class EmcMilestone:
 
 
 @dataclass(frozen=True)
-class SpellRank:
-    """One Mineshoku spell rank: what a spell of it costs and the school proficiency Mineshoku demands to learn it."""
+class RankPrice:
+    """What the pack charges for one magic rank: per Knowledge point of its Study, and for one spell of it."""
     name: str
-    price: int
-    proficiency: int
+    per_knowledge: float
+    spell_price: int
 
 
 @dataclass(frozen=True)
@@ -62,3 +62,18 @@ class ActiveStage:
     def emc_per_hour(self, efficiency):
         """`efficiency` is the share of an hour actually spent hauling (the rest is building, travelling, dying)."""
         return sum(h.emc_per_hour for h in self.hauls) * efficiency
+
+
+@dataclass(frozen=True)
+class Playstyle:
+    """One way of moving through magic: how many schools are mastered and how much Knowledge is found in treatises instead of bought."""
+    name: str
+    schools: int
+    found_knowledge: int = 0     # Knowledge already in each mastered school from treatises found by exploring
+
+
+@dataclass(frozen=True)
+class ChapterWindow:
+    """When a chapter's quests are done, in hours of play: from `start` over `duration`. An estimate of overlapping progress, not a rule."""
+    start: float
+    duration: float

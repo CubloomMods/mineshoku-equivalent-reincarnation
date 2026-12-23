@@ -1,7 +1,7 @@
 {
   "name": "Mineshoku: Equivalent Reincarnation",
   "slug": "Mineshoku-Equivalent-Reincarnation",
-  "version": "0.1.0-beta",
+  "version": "0.1.0",
   "author": "Mineshoku ER Pack Team",
   "minecraft": "1.21.1",
   "loader": "neoforge",
@@ -11,7 +11,7 @@
   "overrides": "pack/overrides",
   "cache": "cache",
   "dist": "dist",
-  "ownMods": ["cache/own/equivalent_access-0.1.0.jar"],
+  "ownMods": ["cache/own/equivalent_access-0.1.0.jar", "cache/own/steadings-0.1.0.jar"],
   "inventoryFile": "docs/MOD_INVENTORY.md",
   "categories": {
     "core": "Mineshoku and its two required dependencies",

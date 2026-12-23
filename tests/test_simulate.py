@@ -1,9 +1,10 @@
 import unittest
 
 import support
-from economy.data import ACTIVE_STAGES, CHAIN_TARGET_HOURS, GENERATORS, HAUL_EFFICIENCY, SPELL_RANKS
+from economy.data import ACTIVE_STAGES, GENERATORS, HAUL_EFFICIENCY, PLAYSTYLES
+from economy.ladder import RANKS, path_cost
 from economy.model import GeneratorSpec
-from economy.simulate import ActiveIncome, EfficientPlayer, Snapshot, Timeline, chain_cost, default_timeline, price_rows, tutorial_emc
+from economy.simulate import ActiveIncome, EfficientPlayer, Snapshot, Timeline, default_timeline, path_rows
 
 
 def spec(cost, income, growth=1.0, id='g'):
@@ -87,79 +88,95 @@ class ActiveIncomeTest(unittest.TestCase):
             self.assertLess(active.hours_to_afford(price), passive.hours_to_afford(price))
 
 
-class ChainCostTest(unittest.TestCase):
-    PRICES = [10, 100, 1000]
+class LumpsTest(unittest.TestCase):
+    """Quest rewards are one-off payments at a given minute."""
 
-    def test_the_first_rank_is_a_single_spell(self):
-        self.assertEqual(chain_cost(self.PRICES, 0), 10)
+    def test_a_lump_counts_when_the_time_reaches_it(self):
+        income = ActiveIncome(stages=(), lumps=[(10, 500)])
+        minute, balance = income.advance(0, 0, 10, 500)       # 10/min alone would need 50 minutes
+        self.assertAlmostEqual(minute, 10.0)
+        self.assertAlmostEqual(balance, 100 + 500)
 
-    def test_the_first_quest_gives_one_of_the_two_first_rank_spells_away(self):
-        self.assertEqual(chain_cost(self.PRICES, 1, per_rank=2, free_first=1), 100 + 1 * 10)
+    def test_a_lump_after_the_goal_changes_nothing(self):
+        income = ActiveIncome(stages=(), lumps=[(100, 10_000)])
+        minute, _ = income.advance(0, 0, 10, 200)
+        self.assertAlmostEqual(minute, 20.0)
 
-    def test_every_lower_rank_is_needed_per_rank_times(self):
-        self.assertEqual(chain_cost(self.PRICES, 2, per_rank=2, free_first=1), 1000 + 2 * 100 + 1 * 10)
+    def test_the_balance_at_a_minute_includes_lumps_up_to_it(self):
+        income = ActiveIncome(stages=(), lumps=[(10, 500), (20, 1000)])
+        self.assertAlmostEqual(income.balance_at(0, 0, 10, 10), 100 + 500)
+        self.assertAlmostEqual(income.balance_at(0, 0, 10, 15), 150 + 500)
+        self.assertAlmostEqual(income.balance_at(0, 0, 10, 20), 200 + 1500)
 
-    def test_with_nothing_free_the_full_count_is_paid(self):
-        self.assertEqual(chain_cost(self.PRICES, 1, per_rank=2, free_first=0), 100 + 2 * 10)
+    def test_a_lump_at_the_very_start_is_refused_because_the_start_balance_already_has_it(self):
+        with self.assertRaises(ValueError):
+            ActiveIncome(stages=(), lumps=[(0, 5)])
+
+    def test_the_timeline_with_a_lump_is_never_slower(self):
+        plain = EfficientPlayer([spec(100, 10, growth=1.5)], base_income=10).run(horizon_hours=5)
+        paid = EfficientPlayer([spec(100, 10, growth=1.5)], base_income=10, active=ActiveIncome(stages=(), lumps=[(30, 5_000)])).run(horizon_hours=5)
+        for price in (1_000, 50_000):
+            self.assertLessEqual(paid.hours_to_afford(price), plain.hours_to_afford(price))
+
+
+class GrantsTest(unittest.TestCase):
+    """A Deed is a free generator from its minute on."""
+
+    def test_a_granted_generator_raises_income_from_that_minute(self):
+        timeline = EfficientPlayer([spec(10_000_000, 10, id='dear'), spec(10_000_000, 500, id='gift')], base_income=10, grants=[(60, 1)]).run(horizon_hours=3)
+        after = [s for s in timeline.snapshots if s.minute >= 60][0]
+        self.assertEqual(after.minute, 60)
+        self.assertEqual(after.income_per_minute, 510)
+
+    def test_the_next_one_of_the_same_kind_costs_more_because_a_deed_counts_as_owned(self):
+        timeline = EfficientPlayer([spec(1000, 100, growth=2.0)], base_income=10, starting_emc=0, grants=[(1, 0)]).run(horizon_hours=3)
+        purchases = [b for a, b in zip(timeline.snapshots, timeline.snapshots[1:]) if b.minute > 1]
+        first_buy_gap = purchases[0].minute
+        self.assertGreater(first_buy_gap, 1)
+
+    def test_grants_make_every_later_goal_arrive_sooner(self):
+        gens = [spec(100_000, 100, id='g')]
+        plain = EfficientPlayer(gens, base_income=10).run(horizon_hours=10)
+        gifted = EfficientPlayer(gens, base_income=10, grants=[(10, 0)]).run(horizon_hours=10)
+        self.assertLess(gifted.hours_to_afford(300_000), plain.hours_to_afford(300_000))
 
 
 class PackPacingTest(unittest.TestCase):
+    """These report where the model puts each rank; they do not fix when a rank must arrive (the income model is an estimate)."""
+
     @classmethod
     def setUpClass(cls):
         cls.timeline = default_timeline()
-        cls.rows = {name: (price, cost, hours, target) for name, price, cost, hours, target in price_rows(cls.timeline)}
+        cls.bare = default_timeline(rewards=False)
+        cls.rows = {name: per for name, price, per in path_rows(cls.timeline)}
+        cls.bare_rows = {name: per for name, price, per in path_rows(cls.bare)}
 
-    def test_the_tutorial_pays_a_known_starting_capital(self):
-        self.assertEqual(tutorial_emc(), 1950)
+    def test_every_rank_has_a_row_for_every_playstyle(self):
+        self.assertEqual(list(self.rows), [r.name for r in RANKS])
+        for per in self.rows.values():
+            self.assertEqual(set(per), {p.name for p in PLAYSTYLES})
 
-    def test_every_chain_is_affordable_at_its_target_hour(self):
-        for name, (price, cost, hours, target) in self.rows.items():
-            self.assertAlmostEqual(hours, target, delta=max(0.2, target * 0.05), msg=name)
+    def test_the_first_study_and_spell_are_within_the_first_hour(self):
+        self.assertLessEqual(self.rows['elementary']['specialist'][1], 1.0)
 
-    def test_the_first_hour_affords_one_or_two_elementary_spells(self):
-        price = self.rows['elementary'][0]
-        self.assertLessEqual(self.timeline.hours_to_afford(price), 1.0)
-        self.assertLessEqual(self.timeline.hours_to_afford(2 * price), 1.5, 'two spells should come at about the end of hour one')
+    def test_each_rank_takes_longer_than_the_one_before_for_every_playstyle(self):
+        for style in (p.name for p in PLAYSTYLES):
+            hours = [self.rows[r.name][style][1] for r in RANKS]
+            self.assertEqual(hours, sorted(hours), style)
 
-    def test_the_top_of_the_tree_comes_within_forty_hours(self):
-        self.assertLessEqual(self.rows['god'][2], 40.5)
+    def test_mastering_every_school_takes_longer_than_one_and_exploring_is_never_slower(self):
+        for r in RANKS:
+            per = self.rows[r.name]
+            self.assertGreater(per['generalist'][1], per['specialist'][1], r.name)
+            self.assertLessEqual(per['explorer'][1], per['specialist'][1] + 1e-9, r.name)
+            self.assertLessEqual(per['explorer'][0], per['specialist'][0], r.name)
 
-    def test_each_rank_takes_longer_than_the_one_before_and_gaps_widen_after_saint(self):
-        hours = [self.rows[r.name][2] for r in SPELL_RANKS]
-        self.assertEqual(hours, sorted(hours))
-        gaps = [b - a for a, b in zip(hours, hours[1:])]
-        self.assertGreater(gaps[-1], gaps[0], 'harder after Saint: later steps take longer than early ones')
+    def test_the_cost_of_a_path_is_what_the_ladder_says(self):
+        for i, r in enumerate(RANKS):
+            for p in PLAYSTYLES:
+                self.assertEqual(self.rows[r.name][p.name][0], path_cost(RANKS, i, p.schools, p.found_knowledge))
 
-    def test_prices_rise_every_rank(self):
-        prices = [r.price for r in SPELL_RANKS]
-        self.assertEqual(prices, sorted(set(prices)))
-
-    def test_targets_cover_exactly_the_ranks(self):
-        self.assertEqual(set(CHAIN_TARGET_HOURS), {r.name for r in SPELL_RANKS})
-
-
-class HaulDataTest(unittest.TestCase):
-    def test_stages_start_at_zero_and_go_forward(self):
-        starts = [s.from_hour for s in ACTIVE_STAGES]
-        self.assertEqual(starts[0], 0)
-        self.assertEqual(starts, sorted(set(starts)))
-
-    def test_each_stage_earns_more_than_the_one_before(self):
-        rates = [s.emc_per_hour(HAUL_EFFICIENCY) for s in ACTIVE_STAGES]
-        self.assertEqual(rates, sorted(set(rates)))
-
-    def test_hauls_are_real_items_with_positive_values(self):
-        from quests.registry import load_registry
-        registry = load_registry()
-        for stage in ACTIVE_STAGES:
-            for haul in stage.hauls:
-                self.assertTrue(registry.has_item(haul.item), haul.item)
-                self.assertGreater(haul.emc, 0)
-                self.assertGreater(haul.per_hour, 0)
-
-    def test_efficiency_is_a_fraction(self):
-        self.assertTrue(0 < HAUL_EFFICIENCY <= 1)
-
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_quest_rewards_never_slow_a_player_down(self):
+        for r in RANKS:
+            for p in PLAYSTYLES:
+                self.assertLessEqual(self.rows[r.name][p.name][1], self.bare_rows[r.name][p.name][1] + 1e-9, (r.name, p.name))

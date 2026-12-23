@@ -13,14 +13,10 @@ class ExchangeChapter(Chapter):
 
     def quests(self):
         b = Book()
-        b.add('account', 'Your Account', 'equivalent_access:emc_voucher_silver', 0, 0, tasks=[Check()], desc=[
-            'Open your Codex with the apostrophe key: it opens on the Transmutation tab. The number in the corner is your EMC, stored on you and kept when you die.',
-            'Everything in the game has an EMC value. Hover any item to see it: tooltips and Jade both show it.',
-            'Tick the box once you have looked at your account.'], rewards=[Voucher(250)], subtitle='Your account')
-        b.add('burn', 'Learn by Burning', 'minecraft:coal', 1, 0, ['account'], tasks=[Item('minecraft:coal', 4)], desc=[
+        b.add('burn', 'Learn by Burning', 'minecraft:coal', 1, 0, [], tasks=[Item('minecraft:coal', 4)], desc=[
             'Hold four coal, then drop them into the Transmutation interface. They are gone, but you learn coal for good and gain its EMC.',
             'Anything you have learned can be created again from EMC, whenever you want. Burn one of everything you meet.',
-            'Ores and raw materials have no EMC on purpose. Smelt first, then burn.'], rewards=[Voucher(250)])
+            'Ores and raw materials have no EMC on purpose. Smelt first, then burn.'], rewards=[Voucher(500)])
         b.add('exchange', 'An Even Trade', 'minecraft:iron_ingot', 2, 0, ['burn'], tasks=[Item('minecraft:iron_ingot', 8)], desc=[
             'Iron is worth 256 EMC. Eight ingots are 2,048 EMC, enough for a generator or a tidy stack of tools.',
             'Equivalent exchange means you never lose value: burn something, and the same EMC can build something else.'],
@@ -33,11 +29,7 @@ class ExchangeChapter(Chapter):
         b.add('chest', 'The Alchemical Chest', 'projecte:alchemical_chest', 0, 1, ['stone'],
               tasks=[Item('projecte:alchemical_chest', 1, crafted=True)], desc=[
                   'A chest whose contents are shared with your Alchemical Bags. Put a bag on your back and reach the chest from anywhere.',
-                  'Good for storing the enormous stacks that an economy generates.'], rewards=[Voucher(1_000)])
-        b.add('bag', 'A Bag of Holding', 'projecte:white_alchemical_bag', 1, 1, ['chest'],
-              tasks=[Item('projecte:white_alchemical_bag', 1, crafted=True)], desc=[
-                  'Alchemical Bags come in sixteen colours, and each colour is its own separate storage that follows you around.',
-                  'Open yours and the chest at home shows the same contents.'], rewards=[Voucher(1_000)])
+                  'Good for storing the enormous stacks that an economy generates.'], rewards=[Voucher(2_000)])
         b.add('klein', 'Klein Star', 'projecte:klein_star_ein', 2, 1, ['stone'],
               tasks=[Item('projecte:klein_star_ein', 1, crafted=True)], desc=[
                   'A Klein Star stores EMC inside an item. It is how EMC moves into tools, armour and machines.',
@@ -50,11 +42,7 @@ class ExchangeChapter(Chapter):
               tasks=[Item('projecte:collector_mk1', 1, crafted=True)], desc=[
                   'Collectors turn light into EMC, which is the classic way to build an engine out of blocks.',
                   'Your Estate also earns EMC without a single block. Collectors are an extra, and they pair well with relays and Klein Stars.'],
-              rewards=[Voucher(5_000)])
-        b.add('relay', 'Anti-Matter Relay', 'projecte:relay_mk1', 1, 2, ['collector'],
-              tasks=[Item('projecte:relay_mk1', 1, crafted=True)], desc=[
-                  'Relays pass EMC along and give it a small bonus on the way. Chain collectors into relays and into a Klein Star.'],
-              rewards=[Voucher(5_000)])
+              rewards=[Voucher(10_000)])
         b.add('dark_matter', 'Dark Matter', 'projecte:dark_matter', 2, 2, ['condenser'],
               tasks=[Item('projecte:dark_matter', 1)], desc=[
                   'Dark Matter is the first great material of the exchange: tools, armour and a furnace better than any other.',
@@ -64,13 +52,13 @@ class ExchangeChapter(Chapter):
                   'Red Matter is the second tier. It is required for later machines and for the strongest tools.'],
               rewards=[Voucher(50_000)])
         # milestones: EMC held. These quests complete themselves, see EMC_MILESTONES in tools/economy/data.py
-        b.add('wealth1', 'Pocket Change', 'minecraft:iron_ingot', 0, 3, [], tasks=[Custom()], desc=[
+        b.add('wealth1', 'Pocket Change', 'minecraft:iron_ingot', 0, 3, [], tasks=[Custom('Hold 2,500 EMC')], desc=[
             'Reach 2,500 EMC in your account. Your soul recalls how to shape iron, copper and coal.',
-            'This quest completes by itself when you reach the amount. The recipes it teaches still cost EMC to create.'],
+            'The recipes it teaches still cost EMC to create.'],
             rewards=[Deed('workshop')])
-        b.add('wealth2', 'Modest Savings', 'minecraft:gold_ingot', 1, 3, ['wealth1'], tasks=[Custom()], desc=[
+        b.add('wealth2', 'Modest Savings', 'minecraft:gold_ingot', 1, 3, ['wealth1'], tasks=[Custom('Hold 25,000 EMC')], desc=[
             'Reach 25,000 EMC. You remember gold, redstone, lapis and quartz.'], rewards=[Deed('farmstead')])
-        b.add('wealth3', 'A Small Fortune', 'minecraft:diamond', 2, 3, ['wealth2'], tasks=[Custom()], desc=[
+        b.add('wealth3', 'A Small Fortune', 'minecraft:diamond', 2, 3, ['wealth2'], tasks=[Custom('Hold 250,000 EMC')], desc=[
             'Reach 250,000 EMC. You now know gems and precious metals. Knowing is not the same as affording: a diamond is 8,192 EMC.'],
             rewards=[Deed('smithy')])
         b.add('tome', 'Tome of Knowledge', 'projecte:tome', 3, 3, ['red_matter', 'wealth3'],

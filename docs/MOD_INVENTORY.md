@@ -1,4 +1,4 @@
-# Mod Inventory (45 mods, pinned)
+# Mod Inventory (46 mods, pinned)
 
 Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 
@@ -64,6 +64,7 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 | FTB Library (NeoForge) | ftb-library-neoforge-2101.1.41.jar | 404465 | 10116940 | both |
 | FTB Teams (NeoForge) | ftb-teams-neoforge-2101.1.12.jar | 404468 | 9434081 | both |
 | Architectury API | architectury-13.0.12-neoforge.jar | 419699 | 9608861 | both |
+| FTB XMod Compat | ftb-xmod-compat-neoforge-21.1.15.jar | 889915 | 10118842 | both |
 
 ## script - KubeJS (starter kit, recipe fixes, always-on UI resource pack)
 
@@ -104,5 +105,5 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 - Biome/terrain overhauls (Mineshoku has custom worldgen), extra combat mods, competing magic mods.
 
 ## Compatibility facts (verified by loading)
-- JEI 19.x needs the separate MezzConfig library; AmbientSounds needs CreativeCore (found only on a real client); Waystones needs Balm; Towns & Towers needs Cristel Lib; KubeJS needs Rhino + Architectury; FTB Quests needs FTB Library + Teams + Architectury; YUNG's mods need YUNG's API; FancyMenu needs Konkrete + Melody; Drippy Loading Screen is a FancyMenu addon.
+- JEI 19.x needs the separate MezzConfig library; AmbientSounds needs CreativeCore (found only on a real client); Waystones needs Balm; Towns & Towers needs Cristel Lib; KubeJS needs Rhino + Architectury; FTB Quests needs FTB Library + Teams + Architectury, and FTB XMod Compat (optional, but without it quest items cannot open JEI recipes); YUNG's mods need YUNG's API; FancyMenu needs Konkrete + Melody; Drippy Loading Screen is a FancyMenu addon.
 

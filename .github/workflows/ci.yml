@@ -32,7 +32,7 @@ jobs:
       - name: Generated files are up to date
         run: python tools/verify.py
 
-      - name: Fetch the pinned add-on (fails if its hash differs)
+      - name: Download the pinned add-on releases (fails if a hash does not match)
         run: python tools/release/addon.py fetch
 
       - name: Check and package

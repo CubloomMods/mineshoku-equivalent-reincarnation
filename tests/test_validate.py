@@ -65,6 +65,12 @@ class ValidatorTest(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertIn('manual quest manual', found[0])
 
+    def test_a_stat_quest_may_depend_on_a_quest_that_completes_by_a_real_action(self):
+        crafted = quest(key='crafted', tasks=[M.Item('minecraft:stone', 1, crafted=True)])
+        killed = quest(key='killed', tasks=[M.Kill('mushoku_tensei:goblin')])
+        stat = quest(key='stat', deps=['crafted', 'killed'], tasks=[M.Custom()])
+        self.assertEqual(validate([crafted, killed, stat]), [])
+
     def test_a_stat_quest_may_depend_on_other_stat_quests_and_manual_ones_may_depend_on_it(self):
         first = quest(key='first', tasks=[M.Custom()])
         second = quest(key='second', deps=['first'], tasks=[M.Custom()])

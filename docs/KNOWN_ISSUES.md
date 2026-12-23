@@ -1,17 +1,20 @@
-# Known issues (0.1.0-beta)
+# Known issues (0.1.0)
 
 Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not run.
 
 ## Gameplay and economy
-1. **Pacing numbers are provisional.** Prices are solved from an assumed active income (mining, kills, relic drops) and generator income.
-   Relic drops dominate the late game and their rates are guesses. Rerun `python tools/economy/solve_prices.py --write` after editing
-   `ACTIVE_STAGES` with measured values. Proficiency beyond Intermediate is a model, not observed.
+1. **Pacing numbers are provisional.** Hours are estimated from an assumed active income (mining, kills, relic drops) and generator income.
+   Relic drops dominate the late game and their rates are guesses. Rerun `python tools/economy/simulate.py` after editing
+   `ACTIVE_STAGES` with measured values. Proficiency beyond Intermediate is a model, not observed. Library prices are first inputs, not solved.
 2. **Nine rare items have no loot table or recipe in Mineshoku's data files** and are priced as drops: the four Executioner armour pieces,
    Fenris Fang, Imbued Gem, Labyrinth Circle, Labyrinth Core and Treant Heartwood. They probably drop from code, but this was not
    confirmed. (A tenth, the Ice Blade, turned out to be conjured by a spell and is now excluded.)
 3. **Six tiny exploit loops remain**, each worth a few EMC per craft, and three rounding-class lines: 2 andesite from diorite + cobblestone
    (+15), 6 glass to 16 glass panes (+10), 9 gold nuggets to an ingot (+5), 9 iron nuggets to an ingot (+4), 9 ianthium nuggets to an ingot (+4),
    a black iron ingot to 9 nuggets (+3). They are small next to passive income; fix them with recipe edits only if a zero-warning log matters.
+3b. **Native progression is modelled, not played.** There is no price solver: Library, Study and Training prices are inputs and the simulator reports
+   the hours. Mineshoku monsters drop magic stones by guild rank (100,000 to 1,500,000 EMC, rules read from the mod in `economy/drops.py`), so Training sigils are priced from the exact expected drops; only the dragon scale counts are assumed (`SCALES_PER_KILL`). Race caps are only a
+   note. FTB Quests accepts a quest completed by command even with open prerequisites. See docs/PLAYTEST.md.
 4. **Raw ores have no EMC** (deliberate: smelt them first). Spawn eggs, command blocks and other admin items have none either.
 5. **Project Expansion's top tiers are astronomically priced** (its final collector is on the order of 10^15 EMC). Not re-measured; treat
    as a very late goal or rebalance.
@@ -21,8 +24,8 @@ Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not 
 
 ## Quest book
 9. **Interact and Stat tasks are unverified in play** (12 craft stations, Lootr chest, furnace): they load, completion was never seen.
-10. **34 manual checkbox tasks remain**; 12 are the Welcome guide, the rest cannot be detected (key presses, claiming land) or await a
-    detection source. Rank-up quests could complete themselves from the saved proficiency (not built).
+10. **27 manual checkbox tasks remain**; 12 are the Welcome guide, the rest cannot be detected (key presses, claiming land, dodge/guard/parry)
+    or await a detection source. The Mage path and the Swordsman awakening complete themselves from Mineshoku's saved data.
 11. Two stat-completed quests (Your First Generator, Pocket Change) have no connecting line from the quest above them, by design.
 12. FTB Quests shows the raw command in the tooltip of command rewards. The book no longer uses any; the `Teach` reward still exists.
 
@@ -37,4 +40,5 @@ Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not 
 ## Tooling
 18. The EMC generator needs files that are not in the repository: the downloaded mod jars (`cache/jars`, from `packwright fetch`) and the
     converged ProjectE mapping (`cache/fin3_emc.json`). With them it reproduces the committed `custom_emc.json` exactly.
-19. **The pinned add-on release is not published yet.** The pack pins `equivalent_access-0.1.0.jar` by SHA-256 (`pack/addons.lock.json`), but `fetch` returns a 404 until the add-on's `v0.1.0` tag is pushed and its workflow has published the jar. The pinned hash comes from a local, reproducible build; if the published jar differs, run `pin --url` on it. Neither GitHub workflow has run on GitHub yet; their steps were run by hand in clean copies.
+19b. **Steadings is verified on a server only.** The hall places, Ghislaine spawns in it and `locate` finds it; the client, the experimental-settings warning at world creation and Ghislaine staying put for hours were not checked. Cristel Lib freezes a landmark's spacing the first time it sees it: after changing it in the jar delete `config/cristellib/steadings/`.
+19. **The add-ons are pinned releases.** A change in Equivalent Access or Steadings reaches the pack only after that mod publishes a release and its pin is updated (`pack/addons.lock.json`). The pack workflow has not run on GitHub yet.

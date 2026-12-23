@@ -1,4 +1,4 @@
-# PLAN - Mineshoku: Equivalent Reincarnation (0.1.0-beta)
+# PLAN - Mineshoku: Equivalent Reincarnation (0.1.0)
 
 Legend: **[verified]** executed by a script or test, **[played]** seen working in a real client, **[assumed]** reasoned or modelled but not observed,
 **[open]** not done.
@@ -9,7 +9,7 @@ magic and the sword. Economy: ProjectE's EMC plus our own add-on **Equivalent Ac
 hunger). **No machine mods**: they were removed on purpose, and cozy mods were rejected too.
 
 ## Decisions (kept unless evidence says otherwise)
-- 45 pinned mods (`pack/mods.txt` -> `pack/mods.lock.json`, resolved through the CFWidget mirror). No third-party jar is redistributed.
+- 46 pinned mods (`pack/mods.txt` -> `pack/mods.lock.json`, resolved through the CFWidget mirror). No third-party jar is redistributed.
 - EMC is the currency. The Codex (apostrophe) replaces ProjectE's Transmutation screen on the client; ProjectE's rules are untouched.
 - Spells are skills, not items: the Library teaches them directly (`mushoku spell give`), gated by Mineshoku's own rank proficiency and a
   skill tree. Tomes and treatises are not sold and have no EMC.
@@ -22,11 +22,11 @@ hunger). **No machine mods**: they were removed on purpose, and cozy mods were r
 | Area | State |
 |---|---|
 | Mod set, lock file, ZIP (45 mods, 1 own jar) | [verified] `packwright check` / `package` |
-| Quest book: 14 chapters, 186 quests, all ids validated | [verified] server loads it; validators and tests |
+| Quest book: 14 chapters, 172 quests, all ids validated | [verified] server loads it; validators and tests |
 | Quest detection: crafting, kills, structures, advancements | [verified] loads; [played] kills/structures/crafting earlier |
 | Quest detection: Interact (12 craft stations, Lootr chest), Stat (furnace) | [assumed] loads, completion never seen |
 | EMC: 2,099 of 2,323 items valued, 9 residual exploit lines | [verified] ProjectE mapping run on the 45-mod set |
-| Library skill tree (86 spells), prices 8.3k ... 93M | [played] teach, charge, locks, melded rule, Learned |
+| Library skill tree (86 spells), prices 1.2k ... 25.6M | [played] teach, charge, locks, melded rule, Learned |
 | Library row text (brief lock reason, tooltip details), chat filter, voucher first spell | [verified] tests and server; [open] not yet seen in a client |
 | Codex: Exchange, Estate, Library tabs | [played] |
 | Estate generators, milestones, vouchers, sigils, compass | [played] earlier sessions |
@@ -36,11 +36,10 @@ hunger). **No machine mods**: they were removed on purpose, and cozy mods were r
 | CurseForge app import | [open] |
 
 ## Next
-1. Publish the add-on release: push the `v0.1.0` tag of `equivalent-access` (its workflow builds, tests and attaches the jar), then re-pin with
-   `python tools/release/addon.py pin --url <asset url>` if the hash differs. Then confirm both workflows go green on GitHub.
+1. Confirm the workflow goes green on GitHub.
 2. Play-test the changes since the last session (voucher first spell, brief row text, chat filter, Interact/Stat quests).
-3. Replace the provisional active-income numbers (`tools/economy/data.py`, `ACTIVE_STAGES`) with measured ones, then
-   `python tools/economy/solve_prices.py --write`.
+3. Replace the provisional active-income numbers (`tools/economy/data.py`, `ACTIVE_STAGES`) with measured ones, then re-read
+   `python tools/economy/simulate.py` and adjust `RANK_PRICES`.
 4. Measure startup time, memory, client FPS and server TPS on the isolated instances; test multiplayer and FTB Teams.
 5. Decide on overlapping maps (Xaero's two mods and FTB Chunks) and Project Expansion's place in progression.
 6. Check where the nine rare items without a data-driven source come from (docs/KNOWN_ISSUES.md).
