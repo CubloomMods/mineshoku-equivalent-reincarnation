@@ -5,6 +5,7 @@ name: ci
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
 
 jobs:
@@ -46,3 +47,8 @@ jobs:
         with:
           name: modpack
           path: dist/*.zip
+
+      # Last, so a release branch still shows whether everything else passes.
+      - name: Release rule (every mod comes from CurseForge)
+        if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.head_ref, 'release/')
+        run: python tools/release/check_release.py
