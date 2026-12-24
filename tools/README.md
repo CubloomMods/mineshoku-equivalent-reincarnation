@@ -10,12 +10,12 @@ Everything here is run from the **repository root** (`python tools/...`), never 
 | `library/` | The Library shop. | `python tools/library/make_library.py` writes `pack/overrides/config/equivalent_access/shops/library.json` (Study rows and the spell skill tree) from `data/spells.json` and `economy/ladder.py`. `library/study.py` builds the Study rows, `library/gates.py` the facts and conditions both share. |
 | `economy/` | EMC generation, the exploit-checking loop, and the economy model. | `emc_gen.py` (generator), `emc_rarity.py` (rare-item prices), `bash tools/economy/emc_run.sh <name>` (one ProjectE mapping run on the test server, prints the exploit count), `python tools/economy/exploit_report.py test/server/<name>.log` (worst exploits, count-aware), `emc_iterate.sh` / `emc_converge.sh` (staged generation), `python tools/economy/simulate.py` (when an efficient idle player can afford each Library price) |
 | `ui/` | Menu art, loading screens, widget reskin, cover art (Pillow). | `make_menu_scene.py`, `make_menu.py`, `make_widget_pack.py`, `make_cover.py` |
-| `release/` | `addon.py`: pins the pack's own add-ons (`equivalent_access`, `steadings`) by the URL and SHA-256 of a published release jar (`pack/addons.lock.json`, helpers in `lib/pinned.py`). `fetch` downloads them into `cache/own`, `verify` checks the cache, `pin --url URL` updates a pin. `packwright.json` `ownMods` lists one jar per pin. | `python tools/release/addon.py fetch` |
+| `release/` | `check_release.py`: fails while `packwright.json` `ownMods` lists a jar, because a release takes every mod from CurseForge. | `python tools/release/check_release.py` |
 | `locator/` | `make_locator.py` writes the Places shop: a replacement Surveyor's Compass for every place the book hands one out for. | `python tools/locator/make_locator.py` |
 | `steadings/` | What this pack asks of the Steadings mod (`landmarks.py`: the hall's id and who stands in its slots); `make_residents.py` writes `pack/overrides/config/steadings/residents.json`. | `python tools/steadings/make_residents.py` |
 | `training/` | The Training shop of repeatable Summoning Sigils (prices from `economy/training.py`). | `python tools/training/make_training.py` writes `pack/overrides/config/equivalent_access/shops/training.json`. |
 | `mineshoku/` | What Mineshoku itself decides (`dump_loot.py`, `dump_ranks.py` refresh the loot and rank dumps from the pinned jar, needing a JDK): `native_rules.py` (rank thresholds, saved-data paths and the fact ids that name them) and `conditions.py` (conditions over them for quests and shops). | `python -m unittest discover tests` checks them against the spell dump and the pinned build |
-| `lib/` | Reusable code with no Mineshoku knowledge: `pinned.py` (download a file only if it matches its pinned hash), `registry.py` (what exists in the game, rejects stale dumps), `instance.py` (test instances), `emc_exploits.py` (reads ProjectE's exploit warnings). | |
+| `lib/` | Reusable code with no Mineshoku knowledge: `registry.py` (what exists in the game, rejects stale dumps), `instance.py` (test instances), `emc_exploits.py` (reads ProjectE's exploit warnings). | |
 | `testing/` | `instance.py` (CLI, see below), `run_client.sh`, window screenshot/close helpers. | See below. |
 
 ## Verifying generated files
@@ -31,7 +31,7 @@ python tools/testing/instance.py sync-client              mods + overrides -> te
 python tools/testing/instance.py run-server LOG CMDFILE   scripted console session; log in test/server/LOG.log
 ```
 `CMDFILE` lines are `<seconds to wait> <console command>` (`#` comments allowed); the server needs about 60 s to boot, so wait at least that before the first command.
-The jars come from `cache/jars` (`packwright fetch`); the add-on jar from the `ownMods` pattern in `packwright.json`. Every command refuses to touch an instance whose game is running, and nothing here ever launches or closes the client: `run_client.sh` is for scripted runs only and starts with the same guard.
+The jars come from `cache/jars` (`packwright fetch`); a jar of our own that is not on CurseForge yet from the `ownMods` pattern in `packwright.json`. Every command refuses to touch an instance whose game is running, and nothing here ever launches or closes the client: `run_client.sh` is for scripted runs only and starts with the same guard.
 The reusable code is `tools/lib/instance.py` (layout described by `InstanceLayout`); the CLI only supplies this pack's paths.
 
 ## Rules the generators enforce

@@ -1,5 +1,5 @@
 {
-  "name": "Mineshoku: Equivalent Reincarnation",
+  "name": "Mineshoku - Equivalent Reincarnation",
   "slug": "Mineshoku-Equivalent-Reincarnation",
   "version": "0.1.0",
   "author": "Mineshoku ER Pack Team",
@@ -11,10 +11,11 @@
   "overrides": "pack/overrides",
   "cache": "cache",
   "dist": "dist",
-  "ownMods": ["cache/own/equivalent_access-0.1.0.jar", "cache/own/steadings-0.1.0.jar"],
+  "ownMods": [],
   "inventoryFile": "docs/MOD_INVENTORY.md",
   "categories": {
     "core": "Mineshoku and its two required dependencies",
+    "own": "Our own mods: Equivalent Access and Steadings",
     "emc": "ProjectE + Project Expansion: the EMC economy",
     "storage": "Sophisticated Backpacks and Sophisticated Storage (adventurer-friendly storage)",
     "quests": "FTB Quests stack",

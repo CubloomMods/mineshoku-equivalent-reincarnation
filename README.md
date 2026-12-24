@@ -12,7 +12,7 @@ Philosophy: *eliminate tedious work, not meaningful work.* The pack uses vanilla
 3. Give the profile **8-10 GB RAM**.
 4. Play. On first login choose your soul origin and race (Mineshoku screen), then open the **Quest Book**.
 
-The ZIP contains only `manifest.json` (46 pinned mods by projectID/fileID), `modlist.html` and `overrides/` (configs, KubeJS scripts, quests, our own add-on jar). No third-party jars are redistributed; CurseForge downloads them.
+The ZIP contains only `manifest.json` (48 pinned mods by projectID/fileID), `modlist.html` and `overrides/` (configs, KubeJS scripts, quests). No third-party jars are redistributed; CurseForge downloads them.
 
 ## How you play
 - **First join:** you get the Quest Book only. The first quest rewards a backpack; the tutorial vouchers buy your first generator.
@@ -20,13 +20,13 @@ The ZIP contains only `manifest.json` (46 pinned mods by projectID/fileID), `mod
 - **Quest book:** 14 chapters, 172 quests. Outline in [docs/QUEST_BOOK.md](docs/QUEST_BOOK.md).
 
 ## Repositories
-This pack is one of three repositories. Building the pack needs only this one plus Packwright's code: the add-on arrives as a pinned, hash-checked download.
+This pack is one of three repositories. Building the pack needs only this one plus Packwright's code: our mods are downloaded from CurseForge like every other mod.
 
 | Repo | What it is |
 |---|---|
 | **mineshoku-equivalent-reincarnation** (this one) | The pack: mod list, configs, KubeJS, generated quests and economy, and the tools that generate them. |
-| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our reusable ProjectE add-on (Codex, Estate, shops, vouchers, milestones). A separate mod with its own releases: the pack pins one by URL and SHA-256 (`pack/addons.lock.json`) and adds the jar to the ZIP. |
-| [Steadings](https://github.com/CubloomMods/Steadings) | Our resident-home mod, used for the Training Hall. Released and pinned the same way. |
+| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our reusable ProjectE add-on (Codex, Estate, shops, vouchers, milestones). A separate mod with its own releases: the pack locks one CurseForge file in `pack/mods.lock.json`. |
+| [Steadings](https://github.com/CubloomMods/Steadings) | Our resident-home mod, used for the Training Hall. Released and locked the same way. |
 | [Packwright](https://github.com/CubloomMods/Packwright) | The generic tool that resolves the mod list, writes the lock file and builds the CurseForge ZIP. |
 
 ## Build from source
@@ -34,18 +34,16 @@ Requirements: Python 3.10+, Pillow (`pip install pillow`) for the generated art.
 ```
 git clone .../Packwright.git            && pip install -e Packwright
 cd mineshoku-equivalent-reincarnation
-python tools/release/addon.py fetch     # downloads the pinned add-on releases into cache/own
 packwright check                        # mod list, lock file and overrides agree
 packwright package                      # -> dist/Mineshoku-Equivalent-Reincarnation-<version>.zip
 ```
-To take a new release of either add-on, run `python tools/release/addon.py pin --url <the release jar url>` and put the new jar name in
-`ownMods` in `packwright.json`.
-Continuous integration (`.github/workflows/ci.yml`) runs the tests, `tools/verify.py`, `fetch` and the packaging on every push.
+To take a new release of either add-on, change its file ID in `pack/mods.txt` and run `packwright lock`.
+Continuous integration (`.github/workflows/ci.yml`) runs the tests, `tools/verify.py` and the packaging on every push.
 To change the mod list: edit `pack/mods.txt`, then `packwright lock` (needs network). To regenerate generated content see [tools/README.md](tools/README.md).
 
 ## Repository layout
 ```
-packwright.json      pack metadata for Packwright (name, version, loader, own jars)
+packwright.json      pack metadata for Packwright (name, version, loader)
 pack/mods.txt        the mod list (human-edited)           pack/mods.lock.json   exact pinned files (generated)
 pack/overrides/      configs, KubeJS scripts, quests, ProjectE values, Equivalent Access config and shops
 tools/               generators and test harness, grouped by purpose (see tools/README.md)

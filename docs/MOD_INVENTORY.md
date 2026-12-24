@@ -1,4 +1,4 @@
-# Mod Inventory (46 mods, pinned)
+# Mod Inventory (48 mods, pinned)
 
 Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 
@@ -30,6 +30,13 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 | CreativeCore | CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar | 257814 | 10385702 | both |
 | Konkrete | konkrete_neoforge_1.9.9_MC_1.21.jar | 410295 | 5453385 | both |
 | Melody | melody_neoforge_1.0.10_MC_1.21.jar | 938643 | 5453382 | both |
+
+## own - Our own mods: Equivalent Access and Steadings
+
+| Mod | File | projectID | fileID | Side |
+|---|---|---|---|---|
+| Equivalent Access | equivalent_access-0.1.0.jar | 1895762 | 10536970 | both |
+| Steadings | steadings-0.1.0.jar | 1895675 | 10536345 | both |
 
 ## perf - Rendering/memory: Sodium, Iris, ImmediatelyFast, Entity Culling, FerriteCore, ModernFix
 
@@ -105,5 +112,5 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 - Biome/terrain overhauls (Mineshoku has custom worldgen), extra combat mods, competing magic mods.
 
 ## Compatibility facts (verified by loading)
-- JEI 19.x needs the separate MezzConfig library; AmbientSounds needs CreativeCore (found only on a real client); Waystones needs Balm; Towns & Towers needs Cristel Lib; KubeJS needs Rhino + Architectury; FTB Quests needs FTB Library + Teams + Architectury, and FTB XMod Compat (optional, but without it quest items cannot open JEI recipes); YUNG's mods need YUNG's API; FancyMenu needs Konkrete + Melody; Drippy Loading Screen is a FancyMenu addon.
+- JEI 19.x needs the separate MezzConfig library; AmbientSounds needs CreativeCore (found only on a real client); Waystones needs Balm; Towns & Towers needs Cristel Lib; KubeJS needs Rhino + Architectury; FTB Quests needs FTB Library + Teams + Architectury; YUNG's mods need YUNG's API; FancyMenu needs Konkrete + Melody; Drippy Loading Screen is a FancyMenu addon.
 

@@ -158,10 +158,9 @@ class ServerRunnerTest(unittest.TestCase):
 
 
 class PackPinTest(unittest.TestCase):
-    def test_the_add_on_is_pinned_to_one_exact_file_name(self):
+    def test_a_jar_of_our_own_is_listed_by_one_exact_file_name(self):
         from repo import ROOT
         patterns = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))['ownMods']
-        self.assertTrue(patterns)
         for pattern in patterns:
             self.assertNotIn('*', pattern, 'pin the exact jar so two versions can never be installed')
 
