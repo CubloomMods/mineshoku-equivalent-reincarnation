@@ -1,7 +1,6 @@
 name: ci
 
-# Proves that a fresh checkout is enough: tests pass, generated files are current, the pinned add-on jar downloads and matches its hash,
-# and the CurseForge ZIP builds. No cache, no mod jars and no sibling repository are needed.
+# Proves that a fresh checkout is enough: tests pass, generated files are current and the CurseForge ZIP builds. No cache, no mod jars and no sibling repository are needed.
 on:
   push:
     branches: [main]
@@ -32,9 +31,6 @@ jobs:
 
       - name: Generated files are up to date
         run: python tools/verify.py
-
-      - name: Download the pinned add-on releases (fails if a hash does not match)
-        run: python tools/release/addon.py fetch
 
       - name: Check and package
         env:

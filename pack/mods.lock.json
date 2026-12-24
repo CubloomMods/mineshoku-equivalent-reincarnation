@@ -14,6 +14,34 @@
   ]
  },
  {
+  "slug": "1895762",
+  "title": "Equivalent Access",
+  "projectID": 1895762,
+  "fileID": 10536970,
+  "file": "equivalent_access-0.1.0.jar",
+  "size": 209744,
+  "type": "beta",
+  "cat": "own",
+  "sides": [
+   "Client",
+   "Server"
+  ]
+ },
+ {
+  "slug": "1895675",
+  "title": "Steadings",
+  "projectID": 1895675,
+  "fileID": 10536345,
+  "file": "steadings-0.1.0.jar",
+  "size": 22939,
+  "type": "beta",
+  "cat": "own",
+  "sides": [
+   "Client",
+   "Server"
+  ]
+ },
+ {
   "slug": "geckolib",
   "title": "GeckoLib",
   "projectID": 388172,
