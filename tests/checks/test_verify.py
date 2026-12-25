@@ -7,7 +7,9 @@ from tools.checks import verify
 GENERATOR = "import pathlib; pathlib.Path('out').mkdir(exist_ok=True); pathlib.Path('out/a.txt').write_text('one\\n', newline='')\n"
 
 
-class VerifierTest(unittest.TestCase):
+class VerifierTests(unittest.TestCase):
+    """Class Verifier behaves correctly"""
+
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)

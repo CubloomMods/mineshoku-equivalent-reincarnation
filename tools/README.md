@@ -49,3 +49,5 @@ The reusable code is `tools/shared/instances/instance.py` (layout described by `
 - Sigils must be whitelisted, deeds must name a real generator, compasses must name a real structure.
 - Every quest task is real gameplay detection unless it is a guide page or a key-press lesson: `tests/test_chapters.py` ratchets possession tasks and manual checkboxes so they cannot grow unnoticed.
 - Quest ids keep the top bit clear (FTB Quests cannot target larger ids from a command).
+
+`tests/` mirrors `tools/`. Checks that read the whole pack, not one module, are in `tests/content/`.

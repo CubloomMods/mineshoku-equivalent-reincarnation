@@ -17,7 +17,9 @@ def spec(cost, income, growth=1.0, id='g'):
     return GeneratorSpec(id, id, 'minecraft:stone', cost, income, growth)
 
 
-class SimulationMechanicsTest(unittest.TestCase):
+class SimulationMechanicsTests(unittest.TestCase):
+    """Class SimulationMechanics behaves correctly"""
+
     def test_first_purchase_happens_when_it_becomes_affordable(self):
         timeline = EfficientPlayer([spec(100, 10)], base_income=10, starting_emc=0).run(horizon_hours=1)
         first_buy = timeline.snapshots[1]
@@ -58,7 +60,9 @@ class SimulationMechanicsTest(unittest.TestCase):
         self.assertTrue(all(s.balance >= -1e-6 for s in snaps))
 
 
-class ActiveIncomeTest(unittest.TestCase):
+class ActiveIncomeTests(unittest.TestCase):
+    """Class ActiveIncome behaves correctly"""
+
     from tools.features.economy.model import ActiveStage, Haul
 
     STAGES = (
@@ -105,8 +109,9 @@ class ActiveIncomeTest(unittest.TestCase):
             self.assertLess(active.hours_to_afford(price), passive.hours_to_afford(price))
 
 
-class LumpsTest(unittest.TestCase):
-    """Quest rewards are one-off payments at a given minute."""
+# Quest rewards are one-off payments at a given minute.
+class LumpsTests(unittest.TestCase):
+    """Class Lumps behaves correctly"""
 
     def test_a_lump_counts_when_the_time_reaches_it(self):
         income = ActiveIncome(stages=(), lumps=[(10, 500)])
@@ -138,8 +143,9 @@ class LumpsTest(unittest.TestCase):
             self.assertLessEqual(paid.hours_to_afford(price), plain.hours_to_afford(price))
 
 
-class GrantsTest(unittest.TestCase):
-    """A Deed is a free generator from its minute on."""
+# A Deed is a free generator from its minute on.
+class GrantsTests(unittest.TestCase):
+    """Class Grants behaves correctly"""
 
     def test_a_granted_generator_raises_income_from_that_minute(self):
         timeline = EfficientPlayer(
@@ -164,8 +170,9 @@ class GrantsTest(unittest.TestCase):
         self.assertLess(gifted.hours_to_afford(300_000), plain.hours_to_afford(300_000))
 
 
-class PackPacingTest(unittest.TestCase):
-    """These report where the model puts each rank; they do not fix when a rank must arrive (the income model is an estimate)."""
+# These report where the model puts each rank; they do not fix when a rank must arrive (the income model is an estimate).
+class PackPacingTests(unittest.TestCase):
+    """Class PackPacing behaves correctly"""
 
     @classmethod
     def setUpClass(cls):

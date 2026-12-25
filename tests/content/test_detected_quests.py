@@ -18,7 +18,9 @@ MAGE = next(c for c in ALL if c.key == 'path_of_the_mage')
 SWORD = next(c for c in ALL if c.key == 'path_of_the_swordsman')
 
 
-class FactIdsTest(unittest.TestCase):
+class FactIdsTests(unittest.TestCase):
+    """Class FactIds behaves correctly"""
+
     def test_ids_resolve_to_their_paths(self):
         self.assertEqual(FactIds.path('water_knowledge'), MagicFacts.knowledge('water'))
         self.assertEqual(FactIds.path('unique_proficiency'), MagicFacts.proficiency('unique'))
@@ -50,26 +52,9 @@ class FactIdsTest(unittest.TestCase):
             self.assertTrue(FactIds.path(fact_id).startswith('neoforge:attachments.'), fact_id)
 
 
-class ConditionsTest(unittest.TestCase):
-    def test_conditions_are_in_the_requirement_form_of_equivalent_access(self):
-        self.assertEqual(when.knowledge('water', 40), {'fact': 'water_knowledge', 'min': 40})
-        self.assertEqual(when.touki('conditioning', 50), {'fact': 'touki_conditioning', 'min': 50})
-        self.assertEqual(when.has_skill('m:touki'), {'known': 'skills', 'count': 1, 'of': ['m:touki']})
-        self.assertEqual(when.knows_one_of_spells({'b', 'a'}), {'known': 'spells', 'count': 1, 'of': ['a', 'b']})
+class EveryDetectedQuestTests(unittest.TestCase):
+    """Class EveryDetectedQuest behaves correctly"""
 
-    def test_the_facts_a_set_of_conditions_reads(self):
-        self.assertEqual(
-            fact_ids([when.knowledge('fire', 1), when.has_skill('x'), when.proficiency('fire', 2)]),
-            {'fire_knowledge', 'skills', 'fire_proficiency'},
-        )
-
-    def test_the_normal_schools_are_the_ones_the_library_sells(self):
-        from tools.features.shops.make_library import SCHOOLS
-
-        self.assertEqual(tuple(s for s, _, _ in SCHOOLS), NORMAL_SCHOOLS)
-
-
-class EveryDetectedQuestTest(unittest.TestCase):
     def completing_commands(self):
         return ' '.join(c for m in MILESTONES['milestones'] for c in m['commands'])
 
@@ -110,7 +95,9 @@ class EveryDetectedQuestTest(unittest.TestCase):
         self.assertEqual(MILESTONES, json.loads(json.dumps(built)))
 
 
-class MagePathTest(unittest.TestCase):
+class MagePathTests(unittest.TestCase):
+    """Class MagePath behaves correctly"""
+
     QUESTS = {q.key: q for q in MAGE.quests()}
     DETECTIONS = {d.quest: d for d in MAGE.detections()}
 
@@ -157,7 +144,9 @@ class MagePathTest(unittest.TestCase):
                 self.assertLessEqual(len(line), 420, '%s: %s' % (quest.key, line[:60]))
 
 
-class SwordsmanPathTest(unittest.TestCase):
+class SwordsmanPathTests(unittest.TestCase):
+    """Class SwordsmanPath behaves correctly"""
+
     QUESTS = {q.key: q for q in SWORD.quests()}
     DETECTIONS = {d.quest: d for d in SWORD.detections()}
 

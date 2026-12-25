@@ -28,7 +28,9 @@ def minimum(entry, fact):
     return [r['min'] for r in entry['requires'] if r.get('fact') == fact and 'min' in r]
 
 
-class WhatIsSoldTest(unittest.TestCase):
+class WhatIsSoldTests(unittest.TestCase):
+    """Class WhatIsSold behaves correctly"""
+
     def test_every_spell_is_sold_exactly_once(self):
         self.assertEqual(sorted(SPELL_ROWS), sorted(s['id'].split(':')[1] for s in SPELLS))
 
@@ -63,8 +65,9 @@ class WhatIsSoldTest(unittest.TestCase):
             self.assertEqual(keys, sorted(keys), school)
 
 
-class SpellGateTest(unittest.TestCase):
-    """A spell can only be bought when it can be cast and found in the Magic screen: Mineshoku's proficiency and the larger Knowledge."""
+# A spell can only be bought when it can be cast and found in the Magic screen: Mineshoku's proficiency and the larger Knowledge.
+class SpellGateTests(unittest.TestCase):
+    """Class SpellGate behaves correctly"""
 
     def test_the_knowledge_asked_is_enough_to_learn_the_spell_and_to_open_its_tab(self):
         native = {n.name: n for n in NATIVE_RANKS}
@@ -115,66 +118,9 @@ class SpellGateTest(unittest.TestCase):
             )
 
 
-class StudyTest(unittest.TestCase):
-    def test_a_study_row_sets_the_schools_knowledge_to_the_rank_threshold(self):
-        for entry in STUDY_ROWS.values():
-            _, school, rank = entry['id'].split('_', 2)
-            self.assertEqual(
-                entry['commands'],
-                [commands.set_knowledge(school, RANK_BY_NAME[rank].knowledge)],
-                entry['id'],
-            )
+class FactsTests(unittest.TestCase):
+    """Class Facts behaves correctly"""
 
-    def test_it_charges_for_what_is_missing_up_to_that_threshold_at_that_ranks_rate(self):
-        for entry in STUDY_ROWS.values():
-            _, school, rank = entry['id'].split('_', 2)
-            self.assertEqual(
-                entry['price'],
-                {
-                    'perMissing': RANK_BY_NAME[rank].per_knowledge,
-                    'fact': school + '_knowledge',
-                    'target': RANK_BY_NAME[rank].knowledge,
-                },
-                entry['id'],
-            )
-
-    def test_it_is_open_only_between_the_previous_threshold_and_this_one(self):
-        for entry in STUDY_ROWS.values():
-            _, school, rank = entry['id'].split('_', 2)
-            r = RANK_BY_NAME[rank]
-            self.assertEqual(
-                minimum(entry, school + '_knowledge'),
-                [r.previous_knowledge] if r.previous_knowledge else [],
-                entry['id'],
-            )
-            (below,) = [
-                c['below'] for c in entry['requires'] if c.get('fact') == school + '_knowledge' and 'below' in c
-            ]
-            self.assertEqual(below, r.knowledge)
-
-    def test_it_needs_the_proficiency_of_the_rank_it_opens(self):
-        for entry in STUDY_ROWS.values():
-            _, school, rank = entry['id'].split('_', 2)
-            r = RANK_BY_NAME[rank]
-            self.assertEqual(
-                minimum(entry, school + '_proficiency'), [r.proficiency] if r.proficiency else [], entry['id']
-            )
-
-    def test_it_never_sells_the_same_study_twice_and_checks_the_result(self):
-        for entry in STUDY_ROWS.values():
-            self.assertEqual(entry['limit'], 0)
-            _, school, rank = entry['id'].split('_', 2)
-            self.assertEqual(
-                [(v['fact'], v['min']) for v in entry['verify']],
-                [(school + '_knowledge', RANK_BY_NAME[rank].knowledge)],
-            )
-
-    def test_a_study_row_never_hands_out_a_spell(self):
-        for entry in STUDY_ROWS.values():
-            self.assertNotIn('spell', ' '.join(entry['commands']))
-
-
-class FactsTest(unittest.TestCase):
     def test_every_fact_a_row_uses_is_declared(self):
         for entry in SHOP['entries']:
             for r in (
@@ -194,8 +140,9 @@ class FactsTest(unittest.TestCase):
         self.assertEqual(SHOP['facts']['spells'], MagicFacts.SPELLS)
 
 
-class NarrowRowTest(unittest.TestCase):
-    """The row beside the buy button fits about sixteen characters, so every reason has a brief form and the note is short."""
+# The row beside the buy button fits about sixteen characters, so every reason has a brief form and the note is short.
+class NarrowRowTests(unittest.TestCase):
+    """Class NarrowRow behaves correctly"""
 
     def brief(self, r):
         return r['short'] + (' %d' % r['min'] if 'min' in r else '')
@@ -224,7 +171,9 @@ class NarrowRowTest(unittest.TestCase):
             self.assertEqual(entry['details'], ['Mana cost: %g' % mana[sid]], sid)
 
 
-class BuilderMechanicsTest(unittest.TestCase):
+class BuilderMechanicsTests(unittest.TestCase):
+    """Class BuilderMechanics behaves correctly"""
+
     def shop(self, spells):
         from tools.features.economy.ladder import Rank
 
@@ -244,7 +193,9 @@ class BuilderMechanicsTest(unittest.TestCase):
         self.assertEqual(shop['entries'][1]['name'], 'Fire Ball')
 
 
-class CommittedFileTest(unittest.TestCase):
+class CommittedFileTests(unittest.TestCase):
+    """Class CommittedFile behaves correctly"""
+
     def test_the_committed_library_equals_the_builder_output(self):
         committed = json.loads((EA_CONFIG_DIR / 'shops' / 'library.json').read_text(encoding='utf-8'))
         self.assertEqual(committed, json.loads(json.dumps(SHOP)))

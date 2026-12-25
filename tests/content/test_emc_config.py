@@ -7,7 +7,9 @@ from tools.features.progression.registry import REMOVED_MOD_NAMESPACES, load_reg
 CUSTOM = json.loads((OVERRIDES / 'config' / 'ProjectE' / 'custom_emc.json').read_text(encoding='utf-8'))['entries']
 
 
-class CustomEmcFileTest(unittest.TestCase):
+class CustomEmcFileTests(unittest.TestCase):
+    """Class CustomEmcFile behaves correctly"""
+
     def test_no_entry_is_for_air_which_projecte_cannot_value(self):
         """ProjectE logs 'Unable to deserialize key ... minecraft:air' at every world load when this entry exists."""
         self.assertNotIn('minecraft:air', [e['id'] for e in CUSTOM])

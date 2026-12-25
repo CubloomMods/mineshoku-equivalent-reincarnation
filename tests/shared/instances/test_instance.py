@@ -18,7 +18,9 @@ from tools.shared.instances.instance import (
 )
 
 
-class ProcessTest(unittest.TestCase):
+class ProcessTests(unittest.TestCase):
+    """Class Process behaves correctly"""
+
     CLIENT = ProcessInfo(
         10, 'javaw.exe', r'javaw.exe -cp x --gameDir C:\Projects\Pack\test\client\mc --username DevTester'
     )
@@ -83,7 +85,9 @@ def make_layout(root):
     )
 
 
-class InstallTest(unittest.TestCase):
+class InstallTests(unittest.TestCase):
+    """Class Install behaves correctly"""
+
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
@@ -154,7 +158,9 @@ class InstallTest(unittest.TestCase):
         )
 
 
-class CommandFileTest(unittest.TestCase):
+class CommandFileTests(unittest.TestCase):
+    """Class CommandFile behaves correctly"""
+
     def test_parse_skips_blanks_and_comments(self):
         self.assertEqual(
             parse_commands('# boot\n\n45 projecte reloadEMC\n 2.5   say hi there \n'),
@@ -168,7 +174,9 @@ class CommandFileTest(unittest.TestCase):
             parse_commands('5\n')
 
 
-class ServerRunnerTest(unittest.TestCase):
+class ServerRunnerTests(unittest.TestCase):
+    """Class ServerRunner behaves correctly"""
+
     def test_commands_are_typed_in_order_then_stop(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -197,15 +205,6 @@ class ServerRunnerTest(unittest.TestCase):
             with self.assertRaises(InstanceRunningError):
                 runner.run([], Path(tmp) / 'x.log')
             self.assertFalse((Path(tmp) / 'x.log').exists())
-
-
-class PackPinTest(unittest.TestCase):
-    def test_a_jar_of_our_own_is_listed_by_one_exact_file_name(self):
-        from tools.core.constants.paths import ROOT
-
-        patterns = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))['ownMods']
-        for pattern in patterns:
-            self.assertNotIn('*', pattern, 'pin the exact jar so two versions can never be installed')
 
 
 if __name__ == '__main__':

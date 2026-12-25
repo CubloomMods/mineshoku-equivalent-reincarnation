@@ -7,8 +7,9 @@ from tools.integrations.mushoku_tensei.native_rules import MANALESS_ORIGIN, MINE
 SPELLS = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
 
 
-class NativeThresholdsTest(unittest.TestCase):
-    """The numbers read from Mineshoku's code; the spell dump proves the learning ones, the rest is pinned to the build they came from."""
+# The numbers read from Mineshoku's code; the spell dump proves the learning ones, the rest is pinned to the build they came from.
+class NativeThresholdsTests(unittest.TestCase):
+    """Class NativeThresholds behaves correctly"""
 
     def test_proficiency_thresholds_are_progression_rank_thresholds(self):
         self.assertEqual([r.proficiency for r in NATIVE_RANKS], [0, 25, 100, 250, 500, 1_000, 2_000])
@@ -45,7 +46,9 @@ class NativeThresholdsTest(unittest.TestCase):
         )
 
 
-class FactPathsTest(unittest.TestCase):
+class FactPathsTests(unittest.TestCase):
+    """Class FactPaths behaves correctly"""
+
     def test_paths_point_into_the_attachments_so_the_cheap_snapshot_applies(self):
         for path in (
             MagicFacts.knowledge('water'),

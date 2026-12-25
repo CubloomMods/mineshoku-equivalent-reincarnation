@@ -37,7 +37,9 @@ def check(*chapters):
     return RewardPolicy(EMC).check(list(chapters))
 
 
-class ItemRewardTest(unittest.TestCase):
+class ItemRewardTests(unittest.TestCase):
+    """Class ItemReward behaves correctly"""
+
     def test_a_reward_that_alone_completes_a_later_item_task_is_an_error(self):
         report = check(
             Chapter('a', [quest('give', rewards=[M.Give('minecraft:iron_ingot', 8)])]),
@@ -105,7 +107,9 @@ class ItemRewardTest(unittest.TestCase):
         self.assertEqual([f.kind for f in report.warnings], ['duplicate-reward'])
 
 
-class SigilTest(unittest.TestCase):
+class SigilTests(unittest.TestCase):
+    """Class Sigil behaves correctly"""
+
     def test_a_sigil_for_a_later_required_kill_is_an_error(self):
         chapter = Chapter(
             'a',
@@ -130,7 +134,9 @@ class SigilTest(unittest.TestCase):
         self.assertEqual(check(Chapter('a', [quest('x', rewards=[M.Sigil('m:wolf')])])).warnings, ())
 
 
-class RatchetTest(unittest.TestCase):
+class RatchetTests(unittest.TestCase):
+    """Class Ratchet behaves correctly"""
+
     def report(self):
         return check(
             Chapter('a', [quest('give', rewards=[M.Give('minecraft:iron_ingot', 8)])]),
@@ -155,7 +161,9 @@ class RatchetTest(unittest.TestCase):
             self.assertEqual(read_ratchet(path), {'kind: a -> b'})
 
 
-class EmcValuesTest(unittest.TestCase):
+class EmcValuesTests(unittest.TestCase):
+    """Class EmcValues behaves correctly"""
+
     def test_custom_values_override_the_baseline_and_missing_items_are_worth_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
             base, custom = Path(tmp) / 'base.json', Path(tmp) / 'custom.json'
@@ -165,7 +173,9 @@ class EmcValuesTest(unittest.TestCase):
             self.assertEqual((values.of('a:x'), values.of('a:y'), values.of('a:none')), (5, 100, 0))
 
 
-class RealBookTest(unittest.TestCase):
+class RealBookTests(unittest.TestCase):
+    """Class RealBook behaves correctly"""
+
     def test_the_real_book_has_no_reward_error_outside_the_ratchet(self):
         report = RewardPolicy(EmcValues.load()).check(ALL)
         ratchet = read_ratchet(DATA / 'reward_ratchet.txt')

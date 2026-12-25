@@ -13,7 +13,9 @@ SHOPS = {
 MAGE = {q.key: q for q in MageChapter().quests()}
 
 
-class QuestTextTest(unittest.TestCase):
+class QuestTextTests(unittest.TestCase):
+    """Class QuestText behaves correctly"""
+
     def test_no_quest_says_it_completes_by_itself_the_progress_bar_shows_it(self):
         said = [(c.key, q.key) for c in ALL for q in c.quests() for line in q.desc if 'completes by itself' in line]
         self.assertEqual(said, [])
@@ -47,7 +49,9 @@ class QuestTextTest(unittest.TestCase):
         self.assertEqual(locator['emcCost'], 0)
 
 
-class ShopRowTextTest(unittest.TestCase):
+class ShopRowTextTests(unittest.TestCase):
+    """Class ShopRowText behaves correctly"""
+
     def test_a_study_row_has_one_line_naming_the_goal(self):
         study = [e for e in SHOPS['library']['entries'] if e['id'].startswith('study_')]
         self.assertEqual(len(study), 63)

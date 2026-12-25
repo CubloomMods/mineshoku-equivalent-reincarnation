@@ -63,7 +63,9 @@ def has_cycle(quests):
     return any(visit(k) for k in deps)
 
 
-class ChapterShapeTest(unittest.TestCase):
+class ChapterShapeTests(unittest.TestCase):
+    """Class ChapterShape behaves correctly"""
+
     def test_chapter_keys_are_unique(self):
         keys = [c.key for c in ALL]
         self.assertEqual(len(keys), len(set(keys)))
@@ -104,8 +106,9 @@ class ChapterShapeTest(unittest.TestCase):
                     )
 
 
-class FirstSpellTest(unittest.TestCase):
-    """The first quest hands over the Study for Elementary magic and one Elementary spell, so a new player can pick any school."""
+# The first quest hands over the Study for Elementary magic and one Elementary spell, so a new player can pick any school.
+class FirstSpellTests(unittest.TestCase):
+    """Class FirstSpell behaves correctly"""
 
     def first_spell_rewards(self):
         chapter = next(c for c in ALL if c.key == 'path_of_the_mage')
@@ -128,7 +131,9 @@ class FirstSpellTest(unittest.TestCase):
                 self.assertFalse([r for r in q.rewards if isinstance(r, M.Teach)], '%s/%s' % (chapter.key, q.key))
 
 
-class RatchetTest(unittest.TestCase):
+class RatchetTests(unittest.TestCase):
+    """Class Ratchet behaves correctly"""
+
     def count(self, predicate):
         counts = collections.Counter()
         for chapter in ALL:
@@ -165,7 +170,9 @@ class RatchetTest(unittest.TestCase):
 
 
 @unittest.skipUnless(glob.glob(str(ROOT / 'cache' / 'jars' / '*.jar')), 'needs the mod jars (run `packwright fetch`)')
-class AchievableInSurvivalTest(unittest.TestCase):
+class AchievableInSurvivalTests(unittest.TestCase):
+    """Class AchievableInSurvival behaves correctly"""
+
     @staticmethod
     def crafting_results():
         found = set()
@@ -203,8 +210,9 @@ if __name__ == '__main__':
     unittest.main()
 
 
-class DetectionTest(unittest.TestCase):
-    """The conversions from checkbox/possession to real gameplay detection must stay in place."""
+# The conversions from checkbox/possession to real gameplay detection must stay in place.
+class DetectionTests(unittest.TestCase):
+    """Class Detection behaves correctly"""
 
     # The pattern bench, gem cutting table and tailor's loom no longer have a quest of their own (the quest book was cut down).
     STATIONS = [
@@ -247,8 +255,9 @@ class DetectionTest(unittest.TestCase):
         self.assertIn(nest, compasses)
 
 
-class QuestTextKeyNamesTest(unittest.TestCase):
-    """Quest text names a key binding by its language id ({key.<id>}), never by the letter, so it stays true after a rebind."""
+# Quest text names a key binding by its language id ({key.<id>}), never by the letter, so it stays true after a rebind.
+class QuestTextKeyNamesTests(unittest.TestCase):
+    """Class QuestTextKeyNames behaves correctly"""
 
     ALLOWED = {
         line.strip()

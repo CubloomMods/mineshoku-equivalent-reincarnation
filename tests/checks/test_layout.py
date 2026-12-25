@@ -31,3 +31,13 @@ class LayoutTests(unittest.TestCase):
                     names = [node.module + '.' + a.name for a in node.names]
                     hits += [name for name in names if not name.endswith('.model') and '.model.' not in name]
         self.assertEqual(hits, [])
+
+    def test_every_test_class_is_named_after_its_group(self):
+        wrong = []
+        for path in (ROOT / 'tests').rglob('test_*.py'):
+            for node in ast.parse(path.read_text(encoding='utf-8')).body:
+                if isinstance(node, ast.ClassDef) and any('TestCase' in ast.unparse(b) for b in node.bases):
+                    subject = node.name.removesuffix('Tests')
+                    if ast.get_docstring(node) != 'Class %s behaves correctly' % subject or subject == node.name:
+                        wrong.append(node.name)
+        self.assertEqual(wrong, [])

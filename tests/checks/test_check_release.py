@@ -5,7 +5,9 @@ from tools.checks import check_release
 from tools.core.constants.paths import ROOT
 
 
-class ReleaseRuleTest(unittest.TestCase):
+class ReleaseRuleTests(unittest.TestCase):
+    """Class ReleaseRule behaves correctly"""
+
     def test_every_bundled_jar_blocks_a_release(self):
         self.assertEqual(check_release.bundled_jars({'ownMods': ['cache/own/a.jar']}), ['cache/own/a.jar'])
 

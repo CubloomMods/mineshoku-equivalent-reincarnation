@@ -16,7 +16,9 @@ from tools.features.progression.chapters import ALL
 SHOP = build()
 
 
-class LocatorShopTest(unittest.TestCase):
+class LocatorShopTests(unittest.TestCase):
+    """Class LocatorShop behaves correctly"""
+
     def test_every_compass_the_book_gives_can_be_bought_again_once(self):
         given = {r.target for c in ALL for q in c.quests() for r in q.rewards if isinstance(r, M.Compass)}
         sold = [e['stack']['components']['equivalent_access:locate'] for e in SHOP['entries']]

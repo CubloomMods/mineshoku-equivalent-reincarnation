@@ -5,7 +5,9 @@ from tools.features.economy.ladder import RANKS, Rank, build_ranks, first_spell_
 from tools.integrations.mushoku_tensei.native_rules import NATIVE_RANKS
 
 
-class RankTest(unittest.TestCase):
+class RankTests(unittest.TestCase):
+    """Class Rank behaves correctly"""
+
     R = Rank('mid', 25, 40, 10, 120, 3_000)
 
     def test_a_rank_spans_from_the_previous_threshold(self):
@@ -28,7 +30,9 @@ class RankTest(unittest.TestCase):
         self.assertEqual(Rank('x', 0, 10, 0, 0.001, 1).study_price(9.9), 1)
 
 
-class LadderTest(unittest.TestCase):
+class LadderTests(unittest.TestCase):
+    """Class Ladder behaves correctly"""
+
     def test_every_native_rank_is_priced_in_order(self):
         self.assertEqual([r.name for r in RANKS], [n.name for n in NATIVE_RANKS])
         self.assertEqual([p.name for p in RANK_PRICES], [n.name for n in NATIVE_RANKS])

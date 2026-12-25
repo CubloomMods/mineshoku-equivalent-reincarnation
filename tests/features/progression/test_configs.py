@@ -5,13 +5,15 @@ from pathlib import Path
 
 from tests.support import FakeChapter, small_registry
 from tools.core.constants.paths import EA_CONFIG_DIR
-from tools.features.progression import art, configs
+from tools.features.progression import configs
 from tools.features.progression.chapters import ALL
 from tools.features.progression.registry import load_registry
 from tools.features.progression.validate import Problems
 
 
-class ConfigsTest(unittest.TestCase):
+class ConfigsTests(unittest.TestCase):
+    """Class Configs behaves correctly"""
+
     def test_chapter_milestones_complete_their_quest_with_a_safe_id(self):
         problems = Problems()
         milestones = configs.build_milestones([FakeChapter()], problems)
@@ -67,20 +69,6 @@ class ConfigsTest(unittest.TestCase):
             problems = Problems()
             configs.write_all(Path(tmp), [], small_registry(), problems)  # tiny registry lacks the real icons
             self.assertTrue(any('unknown icon' in m for m in problems))
-
-
-class ArtTest(unittest.TestCase):
-    def test_painting_is_deterministic_and_stale_art_is_cleared(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp)
-            art.paint('demo', 7, 7, (10, 20, 30), out)
-            first = (out / 'bg_demo.png').read_bytes()
-            art.paint('demo', 7, 7, (10, 20, 30), out)
-            self.assertEqual(first, (out / 'bg_demo.png').read_bytes())
-            (out / 'keep.png').write_bytes(b'x')
-            art.clear_stale(out)
-            self.assertFalse((out / 'bg_demo.png').exists())
-            self.assertTrue((out / 'keep.png').exists(), 'only bg_*.png belongs to the generator')
 
 
 if __name__ == '__main__':

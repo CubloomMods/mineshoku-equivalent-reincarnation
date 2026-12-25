@@ -28,7 +28,9 @@ def schedule(*chapters, windows=None):
     )
 
 
-class ScheduleTest(unittest.TestCase):
+class ScheduleTests(unittest.TestCase):
+    """Class Schedule behaves correctly"""
+
     def test_every_kind_of_reward_is_valued(self):
         events = schedule(
             Chapter(
@@ -71,7 +73,9 @@ class ScheduleTest(unittest.TestCase):
         self.assertEqual(s.totals(), {'a': {'voucher': 5, 'item': 100, 'deed': 1}})
 
 
-class RealBookTest(unittest.TestCase):
+class RealBookTests(unittest.TestCase):
+    """Class RealBook behaves correctly"""
+
     def test_every_chapter_has_a_window_and_it_starts_after_the_book_begins(self):
         self.assertEqual({c.key for c in ALL}, set(CHAPTER_WINDOWS))
         for key, window in CHAPTER_WINDOWS.items():

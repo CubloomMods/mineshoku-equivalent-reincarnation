@@ -24,7 +24,9 @@ EXPECTED = {
 }
 
 
-class BookSizeTest(unittest.TestCase):
+class BookSizeTests(unittest.TestCase):
+    """Class BookSize behaves correctly"""
+
     def test_every_chapter_has_the_size_and_rewards_it_was_cut_to(self):
         got = {}
         for c in ALL:

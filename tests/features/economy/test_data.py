@@ -11,7 +11,9 @@ def read_ids(name):
     return set((ROOT / 'data' / name).read_text().split())
 
 
-class GeneratorLadderTest(unittest.TestCase):
+class GeneratorLadderTests(unittest.TestCase):
+    """Class GeneratorLadder behaves correctly"""
+
     def test_ids_are_unique(self):
         ids = [g.id for g in data.GENERATORS]
         self.assertEqual(len(ids), len(set(ids)))
@@ -36,7 +38,9 @@ class GeneratorLadderTest(unittest.TestCase):
         self.assertEqual(committed, config_files.generators(data.GENERATORS))
 
 
-class LibraryPricesTest(unittest.TestCase):
+class LibraryPricesTests(unittest.TestCase):
+    """Class LibraryPrices behaves correctly"""
+
     def test_every_rank_in_the_spell_dump_is_priced(self):
         spells = json.loads((ROOT / 'data/spells.json').read_text(encoding='utf-8'))
         self.assertLessEqual({s['rank'] for s in spells}, {r.name for r in data.RANK_PRICES})
@@ -60,7 +64,9 @@ class LibraryPricesTest(unittest.TestCase):
             self.assertFalse(any(p.search(line) for p in patterns), line)
 
 
-class StoneIncomeTest(unittest.TestCase):
+class StoneIncomeTests(unittest.TestCase):
+    """Class StoneIncome behaves correctly"""
+
     def test_the_stone_values_are_the_ones_the_pack_sets(self):
         from tools.core.constants.paths import OVERRIDES
 
@@ -93,7 +99,9 @@ class StoneIncomeTest(unittest.TestCase):
             self.assertTrue(any('magic_stone' in h.item for h in stage.hauls), stage.name)
 
 
-class MilestoneAndSigilDataTest(unittest.TestCase):
+class MilestoneAndSigilDataTests(unittest.TestCase):
+    """Class MilestoneAndSigilData behaves correctly"""
+
     def test_milestones_reference_real_sets_and_are_ordered(self):
         emc = [m.emc for m in data.EMC_MILESTONES]
         self.assertEqual(emc, sorted(set(emc)))

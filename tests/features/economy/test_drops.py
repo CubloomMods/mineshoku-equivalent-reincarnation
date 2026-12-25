@@ -1,8 +1,6 @@
-import json
 import unittest
 
 from tests import support  # noqa: F401
-from tools.core.constants.paths import DATA
 from tools.features.economy.drops import (
     DRAGON_BONE,
     GREATER,
@@ -16,7 +14,6 @@ from tools.features.economy.drops import (
     stone_drop,
 )
 from tools.features.economy.emc_values import EmcValues
-from tools.integrations.mushoku_tensei.dump_ranks import parse
 
 EMC = EmcValues(
     {
@@ -28,10 +25,11 @@ EMC = EmcValues(
         'mushoku_tensei:dragon_scale_wyvern': 1_500_000,
     }
 )
-RANKS = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8'))
 
 
-class StoneRulesTest(unittest.TestCase):
+class StoneRulesTests(unittest.TestCase):
+    """Class StoneRules behaves correctly"""
+
     def test_each_rank_band_drops_what_the_mod_drops(self):
         self.assertEqual(
             [stone_drop(r) for r in 'SABCDEF'],
@@ -47,7 +45,9 @@ class StoneRulesTest(unittest.TestCase):
         self.assertEqual(ranks_between('E', 'E'), ('E',))
 
 
-class ExpectedDropsTest(unittest.TestCase):
+class ExpectedDropsTests(unittest.TestCase):
+    """Class ExpectedDrops behaves correctly"""
+
     def test_a_goblin_is_worth_half_a_lesser_stone(self):
         self.assertEqual(expected_code_drops('goblin', {'min': 'E', 'max': 'E', 'shape': 'BIPED'}, EMC), 50_000)
 
@@ -93,7 +93,9 @@ class ExpectedDropsTest(unittest.TestCase):
             ranks_between('X', 'B')
 
 
-class ChanceTest(unittest.TestCase):
+class ChanceTests(unittest.TestCase):
+    """Class Chance behaves correctly"""
+
     def test_a_goblin_drops_a_lesser_stone_half_the_time(self):
         self.assertEqual(code_drop_chances('goblin', {'min': 'E', 'max': 'E', 'shape': 'BIPED'}), {LESSER: 0.5})
 
@@ -110,47 +112,6 @@ class ChanceTest(unittest.TestCase):
         self.assertEqual(chances, {HIGH: 1.0, DRAGON_BONE: 1.0, 'mushoku_tensei:dragon_scale_red': 1.0})
         low = code_drop_chances('red_dragon', {'min': 'D', 'max': 'D', 'shape': 'DRAGON'})
         self.assertEqual(low, {DRAGON_BONE: 1.0})
-
-
-class RankDumpTest(unittest.TestCase):
-    SAMPLE = """
-       0: ldc           #252                // String mushoku_tensei
-       4: ldc_w         #264                // String GOBLIN
-       8: ldc_w         #265                // String goblin
-      11: getstatic     #269                // Field com/finndoesminecraft/mushokutensei/monster/MonsterKind$Shape.BIPED:Lx;
-      14: getstatic     #270                // Field com/finndoesminecraft/mushokutensei/guild/GuildRank.E:Lx;
-      17: getstatic     #271                // Field com/finndoesminecraft/mushokutensei/guild/GuildRank.D:Lx;
-      40: putstatic     #300                // Field GOBLIN:Lx;
-    """
-
-    def test_a_constructor_call_is_read(self):
-        self.assertEqual(parse(self.SAMPLE), {'mushoku_tensei:goblin': {'min': 'E', 'max': 'D', 'shape': 'BIPED'}})
-
-    def test_an_entry_with_fewer_than_two_ranks_is_not_listed(self):
-        self.assertEqual(
-            parse(
-                self.SAMPLE.replace(
-                    '      17: getstatic     #271                // Field com/finndoesminecraft/mushokutensei/guild/GuildRank.D:Lx;\n',
-                    '',
-                )
-            ),
-            {},
-        )
-
-    def test_the_committed_dump_knows_what_was_observed_in_game(self):
-        self.assertEqual(
-            (RANKS['mushoku_tensei:luster_grizzly']['min'], RANKS['mushoku_tensei:luster_grizzly']['max']), ('B', 'B')
-        )
-        self.assertEqual((RANKS['mushoku_tensei:goblin']['min'], RANKS['mushoku_tensei:goblin']['max']), ('E', 'E'))
-        self.assertEqual(
-            (RANKS['mushoku_tensei:terminate_boar']['min'], RANKS['mushoku_tensei:terminate_boar']['max']), ('D', 'B')
-        )
-        self.assertEqual(RANKS['mushoku_tensei:red_dragon']['shape'], 'DRAGON')
-
-    def test_every_summonable_creature_has_a_rank(self):
-        from tools.features.economy.data import SUMMONABLE
-
-        self.assertEqual([c for c in SUMMONABLE if 'mushoku_tensei:' + c not in RANKS], [])
 
 
 if __name__ == '__main__':

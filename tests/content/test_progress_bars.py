@@ -26,7 +26,9 @@ def custom_task_codes():
     }
 
 
-class ProgressLinkTest(unittest.TestCase):
+class ProgressLinkTests(unittest.TestCase):
+    """Class ProgressLink behaves correctly"""
+
     def setUp(self):
         self.problems = Problems()
         self.milestones = build_milestones(ALL, self.problems)

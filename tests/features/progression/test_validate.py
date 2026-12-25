@@ -21,7 +21,9 @@ def quest(**kw):
     return M.Quest(**base)
 
 
-class ValidatorTest(unittest.TestCase):
+class ValidatorTests(unittest.TestCase):
+    """Class Validator behaves correctly"""
+
     def test_clean_quest_has_no_problems(self):
         self.assertEqual(
             validate([quest(tasks=[M.Kill('mushoku_tensei:goblin')], rewards=[M.Give('minecraft:stone')])]), []
@@ -123,7 +125,9 @@ class ValidatorTest(unittest.TestCase):
         self.assertFalse(Problems())
 
 
-class RealBookTest(unittest.TestCase):
+class RealBookTests(unittest.TestCase):
+    """Class RealBook behaves correctly"""
+
     def test_the_real_quest_book_has_no_problems(self):
         problems, validator = Problems(), None
         validator = QuestValidator(load_registry(), problems)

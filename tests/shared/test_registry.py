@@ -3,8 +3,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.core.constants.paths import DATA
-from tools.features.progression.registry import REMOVED_MOD_NAMESPACES, load_registry
 from tools.shared.registry import Registry, StaleRegistryError
 
 
@@ -16,7 +14,9 @@ def write_dumps(
     (directory / 'entity_ids.txt').write_text('\n'.join(entities))
 
 
-class RegistryTest(unittest.TestCase):
+class RegistryTests(unittest.TestCase):
+    """Class Registry behaves correctly"""
+
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.dir = Path(self._tmp.name)
@@ -51,35 +51,6 @@ class RegistryTest(unittest.TestCase):
     def test_ids_in_namespaces_is_sorted(self):
         write_dumps(self.dir, items=('b:x', 'a:y', 'c:z'))
         self.assertEqual(Registry.load(self.dir).ids_in_namespaces(['a', 'b']), ['a:y', 'b:x'])
-
-
-class PackRegistryTest(unittest.TestCase):
-    def test_the_pack_dumps_contain_nothing_from_removed_mods(self):
-        load_registry()  # raises StaleRegistryError if they do
-
-    def test_the_pack_dumps_are_not_empty(self):
-        reg = load_registry(DATA)
-        self.assertGreater(len(reg.items), 2000)
-        self.assertGreater(len(reg.structures), 100)
-        self.assertGreater(len(reg.entities), 150)
-
-    def test_pack_knows_the_vanilla_custom_stats(self):
-        self.assertIn('minecraft:interact_with_furnace', load_registry().stats)
-
-    def test_pack_knows_its_own_addon_items(self):
-        self.assertTrue(load_registry().has_item('equivalent_access:emc_voucher_gold'))
-
-    def test_removed_list_matches_the_documented_removals(self):
-        for namespace in (
-            'create',
-            'mekanism',
-            'ae2',
-            'industrialforegoing',
-            'mysticalagriculture',
-            'fluxnetworks',
-            'pipez',
-        ):
-            self.assertIn(namespace, REMOVED_MOD_NAMESPACES)
 
 
 if __name__ == '__main__':

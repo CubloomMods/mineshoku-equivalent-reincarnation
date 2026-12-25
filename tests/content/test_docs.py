@@ -26,7 +26,9 @@ def lines(path):
     return path.read_text(encoding='utf-8').splitlines()
 
 
-class RemovedModsTest(unittest.TestCase):
+class RemovedModsTests(unittest.TestCase):
+    """Class RemovedMods behaves correctly"""
+
     def test_current_documents_mention_a_removed_mod_only_to_say_it_was_removed(self):
         for path in CURRENT:
             if path.name in GENERATED:
@@ -49,7 +51,9 @@ class RemovedModsTest(unittest.TestCase):
             )
 
 
-class QuotedNumbersTest(unittest.TestCase):
+class QuotedNumbersTests(unittest.TestCase):
+    """Class QuotedNumbers behaves correctly"""
+
     def text(self):
         return {p: p.read_text(encoding='utf-8') for p in CURRENT if p.name != 'QUEST_BOOK.md'}
 
@@ -79,7 +83,9 @@ class QuotedNumbersTest(unittest.TestCase):
                     self.assertEqual(int(n), spells, path.name)
 
 
-class LinksTest(unittest.TestCase):
+class LinksTests(unittest.TestCase):
+    """Class Links behaves correctly"""
+
     def test_relative_links_in_current_documents_resolve(self):
         for path in CURRENT:
             for target in re.findall(r'\]\(([^)#\s]+)(?:#[^)]*)?\)', path.read_text(encoding='utf-8')):
