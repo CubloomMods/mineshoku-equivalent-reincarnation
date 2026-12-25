@@ -22,3 +22,18 @@ class ShopsTests(unittest.TestCase):
             shops.write_shop(Path(tmp), empty_shop())
             written = json.loads((Path(tmp) / 'shops' / 's.json').read_text(encoding='utf-8'))
         self.assertEqual(written, empty_shop())
+
+
+class RowsTests(unittest.TestCase):
+    """Class Rows behaves correctly"""
+
+    def test_library_entry_keeps_the_committed_key_order(self):
+        row = shops.library_entry(
+            entry_id='i', category='c', name='n', note='o', details=[], price=1, stack={}, commands=[], requires=[]
+        )
+        expected = ['id', 'category', 'name', 'note', 'details', 'price', 'limit', 'stack', 'commands', 'requires']
+        self.assertEqual(list(row), expected)
+
+    def test_locator_entry_can_be_bought_again_without_details(self):
+        row = shops.locator_entry(entry_id='i', category='c', name='n', note='o', price=1, stack={})
+        self.assertEqual((row['limit'], row['details']), (0, []))
