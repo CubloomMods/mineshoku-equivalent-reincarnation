@@ -52,6 +52,7 @@ def task_code(
 
 
 def build_milestones(chapters: Sequence['Chapter'], problems: 'Problems') -> list[dict]:
+    """Every milestone of the economy data and the chapters."""
     milestones = []
     for m in EMC_MILESTONES:
         if m.knowledge_set not in KNOWLEDGE_SETS:
@@ -99,11 +100,13 @@ def milestone_facts(milestones: list[dict]) -> dict:
 
 
 def milestones_file(chapters: Sequence['Chapter'], problems: 'Problems') -> dict:
+    """The milestones with the saved-data paths they read."""
     milestones = build_milestones(chapters, problems)
     return config_files.milestones(milestone_facts(milestones), milestones)
 
 
 def write_all(out_dir: Path, chapters: Sequence['Chapter'], registry: 'Registry', problems: 'Problems') -> None:
+    """Write the Equivalent Access configuration, adding a problem for each unknown id."""
     for name, items in KNOWLEDGE_SETS.items():
         for item in items:
             if not registry.has_item(item):

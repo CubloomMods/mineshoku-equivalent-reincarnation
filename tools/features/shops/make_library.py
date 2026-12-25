@@ -36,6 +36,8 @@ SCHOOLS = [
 
 
 class LibraryBuilder:
+    """Builds the Library shop from the spell dump."""
+
     def __init__(
         self,
         spells: Iterable,
@@ -49,11 +51,13 @@ class LibraryBuilder:
         self.study = StudyBuilder(ranks, schools)
 
     def spell_name(self, spell: dict) -> str:
+        """The English name of a spell."""
         return self.names.get(
             'spell.' + spell['id'].replace(':', '.'), spell['id'].split(':')[1].replace('_', ' ').title()
         )
 
     def requirements(self, spell: dict) -> list:
+        """What a player needs before buying a spell."""
         rank = self.ranks[self.rank_index[spell['rank']]]
         out = [self.conditions.can_cast()]
         for school in (spell['school'], spell.get('secondary') or None):
@@ -66,6 +70,7 @@ class LibraryBuilder:
         return out
 
     def entry(self, spell: dict) -> dict:
+        """The shop row of one spell."""
         rank = self.ranks[self.rank_index[spell['rank']]]
         return shops.library_entry(
             entry_id=spell['id'].split(':')[1],
@@ -92,12 +97,14 @@ class LibraryBuilder:
         return rows
 
     def facts(self) -> dict:
+        """The saved-data paths the rows read."""
         ids = [FactIds.SPELLS, FactIds.ORIGIN]
         for sid, _, _ in self.schools:
             ids += [FactIds.knowledge(sid), FactIds.proficiency(sid)]
         return FactIds.declare(ids)
 
     def build(self) -> dict:
+        """The whole Library shop."""
         entries = []
         for school, _, _ in self.schools:
             entries += self.rows(school)

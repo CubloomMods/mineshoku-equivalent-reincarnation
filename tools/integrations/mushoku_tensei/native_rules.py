@@ -18,6 +18,8 @@ MANALESS_ORIGIN = 2  # `Origin.TRANSPORTED`: cannot cast or awaken
 
 @dataclass(frozen=True)
 class NativeRank:
+    """What Mineshoku demands for one rank."""
+
     name: str
     proficiency: int  # school proficiency needed to cast a spell of this rank
     learn_knowledge: int  # school Knowledge needed to learn a spell of this rank
@@ -58,10 +60,12 @@ class MagicFacts:
 
     @staticmethod
     def knowledge(school: str) -> str:
+        """Knowledge needed to learn and use the rank."""
         return '%s.knowledge.%s' % (MAGIC_ATTACHMENT, school)
 
     @staticmethod
     def proficiency(school: str) -> str:
+        """Path of a school's proficiency."""
         return '%s.proficiency.%s' % (MAGIC_ATTACHMENT, school)
 
     SPELLS = MAGIC_ATTACHMENT + '.spells'
@@ -71,6 +75,7 @@ class MagicFacts:
 
     @staticmethod
     def touki(field: str) -> str:
+        """Path of a Battle Aura value."""
         return '%s.%s' % (TOUKI_ATTACHMENT, field)
 
 
@@ -84,20 +89,24 @@ class FactIds:
 
     @staticmethod
     def knowledge(school: str) -> str:
+        """Knowledge needed to learn and use the rank."""
         return school + '_knowledge'
 
     @staticmethod
     def proficiency(school: str) -> str:
+        """Path of a school's proficiency."""
         return school + '_proficiency'
 
     @staticmethod
     def touki(field: str) -> str:
+        """Path of a Battle Aura value."""
         if field not in TOUKI_FIELDS:
             raise ValueError('Mineshoku saves no Battle Aura field %r' % field)
         return 'touki_' + field
 
     @classmethod
     def path(cls, fact_id: str) -> str:
+        """The saved-data path a fact id names."""
         fixed = {
             cls.SPELLS: MagicFacts.SPELLS,
             cls.SKILLS: MagicFacts.SKILLS,
@@ -115,4 +124,5 @@ class FactIds:
 
     @classmethod
     def declare(cls, fact_ids: Iterable[str]) -> dict[str, str]:
+        """The `facts` block for these ids."""
         return {fact_id: cls.path(fact_id) for fact_id in sorted(set(fact_ids))}

@@ -52,6 +52,7 @@ def parse(javap_text: str) -> dict:
 
 
 def dump(jar: str | Path) -> dict:
+    """The rank range of every monster in the jar."""
     with tempfile.TemporaryDirectory() as tmp:
         with zipfile.ZipFile(jar) as z:
             z.extract(CLASS + '.class', tmp)

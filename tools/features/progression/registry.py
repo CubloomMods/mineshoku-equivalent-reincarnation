@@ -39,6 +39,7 @@ REMOVED_MOD_NAMESPACES = (
 
 
 def load_registry(data_dir: Path = DATA) -> 'Registry':
+    """What exists in the game, including the pack's own additions."""
     return Registry.load(
         data_dir, extra_items=OWN_ITEMS, removed_namespaces=REMOVED_MOD_NAMESPACES, extra_structures=OWN_STRUCTURES
     )

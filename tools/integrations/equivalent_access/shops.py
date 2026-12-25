@@ -17,6 +17,7 @@ def library_entry(
     commands: list[str],
     requires: list,
 ) -> dict:
+    """A spell row."""
     return {
         'id': entry_id,
         'category': category,
@@ -44,6 +45,7 @@ def study_entry(
     requires: list,
     verify: list,
 ) -> dict:
+    """A Study row."""
     return {
         'id': entry_id,
         'category': category,
@@ -76,6 +78,7 @@ def training_entry(
     details: list[str],
     stack: dict,
 ) -> dict:
+    """A sigil row."""
     return {
         'id': entry_id,
         'category': category,
@@ -90,6 +93,7 @@ def training_entry(
 
 
 def locator_entry(*, entry_id: str, category: str, name: str, note: str, price: float, stack: dict) -> dict:
+    """A compass row."""
     return {
         'id': entry_id,
         'category': category,
@@ -103,12 +107,14 @@ def locator_entry(*, entry_id: str, category: str, name: str, note: str, price: 
 
 
 def category(category_id: str, name: str, icon: str) -> dict:
+    """A tab of a shop."""
     return {'id': category_id, 'name': name, 'icon': icon}
 
 
 def shop(
     *, shop_id: str, title: str, icon: str, order: int, categories: Sequence, entries: list, facts: dict | None = None
 ) -> dict:
+    """A shop file."""
     head = {'id': shop_id, 'title': title, 'icon': icon, 'order': order}
     if facts is not None:
         head['facts'] = facts
@@ -116,6 +122,7 @@ def shop(
 
 
 def write_shop(config_dir: Path, content: dict) -> None:
+    """Write the shop to shops/<id>.json."""
     out = config_dir / 'shops'
     out.mkdir(parents=True, exist_ok=True)
     (out / (content['id'] + '.json')).write_text(json.dumps(content, indent=1), encoding='utf-8', newline='\n')

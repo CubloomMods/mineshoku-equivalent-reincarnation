@@ -50,6 +50,7 @@ class Haul:
 
     @property
     def emc_per_hour(self) -> float:
+        """EMC earned in an hour at full efficiency."""
         return self.emc * self.per_hour
 
 

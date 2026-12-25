@@ -16,6 +16,8 @@ CONDITIONING, DISCIPLINE = 50, 100  # Mineshoku's own targets (ToukiManager)
 
 
 class SwordsmanChapter(Chapter):
+    """The path of the swordsman."""
+
     key = 'path_of_the_swordsman'
     title = 'Path of the Swordsman'
     icon = 'mushoku_tensei:forged_sword'

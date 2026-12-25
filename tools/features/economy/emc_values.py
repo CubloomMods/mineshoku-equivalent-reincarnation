@@ -10,11 +10,14 @@ CUSTOM = OVERRIDES / 'config' / 'ProjectE' / 'custom_emc.json'
 
 
 class EmcValues:
+    """The EMC of every valued item."""
+
     def __init__(self, values: dict[str, int]) -> None:
         self._values = dict(values)
 
     @classmethod
     def load(cls, baseline: Path = BASELINE, custom: Path = CUSTOM) -> 'EmcValues':
+        """Read ProjectE's baseline and the pack's custom values; custom wins."""
         values = {e['item']: e['emc'] for e in json.loads(Path(baseline).read_text(encoding='utf-8'))}
         values.update(
             {e['id']: e['emc'] for e in json.loads(Path(custom).read_text(encoding='utf-8')).get('entries', [])}

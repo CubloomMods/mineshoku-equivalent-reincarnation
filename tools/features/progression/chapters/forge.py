@@ -7,6 +7,8 @@ from ..model import Chapter, Deed, Interact, Item, Voucher
 
 
 class ForgeChapter(Chapter):
+    """Quests about forging and crafting stations."""
+
     key = 'forge'
     title = 'The Forge'
     icon = 'mushoku_tensei:smithing_anvil'

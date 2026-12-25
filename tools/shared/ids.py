@@ -9,4 +9,5 @@ def hid(seed: str) -> str:
 
 
 def quest_id(chapter_key: str, quest_key: str) -> str:
+    """The stable id of a quest."""
     return hid('quest:%s:%s' % (chapter_key, quest_key))

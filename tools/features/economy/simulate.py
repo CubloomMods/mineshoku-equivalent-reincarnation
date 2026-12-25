@@ -39,9 +39,11 @@ class ActiveIncome:
 
     @classmethod
     def none(cls) -> 'ActiveIncome':
+        """No active income."""
         return cls(stages=(), efficiency=0)
 
     def per_minute(self, minute: float) -> float:
+        """Active EMC per minute at this minute."""
         rate = 0.0
         for start, r in zip(self.starts, self.rates, strict=True):
             if minute >= start:
@@ -49,6 +51,7 @@ class ActiveIncome:
         return rate
 
     def next_change(self, minute: float) -> float:
+        """The next minute at which the active income changes, or infinity."""
         at = bisect_right(self._changes, minute)
         return self._changes[at] if at < len(self._changes) else NEVER
 
@@ -74,12 +77,16 @@ class ActiveIncome:
 
 @dataclass(frozen=True)
 class Snapshot:
+    """The player's EMC and income at one minute."""
+
     minute: float
     balance: float
     income_per_minute: float  # passive income only (generators and the base income)
 
 
 class Timeline:
+    """The snapshots of one simulated run."""
+
     def __init__(self, snapshots: list, active: 'ActiveIncome | None' = None) -> None:
         self.snapshots = snapshots
         self.active = active or ActiveIncome.none()
@@ -94,6 +101,8 @@ class Timeline:
 
 
 class EfficientPlayer:
+    """A player who buys the generator that pays back fastest."""
+
     def __init__(
         self,
         generators: Sequence = GENERATORS,
@@ -108,6 +117,7 @@ class EfficientPlayer:
         self.grants = sorted(grants)
 
     def run(self, horizon_hours: float = 700) -> 'Timeline':
+        """Simulate until the horizon."""
         owned = [0] * len(self.generators)
         minute, balance, passive = 0.0, float(self.starting_emc), float(self.base_income)
         snapshots = [Snapshot(minute, balance, passive)]
@@ -137,6 +147,7 @@ class EfficientPlayer:
 
 
 def reward_schedule() -> 'RewardSchedule':
+    """The pack's real reward schedule."""
     from tools.features.economy.emc_values import EmcValues
     from tools.features.economy.rewards import RewardSchedule
     from tools.features.progression.chapters import ALL
@@ -145,6 +156,7 @@ def reward_schedule() -> 'RewardSchedule':
 
 
 def default_timeline(rewards: bool = True) -> 'Timeline':
+    """A run with the pack's numbers, with or without quest rewards."""
     schedule = reward_schedule() if rewards else None
     lumps, grants = (schedule.lumps(), schedule.grants()) if schedule else ((), ())
     return EfficientPlayer(starting_emc=0, active=ActiveIncome(lumps=lumps), grants=grants).run()

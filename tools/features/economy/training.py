@@ -29,6 +29,8 @@ def table_value(pools: list, emc: 'EmcValues') -> float:
 
 
 class TrainingPrices:
+    """What a Summoning Sigil costs, from what its creature is expected to drop."""
+
     def __init__(
         self,
         chapters: Sequence['Chapter'],
@@ -74,4 +76,5 @@ class TrainingPrices:
         )
 
     def price(self, creature: str) -> int:
+        """The sigil price of a creature, never below the floor."""
         return max(self.floor, int(self.expected_loot(creature) * self.loot_margin))

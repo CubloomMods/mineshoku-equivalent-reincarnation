@@ -21,10 +21,12 @@ from tools.integrations.equivalent_access import items, shops
 
 
 def display_name(creature: str) -> str:
+    """A creature id as a name."""
     return creature.replace('_', ' ').title()
 
 
 def item_name(item: str) -> str:
+    """An item id as a name."""
     name = item.split(':', 1)[1]
     if name.startswith('dragon_scale_'):
         kind = name[len('dragon_scale_') :]
@@ -49,6 +51,7 @@ def build(
     emc: 'EmcValues | None' = None,
     ranks: dict | None = None,
 ) -> dict:
+    """The Training shop."""
     loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8')) if loot is None else loot
     emc = EmcValues.load() if emc is None else emc
     ranks = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8')) if ranks is None else ranks

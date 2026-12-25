@@ -7,6 +7,8 @@ from ..model import Advancement, Chapter, Give, Interact, Item, Stat, Voucher
 
 
 class HomeChapter(Chapter):
+    """Quests about a comfortable home."""
+
     key = 'comfortable_life'
     title = 'A Comfortable Life'
     icon = 'minecraft:red_bed'

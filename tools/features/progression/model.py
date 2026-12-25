@@ -27,27 +27,36 @@ class Custom(Task):
     icon: str = ''
 
     def for_quest(self, quest: 'Quest') -> 'Custom':
+        """This task with the quest's title and icon where its own are empty."""
         return Custom(self.goal or quest.title, self.icon or quest.icon)
 
 
 @dataclass
 class Advancement(Task):
+    """Earn an advancement."""
+
     advancement: str
 
 
 @dataclass
 class Kill(Task):
+    """Kill an entity a number of times."""
+
     entity: str
     count: int = 1
 
 
 @dataclass
 class Structure(Task):
+    """Enter a structure."""
+
     structure: str
 
 
 @dataclass
 class Biome(Task):
+    """Visit a biome."""
+
     biome: str
 
 
@@ -81,6 +90,8 @@ class Stat(Task):
 
 @dataclass
 class Dimension(Task):
+    """Visit a dimension."""
+
     dimension: str  # e.g. minecraft:the_nether
 
 
@@ -91,6 +102,8 @@ class Reward:
 
 @dataclass
 class Give(Reward):
+    """Give an item."""
+
     item: str
     count: int = 1
 
@@ -129,32 +142,44 @@ class Teach(Reward):
 
 @dataclass
 class Voucher(Reward):
+    """Give an EMC voucher."""
+
     emc: int
 
 
 @dataclass
 class Scroll(Reward):
+    """Give a Knowledge Scroll."""
+
     knowledge_set: str
 
 
 @dataclass
 class Deed(Reward):
+    """Give a deed for one free generator."""
+
     generator: str  # id from config/equivalent_access/generators.json
 
 
 @dataclass
 class Compass(Reward):
+    """Give a compass to a place."""
+
     target: str  # structure id or "#ns:tag"
 
 
 @dataclass
 class Sigil(Reward):
+    """Give a one-time summoning sigil."""
+
     entity: str  # must be on config/equivalent_access/summon.json
 
 
 # ---------------------------------------------------------------- quests and chapters
 @dataclass
 class Quest:
+    """One quest: where it sits, what it asks and what it gives."""
+
     key: str
     title: str
     icon: str

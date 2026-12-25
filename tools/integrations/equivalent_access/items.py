@@ -9,22 +9,27 @@ def voucher_tier(emc: int) -> str:
 
 
 def voucher(emc: int) -> tuple:
+    """An EMC voucher."""
     return 'equivalent_access:emc_voucher_' + voucher_tier(emc), 'equivalent_access:emc', emc
 
 
 def knowledge_scroll(knowledge_set: str) -> tuple:
+    """A scroll that teaches a knowledge set."""
     return 'equivalent_access:knowledge_scroll', 'equivalent_access:set', knowledge_set
 
 
 def generator_deed(generator: str) -> tuple:
+    """A deed for one generator."""
     return 'equivalent_access:generator_deed', 'equivalent_access:generator', generator
 
 
 def surveyor_compass(target: str) -> tuple:
+    """A compass to a structure or tag."""
     return 'equivalent_access:surveyor_compass', 'equivalent_access:locate', target
 
 
 def summon_sigil(entity: str) -> tuple:
+    """A sigil that summons an entity."""
     return 'equivalent_access:summon_sigil', 'equivalent_access:summon', entity
 
 

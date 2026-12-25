@@ -7,7 +7,7 @@ python -m venv .venv
 .venv/Scripts/python -m pip install --group dev
 ```
 
-Check the code with `.venv/Scripts/ruff format tools tests` and `.venv/Scripts/ruff check tools tests`.
+Check the code with `.venv/Scripts/ruff format tools tests`, `.venv/Scripts/ruff check tools tests` and `.venv/Scripts/mypy`.
 
 Everything here runs as a module from the **repository root** (`python -m tools...`). Data dumps are in `data/`.
 

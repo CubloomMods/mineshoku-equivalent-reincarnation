@@ -17,6 +17,7 @@ def clear_stale(out_dir: Path) -> None:
 
 
 def paint(key: str, w_units: float, h_units: float, accent: tuple, out_dir: Path) -> None:
+    """Paint a chapter's parchment background; the same input gives the same image."""
     random.seed(zlib.crc32(key.encode()) & 0xFFFF)  # str hash() differs per run; crc32 keeps the art reproducible
     px = PIXELS_PER_UNIT
     W, H = int(w_units * px), int(h_units * px)

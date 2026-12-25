@@ -14,9 +14,11 @@ class Conditions:
         self.label = labels  # school id -> display name
 
     def short(self, school: str) -> str:
+        """The school name that fits beside a buy button."""
         return SHORT_SCHOOL.get(school, self.label[school])
 
     def proficiency(self, school: str, minimum: float) -> dict:
+        """Require a proficiency in a school."""
         return conditions.at_least(
             FactIds.proficiency(school),
             minimum,
@@ -25,6 +27,7 @@ class Conditions:
         )
 
     def knowledge(self, school: str, minimum: float) -> dict:
+        """Require Knowledge of a school."""
         return conditions.at_least(
             FactIds.knowledge(school),
             minimum,

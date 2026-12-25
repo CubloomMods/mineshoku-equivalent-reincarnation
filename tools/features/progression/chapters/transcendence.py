@@ -7,6 +7,8 @@ from ..model import Chapter, Deed, Item, Voucher
 
 
 class TranscendenceChapter(Chapter):
+    """The end goals."""
+
     key = 'transcendence'
     title = 'Transcendence'
     icon = 'minecraft:nether_star'

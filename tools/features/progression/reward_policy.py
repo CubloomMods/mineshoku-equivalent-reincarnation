@@ -20,6 +20,8 @@ from tools.features.progression import model as M
 
 @dataclass(frozen=True)
 class Finding:
+    """One reward that breaks a rule of the economy."""
+
     kind: str
     where: str
     other: str
@@ -27,18 +29,23 @@ class Finding:
 
     @property
     def key(self) -> str:
+        """Stable name of the finding, as the ratchet file lists it."""
         return '%s: %s -> %s' % (self.kind, self.where, self.other)
 
 
 @dataclass(frozen=True)
 class PolicyReport:
+    """The errors and warnings of one check."""
+
     errors: tuple
     warnings: tuple
 
     def unexpected(self, ratchet: set[str]) -> list:
+        """Errors the ratchet does not allow."""
         return [f for f in self.errors if f.key not in ratchet]
 
     def stale(self, ratchet: set[str]) -> list[str]:
+        """Ratchet lines that no longer happen."""
         return sorted(set(ratchet) - {f.key for f in self.errors})
 
 
@@ -52,10 +59,13 @@ def read_ratchet(path: Path) -> set[str]:
 
 
 class RewardPolicy:
+    """Economy rules over the whole quest book."""
+
     def __init__(self, emc_values: 'EmcValues', item_warn_emc: int = ITEM_REWARD_WARN_EMC) -> None:
         self.emc, self.item_warn_emc = emc_values, item_warn_emc
 
     def check(self, chapters: Sequence['Chapter']) -> 'PolicyReport':
+        """Check every reward of the chapters."""
         quests = [(chapter.key, quest) for chapter in chapters for quest in chapter.quests()]
         ancestors = {chapter.key: self._ancestors(chapter.quests()) for chapter in chapters}
         item_tasks = [(c, q, t) for c, q in quests for t in q.tasks if isinstance(t, M.Item) and not t.crafted]

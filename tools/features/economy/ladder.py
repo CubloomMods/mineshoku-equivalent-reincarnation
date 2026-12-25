@@ -13,6 +13,8 @@ from tools.integrations.mushoku_tensei.native_rules import NATIVE_RANKS
 
 @dataclass(frozen=True)
 class Rank:
+    """One spell rank with its thresholds and prices."""
+
     name: str
     proficiency: int
     knowledge: int  # Knowledge in a school at which this rank's spells open
@@ -22,6 +24,7 @@ class Rank:
 
     @property
     def knowledge_span(self) -> float:
+        """Knowledge between the previous rank's threshold and this one."""
         return self.knowledge - self.previous_knowledge
 
     @property
@@ -36,6 +39,7 @@ class Rank:
 
 
 def build_ranks(natives: Sequence = NATIVE_RANKS, prices: Sequence = RANK_PRICES) -> tuple:
+    """Join Mineshoku's thresholds with the pack's prices, lowest rank first."""
     by_name = {p.name: p for p in prices}
     ranks, previous = [], 0
     for native in natives:

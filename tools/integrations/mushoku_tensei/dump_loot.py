@@ -15,6 +15,7 @@ PREFIX = 'data/mushoku_tensei/loot_table/entities/'
 
 
 def count_range(functions: list) -> tuple:
+    """Lowest and highest count a loot entry gives."""
     low: float = 1
     high: float = 1
     for f in functions or ():
@@ -28,6 +29,7 @@ def count_range(functions: list) -> tuple:
 
 
 def parse_table(table: dict) -> list:
+    """The drop pools of a loot table."""
     pools = []
     for pool in table.get('pools', ()):
         if pool.get('conditions'):
@@ -46,6 +48,7 @@ def parse_table(table: dict) -> list:
 
 
 def dump(jar: str | Path) -> dict:
+    """The loot of every entity in the jar."""
     out = {}
     with zipfile.ZipFile(jar) as z:
         for name in sorted(z.namelist()):

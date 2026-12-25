@@ -29,6 +29,8 @@ class AmbiguousJarError(ValueError):
 
 @dataclass(frozen=True)
 class ProcessInfo:
+    """A running process."""
+
     pid: int
     name: str
     command_line: str
@@ -52,6 +54,7 @@ def list_processes() -> list:
 
 
 def parse_process_json(text: str) -> list:
+    """Read the process list PowerShell prints."""
     data = json.loads(text) if text.strip() else []
     if isinstance(data, dict):
         data = [data]
@@ -80,6 +83,8 @@ def dedicated_servers(processes: list) -> list:
 
 @dataclass(frozen=True)
 class InstanceLayout:
+    """The folders and files of the test instances."""
+
     root: Path
     lock_file: Path
     jar_cache: Path
@@ -107,6 +112,8 @@ class InstanceLayout:
 
 
 class TestInstance:
+    """One isolated server or client folder."""
+
     __test__ = False  # not a unittest case
 
     def __init__(self, layout: 'InstanceLayout', directory: Path, side: str, lister: Callable = list_processes) -> None:
@@ -114,13 +121,16 @@ class TestInstance:
 
     @property
     def mods_dir(self) -> Path:
+        """Where this instance's mods go."""
         return (self.layout.client_game_dir if self.side == 'client' else self.layout.server_dir) / 'mods'
 
     def running(self) -> list:
+        """The processes using this instance."""
         processes = self._list()
         return dedicated_servers(processes) if self.side == 'server' else java_processes_in(self.directory, processes)
 
     def ensure_stopped(self) -> None:
+        """Raise if the instance is running."""
         found = self.running()
         if found:
             raise InstanceRunningError(
@@ -180,6 +190,7 @@ class ServerRunner:
 
     @classmethod
     def for_neoforge(cls, instance: 'TestInstance', loader_version: str) -> 'ServerRunner':
+        """A runner for a NeoForge server."""
         args = 'win_args.txt' if os.name == 'nt' else 'unix_args.txt'
         return cls(
             instance,
@@ -187,6 +198,7 @@ class ServerRunner:
         )
 
     def run(self, commands: list[tuple[float, str]], log_path: Path) -> int:
+        """Run the server, send the commands and stop it."""
         self.instance.ensure_stopped()
         server_dir = self.instance.layout.server_dir
         with open(log_path, 'w', encoding='utf-8') as log:

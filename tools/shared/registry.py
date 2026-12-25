@@ -19,6 +19,8 @@ class StaleRegistryError(ValueError):
 
 @dataclass(frozen=True)
 class Registry:
+    """Every id that exists in the pinned mod set."""
+
     items: frozenset
     structures: frozenset
     entities: frozenset
@@ -35,6 +37,8 @@ class Registry:
         removed_namespaces: Iterable[str] = (),
         extra_structures: Iterable[str] = (),
     ) -> 'Registry':
+        """Read the dumps; a dump with a removed mod raises."""
+
         def read_ids(name: str) -> frozenset[str]:
             return frozenset((data_dir / name).read_text(encoding='utf-8').split())
 
@@ -57,9 +61,11 @@ class Registry:
         return registry
 
     def ids_in_namespaces(self, namespaces: Iterable[str]) -> list[str]:
+        """Ids belonging to these mods."""
         wanted = set(namespaces)
         everything = self.items | self.structures | self.entities
         return sorted(i for i in everything if i.split(':')[0] in wanted)
 
     def has_item(self, item_id: str) -> bool:
+        """Whether the item exists."""
         return item_id in self.items or item_id in self.extra_items

@@ -21,6 +21,8 @@ def _jar() -> str:
 
 
 class Band:
+    """Items that share one rarity, each with its price."""
+
     def __init__(self, name: str, items: dict[str, int]) -> None:
         self.name, self.items = name, items  # items: {item_id: emc}
 
@@ -77,6 +79,7 @@ OVERHEAD = 4096  # only used by the report below to sanity-check derived values
 
 
 def rare_prices() -> dict[str, int]:
+    """The price of every rare drop-only item."""
     out: dict[str, int] = {}
     for b in BANDS:
         out.update(b.items)

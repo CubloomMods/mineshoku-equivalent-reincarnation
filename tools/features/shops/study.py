@@ -17,11 +17,14 @@ ICON_TIERS = 5  # Mineshoku treatises come in five tiers; higher ranks show the 
 
 
 class StudyBuilder:
+    """Builds the Study rows that sell Knowledge."""
+
     def __init__(self, ranks: Sequence, schools: Sequence[tuple[str, str, str]]) -> None:
         self.ranks, self.label = ranks, {sid: label for sid, label, _ in schools}
         self.conditions = Conditions(self.label)
 
     def requirements(self, school: str, index: int) -> list:
+        """What a player needs before buying a rank's Study."""
         rank = self.ranks[index]
         out = [self.conditions.can_cast()]
         if rank.proficiency:
@@ -39,6 +42,7 @@ class StudyBuilder:
         return out
 
     def entry(self, school: str, index: int) -> dict:
+        """The Study row of one school and rank."""
         rank, name = self.ranks[index], self.label[school]
         fact = FactIds.knowledge(school)
         return shops.study_entry(
@@ -55,4 +59,5 @@ class StudyBuilder:
         )
 
     def entries(self, school: str) -> list:
+        """Every Study row of a school."""
         return [self.entry(school, i) for i in range(len(self.ranks))]

@@ -30,6 +30,7 @@ def place(target: str) -> tuple:
 
 
 def build(chapters: Sequence['Chapter'] = ALL) -> dict:
+    """The Places shop for the compasses the chapters hand out."""
     entries = [
         shops.locator_entry(
             entry_id=target.replace('#', 'tag_').replace(':', '__'),

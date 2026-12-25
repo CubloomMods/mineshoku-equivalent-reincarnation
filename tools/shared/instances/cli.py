@@ -25,6 +25,7 @@ from tools.shared.instances.instance import (
 
 
 def pack_layout() -> 'InstanceLayout':
+    """Where this pack's instances and jars are."""
     config = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))
     return InstanceLayout(
         root=ROOT,

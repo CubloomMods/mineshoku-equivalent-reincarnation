@@ -23,6 +23,8 @@ def in_any_school(*conditions: Callable[..., dict]) -> tuple:
 
 
 class MageChapter(Chapter):
+    """The path of the mage."""
+
     key = 'path_of_the_mage'
     title = 'Path of the Mage'
     icon = 'mushoku_tensei:mage_staff'

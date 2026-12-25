@@ -18,6 +18,8 @@ from tools.features.progression import model as M
 
 @dataclass(frozen=True)
 class RewardEvent:
+    """One quest reward that pays, with the hour it is reached."""
+
     hour: float
     emc: int
     chapter: str
@@ -27,6 +29,8 @@ class RewardEvent:
 
 
 class RewardSchedule:
+    """When the quest book pays out, for the simulator."""
+
     def __init__(
         self,
         chapters: Sequence['Chapter'],
@@ -61,6 +65,7 @@ class RewardSchedule:
         return [q.key for q in sorted(quests, key=lambda q: (of(q.key), quests.index(q)))]
 
     def events(self) -> list:
+        """Every paying reward, in time order."""
         out = []
         for chapter in self.chapters:
             quests = chapter.quests()

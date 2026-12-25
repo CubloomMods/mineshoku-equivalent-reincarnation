@@ -11,10 +11,13 @@ from tools.features.progression import model as M
 
 
 class Problems:
+    """Collected validation messages, without repeats."""
+
     def __init__(self) -> None:
         self._messages: set[str] = set()
 
     def add(self, message: str) -> None:
+        """Record a problem."""
         self._messages.add(message)
 
     def __bool__(self) -> bool:
@@ -25,6 +28,8 @@ class Problems:
 
 
 class QuestValidator:
+    """Checks that everything a chapter names exists and can be done."""
+
     def __init__(
         self,
         registry: 'Registry',
@@ -44,6 +49,7 @@ class QuestValidator:
         self.conjured = conjured
 
     def check_chapter(self, chapter: 'Chapter', quests: Sequence['Quest']) -> None:
+        """Add a problem for every mistake in the chapter."""
         keys = {quest.key for quest in quests}
         stat_quests = {quest.key for quest in quests if any(isinstance(t, M.Custom) for t in quest.tasks)}
         manual_quests = {quest.key for quest in quests if any(isinstance(t, M.Check) for t in quest.tasks)}

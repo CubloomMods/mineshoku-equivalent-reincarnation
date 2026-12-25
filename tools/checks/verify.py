@@ -38,17 +38,22 @@ DEFAULT_GENERATORS = (
 
 @dataclass(frozen=True)
 class Generator:
+    """A generator script and the paths it owns."""
+
     script: str
     owned: tuple
 
 
 @dataclass
 class Report:
+    """What a verification found."""
+
     failed_generators: list = field(default_factory=list)
     differences: list = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
+        """Whether every generator ran and nothing differs."""
         return not self.failed_generators and not self.differences
 
 
@@ -98,6 +103,8 @@ def launch(script: str) -> list[str]:
 
 
 class Verifier:
+    """Regenerates a copy of the repository and compares it with the committed files."""
+
     def __init__(self, root: Path, generators: Sequence) -> None:
         self.root = Path(root)
         self.generators = [Generator(*g) if not isinstance(g, Generator) else g for g in generators]
@@ -119,6 +126,7 @@ class Verifier:
                         hit.unlink()
 
     def run(self) -> 'Report':
+        """Verify and report; generator failures are reported, not raised."""
         report = Report()
         with tempfile.TemporaryDirectory(prefix='verify_') as tmp:
             scratch = Path(tmp) / 'repo'

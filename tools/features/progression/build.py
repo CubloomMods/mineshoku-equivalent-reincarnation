@@ -20,6 +20,7 @@ from tools.integrations.ftbquests import snbt
 
 
 def write_text(path: Path, text: str) -> None:
+    """Write a generated file with fixed line endings."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding='utf-8', newline='\n')
 

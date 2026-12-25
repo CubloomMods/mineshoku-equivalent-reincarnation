@@ -15,10 +15,12 @@ from tools.shared.ids import hid, quest_id
 
 
 def q(text: str) -> str:
+    """A quoted SNBT string."""
     return '"' + text.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 
 def item_snbt(item_id: str, count: int = 1) -> str:
+    """An item stack in SNBT."""
     return '{id: %s, count: %d}' % (q(item_id), count) if count != 1 else '{id: %s}' % q(item_id)
 
 
@@ -29,6 +31,7 @@ def _stack(item_id: str, count: int = 1, components: Sequence = ()) -> str:
 
 @singledispatch
 def task_snbt(task: 'Task', tid: str) -> str:
+    """A task in SNBT; an unknown task type raises."""
     raise NotImplementedError(type(task).__name__)
 
 
@@ -102,6 +105,7 @@ def _mod_item_reward(rid: str, item: tuple) -> str:
 
 @singledispatch
 def reward_snbt(reward: 'Reward', rid: str) -> str:
+    """A reward in SNBT; an unknown reward type raises."""
     raise NotImplementedError(type(reward).__name__)
 
 
@@ -162,6 +166,7 @@ FEATURED_QUEST_SIZE = 1.4  # first and last quest of a chapter are drawn larger
 
 
 def group_id(group_key: str) -> str:
+    """The id of a chapter group, empty for no group."""
     return hid('group:' + group_key) if group_key else ''
 
 
@@ -176,6 +181,7 @@ class MapBounds:
 
     @classmethod
     def around(cls, quests: Sequence['Quest']) -> 'MapBounds':
+        """The parchment that covers these quests."""
         xs, ys = [quest.x for quest in quests], [quest.y for quest in quests]
         return cls(
             (min(xs) + max(xs)) / 2.0,
@@ -186,6 +192,7 @@ class MapBounds:
 
 
 def chapter_groups_snbt(used_group_keys: set[str]) -> str:
+    """chapter_groups.snbt for the groups in use."""
     entries = [
         '\t\t{id: "%s", title: %s}' % (group_id(key), q(title))
         for key, title in GROUP_TITLES.items()
@@ -195,10 +202,12 @@ def chapter_groups_snbt(used_group_keys: set[str]) -> str:
 
 
 def data_snbt() -> str:
+    """data.snbt."""
     return '{\n\tversion: 13\n}\n'
 
 
 def chapter_snbt(index: int, chapter: 'Chapter', quests: Sequence['Quest']) -> str:
+    """The file of one chapter."""
     key = chapter.key
     bounds = MapBounds.around(quests)
     lines = [
