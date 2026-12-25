@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import M
 from tools.features.progression.chapters import ALL
-from tools.integrations.ftbquests.snbt import CTX
+from tools.integrations.ftbquests.snbt import task_snbt
 
 
 class CustomTaskTest(unittest.TestCase):
@@ -16,7 +16,7 @@ class CustomTaskTest(unittest.TestCase):
         self.assertEqual(quest.tasks[0].for_quest(quest).goal, 'Reach 50')
 
     def test_it_is_written_with_a_title_and_an_icon(self):
-        text = M.Custom('Say "hi"', 'minecraft:stone').snbt('ID', CTX)
+        text = task_snbt(M.Custom('Say "hi"', 'minecraft:stone'), 'ID')
         self.assertIn('type: "custom"', text)
         self.assertIn('title: "Say \\"hi\\""', text)
         self.assertIn('icon: {id: "minecraft:stone"}', text)

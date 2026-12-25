@@ -1,7 +1,5 @@
 """Writes the Equivalent Access configuration (config/equivalent_access/*.json) from the economy data and the chapters' milestones."""
 
-import json
-
 from tools.features.economy.data import (
     BASE_EMC_PER_MINUTE,
     EMC_MILESTONES,
@@ -17,13 +15,15 @@ from tools.features.economy.data import (
 )
 from tools.features.economy.drops import CODE_DROP_ITEMS
 from tools.features.progression import model as M
-from tools.integrations.mushoku_tensei.conditions import fact_ids
+from tools.integrations.equivalent_access import config_files
+from tools.integrations.equivalent_access.conditions import fact_ids
+from tools.integrations.ftbquests.commands import complete_quest
 from tools.integrations.mushoku_tensei.native_rules import FactIds
 from tools.shared.ids import hid, quest_id
 
 
 def _complete_quest_command(chapter_key, quest_key):
-    return 'ftbquests change_progress %%player%% complete %s' % quest_id(chapter_key, quest_key)
+    return complete_quest(quest_id(chapter_key, quest_key))
 
 
 def task_code(chapters, chapter_key, quest_key, problems=None):
@@ -47,39 +47,39 @@ def build_milestones(chapters, problems):
         if m.knowledge_set not in KNOWLEDGE_SETS:
             problems.add('milestone %s: unknown knowledge set %s' % (m.id, m.knowledge_set))
         milestones.append(
-            {
-                'id': m.id,
-                'stat': 'emc',
-                'emc': m.emc,
-                'knowledge': m.knowledge_set,
-                'message': m.message,
-                'task': task_code(chapters, m.chapter, m.quest, problems),
-                'commands': [_complete_quest_command(m.chapter, m.quest)],
-            }
+            config_files.stat_milestone(
+                m.id,
+                'emc',
+                m.emc,
+                m.message,
+                task_code(chapters, m.chapter, m.quest, problems),
+                [_complete_quest_command(m.chapter, m.quest)],
+                knowledge=m.knowledge_set,
+            )
         )
     for chapter in chapters:
         for mid, stat, value, quest_key, message in chapter.milestones():
             milestones.append(
-                {
-                    'id': mid,
-                    'stat': stat,
-                    'emc': value,
-                    'message': message,
-                    'task': task_code(chapters, chapter.key, quest_key, problems),
-                    'commands': [_complete_quest_command(chapter.key, quest_key)],
-                }
+                config_files.stat_milestone(
+                    mid,
+                    stat,
+                    value,
+                    message,
+                    task_code(chapters, chapter.key, quest_key, problems),
+                    [_complete_quest_command(chapter.key, quest_key)],
+                )
             )
         for detection in chapter.detections():
             for n, conditions in enumerate(detection.alternatives):
-                milestone = {
-                    'id': '%s_%d' % (detection.id, n + 1) if len(detection.alternatives) > 1 else detection.id,
-                    'requires': list(conditions),
-                    'task': task_code(chapters, chapter.key, detection.quest, problems),
-                    'commands': [_complete_quest_command(chapter.key, detection.quest)],
-                }
-                if detection.message:
-                    milestone['message'] = detection.message
-                milestones.append(milestone)
+                milestones.append(
+                    config_files.fact_milestone(
+                        '%s_%d' % (detection.id, n + 1) if len(detection.alternatives) > 1 else detection.id,
+                        list(conditions),
+                        task_code(chapters, chapter.key, detection.quest, problems),
+                        [_complete_quest_command(chapter.key, detection.quest)],
+                        detection.message,
+                    )
+                )
     return milestones
 
 
@@ -90,11 +90,10 @@ def milestone_facts(milestones):
 
 def milestones_file(chapters, problems):
     milestones = build_milestones(chapters, problems)
-    return {'facts': milestone_facts(milestones), 'milestones': milestones}
+    return config_files.milestones(milestone_facts(milestones), milestones)
 
 
 def write_all(out_dir, chapters, registry, problems):
-    out_dir.mkdir(parents=True, exist_ok=True)
     for name, items in KNOWLEDGE_SETS.items():
         for item in items:
             if not registry.has_item(item):
@@ -102,25 +101,14 @@ def write_all(out_dir, chapters, registry, problems):
     for g in GENERATORS:
         if not registry.has_item(g.icon):
             problems.add('generator %s: unknown icon %s' % (g.id, g.icon))
+    creatures = ['mushoku_tensei:' + e for e in SUMMONABLE]
     files = {
         'knowledge_sets.json': KNOWLEDGE_SETS,
-        'generators.json': {'generators': [g.to_config() for g in GENERATORS]},
+        'generators.json': config_files.generators(GENERATORS),
         'milestones.json': milestones_file(chapters, problems),
-        'summon.json': {
-            'allowed': ['mushoku_tensei:' + e for e in SUMMONABLE],
-            'noLoot': SUMMON_NO_LOOT,
-            'lootCuts': [
-                {
-                    'entities': ['mushoku_tensei:' + e for e in SUMMONABLE],
-                    'items': list(CODE_DROP_ITEMS),
-                    'keep': SUMMON_CODE_DROP_KEEP,
-                }
-            ],
-        },
-        'locator.json': {'emcCost': LOCATOR_EMC_COST, 'searchRadiusChunks': LOCATOR_SEARCH_RADIUS_CHUNKS},
-        'income.json': {'baseEmcPerMinute': BASE_EMC_PER_MINUTE, 'intervalTicks': INCOME_INTERVAL_TICKS},
-        'chat_filters.json': {'hide': list(HIDDEN_CHAT)},
+        'summon.json': config_files.summon(creatures, SUMMON_NO_LOOT, list(CODE_DROP_ITEMS), SUMMON_CODE_DROP_KEEP),
+        'locator.json': config_files.locator(LOCATOR_EMC_COST, LOCATOR_SEARCH_RADIUS_CHUNKS),
+        'income.json': config_files.income(BASE_EMC_PER_MINUTE, INCOME_INTERVAL_TICKS),
+        'chat_filters.json': config_files.chat_filters(list(HIDDEN_CHAT)),
     }
-    for name, content in files.items():
-        with open(out_dir / name, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(content, f, indent=2)
+    config_files.write(out_dir, files)

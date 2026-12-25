@@ -19,8 +19,10 @@ Everything here runs as a module from the **repository root** (`python -m tools.
 | `features/shops/` | The Library (Study rows, spell tree) and the Training shop. | `python -m tools.features.shops.make_library`, `...shops.make_training` |
 | `features/interface/` | Menu art, loading screens, widget reskin, cover (Pillow). | `make_menu_scene`, `make_menu`, `make_widget_pack`, `make_cover` |
 | `integrations/mushoku_tensei/` | What Mineshoku decides: rank thresholds, saved-data paths, loot and rank dumps (needs a JDK). | `dump_loot`, `dump_ranks` |
-| `integrations/ftbquests/` | The SNBT writer. | |
-| `integrations/projecte/` | Reads ProjectE's exploit warnings. | |
+| `integrations/ftbquests/` | The SNBT writer and quest commands. | |
+| `integrations/equivalent_access/` | Equivalent Access's items, conditions, shop files and config files. A change in the mod's formats lands here. | |
+| `integrations/steadings/` | Steadings' residents file. | |
+| `integrations/projecte/` | Writes `custom_emc.json` and reads ProjectE's exploit warnings. | |
 | `shared/` | `registry.py` (what exists in the game, rejects stale dumps), `ids.py`, `instances/` (test instances). | See below. |
 | `core/constants/` | Repository paths. | |
 | `checks/` | `verify.py` (generated files are current) and `check_release.py` (a release takes every mod from CurseForge). | `python -m tools.checks.verify`, `python -m tools.checks.check_release` |

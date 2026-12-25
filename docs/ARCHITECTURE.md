@@ -10,17 +10,20 @@ The pack is built from three repositories (see the README). This document covers
 | Our add-on | `equivalent-access` repo | Codex window, Estate, shops, vouchers, milestones. Configured entirely from `pack/overrides/config/equivalent_access/`. |
 | Generators | `tools/` | Produce the generated parts of `pack/overrides/` from small, reviewable inputs. |
 
+## Features and integrations
+A folder in `tools/features/` holds the pack's content and numbers. A folder in `tools/integrations/` is the only place that knows one mod's
+file formats and commands: features pass values to it and it writes the files. FTB Quests text comes from `integrations/ftbquests/snbt.py`.
+
 ## Quest framework (`tools/features/progression/`)
 ```
 chapters/    one class per chapter (key/title/icon/shape/accent/group + quests() + milestones()); chapters/__init__.py lists them in display order
-model.py     typed Task (Check, Custom, Item[crafted], Advancement, Kill, Structure, Biome, Dimension) and Reward (Give, GiveStack/Tome/Treatise,
+model.py     plain typed Task (Check, Custom, Item[crafted], Advancement, Kill, Structure, Biome, Dimension) and Reward (Give, GiveStack/Tome/Treatise,
              Voucher[tiered], Scroll, Deed, Compass, Sigil); Quest dataclass; Chapter base class. No file access.
 dsl.py       Book: grid layout helper
-snbt.py      pure formatting: chapters -> FTB Quests SNBT text, groups, parchment bounds
 registry.py  what exists in the game (items, structures, entities, dimensions) loaded from data
 reward_policy.py  RewardPolicy: economy rules over the whole book (rewards that complete later quests, sigils for the next kill, valuable items); data/reward_ratchet.txt lists today's errors
 validate.py  QuestValidator + Problems: unknown ids, dependencies, unsummonable sigils, unknown deeds, items owned at login that are not crafted=True
-configs.py   Equivalent Access JSON written from features/economy/data.py and the chapters' milestones
+configs.py   chooses what goes into the Equivalent Access JSON, from features/economy/data.py and the chapters' milestones
 art.py       deterministic parchment backgrounds
 build.py     thin orchestration: validate, write files, exit 1 on problems
 outline.py   writes docs/QUEST_BOOK.md

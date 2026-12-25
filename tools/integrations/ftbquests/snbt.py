@@ -1,8 +1,11 @@
 """Turns chapters into FTB Quests SNBT text. Pure formatting: no validation, no file access."""
 
 from dataclasses import dataclass
+from functools import singledispatch
 
-from tools.features.progression.model import Ctx, Custom
+from tools.features.progression import model as M
+from tools.integrations.equivalent_access import items
+from tools.integrations.mushoku_tensei import commands as mineshoku
 from tools.shared.ids import hid, quest_id
 
 
@@ -14,7 +17,138 @@ def item_snbt(item_id, count=1):
     return '{id: %s, count: %d}' % (q(item_id), count) if count != 1 else '{id: %s}' % q(item_id)
 
 
-CTX = Ctx(q, item_snbt)
+def _stack(item_id, count=1, components=()):
+    comp = (', components: {%s}' % ', '.join('"%s": %s' % kv for kv in components)) if components else ''
+    return '{id: "%s", count: %d%s}' % (item_id, count, comp)
+
+
+@singledispatch
+def task_snbt(task, tid):
+    raise NotImplementedError(type(task).__name__)
+
+
+@task_snbt.register
+def _(task: M.Check, tid):
+    return '{id: "%s", type: "checkmark"}' % tid
+
+
+@task_snbt.register
+def _(task: M.Custom, tid):
+    title = ', title: %s' % q(task.goal) if task.goal else ''
+    icon = ', icon: %s' % item_snbt(task.icon) if task.icon else ''
+    return '{id: "%s", type: "custom"%s%s}' % (tid, title, icon)
+
+
+@task_snbt.register
+def _(task: M.Advancement, tid):
+    return '{id: "%s", type: "advancement", advancement: %s, criterion: ""}' % (tid, q(task.advancement))
+
+
+@task_snbt.register
+def _(task: M.Kill, tid):
+    return '{id: "%s", type: "kill", entity: %s, value: %dL}' % (tid, q(task.entity), task.count)
+
+
+@task_snbt.register
+def _(task: M.Structure, tid):
+    return '{id: "%s", type: "structure", structure: %s}' % (tid, q(task.structure))
+
+
+@task_snbt.register
+def _(task: M.Biome, tid):
+    return '{id: "%s", type: "biome", biome: %s}' % (tid, q(task.biome))
+
+
+@task_snbt.register
+def _(task: M.Item, tid):
+    return '{id: "%s", type: "item", item: %s%s%s}' % (
+        tid,
+        item_snbt(task.item),
+        (', count: %dL' % task.count) if task.count > 1 else '',
+        ', only_from_crafting: true' if task.crafted else '',
+    )
+
+
+@task_snbt.register
+def _(task: M.Interact, tid):
+    return '{id: "%s", type: "interaction", interaction_type: "%s", to_interact: %s}' % (tid, task.kind, q(task.target))
+
+
+@task_snbt.register
+def _(task: M.Stat, tid):
+    return '{id: "%s", type: "stat", stat: %s, value: %d}' % (tid, q(task.stat), task.value)
+
+
+@task_snbt.register
+def _(task: M.Dimension, tid):
+    return '{id: "%s", type: "dimension", dimension: %s}' % (tid, q(task.dimension))
+
+
+def _item_reward(rid, stack):
+    return '{id: "%s", type: "item", item: %s}' % (rid, stack)
+
+
+def _mod_item_reward(rid, item):
+    """A reward for one Equivalent Access item: a whole number is a long, a text is quoted."""
+    item_id, component, value = item
+    text = '%dL' % value if isinstance(value, int) else q(value)
+    return _item_reward(rid, _stack(item_id, 1, [(component, text)]))
+
+
+@singledispatch
+def reward_snbt(reward, rid):
+    raise NotImplementedError(type(reward).__name__)
+
+
+@reward_snbt.register
+def _(reward: M.Give, rid):
+    return _item_reward(rid, item_snbt(reward.item, reward.count))
+
+
+@reward_snbt.register
+def _(reward: M.GiveStack, rid):
+    components = [(k, q(v) if isinstance(v, str) else str(v)) for k, v in reward.components.items()]
+    return _item_reward(rid, _stack(reward.item, reward.count, components))
+
+
+@reward_snbt.register
+def _(reward: M.Teach, rid):
+    command = '/execute as {p} run ' + mineshoku.give_spell(reward.spell)
+    title = ', title: %s' % q(reward.title) if reward.title else ''
+    return (
+        '{id: "%s", type: "command", command: %s, permission_level: 4%s, icon: {id: "mushoku_tensei:spell_tome"}}'
+        % (
+            rid,
+            q(command),
+            title,
+        )
+    )
+
+
+@reward_snbt.register
+def _(reward: M.Voucher, rid):
+    return _mod_item_reward(rid, items.voucher(reward.emc))
+
+
+@reward_snbt.register
+def _(reward: M.Scroll, rid):
+    return _mod_item_reward(rid, items.knowledge_scroll(reward.knowledge_set))
+
+
+@reward_snbt.register
+def _(reward: M.Deed, rid):
+    return _mod_item_reward(rid, items.generator_deed(reward.generator))
+
+
+@reward_snbt.register
+def _(reward: M.Compass, rid):
+    return _mod_item_reward(rid, items.surveyor_compass(reward.target))
+
+
+@reward_snbt.register
+def _(reward: M.Sigil, rid):
+    return _mod_item_reward(rid, items.summon_sigil(reward.entity))
+
 
 # Quest-book sidebar groups: key -> title. Chapters name their group by key; '' is the ungrouped top of the list.
 GROUP_TITLES = {'emc': 'Equivalent Exchange', 'mineshoku': 'Mineshoku', 'world': 'Home and World'}
@@ -97,10 +231,10 @@ def _quest_lines(chapter_key, quest, is_featured):
         )
     lines.append('\t\t\ttasks: [')
     for n, task in enumerate(quest.tasks):
-        task = task.for_quest(quest) if isinstance(task, Custom) else task
-        lines.append('\t\t\t\t' + task.snbt(hid('task:%s:%s:%d' % (chapter_key, quest.key, n)), CTX))
+        task = task.for_quest(quest) if isinstance(task, M.Custom) else task
+        lines.append('\t\t\t\t' + task_snbt(task, hid('task:%s:%s:%d' % (chapter_key, quest.key, n))))
     lines += ['\t\t\t]', '\t\t\trewards: [']
     for n, reward in enumerate(quest.rewards):
-        lines.append('\t\t\t\t' + reward.snbt(hid('reward:%s:%s:%d' % (chapter_key, quest.key, n)), CTX))
+        lines.append('\t\t\t\t' + reward_snbt(reward, hid('reward:%s:%s:%d' % (chapter_key, quest.key, n))))
     lines += ['\t\t\t]', '\t\t}']
     return lines

@@ -3,11 +3,12 @@ import unittest
 
 from tests.support import M
 from tools.core.constants.paths import DATA, OVERRIDES, ROOT
-from tools.features.places.landmarks import HALL, RESIDENTS, residents_file
+from tools.features.places.landmarks import HALL, RESIDENTS
 from tools.features.places.make_locator import targets
 from tools.features.progression.chapters import ALL
 from tools.features.progression.chapters.swordsman import SwordsmanChapter
 from tools.features.progression.registry import load_registry
+from tools.integrations.steadings.residents import residents_file
 
 ENTITIES = frozenset((DATA / 'entity_ids.txt').read_text(encoding='utf-8').split())
 COMMITTED = json.loads((OVERRIDES / 'config' / 'steadings' / 'residents.json').read_text(encoding='utf-8'))
@@ -26,7 +27,7 @@ class ResidentsTest(unittest.TestCase):
             self.assertRegex(slot, r'^[a-z0-9_]+$')
 
     def test_the_committed_file_is_what_the_generator_writes(self):
-        self.assertEqual(COMMITTED, residents_file())
+        self.assertEqual(COMMITTED, residents_file(RESIDENTS))
 
     def test_a_file_lists_only_entities(self):
         self.assertEqual(residents_file({'a': 'm:n'}), {'residents': {'a': {'entity': 'm:n'}}})

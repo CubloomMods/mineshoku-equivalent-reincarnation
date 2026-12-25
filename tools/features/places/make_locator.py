@@ -1,12 +1,11 @@
 """Writes pack/overrides/config/equivalent_access/shops/locator.json: a Surveyor's Compass for every place a quest hands one out for, to buy again
 when one is lost. Using a compass is free (locator.json)."""
 
-import json
-
 from tools.core.constants.paths import EA_CONFIG_DIR
 from tools.features.economy.data import COMPASS_PLACES
 from tools.features.progression import model as M
 from tools.features.progression.chapters import ALL
+from tools.integrations.equivalent_access import items, shops
 
 
 def targets(chapters=ALL):
@@ -27,37 +26,29 @@ def place(target):
 
 def build(chapters=ALL):
     entries = [
-        {
-            'id': target.replace('#', 'tag_').replace(':', '__'),
-            'category': 'places',
-            'name': place(target)[0],
-            'note': 'Compass',
-            'limit': 0,
-            'price': place(target)[1],
-            'details': [],
-            'stack': {
-                'id': 'equivalent_access:surveyor_compass',
-                'count': 1,
-                'components': {'equivalent_access:locate': target},
-            },
-        }
+        shops.locator_entry(
+            entry_id=target.replace('#', 'tag_').replace(':', '__'),
+            category='places',
+            name=place(target)[0],
+            note='Compass',
+            price=place(target)[1],
+            stack=items.shop_stack(items.surveyor_compass(target)),
+        )
         for target in targets(chapters)
     ]
-    return {
-        'id': 'locator',
-        'title': 'Places',
-        'icon': 'minecraft:compass',
-        'order': 30,
-        'categories': [{'id': 'places', 'name': 'Places', 'icon': 'minecraft:compass'}],
-        'entries': entries,
-    }
+    return shops.shop(
+        shop_id='locator',
+        title='Places',
+        icon='minecraft:compass',
+        order=30,
+        categories=[shops.category('places', 'Places', 'minecraft:compass')],
+        entries=entries,
+    )
 
 
 def main():
     shop = build()
-    out = EA_CONFIG_DIR / 'shops'
-    out.mkdir(parents=True, exist_ok=True)
-    (out / 'locator.json').write_text(json.dumps(shop, indent=1), encoding='utf-8', newline='\n')
+    shops.write_shop(EA_CONFIG_DIR, shop)
     print('%d compasses' % len(shop['entries']))
 
 

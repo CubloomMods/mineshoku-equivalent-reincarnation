@@ -8,6 +8,7 @@ from tools.features.economy.ladder import RANKS
 from tools.features.progression import configs
 from tools.features.progression.chapters import ALL
 from tools.features.progression.validate import Problems
+from tools.integrations.equivalent_access.conditions import fact_ids
 from tools.integrations.mushoku_tensei import conditions as when
 from tools.integrations.mushoku_tensei.native_rules import NORMAL_SCHOOLS, FactIds, MagicFacts
 from tools.shared.ids import quest_id
@@ -58,7 +59,7 @@ class ConditionsTest(unittest.TestCase):
 
     def test_the_facts_a_set_of_conditions_reads(self):
         self.assertEqual(
-            when.fact_ids([when.knowledge('fire', 1), when.has_skill('x'), when.proficiency('fire', 2)]),
+            fact_ids([when.knowledge('fire', 1), when.has_skill('x'), when.proficiency('fire', 2)]),
             {'fire_knowledge', 'skills', 'fire_proficiency'},
         )
 
@@ -92,13 +93,13 @@ class EveryDetectedQuestTest(unittest.TestCase):
 
     def test_every_fact_a_milestone_reads_is_declared_with_its_path(self):
         for m in MILESTONES['milestones']:
-            for fact in when.fact_ids(m.get('requires', ())):
+            for fact in fact_ids(m.get('requires', ())):
                 self.assertEqual(MILESTONES['facts'][fact], FactIds.path(fact), m['id'])
 
     def test_the_file_declares_nothing_it_does_not_use(self):
         used = set()
         for m in MILESTONES['milestones']:
-            used |= when.fact_ids(m.get('requires', ()))
+            used |= fact_ids(m.get('requires', ()))
         self.assertEqual(set(MILESTONES['facts']), used)
 
     def test_the_statistic_milestones_are_still_there(self):

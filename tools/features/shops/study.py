@@ -7,9 +7,10 @@ that the Knowledge really is there and refunds otherwise.
 """
 
 from tools.features.shops.gates import Conditions
+from tools.integrations.equivalent_access import conditions, shops
+from tools.integrations.mushoku_tensei import commands, items
 from tools.integrations.mushoku_tensei.native_rules import FactIds
 
-STUDY_COMMAND = 'mushoku knowledge {school} set {knowledge}'
 ICON_TIERS = 5  # Mineshoku treatises come in five tiers; higher ranks show the last
 
 
@@ -26,34 +27,30 @@ class StudyBuilder:
         if rank.previous_knowledge:
             out.append(self.conditions.knowledge(school, rank.previous_knowledge))
         out.append(
-            {
-                'fact': FactIds.knowledge(school),
-                'below': rank.knowledge,
-                'label': '%s study already done' % rank.name.title(),
-                'short': 'Studied',
-            }
+            conditions.below(
+                FactIds.knowledge(school),
+                rank.knowledge,
+                label='%s study already done' % rank.name.title(),
+                short='Studied',
+            )
         )
         return out
 
     def entry(self, school, index):
         rank, name = self.ranks[index], self.label[school]
-        return {
-            'id': 'study_%s_%s' % (school, rank.name),
-            'category': school,
-            'name': 'Study: %s' % rank.name.title(),
-            'note': 'Study',
-            'limit': 0,
-            'details': ['%s Knowledge up to %d' % (name, rank.knowledge)],
-            'price': {'perMissing': rank.per_knowledge, 'fact': FactIds.knowledge(school), 'target': rank.knowledge},
-            'stack': {
-                'id': 'mushoku_tensei:treatise',
-                'count': 1,
-                'components': {'mushoku_tensei:school': school, 'mushoku_tensei:tier': min(index + 1, ICON_TIERS)},
-            },
-            'commands': [STUDY_COMMAND.format(school=school, knowledge=rank.knowledge)],
-            'requires': self.requirements(school, index),
-            'verify': [{'fact': FactIds.knowledge(school), 'min': rank.knowledge, 'label': '%s Knowledge' % name}],
-        }
+        fact = FactIds.knowledge(school)
+        return shops.study_entry(
+            entry_id='study_%s_%s' % (school, rank.name),
+            category=school,
+            name='Study: %s' % rank.name.title(),
+            note='Study',
+            details=['%s Knowledge up to %d' % (name, rank.knowledge)],
+            price=shops.per_missing_price(rank.per_knowledge, fact, rank.knowledge),
+            stack=items.treatise(school, min(index + 1, ICON_TIERS)),
+            commands=[commands.set_knowledge(school, rank.knowledge)],
+            requires=self.requirements(school, index),
+            verify=[conditions.at_least(fact, rank.knowledge, label='%s Knowledge' % name)],
+        )
 
     def entries(self, school):
         return [self.entry(school, i) for i in range(len(self.ranks))]

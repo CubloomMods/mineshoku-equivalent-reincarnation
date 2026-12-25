@@ -18,16 +18,6 @@ class GeneratorSpec:
         if self.base_cost <= 0 or self.income_per_minute <= 0 or self.cost_growth < 1:
             raise ValueError('generator %s: cost and income must be positive and growth >= 1' % self.id)
 
-    def to_config(self):
-        return {
-            'id': self.id,
-            'name': self.name,
-            'icon': self.icon,
-            'baseCost': self.base_cost,
-            'incomePerMinute': self.income_per_minute,
-            'costGrowth': self.cost_growth,
-        }
-
 
 @dataclass(frozen=True)
 class EmcMilestone:

@@ -4,6 +4,7 @@ import unittest
 from tools.core.constants.paths import ROOT
 from tools.features.economy import data
 from tools.features.economy.model import GeneratorSpec
+from tools.integrations.equivalent_access import config_files
 
 
 def read_ids(name):
@@ -32,7 +33,7 @@ class GeneratorLadderTest(unittest.TestCase):
 
     def test_committed_generators_json_matches_the_data(self):
         committed = json.loads((ROOT / 'pack/overrides/config/equivalent_access/generators.json').read_text())
-        self.assertEqual(committed, {'generators': [g.to_config() for g in data.GENERATORS]})
+        self.assertEqual(committed, config_files.generators(data.GENERATORS))
 
 
 class LibraryPricesTest(unittest.TestCase):

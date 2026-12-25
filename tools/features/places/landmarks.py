@@ -9,11 +9,3 @@ HALL = 'steadings:training_hall'
 RESIDENTS = {
     'trainer': 'mushoku_tensei:ghislaine',  # the Sword King; teaches the Sword God Style (mushoku_tensei SwordTeacher)
 }
-
-
-def residents_file(residents=None):
-    return {
-        'residents': {
-            slot: {'entity': entity} for slot, entity in (RESIDENTS if residents is None else residents).items()
-        }
-    }

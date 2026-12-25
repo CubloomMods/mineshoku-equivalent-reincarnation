@@ -1,28 +1,19 @@
-"""Quest model. Tasks and rewards know how to serialise themselves to FTB Quests SNBT.
+"""Quest model: plain values that say what a quest asks for and gives.
 
 A Chapter subclass declares its identity (key/title/icon/style/group) and builds its quests in `quests()`.
-tools/integrations/ftbquests/snbt.py turns chapters into text and build.py writes the files; nothing here touches the filesystem.
+tools/integrations/ftbquests/snbt.py turns them into FTB Quests text and build.py writes the files; nothing here touches the filesystem.
 """
 
 from dataclasses import dataclass, field
 
 
-class Ctx:
-    """Helpers injected by the writer so model classes stay free of file/ID concerns."""
-
-    def __init__(self, q, item_snbt):
-        self.q, self.item_snbt = q, item_snbt
-
-
 # ---------------------------------------------------------------- tasks
 class Task:
-    def snbt(self, tid: str, ctx: Ctx) -> str:
-        raise NotImplementedError
+    """Something a quest asks of the player."""
 
 
 class Check(Task):
-    def snbt(self, tid, ctx):
-        return '{id: "%s", type: "checkmark"}' % tid
+    """A box the player ticks."""
 
 
 @dataclass
@@ -35,11 +26,6 @@ class Custom(Task):
     goal: str = ''
     icon: str = ''
 
-    def snbt(self, tid, ctx):
-        title = ', title: %s' % ctx.q(self.goal) if self.goal else ''
-        icon = ', icon: %s' % ctx.item_snbt(self.icon) if self.icon else ''
-        return '{id: "%s", type: "custom"%s%s}' % (tid, title, icon)
-
     def for_quest(self, quest):
         return Custom(self.goal or quest.title, self.icon or quest.icon)
 
@@ -48,33 +34,21 @@ class Custom(Task):
 class Advancement(Task):
     advancement: str
 
-    def snbt(self, tid, ctx):
-        return '{id: "%s", type: "advancement", advancement: %s, criterion: ""}' % (tid, ctx.q(self.advancement))
-
 
 @dataclass
 class Kill(Task):
     entity: str
     count: int = 1
 
-    def snbt(self, tid, ctx):
-        return '{id: "%s", type: "kill", entity: %s, value: %dL}' % (tid, ctx.q(self.entity), self.count)
-
 
 @dataclass
 class Structure(Task):
     structure: str
 
-    def snbt(self, tid, ctx):
-        return '{id: "%s", type: "structure", structure: %s}' % (tid, ctx.q(self.structure))
-
 
 @dataclass
 class Biome(Task):
     biome: str
-
-    def snbt(self, tid, ctx):
-        return '{id: "%s", type: "biome", biome: %s}' % (tid, ctx.q(self.biome))
 
 
 @dataclass
@@ -84,14 +58,6 @@ class Item(Task):
     item: str
     count: int = 1
     crafted: bool = False
-
-    def snbt(self, tid, ctx):
-        return '{id: "%s", type: "item", item: %s%s%s}' % (
-            tid,
-            ctx.item_snbt(self.item),
-            (', count: %dL' % self.count) if self.count > 1 else '',
-            ', only_from_crafting: true' if self.crafted else '',
-        )
 
 
 @dataclass
@@ -103,13 +69,6 @@ class Interact(Task):
     kind: str = 'block'
     hint: str = 'Place it and right-click it to finish this quest.'
 
-    def snbt(self, tid, ctx):
-        return '{id: "%s", type: "interaction", interaction_type: "%s", to_interact: %s}' % (
-            tid,
-            self.kind,
-            ctx.q(self.target),
-        )
-
 
 @dataclass
 class Stat(Task):
@@ -119,36 +78,21 @@ class Stat(Task):
     value: int = 1
     hint: str = ''
 
-    def snbt(self, tid, ctx):
-        return '{id: "%s", type: "stat", stat: %s, value: %d}' % (tid, ctx.q(self.stat), self.value)
-
 
 @dataclass
 class Dimension(Task):
     dimension: str  # e.g. minecraft:the_nether
 
-    def snbt(self, tid, ctx):
-        return '{id: "%s", type: "dimension", dimension: %s}' % (tid, ctx.q(self.dimension))
-
 
 # ---------------------------------------------------------------- rewards
 class Reward:
-    def snbt(self, rid: str, ctx: Ctx) -> str:
-        raise NotImplementedError
-
-
-def _stack(item_id, count=1, components=None):
-    comp = (', components: {%s}' % ', '.join('"%s": %s' % kv for kv in components)) if components else ''
-    return '{id: "%s", count: %d%s}' % (item_id, count, comp)
+    """Something a quest gives."""
 
 
 @dataclass
 class Give(Reward):
     item: str
     count: int = 1
-
-    def snbt(self, rid, ctx):
-        return '{id: "%s", type: "item", item: %s}' % (rid, ctx.item_snbt(self.item, self.count))
 
 
 def voucher_tier(emc: int) -> str:
@@ -174,10 +118,6 @@ class GiveStack(Reward):
     components: dict
     count: int = 1
 
-    def snbt(self, rid, ctx):
-        comps = [(k, ctx.q(v) if isinstance(v, str) else str(v)) for k, v in self.components.items()]
-        return '{id: "%s", type: "item", item: %s}' % (rid, _stack(self.item, self.count, comps))
-
 
 @dataclass
 class Teach(Reward):
@@ -186,72 +126,30 @@ class Teach(Reward):
     spell: str  # e.g. mushoku_tensei:water_ball
     title: str = ''
 
-    def snbt(self, rid, ctx):
-        command = '/execute as {p} run mushoku spell give %s' % self.spell
-        title = ', title: %s' % ctx.q(self.title) if self.title else ''
-        return (
-            '{id: "%s", type: "command", command: %s, permission_level: 4%s, icon: {id: "mushoku_tensei:spell_tome"}}'
-            % (rid, ctx.q(command), title)
-        )
-
 
 @dataclass
 class Voucher(Reward):
     emc: int
-
-    def snbt(self, rid, ctx):
-        return '{id: "%s", type: "item", item: %s}' % (
-            rid,
-            _stack(
-                'equivalent_access:emc_voucher_' + voucher_tier(self.emc),
-                1,
-                [('equivalent_access:emc', '%dL' % self.emc)],
-            ),
-        )
 
 
 @dataclass
 class Scroll(Reward):
     knowledge_set: str
 
-    def snbt(self, rid, ctx):
-        return '{id: "%s", type: "item", item: %s}' % (
-            rid,
-            _stack('equivalent_access:knowledge_scroll', 1, [('equivalent_access:set', ctx.q(self.knowledge_set))]),
-        )
-
 
 @dataclass
 class Deed(Reward):
     generator: str  # id from config/equivalent_access/generators.json
-
-    def snbt(self, rid, ctx):
-        return '{id: "%s", type: "item", item: %s}' % (
-            rid,
-            _stack('equivalent_access:generator_deed', 1, [('equivalent_access:generator', ctx.q(self.generator))]),
-        )
 
 
 @dataclass
 class Compass(Reward):
     target: str  # structure id or "#ns:tag"
 
-    def snbt(self, rid, ctx):
-        return '{id: "%s", type: "item", item: %s}' % (
-            rid,
-            _stack('equivalent_access:surveyor_compass', 1, [('equivalent_access:locate', ctx.q(self.target))]),
-        )
-
 
 @dataclass
 class Sigil(Reward):
     entity: str  # must be on config/equivalent_access/summon.json
-
-    def snbt(self, rid, ctx):
-        return '{id: "%s", type: "item", item: %s}' % (
-            rid,
-            _stack('equivalent_access:summon_sigil', 1, [('equivalent_access:summon', ctx.q(self.entity))]),
-        )
 
 
 # ---------------------------------------------------------------- quests and chapters

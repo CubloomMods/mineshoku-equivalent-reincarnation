@@ -17,6 +17,8 @@ from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.ladder import RANKS
 from tools.features.shops.gates import Conditions
 from tools.features.shops.study import StudyBuilder
+from tools.integrations.equivalent_access import conditions, shops
+from tools.integrations.mushoku_tensei import commands, items
 from tools.integrations.mushoku_tensei.native_rules import FactIds
 
 SCHOOLS = [
@@ -30,7 +32,6 @@ SCHOOLS = [
     ('summoning', 'Summoning', 'minecraft:ender_pearl'),
     ('unique', 'Unique', 'minecraft:nether_star'),
 ]
-TEACH_COMMAND = 'execute as %player% run mushoku spell give {spell}'
 
 
 class LibraryBuilder:
@@ -54,27 +55,22 @@ class LibraryBuilder:
             if rank.proficiency:
                 out.append(self.conditions.proficiency(school, rank.proficiency))
             out.append(self.conditions.knowledge(school, rank.knowledge))
-        out.append({'lacks': FactIds.SPELLS, 'value': spell['id'], 'label': 'Already learned'})
+        out.append(conditions.lacks(FactIds.SPELLS, spell['id'], 'Already learned'))
         return out
 
     def entry(self, spell):
         rank = self.ranks[self.rank_index[spell['rank']]]
-        return {
-            'id': spell['id'].split(':')[1],
-            'category': spell['school'],
-            'name': self.spell_name(spell),
-            'note': spell['rank'].title(),
-            'details': ['Mana cost: %g' % spell['mana']],
-            'price': rank.spell_price,
-            'limit': 1,
-            'stack': {
-                'id': 'mushoku_tensei:spell_tome',
-                'count': 1,
-                'components': {'mushoku_tensei:spell': spell['id']},
-            },
-            'commands': [TEACH_COMMAND.format(spell=spell['id'])],
-            'requires': self.requirements(spell),
-        }
+        return shops.library_entry(
+            entry_id=spell['id'].split(':')[1],
+            category=spell['school'],
+            name=self.spell_name(spell),
+            note=spell['rank'].title(),
+            details=['Mana cost: %g' % spell['mana']],
+            price=rank.spell_price,
+            stack=items.spell_tome(spell['id']),
+            commands=[commands.PLAYER + commands.give_spell(spell['id'])],
+            requires=self.requirements(spell),
+        )
 
     def rows(self, school):
         """Study and spells of one school in the order a player meets them: each rank's Study, then that rank's spells."""
@@ -98,24 +94,22 @@ class LibraryBuilder:
         entries = []
         for school, _, _ in self.schools:
             entries += self.rows(school)
-        return {
-            'id': 'library',
-            'title': 'Library',
-            'icon': 'mushoku_tensei:spell_tome',
-            'order': 20,
-            'facts': self.facts(),
-            'categories': [{'id': s, 'name': label, 'icon': i} for s, label, i in self.schools],
-            'entries': entries,
-        }
+        return shops.shop(
+            shop_id='library',
+            title='Library',
+            icon='mushoku_tensei:spell_tome',
+            order=20,
+            facts=self.facts(),
+            categories=[shops.category(s, label, i) for s, label, i in self.schools],
+            entries=entries,
+        )
 
 
 def main():
     spells = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
     names = json.loads((DATA / 'spell_names.json').read_text(encoding='utf-8'))
     shop = LibraryBuilder(spells, names).build()
-    out = EA_CONFIG_DIR / 'shops'
-    out.mkdir(parents=True, exist_ok=True)
-    (out / 'library.json').write_text(json.dumps(shop, indent=1), encoding='utf-8', newline='\n')
+    shops.write_shop(EA_CONFIG_DIR, shop)
     print('%d rows (%d spells) in %d schools' % (len(shop['entries']), len(spells), len(shop['categories'])))
 
 

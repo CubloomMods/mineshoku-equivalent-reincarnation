@@ -12,6 +12,7 @@ from tools.features.economy.drops import code_drop_chances
 from tools.features.economy.emc_values import EmcValues
 from tools.features.economy.training import TrainingPrices
 from tools.features.progression.chapters import ALL
+from tools.integrations.equivalent_access import items, shops
 
 
 def display_name(creature):
@@ -43,37 +44,32 @@ def build(chapters=ALL, categories=TRAINING_CATEGORIES, summonable=SUMMONABLE, l
     entries = []
     for category, _, _, creatures in categories:
         for creature in creatures:
-            entry = {
-                'id': creature,
-                'category': category,
-                'name': display_name(creature),
-                'note': 'Sigil',
-                'limit': 0,
-                'price': prices.price(creature),
-                'unlock': {'stat': 'killed:mushoku_tensei:' + creature, 'value': TRAINING_UNLOCK_KILLS},
-                'details': drop_lines(creature, ranks.get('mushoku_tensei:' + creature), emc),
-                'stack': {
-                    'id': 'equivalent_access:summon_sigil',
-                    'count': 1,
-                    'components': {'equivalent_access:summon': 'mushoku_tensei:' + creature},
-                },
-            }
-            entries.append(entry)
-    return {
-        'id': 'training',
-        'title': 'Training',
-        'icon': 'minecraft:iron_sword',
-        'order': 25,
-        'categories': [{'id': c, 'name': n, 'icon': i} for c, n, i, _ in categories],
-        'entries': entries,
-    }
+            entries.append(
+                shops.training_entry(
+                    entry_id=creature,
+                    category=category,
+                    name=display_name(creature),
+                    note='Sigil',
+                    price=prices.price(creature),
+                    unlock_stat='killed:mushoku_tensei:' + creature,
+                    unlock_value=TRAINING_UNLOCK_KILLS,
+                    details=drop_lines(creature, ranks.get('mushoku_tensei:' + creature), emc),
+                    stack=items.shop_stack(items.summon_sigil('mushoku_tensei:' + creature)),
+                )
+            )
+    return shops.shop(
+        shop_id='training',
+        title='Training',
+        icon='minecraft:iron_sword',
+        order=25,
+        categories=[shops.category(c, n, i) for c, n, i, _ in categories],
+        entries=entries,
+    )
 
 
 def main():
     shop = build()
-    out = EA_CONFIG_DIR / 'shops'
-    out.mkdir(parents=True, exist_ok=True)
-    (out / 'training.json').write_text(json.dumps(shop, indent=1), encoding='utf-8', newline='\n')
+    shops.write_shop(EA_CONFIG_DIR, shop)
     print('%d sigils in %d tabs' % (len(shop['entries']), len(shop['categories'])))
 
 

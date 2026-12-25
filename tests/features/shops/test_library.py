@@ -5,8 +5,8 @@ import unittest
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.ladder import RANKS
 from tools.features.shops.gates import SHORT_SCHOOL
-from tools.features.shops.make_library import SCHOOLS, TEACH_COMMAND, LibraryBuilder
-from tools.features.shops.study import STUDY_COMMAND
+from tools.features.shops.make_library import SCHOOLS, LibraryBuilder
+from tools.integrations.mushoku_tensei import commands
 from tools.integrations.mushoku_tensei.native_rules import MANALESS_ORIGIN, NATIVE_RANKS, MagicFacts
 
 SPELLS = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
@@ -43,7 +43,7 @@ class WhatIsSoldTest(unittest.TestCase):
 
     def test_every_spell_teaches_with_one_command_and_is_bought_once(self):
         for sid, entry in SPELL_ROWS.items():
-            self.assertEqual(entry['commands'], [TEACH_COMMAND.format(spell='mushoku_tensei:' + sid)], sid)
+            self.assertEqual(entry['commands'], [commands.PLAYER + commands.give_spell('mushoku_tensei:' + sid)], sid)
             self.assertEqual(entry['limit'], 1, sid)
             self.assertEqual(entry['stack']['components']['mushoku_tensei:spell'], 'mushoku_tensei:' + sid)
 
@@ -121,7 +121,7 @@ class StudyTest(unittest.TestCase):
             _, school, rank = entry['id'].split('_', 2)
             self.assertEqual(
                 entry['commands'],
-                [STUDY_COMMAND.format(school=school, knowledge=RANK_BY_NAME[rank].knowledge)],
+                [commands.set_knowledge(school, RANK_BY_NAME[rank].knowledge)],
                 entry['id'],
             )
 
