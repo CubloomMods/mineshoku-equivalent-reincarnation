@@ -6,7 +6,9 @@ custom_stats.txt is optional).
 """
 
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass
+from pathlib import Path
 
 DEFAULT_DIMENSIONS = frozenset({'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'})
 
@@ -26,8 +28,14 @@ class Registry:
     extra_structures: frozenset = frozenset()  # real structures missing from the dump, e.g. a data pack's own
 
     @classmethod
-    def load(cls, data_dir, extra_items=(), removed_namespaces=(), extra_structures=()):
-        def read_ids(name):
+    def load(
+        cls,
+        data_dir: Path,
+        extra_items: Iterable[str] = (),
+        removed_namespaces: Iterable[str] = (),
+        extra_structures: Iterable[str] = (),
+    ) -> 'Registry':
+        def read_ids(name: str) -> frozenset[str]:
             return frozenset((data_dir / name).read_text(encoding='utf-8').split())
 
         items = frozenset(json.loads((data_dir / 'all_items.json').read_text(encoding='utf-8'))['items'])
@@ -48,10 +56,10 @@ class Registry:
             )
         return registry
 
-    def ids_in_namespaces(self, namespaces):
+    def ids_in_namespaces(self, namespaces: Iterable[str]) -> list[str]:
         wanted = set(namespaces)
         everything = self.items | self.structures | self.entities
         return sorted(i for i in everything if i.split(':')[0] in wanted)
 
-    def has_item(self, item_id):
+    def has_item(self, item_id: str) -> bool:
         return item_id in self.items or item_id in self.extra_items

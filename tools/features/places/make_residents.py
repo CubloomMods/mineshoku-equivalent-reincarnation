@@ -7,7 +7,7 @@ from tools.integrations.steadings.residents import residents_file, write_residen
 OUT = OVERRIDES / 'config' / 'steadings' / 'residents.json'
 
 
-def main():
+def main() -> None:
     content = residents_file(RESIDENTS)
     write_residents(OUT, content)
     print('%d resident slot(s)' % len(content['residents']))

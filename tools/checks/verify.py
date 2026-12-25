@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -47,15 +48,15 @@ class Report:
     differences: list = field(default_factory=list)
 
     @property
-    def ok(self):
+    def ok(self) -> bool:
         return not self.failed_generators and not self.differences
 
 
-def _normalised(path):
+def _normalised(path: Path) -> bytes:
     return path.read_bytes().replace(b'\r\n', b'\n')
 
 
-def _content(path):
+def _content(path: Path) -> object:
     """What must match. PNGs are compared by their pixels: the same image compresses to different bytes under another zlib build
     (Windows and Linux Pillow wheels differ)."""
     if path.suffix == '.png':
@@ -66,7 +67,7 @@ def _content(path):
     return _normalised(path)
 
 
-def expand(root, pattern):
+def expand(root: Path, pattern: str) -> dict[str, Path]:
     """Maps relative path -> file for a glob pattern under root; a matched directory contributes all files below it."""
     found = {}
     for hit in root.glob(pattern):
@@ -76,7 +77,7 @@ def expand(root, pattern):
     return found
 
 
-def compare_paths(committed_root, fresh_root, owned):
+def compare_paths(committed_root: Path, fresh_root: Path, owned: Iterable[str]) -> list[str]:
     """Names every file under the `owned` patterns that is missing, extra or different between the two trees (line endings ignored)."""
     problems = []
     for pattern in owned:
@@ -91,23 +92,23 @@ def compare_paths(committed_root, fresh_root, owned):
     return problems
 
 
-def launch(script):
+def launch(script: str) -> list[str]:
     """A file runs by path, a module of this repository with -m."""
     return [script] if script.endswith('.py') else ['-m', script]
 
 
 class Verifier:
-    def __init__(self, root, generators):
+    def __init__(self, root: Path, generators: Sequence) -> None:
         self.root = Path(root)
         self.generators = [Generator(*g) if not isinstance(g, Generator) else g for g in generators]
 
-    def _copy_to(self, scratch):
-        def ignore(_dir, names):
+    def _copy_to(self, scratch: Path) -> None:
+        def ignore(_dir: str, names: list[str]) -> list[str]:
             return [n for n in names if n in IGNORED_DIRS]
 
         shutil.copytree(self.root, scratch, ignore=ignore)
 
-    def _clear_owned(self, scratch):
+    def _clear_owned(self, scratch: Path) -> None:
         """Generators own their output: start from nothing so leftovers in the committed tree show up as stale."""
         for gen in self.generators:
             for pattern in gen.owned:
@@ -117,7 +118,7 @@ class Verifier:
                     elif hit.exists():
                         hit.unlink()
 
-    def run(self):
+    def run(self) -> 'Report':
         report = Report()
         with tempfile.TemporaryDirectory(prefix='verify_') as tmp:
             scratch = Path(tmp) / 'repo'
@@ -135,7 +136,7 @@ class Verifier:
         return report
 
 
-def main():
+def main() -> int:
     report = Verifier(ROOT, DEFAULT_GENERATORS).run()
     for line in report.failed_generators:
         print('GENERATOR FAILED', line)

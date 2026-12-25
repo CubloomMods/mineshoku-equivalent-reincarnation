@@ -1,3 +1,7 @@
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Quest
 from tools.features.economy.ladder import RANKS
 from tools.features.places.landmarks import HALL
 from tools.features.progression.registry import load_technique_ids
@@ -19,7 +23,7 @@ class SwordsmanChapter(Chapter):
     accent = (190, 90, 80)
     group = 'mineshoku'
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         b = Book()
         # --- before the aura: three things you can start at once
         b.add(
@@ -267,7 +271,7 @@ class SwordsmanChapter(Chapter):
         )
         return b.quests
 
-    def detections(self):
+    def detections(self) -> list:
         touki_rank = {r.name: r for r in RANKS}['intermediate'].proficiency
         return [
             Detection('sword_conditioning', 'conditioning', ((when.touki('conditioning', CONDITIONING),),)),

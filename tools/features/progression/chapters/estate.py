@@ -13,7 +13,7 @@ class EstateChapter(Chapter):
     group = 'emc'
 
     # (stat, value, quest key, title, icon, description, reward)
-    TRACKS = [
+    TRACKS: list[tuple[str, int, list[tuple]]] = [
         (
             'generators',
             0,
@@ -111,7 +111,7 @@ class EstateChapter(Chapter):
         'earned': 'Only EMC from your income counts, not vouchers or burning items.',
     }
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         out = []
         for stat, x, rows in self.TRACKS:
             prev = None
@@ -132,7 +132,7 @@ class EstateChapter(Chapter):
                 prev = key
         return out
 
-    def milestones(self):
+    def milestones(self) -> list:
         return [
             (key, stat, value, key, 'Achievement: %s' % title)
             for stat, x, rows in self.TRACKS

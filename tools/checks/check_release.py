@@ -11,12 +11,12 @@ import sys
 from tools.core.constants.paths import ROOT
 
 
-def bundled_jars(config):
+def bundled_jars(config: dict) -> list:
     """The jars packwright.json would put inside the ZIP instead of having CurseForge download them."""
     return list(config.get('ownMods', []))
 
 
-def main():
+def main() -> int:
     jars = bundled_jars(json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8')))
     for jar in jars:
         print('NOT FROM CURSEFORGE', jar)

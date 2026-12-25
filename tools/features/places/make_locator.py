@@ -1,6 +1,11 @@
 """Writes pack/overrides/config/equivalent_access/shops/locator.json: a Surveyor's Compass for every place a quest hands one out for, to buy again
 when one is lost. Using a compass is free (locator.json)."""
 
+from collections.abc import Sequence
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Chapter
 from tools.core.constants.paths import EA_CONFIG_DIR
 from tools.features.economy.data import COMPASS_PLACES
 from tools.features.progression import model as M
@@ -8,7 +13,7 @@ from tools.features.progression.chapters import ALL
 from tools.integrations.equivalent_access import items, shops
 
 
-def targets(chapters=ALL):
+def targets(chapters: Sequence['Chapter'] = ALL) -> list[str]:
     """Every compass target of the book, in the order the book first hands it out."""
     seen = []
     for chapter in chapters:
@@ -19,12 +24,12 @@ def targets(chapters=ALL):
     return seen
 
 
-def place(target):
+def place(target: str) -> tuple:
     """(name, price) of a compass target; a target the table does not know is a mistake that stops the build."""
     return COMPASS_PLACES[target]
 
 
-def build(chapters=ALL):
+def build(chapters: Sequence['Chapter'] = ALL) -> dict:
     entries = [
         shops.locator_entry(
             entry_id=target.replace('#', 'tag_').replace(':', '__'),
@@ -46,7 +51,7 @@ def build(chapters=ALL):
     )
 
 
-def main():
+def main() -> None:
     shop = build()
     shops.write_shop(EA_CONFIG_DIR, shop)
     print('%d compasses' % len(shop['entries']))

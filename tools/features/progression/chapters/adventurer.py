@@ -1,3 +1,7 @@
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Quest
 from ..dsl import Book
 from ..model import Advancement, Chapter, Compass, Dimension, Item, Kill, Structure, Voucher
 
@@ -12,7 +16,7 @@ class AdventurerChapter(Chapter):
     accent = (150, 130, 80)
     group = 'world'
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         b = Book()
         b.add(
             'nether',

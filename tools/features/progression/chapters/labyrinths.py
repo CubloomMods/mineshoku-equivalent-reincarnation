@@ -1,5 +1,9 @@
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Quest
 from ..dsl import Book
-from ..model import Chapter, Compass, Deed, Kill, Structure, Voucher
+from ..model import Chapter, Compass, Deed, Kill, Reward, Structure, Voucher
 
 
 class LabyrinthsChapter(Chapter):
@@ -12,7 +16,7 @@ class LabyrinthsChapter(Chapter):
     accent = (170, 90, 200)
     group = 'mineshoku'
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         b = Book()
         b.add(
             'guild',
@@ -34,7 +38,7 @@ class LabyrinthsChapter(Chapter):
         prev = 'guild'
         for i, g in enumerate(grades):
             nxt = grades[i + 1] if i + 1 < len(grades) else None
-            rewards = [Voucher(reward_vouchers[i])]
+            rewards: list[Reward] = [Voucher(reward_vouchers[i])]
             if nxt:
                 rewards.append(Compass('mushoku_tensei:labyrinth_' + nxt))
             if g == 'd':

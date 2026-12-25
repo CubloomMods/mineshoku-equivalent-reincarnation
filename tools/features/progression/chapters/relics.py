@@ -1,3 +1,7 @@
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Quest
 from ..dsl import Book
 from ..model import Chapter, Deed, Item, Voucher
 
@@ -80,7 +84,7 @@ class RelicsChapter(Chapter):
         ),
     ]
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         b = Book()
         prev = None
         for i, (key, title, item, count, desc, reward) in enumerate(self.TROPHIES):

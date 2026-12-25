@@ -1,34 +1,40 @@
 """Checks a quest book against what exists in the game and against the economy data. Collects problems; never raises."""
 
+from collections.abc import Iterable, Iterator, Sequence
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Chapter, Quest, Reward, Task
+    from tools.shared.registry import Registry
 from tools.features.economy.data import CONJURED_ITEMS, GENERATORS, STARTING_ITEMS, SUMMONABLE
 from tools.features.progression import model as M
 
 
 class Problems:
-    def __init__(self):
-        self._messages = set()
+    def __init__(self) -> None:
+        self._messages: set[str] = set()
 
-    def add(self, message):
+    def add(self, message: str) -> None:
         self._messages.add(message)
 
-    def __bool__(self):
+    def __bool__(self) -> bool:
         return bool(self._messages)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[str]:
         return iter(sorted(self._messages))
 
 
 class QuestValidator:
     def __init__(
         self,
-        registry,
-        problems,
-        generators=GENERATORS,
-        summonable=SUMMONABLE,
-        starting_items=STARTING_ITEMS,
-        spells=None,
-        conjured=CONJURED_ITEMS,
-    ):
+        registry: 'Registry',
+        problems: 'Problems',
+        generators: Sequence = GENERATORS,
+        summonable: Iterable[str] = SUMMONABLE,
+        starting_items: Iterable[str] = STARTING_ITEMS,
+        spells: Iterable | None = None,
+        conjured: Iterable[str] = CONJURED_ITEMS,
+    ) -> None:
         self.registry = registry
         self.problems = problems
         self.generator_ids = {g.id for g in generators}
@@ -37,7 +43,7 @@ class QuestValidator:
         self.spells = spells  # None = do not check spell rewards
         self.conjured = conjured
 
-    def check_chapter(self, chapter, quests):
+    def check_chapter(self, chapter: 'Chapter', quests: Sequence['Quest']) -> None:
         keys = {quest.key for quest in quests}
         stat_quests = {quest.key for quest in quests if any(isinstance(t, M.Custom) for t in quest.tasks)}
         manual_quests = {quest.key for quest in quests if any(isinstance(t, M.Check) for t in quest.tasks)}
@@ -58,11 +64,11 @@ class QuestValidator:
             for reward in quest.rewards:
                 self._reward(where, reward)
 
-    def _item(self, where, what, item_id):
+    def _item(self, where: str, what: str, item_id: str) -> None:
         if not self.registry.has_item(item_id):
             self.problems.add('%s: unknown item %s (%s)' % (where, item_id, what))
 
-    def _task(self, where, task):
+    def _task(self, where: str, task: 'Task') -> None:
         reg = self.registry
         if isinstance(task, M.Item):
             self._item(where, 'task', task.item)
@@ -86,7 +92,7 @@ class QuestValidator:
             elif task.kind not in ('block', 'entity_type'):
                 self.problems.add('%s: unsupported interaction kind %s' % (where, task.kind))
 
-    def _reward(self, where, reward):
+    def _reward(self, where: str, reward: 'Reward') -> None:
         if isinstance(reward, (M.Give, M.GiveStack)):
             self._item(where, 'reward', reward.item)
             if reward.item in self.conjured:

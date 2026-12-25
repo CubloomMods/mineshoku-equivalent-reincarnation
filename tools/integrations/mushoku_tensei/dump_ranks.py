@@ -11,6 +11,8 @@ import re
 import subprocess
 import tempfile
 import zipfile
+from pathlib import Path
+from typing import Any
 
 from tools.core.constants.paths import DATA, ROOT
 
@@ -18,9 +20,10 @@ CLASS = 'com/finndoesminecraft/mushokutensei/monster/MonsterKind'
 RANKS = ('F', 'E', 'D', 'C', 'B', 'A', 'S')
 
 
-def parse(javap_text):
+def parse(javap_text: str) -> dict:
     """{entity id: {"min", "max", "shape"}} from `javap -p -c -constants` of MonsterKind."""
-    out, current = {}, None
+    out: dict = {}
+    current: dict[str, Any] | None = None
     for line in javap_text.splitlines():
         text = re.search(r'// String (\w+)$', line)
         if text and current is None and text.group(1).isupper():
@@ -48,7 +51,7 @@ def parse(javap_text):
     return out
 
 
-def dump(jar):
+def dump(jar: str | Path) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         with zipfile.ZipFile(jar) as z:
             z.extract(CLASS + '.class', tmp)
@@ -61,7 +64,7 @@ def dump(jar):
     return parse(text)
 
 
-def main():
+def main() -> None:
     jar = next((ROOT / 'cache' / 'jars').glob('*mushoku_tensei*.jar'))
     data = dump(jar)
     (DATA / 'mob_ranks.json').write_text(json.dumps(data, indent=1, sort_keys=True), encoding='utf-8', newline='\n')

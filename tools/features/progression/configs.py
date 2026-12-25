@@ -1,5 +1,13 @@
 """Writes the Equivalent Access configuration (config/equivalent_access/*.json) from the economy data and the chapters' milestones."""
 
+from collections.abc import Sequence
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Chapter
+    from tools.features.progression.validate import Problems
+    from tools.shared.registry import Registry
 from tools.features.economy.data import (
     BASE_EMC_PER_MINUTE,
     EMC_MILESTONES,
@@ -22,11 +30,13 @@ from tools.integrations.mushoku_tensei.native_rules import FactIds
 from tools.shared.ids import hid, quest_id
 
 
-def _complete_quest_command(chapter_key, quest_key):
+def _complete_quest_command(chapter_key: str, quest_key: str) -> str:
     return complete_quest(quest_id(chapter_key, quest_key))
 
 
-def task_code(chapters, chapter_key, quest_key, problems=None):
+def task_code(
+    chapters: Sequence['Chapter'], chapter_key: str, quest_key: str, problems: 'Problems | None' = None
+) -> str | None:
     """The code FTB Quests gives the custom task of this quest (the one a milestone completes), or None when the quest has no such task."""
     for chapter in chapters:
         if chapter.key != chapter_key:
@@ -41,7 +51,7 @@ def task_code(chapters, chapter_key, quest_key, problems=None):
     return None
 
 
-def build_milestones(chapters, problems):
+def build_milestones(chapters: Sequence['Chapter'], problems: 'Problems') -> list[dict]:
     milestones = []
     for m in EMC_MILESTONES:
         if m.knowledge_set not in KNOWLEDGE_SETS:
@@ -83,17 +93,17 @@ def build_milestones(chapters, problems):
     return milestones
 
 
-def milestone_facts(milestones):
+def milestone_facts(milestones: list[dict]) -> dict:
     """The `facts` block: the saved-data paths the milestones' conditions name."""
     return FactIds.declare(i for m in milestones for i in fact_ids(m.get('requires', ())))
 
 
-def milestones_file(chapters, problems):
+def milestones_file(chapters: Sequence['Chapter'], problems: 'Problems') -> dict:
     milestones = build_milestones(chapters, problems)
     return config_files.milestones(milestone_facts(milestones), milestones)
 
 
-def write_all(out_dir, chapters, registry, problems):
+def write_all(out_dir: Path, chapters: Sequence['Chapter'], registry: 'Registry', problems: 'Problems') -> None:
     for name, items in KNOWLEDGE_SETS.items():
         for item in items:
             if not registry.has_item(item):

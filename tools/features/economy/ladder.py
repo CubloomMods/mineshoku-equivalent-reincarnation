@@ -4,6 +4,7 @@ Study (buying the Knowledge a rank needs) and spells are priced per rank. A rank
 between the previous rank's threshold and this rank's, so a player who already has some of it (from treatises or casting) pays only the rest.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from tools.features.economy.data import RANK_PRICES
@@ -20,21 +21,21 @@ class Rank:
     spell_price: int
 
     @property
-    def knowledge_span(self):
+    def knowledge_span(self) -> float:
         return self.knowledge - self.previous_knowledge
 
     @property
-    def study_total(self):
+    def study_total(self) -> int:
         """Study for the whole rank, for a player who starts it with nothing."""
         return round(self.knowledge_span * self.per_knowledge)
 
-    def study_price(self, have):
+    def study_price(self, have: int) -> int:
         """Study for a player who has `have` Knowledge: only what is missing, rounded up like the shop does."""
         missing = self.knowledge - max(have, self.previous_knowledge)
         return 0 if missing <= 0 else max(1, int(-(-(missing * self.per_knowledge - 1e-9) // 1)))
 
 
-def build_ranks(natives=NATIVE_RANKS, prices=RANK_PRICES):
+def build_ranks(natives: Sequence = NATIVE_RANKS, prices: Sequence = RANK_PRICES) -> tuple:
     by_name = {p.name: p for p in prices}
     ranks, previous = [], 0
     for native in natives:
@@ -49,12 +50,12 @@ def build_ranks(natives=NATIVE_RANKS, prices=RANK_PRICES):
 RANKS = build_ranks()
 
 
-def first_spell_stipend(ranks=RANKS):
+def first_spell_stipend(ranks: Sequence = RANKS) -> int:
     """What the first quest pays: the Study for Elementary and one Elementary spell, so a new player can choose any school."""
     return ranks[0].study_total + ranks[0].spell_price
 
 
-def path_cost(ranks, rank_index, schools=1, found_knowledge=0):
+def path_cost(ranks: Sequence, rank_index: int, schools: int = 1, found_knowledge: int = 0) -> int:
     """EMC to reach `rank_index` and buy one spell of it in each of `schools` schools. Knowledge already found in treatises
     (`found_knowledge` per school) is not bought."""
     per_school = (

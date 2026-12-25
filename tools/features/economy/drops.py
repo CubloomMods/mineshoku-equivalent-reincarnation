@@ -9,6 +9,11 @@ A dragon (shape DRAGON) also drops 1 to 3 dragon bones and dragon scales of its 
 read here: SCALES_PER_KILL is an input, marked assumed, to be replaced by a measurement. Vanilla hostile mobs drop a lesser stone 5% of the time.
 """
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.economy.emc_values import EmcValues
+
 RANK_ORDER = ('F', 'E', 'D', 'C', 'B', 'A', 'S')
 
 HIGH, GREATER, LESSER = ('mushoku_tensei:%s_magic_stone' % name for name in ('high', 'greater', 'lesser'))
@@ -43,7 +48,7 @@ SCALE_ITEM = {
 }
 
 
-def stone_drop(rank):
+def stone_drop(rank: str) -> tuple[str, float] | None:
     """(stone item, chance) that a creature of this rank drops one, or None."""
     if rank in ('S', 'A'):
         return HIGH, 1.0
@@ -54,14 +59,15 @@ def stone_drop(rank):
     return None
 
 
-def ranks_between(low, high):
+def ranks_between(low: str, high: str) -> tuple:
     """Every rank from `low` to `high` inclusive, as Mineshoku rolls them (taken as equally likely)."""
     a, b = RANK_ORDER.index(low), RANK_ORDER.index(high)
     return RANK_ORDER[min(a, b) : max(a, b) + 1]
 
 
-def expected_code_drops(creature, entry, emc):
+def expected_code_drops(creature: str, entry: dict | None, emc: 'EmcValues') -> float:
     """Expected EMC per kill of the drops Mineshoku adds in code. `creature` is the id without its namespace, `entry` its mob_ranks.json row."""
+    assert entry is not None
     ranks = ranks_between(entry['min'], entry['max'])
     total = 0.0
     for rank in ranks:
@@ -78,10 +84,11 @@ def expected_code_drops(creature, entry, emc):
     return total / len(ranks)
 
 
-def code_drop_chances(creature, entry):
+def code_drop_chances(creature: str, entry: dict | None) -> dict[str, float]:
     """{item: chance} that a wild kill of this creature drops the item, over the ranks it may roll (the scale item only for dragons)."""
+    assert entry is not None
     ranks = ranks_between(entry['min'], entry['max'])
-    chances = {}
+    chances: dict[str, float] = {}
     for rank in ranks:
         stone = stone_drop(rank)
         if stone:

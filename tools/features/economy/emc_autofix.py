@@ -4,6 +4,7 @@ Writes data/emc_pattern_drop.json and cache/exploits_remaining.txt; prints how m
 
 import json
 import sys
+from collections.abc import Iterable
 
 from tools.core.constants.paths import DATA, ROOT
 from tools.integrations.projecte.exploits import ExploitReport
@@ -16,11 +17,11 @@ REMAINING = ROOT / 'cache' / 'exploits_remaining.txt'
 class PatternDropper:
     """Drops heuristic ("pattern") values that cause exploits, so ProjectE derives those items from their recipes."""
 
-    def __init__(self, sources, already_dropped=()):
+    def __init__(self, sources: dict, already_dropped: Iterable[str] = ()) -> None:
         self.sources = sources
         self.dropped = set(already_dropped)
 
-    def apply(self, report):
+    def apply(self, report: 'ExploitReport') -> tuple:
         """Returns (newly dropped item ids, exploit lines that no pattern value explains)."""
         before = set(self.dropped)
         unexplained = []
@@ -32,7 +33,7 @@ class PatternDropper:
         return sorted(self.dropped - before), unexplained
 
 
-def main(argv):
+def main(argv: list[str]) -> int:
     if not argv:
         print(__doc__)
         return 2

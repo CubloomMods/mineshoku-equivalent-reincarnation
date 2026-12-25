@@ -1,15 +1,32 @@
 """Small layout helper so chapters read as a grid: Book.add(key, title, icon, col, row, ...)."""
 
+from collections.abc import Sequence
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Quest, Reward, Task
 from .model import Check, Quest
 
 
 class Book:
     """Collects quests of one chapter. col/row are grid cells (3 quest-units apart)."""
 
-    def __init__(self):
-        self.quests = []
+    def __init__(self) -> None:
+        self.quests: list[Quest] = []
 
-    def add(self, key, title, icon, col, row, deps=(), tasks=None, desc=(), rewards=(), subtitle=None):
+    def add(
+        self,
+        key: str,
+        title: str,
+        icon: str,
+        col: float,
+        row: float,
+        deps: Sequence[str] = (),
+        tasks: list['Task'] | None = None,
+        desc: Sequence[str] = (),
+        rewards: Sequence['Reward'] = (),
+        subtitle: str | None = None,
+    ) -> str:
         tasks = list(tasks) if tasks else [Check()]
         desc = list(desc)
         for hint in dict.fromkeys(getattr(t, 'hint', '') for t in tasks):  # each distinct hint once, in task order

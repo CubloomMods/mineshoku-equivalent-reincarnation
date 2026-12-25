@@ -20,3 +20,9 @@ ignore = ["E501", "UP031", "E402"]
 
 [tool.ruff.format]
 quote-style = "single"
+
+[tool.mypy]
+files = ["tools"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+ignore_missing_imports = true

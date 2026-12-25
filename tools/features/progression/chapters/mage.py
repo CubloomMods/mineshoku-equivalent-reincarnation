@@ -1,3 +1,8 @@
+from collections.abc import Callable
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Quest
 from tools.features.economy.ladder import RANKS, first_spell_stipend
 from tools.features.progression.registry import load_spell_ids
 from tools.integrations.mushoku_tensei import conditions as when
@@ -12,7 +17,7 @@ CHANTLESS = 'mushoku_tensei:chantless_casting'
 RANK = {r.name: r for r in RANKS}
 
 
-def in_any_school(*conditions):
+def in_any_school(*conditions: Callable[..., dict]) -> tuple:
     """One alternative per school: the quest is done when the conditions hold in any one school."""
     return tuple(tuple(c(school) for c in conditions) for school in NORMAL_SCHOOLS)
 
@@ -25,7 +30,7 @@ class MageChapter(Chapter):
     accent = (138, 108, 216)
     group = 'mineshoku'
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         b = Book()
         # --- the first steps: Knowledge, a spell, a cast
         b.add(
@@ -282,7 +287,7 @@ class MageChapter(Chapter):
         )
         return b.quests
 
-    def detections(self):
+    def detections(self) -> list:
         spells = load_spell_ids()
         out = [
             Detection('mage_study', 'study', in_any_school(lambda s: when.knowledge(s, 10))),

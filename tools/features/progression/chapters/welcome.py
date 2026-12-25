@@ -11,7 +11,7 @@ class WelcomeChapter(Chapter):
     accent = (232, 192, 96)
     group = ''
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         return [
             Quest(
                 'premise',

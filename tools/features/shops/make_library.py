@@ -12,6 +12,7 @@ Buying runs `mushoku spell give`, so the player gets the skill, not a consumable
 """
 
 import json
+from collections.abc import Iterable, Sequence
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.ladder import RANKS
@@ -35,18 +36,24 @@ SCHOOLS = [
 
 
 class LibraryBuilder:
-    def __init__(self, spells, names, ranks=RANKS, schools=SCHOOLS):
+    def __init__(
+        self,
+        spells: Iterable,
+        names: dict[str, str],
+        ranks: Sequence = RANKS,
+        schools: Sequence[tuple[str, str, str]] = SCHOOLS,
+    ) -> None:
         self.spells, self.names, self.ranks, self.schools = spells, names, ranks, schools
         self.rank_index = {r.name: i for i, r in enumerate(ranks)}
         self.conditions = Conditions({sid: label for sid, label, _ in schools})
         self.study = StudyBuilder(ranks, schools)
 
-    def spell_name(self, spell):
+    def spell_name(self, spell: dict) -> str:
         return self.names.get(
             'spell.' + spell['id'].replace(':', '.'), spell['id'].split(':')[1].replace('_', ' ').title()
         )
 
-    def requirements(self, spell):
+    def requirements(self, spell: dict) -> list:
         rank = self.ranks[self.rank_index[spell['rank']]]
         out = [self.conditions.can_cast()]
         for school in (spell['school'], spell.get('secondary') or None):
@@ -58,7 +65,7 @@ class LibraryBuilder:
         out.append(conditions.lacks(FactIds.SPELLS, spell['id'], 'Already learned'))
         return out
 
-    def entry(self, spell):
+    def entry(self, spell: dict) -> dict:
         rank = self.ranks[self.rank_index[spell['rank']]]
         return shops.library_entry(
             entry_id=spell['id'].split(':')[1],
@@ -72,7 +79,7 @@ class LibraryBuilder:
             requires=self.requirements(spell),
         )
 
-    def rows(self, school):
+    def rows(self, school: str) -> list:
         """Study and spells of one school in the order a player meets them: each rank's Study, then that rank's spells."""
         spells = sorted(
             (s for s in self.spells if s['school'] == school),
@@ -84,13 +91,13 @@ class LibraryBuilder:
             rows += [self.entry(s) for s in spells if self.rank_index[s['rank']] == index]
         return rows
 
-    def facts(self):
+    def facts(self) -> dict:
         ids = [FactIds.SPELLS, FactIds.ORIGIN]
         for sid, _, _ in self.schools:
             ids += [FactIds.knowledge(sid), FactIds.proficiency(sid)]
         return FactIds.declare(ids)
 
-    def build(self):
+    def build(self) -> dict:
         entries = []
         for school, _, _ in self.schools:
             entries += self.rows(school)
@@ -105,7 +112,7 @@ class LibraryBuilder:
         )
 
 
-def main():
+def main() -> None:
     spells = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
     names = json.loads((DATA / 'spell_names.json').read_text(encoding='utf-8'))
     shop = LibraryBuilder(spells, names).build()

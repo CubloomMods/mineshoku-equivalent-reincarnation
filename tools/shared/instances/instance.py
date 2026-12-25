@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -33,7 +34,7 @@ class ProcessInfo:
     command_line: str
 
 
-def list_processes():
+def list_processes() -> list:
     """All running processes (Windows via PowerShell, elsewhere via ps)."""
     if os.name == 'nt':
         script = 'Get-CimInstance Win32_Process | Select-Object ProcessId,Name,CommandLine | ConvertTo-Json -Compress'
@@ -50,24 +51,24 @@ def list_processes():
     return found
 
 
-def parse_process_json(text):
+def parse_process_json(text: str) -> list:
     data = json.loads(text) if text.strip() else []
     if isinstance(data, dict):
         data = [data]
     return [ProcessInfo(int(p['ProcessId']), p.get('Name') or '', p.get('CommandLine') or '') for p in data]
 
 
-def _normal(path_text):
+def _normal(path_text: object) -> str:
     return str(path_text).replace('\\', '/').lower()
 
 
-def java_processes_in(directory, processes):
+def java_processes_in(directory: Path, processes: list) -> list:
     """Java processes whose command line mentions `directory` (the instance's folder)."""
     where = _normal(Path(directory).resolve())
     return [p for p in processes if p.name.lower().startswith('java') and where in _normal(p.command_line)]
 
 
-def dedicated_servers(processes):
+def dedicated_servers(processes: list) -> list:
     """A dedicated NeoForge server is started with relative arguments, so its folder never appears in the command line.
     Be conservative: any java process running `nogui` with NeoForge counts, whichever folder it belongs to."""
     return [
@@ -89,7 +90,7 @@ class InstanceLayout:
     own_jar_patterns: tuple = ()  # globs relative to root: jars built by the pack's own add-ons
     loader_version: str = ''
 
-    def own_jars(self):
+    def own_jars(self) -> list:
         """One jar per pattern: none means it was not built, several would install a mod twice."""
         jars = []
         for pattern in self.own_jar_patterns:
@@ -108,18 +109,18 @@ class InstanceLayout:
 class TestInstance:
     __test__ = False  # not a unittest case
 
-    def __init__(self, layout, directory, side, lister=list_processes):
+    def __init__(self, layout: 'InstanceLayout', directory: Path, side: str, lister: Callable = list_processes) -> None:
         self.layout, self.directory, self.side, self._list = layout, Path(directory), side, lister
 
     @property
-    def mods_dir(self):
+    def mods_dir(self) -> Path:
         return (self.layout.client_game_dir if self.side == 'client' else self.layout.server_dir) / 'mods'
 
-    def running(self):
+    def running(self) -> list:
         processes = self._list()
         return dedicated_servers(processes) if self.side == 'server' else java_processes_in(self.directory, processes)
 
-    def ensure_stopped(self):
+    def ensure_stopped(self) -> None:
         found = self.running()
         if found:
             raise InstanceRunningError(
@@ -127,7 +128,7 @@ class TestInstance:
                 % (self.side, ', '.join(str(p.pid) for p in found))
             )
 
-    def install_mods(self):
+    def install_mods(self) -> int:
         """Replace the instance's mods with the locked set (server skips client-only mods) plus the pack's own jars."""
         self.ensure_stopped()
         self.mods_dir.mkdir(parents=True, exist_ok=True)
@@ -144,14 +145,14 @@ class TestInstance:
             shutil.copy(jar, self.mods_dir / jar.name)
         return len(list(self.mods_dir.glob('*.jar')))
 
-    def install_overrides(self):
+    def install_overrides(self) -> None:
         """Copy the pack's configs, scripts and quests over the instance."""
         self.ensure_stopped()
         target = self.layout.client_game_dir if self.side == 'client' else self.layout.server_dir
         shutil.copytree(self.layout.overrides, target, dirs_exist_ok=True)
 
 
-def parse_commands(text):
+def parse_commands(text: str) -> list:
     """Command file: one `<seconds to wait> <console command>` per line; blank lines and `#` comments are ignored."""
     commands = []
     for number, line in enumerate(text.splitlines(), 1):
@@ -178,14 +179,14 @@ class ServerRunner:
     shutdown_timeout: float = 300.0
 
     @classmethod
-    def for_neoforge(cls, instance, loader_version):
+    def for_neoforge(cls, instance: 'TestInstance', loader_version: str) -> 'ServerRunner':
         args = 'win_args.txt' if os.name == 'nt' else 'unix_args.txt'
         return cls(
             instance,
             ['java', '@user_jvm_args.txt', '@libraries/net/neoforged/neoforge/%s/%s' % (loader_version, args), 'nogui'],
         )
 
-    def run(self, commands, log_path):
+    def run(self, commands: list[tuple[float, str]], log_path: Path) -> int:
         self.instance.ensure_stopped()
         server_dir = self.instance.layout.server_dir
         with open(log_path, 'w', encoding='utf-8') as log:
@@ -203,6 +204,7 @@ class ServerRunner:
                     self._send(process, command)
                 time.sleep(self.stop_delay)
                 self._send(process, 'stop')
+                assert process.stdin is not None
                 process.stdin.close()
                 return process.wait(timeout=self.shutdown_timeout)
             except (subprocess.TimeoutExpired, BrokenPipeError):
@@ -213,6 +215,7 @@ class ServerRunner:
                     process.kill()
 
     @staticmethod
-    def _send(process, command):
+    def _send(process: subprocess.Popen, command: str) -> None:
+        assert process.stdin is not None
         process.stdin.write(command + '\n')
         process.stdin.flush()

@@ -1,5 +1,9 @@
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Quest
 from ..dsl import Book
-from ..model import Chapter, Compass, Structure, Voucher
+from ..model import Chapter, Compass, Reward, Structure, Voucher
 
 
 class ExplorationChapter(Chapter):
@@ -106,7 +110,7 @@ class ExplorationChapter(Chapter):
         ),
     ]
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         b = Book()
         b.add(
             'compass',
@@ -123,7 +127,7 @@ class ExplorationChapter(Chapter):
         )
         prev = 'compass'
         for i, (key, title, struct, icon, text, vouch, nxt) in enumerate(self.STOPS):
-            rewards = [Voucher(vouch)]
+            rewards: list[Reward] = [Voucher(vouch)]
             if nxt:
                 rewards.append(Compass(nxt))
             col, row = (i + 1) % 4, (i + 1) // 4

@@ -7,6 +7,7 @@ Verified against mushoku_tensei-0.1.0-alpha-m195 (decompiled `Progression`, `Spe
     spell bought at the learning threshold could be hidden: the Library asks for the larger of the two in the spell's own school.
 """
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 MINESHOKU_FILE = 'mushoku_tensei-0.1.0-alpha-m195.jar'  # the build these numbers were read from; test_native_rules fails when the pin moves
@@ -23,7 +24,7 @@ class NativeRank:
     tab_knowledge: int  # best-school Knowledge needed to open this rank's Magic tab
 
     @property
-    def knowledge(self):
+    def knowledge(self) -> int:
         """The Knowledge the Library asks for: enough to learn the spell and to see it in the Magic screen."""
         return max(self.learn_knowledge, self.tab_knowledge)
 
@@ -56,11 +57,11 @@ class MagicFacts:
     """Where Mineshoku keeps the numbers the shop and the quests read, as paths into the player's saved data."""
 
     @staticmethod
-    def knowledge(school):
+    def knowledge(school: str) -> str:
         return '%s.knowledge.%s' % (MAGIC_ATTACHMENT, school)
 
     @staticmethod
-    def proficiency(school):
+    def proficiency(school: str) -> str:
         return '%s.proficiency.%s' % (MAGIC_ATTACHMENT, school)
 
     SPELLS = MAGIC_ATTACHMENT + '.spells'
@@ -69,7 +70,7 @@ class MagicFacts:
     TECHNIQUES = SWORD_ATTACHMENT + '.techniques'
 
     @staticmethod
-    def touki(field):
+    def touki(field: str) -> str:
         return '%s.%s' % (TOUKI_ATTACHMENT, field)
 
 
@@ -82,21 +83,21 @@ class FactIds:
     TECHNIQUES = 'sword_techniques'
 
     @staticmethod
-    def knowledge(school):
+    def knowledge(school: str) -> str:
         return school + '_knowledge'
 
     @staticmethod
-    def proficiency(school):
+    def proficiency(school: str) -> str:
         return school + '_proficiency'
 
     @staticmethod
-    def touki(field):
+    def touki(field: str) -> str:
         if field not in TOUKI_FIELDS:
             raise ValueError('Mineshoku saves no Battle Aura field %r' % field)
         return 'touki_' + field
 
     @classmethod
-    def path(cls, fact_id):
+    def path(cls, fact_id: str) -> str:
         fixed = {
             cls.SPELLS: MagicFacts.SPELLS,
             cls.SKILLS: MagicFacts.SKILLS,
@@ -113,5 +114,5 @@ class FactIds:
         raise KeyError('no known path for fact %r' % fact_id)
 
     @classmethod
-    def declare(cls, fact_ids):
+    def declare(cls, fact_ids: Iterable[str]) -> dict[str, str]:
         return {fact_id: cls.path(fact_id) for fact_id in sorted(set(fact_ids))}

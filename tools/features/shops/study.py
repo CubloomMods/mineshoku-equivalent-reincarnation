@@ -6,6 +6,8 @@ proficiency has reached the rank's, and closes when the threshold is reached (ne
 that the Knowledge really is there and refunds otherwise.
 """
 
+from collections.abc import Sequence
+
 from tools.features.shops.gates import Conditions
 from tools.integrations.equivalent_access import conditions, shops
 from tools.integrations.mushoku_tensei import commands, items
@@ -15,11 +17,11 @@ ICON_TIERS = 5  # Mineshoku treatises come in five tiers; higher ranks show the 
 
 
 class StudyBuilder:
-    def __init__(self, ranks, schools):
+    def __init__(self, ranks: Sequence, schools: Sequence[tuple[str, str, str]]) -> None:
         self.ranks, self.label = ranks, {sid: label for sid, label, _ in schools}
         self.conditions = Conditions(self.label)
 
-    def requirements(self, school, index):
+    def requirements(self, school: str, index: int) -> list:
         rank = self.ranks[index]
         out = [self.conditions.can_cast()]
         if rank.proficiency:
@@ -36,7 +38,7 @@ class StudyBuilder:
         )
         return out
 
-    def entry(self, school, index):
+    def entry(self, school: str, index: int) -> dict:
         rank, name = self.ranks[index], self.label[school]
         fact = FactIds.knowledge(school)
         return shops.study_entry(
@@ -52,5 +54,5 @@ class StudyBuilder:
             verify=[conditions.at_least(fact, rank.knowledge, label='%s Knowledge' % name)],
         )
 
-    def entries(self, school):
+    def entries(self, school: str) -> list:
         return [self.entry(school, i) for i in range(len(self.ranks))]

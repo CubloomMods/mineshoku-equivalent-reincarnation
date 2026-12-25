@@ -2,20 +2,21 @@
 
 import random
 import zlib
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
 PIXELS_PER_UNIT = 48
 
 
-def clear_stale(out_dir):
+def clear_stale(out_dir: Path) -> None:
     """Chapters that no longer exist must not leave art behind."""
     if out_dir.is_dir():
         for stale in out_dir.glob('bg_*.png'):
             stale.unlink()
 
 
-def paint(key, w_units, h_units, accent, out_dir):
+def paint(key: str, w_units: float, h_units: float, accent: tuple, out_dir: Path) -> None:
     random.seed(zlib.crc32(key.encode()) & 0xFFFF)  # str hash() differs per run; crc32 keeps the art reproducible
     px = PIXELS_PER_UNIT
     W, H = int(w_units * px), int(h_units * px)

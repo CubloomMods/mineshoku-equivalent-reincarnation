@@ -7,6 +7,7 @@ Exit code 1 if any reference does not exist in the game.
 """
 
 import sys
+from pathlib import Path
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR, QUEST_ART_DIR, QUEST_DIR
 from tools.features.economy.emc_values import EmcValues
@@ -18,12 +19,12 @@ from tools.features.progression.validate import Problems, QuestValidator
 from tools.integrations.ftbquests import snbt
 
 
-def write_text(path, text):
+def write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding='utf-8', newline='\n')
 
 
-def main():
+def main() -> int:
     registry, problems = load_registry(), Problems()
     validator = QuestValidator(registry, problems, spells=load_spell_ids())
 

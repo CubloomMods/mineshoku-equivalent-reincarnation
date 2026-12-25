@@ -14,7 +14,7 @@ class GeneratorSpec:
     income_per_minute: int
     cost_growth: float = 1.25
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.base_cost <= 0 or self.income_per_minute <= 0 or self.cost_growth < 1:
             raise ValueError('generator %s: cost and income must be positive and growth >= 1' % self.id)
 
@@ -49,7 +49,7 @@ class Haul:
     per_hour: float
 
     @property
-    def emc_per_hour(self):
+    def emc_per_hour(self) -> float:
         return self.emc * self.per_hour
 
 
@@ -61,7 +61,7 @@ class ActiveStage:
     from_hour: float
     hauls: tuple
 
-    def emc_per_hour(self, efficiency):
+    def emc_per_hour(self, efficiency: float) -> float:
         """`efficiency` is the share of an hour actually spent hauling (the rest is building, travelling, dying)."""
         return sum(h.emc_per_hour for h in self.hauls) * efficiency
 

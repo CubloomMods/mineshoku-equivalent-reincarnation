@@ -7,14 +7,16 @@ Stones, dragon parts and other rare drops that Mineshoku adds in code are NOT in
 
 import json
 import zipfile
+from pathlib import Path
 
 from tools.core.constants.paths import DATA, ROOT
 
 PREFIX = 'data/mushoku_tensei/loot_table/entities/'
 
 
-def count_range(functions):
-    low = high = 1
+def count_range(functions: list) -> tuple:
+    low: float = 1
+    high: float = 1
     for f in functions or ():
         if f['function'] != 'minecraft:set_count':
             raise ValueError('unsupported loot function ' + f['function'])
@@ -25,7 +27,7 @@ def count_range(functions):
     return low, high
 
 
-def parse_table(table):
+def parse_table(table: dict) -> list:
     pools = []
     for pool in table.get('pools', ()):
         if pool.get('conditions'):
@@ -43,7 +45,7 @@ def parse_table(table):
     return pools
 
 
-def dump(jar):
+def dump(jar: str | Path) -> dict:
     out = {}
     with zipfile.ZipFile(jar) as z:
         for name in sorted(z.namelist()):
@@ -52,7 +54,7 @@ def dump(jar):
     return out
 
 
-def main():
+def main() -> None:
     jar = next((ROOT / 'cache' / 'jars').glob('*mushoku_tensei*.jar'))
     data = dump(jar)
     (DATA / 'mob_loot.json').write_text(json.dumps(data, indent=1, sort_keys=True), encoding='utf-8', newline='\n')

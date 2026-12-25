@@ -39,6 +39,7 @@ jobs:
         run: |
           ruff format --check tools tests
           ruff check tools tests
+          mypy
 
       - name: Standards
         run: |

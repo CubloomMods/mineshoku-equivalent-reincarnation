@@ -24,7 +24,7 @@ from tools.shared.instances.instance import (
 )
 
 
-def pack_layout():
+def pack_layout() -> 'InstanceLayout':
     config = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))
     return InstanceLayout(
         root=ROOT,
@@ -39,7 +39,7 @@ def pack_layout():
     )
 
 
-def main(argv):
+def main(argv: list[str]) -> int:
     if not argv:
         print(__doc__)
         return 2

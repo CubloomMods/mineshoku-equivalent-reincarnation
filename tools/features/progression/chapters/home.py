@@ -1,3 +1,7 @@
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Quest
 from ..dsl import Book
 from ..model import Advancement, Chapter, Give, Interact, Item, Stat, Voucher
 
@@ -10,7 +14,7 @@ class HomeChapter(Chapter):
     accent = (120, 170, 90)
     group = 'world'
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         b = Book()
         b.add(
             'shelter',

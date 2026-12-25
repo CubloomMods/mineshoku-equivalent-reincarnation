@@ -6,6 +6,11 @@ the best moment to stop investing and save. Every quest reward worth EMC is adde
 Three playstyles (economy/data.py PLAYSTYLES) pay for Study and spells differently. All hours are estimates from an assumed income, not measurements.
 """
 
+from collections.abc import Sequence
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.economy.rewards import RewardSchedule
 import sys
 from bisect import bisect_right
 from dataclasses import dataclass
@@ -19,7 +24,9 @@ NEVER = float('inf')
 class ActiveIncome:
     """EMC per minute earned by playing, as a step function of play time (the stages of ACTIVE_STAGES)."""
 
-    def __init__(self, stages=ACTIVE_STAGES, efficiency=HAUL_EFFICIENCY, lumps=()):
+    def __init__(
+        self, stages: tuple = ACTIVE_STAGES, efficiency: float = HAUL_EFFICIENCY, lumps: Sequence = ()
+    ) -> None:
         """`lumps` are one-off payments (minute, emc), such as quest rewards; they must come after minute 0."""
         self.starts = [s.from_hour * 60 for s in stages]
         self.rates = [s.emc_per_hour(efficiency) / 60 for s in stages]
@@ -31,21 +38,21 @@ class ActiveIncome:
         )  # every minute at which the rate or the balance jumps
 
     @classmethod
-    def none(cls):
+    def none(cls) -> 'ActiveIncome':
         return cls(stages=(), efficiency=0)
 
-    def per_minute(self, minute):
+    def per_minute(self, minute: float) -> float:
         rate = 0.0
         for start, r in zip(self.starts, self.rates, strict=True):
             if minute >= start:
                 rate = r
         return rate
 
-    def next_change(self, minute):
+    def next_change(self, minute: float) -> float:
         at = bisect_right(self._changes, minute)
         return self._changes[at] if at < len(self._changes) else NEVER
 
-    def balance_at(self, minute, balance, passive_per_minute, until):
+    def balance_at(self, minute: float, balance: float, passive_per_minute: float, until: float) -> float:
         """The balance at minute `until` when nothing is bought on the way (lumps at `until` included)."""
         while minute < until:
             end = min(self.next_change(minute), until)
@@ -53,7 +60,7 @@ class ActiveIncome:
             minute = end
         return balance
 
-    def advance(self, minute, balance, passive_per_minute, price):
+    def advance(self, minute: float, balance: float, passive_per_minute: float, price: float) -> tuple[float, float]:
         """(minute, balance) at the moment the balance first reaches `price`, saving from now on with the given passive income."""
         while balance < price:
             rate = passive_per_minute + self.per_minute(minute)
@@ -73,11 +80,11 @@ class Snapshot:
 
 
 class Timeline:
-    def __init__(self, snapshots, active=None):
+    def __init__(self, snapshots: list, active: 'ActiveIncome | None' = None) -> None:
         self.snapshots = snapshots
         self.active = active or ActiveIncome.none()
 
-    def hours_to_afford(self, price):
+    def hours_to_afford(self, price: float) -> float | None:
         """Earliest time the player could pay `price`, choosing the best moment to stop investing and start saving."""
         best = NEVER
         for snap in self.snapshots:
@@ -87,18 +94,25 @@ class Timeline:
 
 
 class EfficientPlayer:
-    def __init__(self, generators=GENERATORS, base_income=BASE_EMC_PER_MINUTE, starting_emc=0, active=None, grants=()):
+    def __init__(
+        self,
+        generators: Sequence = GENERATORS,
+        base_income: float = BASE_EMC_PER_MINUTE,
+        starting_emc: float = 0,
+        active: 'ActiveIncome | None' = None,
+        grants: Sequence = (),
+    ) -> None:
         """`grants` are generators given for free (Deeds): (minute, index into `generators`)."""
         self.generators, self.base_income, self.starting_emc = generators, base_income, starting_emc
         self.active = active or ActiveIncome.none()
         self.grants = sorted(grants)
 
-    def run(self, horizon_hours=700):
+    def run(self, horizon_hours: float = 700) -> 'Timeline':
         owned = [0] * len(self.generators)
         minute, balance, passive = 0.0, float(self.starting_emc), float(self.base_income)
         snapshots = [Snapshot(minute, balance, passive)]
 
-        def cost(i):
+        def cost(i: int) -> float:
             return self.generators[i].base_cost * self.generators[i].cost_growth ** owned[i]
 
         grants = list(self.grants)
@@ -122,7 +136,7 @@ class EfficientPlayer:
         return Timeline(snapshots, self.active)
 
 
-def reward_schedule():
+def reward_schedule() -> 'RewardSchedule':
     from tools.features.economy.emc_values import EmcValues
     from tools.features.economy.rewards import RewardSchedule
     from tools.features.progression.chapters import ALL
@@ -130,13 +144,13 @@ def reward_schedule():
     return RewardSchedule(ALL, EmcValues.load(), GENERATORS)
 
 
-def default_timeline(rewards=True):
+def default_timeline(rewards: bool = True) -> 'Timeline':
     schedule = reward_schedule() if rewards else None
     lumps, grants = (schedule.lumps(), schedule.grants()) if schedule else ((), ())
     return EfficientPlayer(starting_emc=0, active=ActiveIncome(lumps=lumps), grants=grants).run()
 
 
-def path_rows(timeline, ranks=RANKS, playstyles=PLAYSTYLES):
+def path_rows(timeline: 'Timeline', ranks: Sequence = RANKS, playstyles: Sequence = PLAYSTYLES) -> list:
     """For each rank: its spell price and, per playstyle, what the path costs in all and the hours that takes."""
     rows = []
     for i, r in enumerate(ranks):
@@ -147,7 +161,7 @@ def path_rows(timeline, ranks=RANKS, playstyles=PLAYSTYLES):
     return rows
 
 
-def main(argv):
+def main(argv: list[str]) -> int:
     schedule = reward_schedule()
     totals = schedule.totals()
     timeline = default_timeline()

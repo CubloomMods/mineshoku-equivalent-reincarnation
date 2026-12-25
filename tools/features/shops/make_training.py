@@ -4,6 +4,11 @@ A sigil is sold only to a player who has defeated that creature before. What it 
 included, so its price is a little above what it is expected to drop (economy/training.py, economy/drops.py).
 """
 
+from collections.abc import Iterable, Sequence
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Chapter
 import json
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
@@ -15,11 +20,11 @@ from tools.features.progression.chapters import ALL
 from tools.integrations.equivalent_access import items, shops
 
 
-def display_name(creature):
+def display_name(creature: str) -> str:
     return creature.replace('_', ' ').title()
 
 
-def item_name(item):
+def item_name(item: str) -> str:
     name = item.split(':', 1)[1]
     if name.startswith('dragon_scale_'):
         kind = name[len('dragon_scale_') :]
@@ -27,7 +32,7 @@ def item_name(item):
     return name.replace('_', ' ').title()
 
 
-def drop_lines(creature, entry, emc, keep=SUMMON_CODE_DROP_KEEP):
+def drop_lines(creature: str, entry: dict | None, emc: 'EmcValues', keep: float = SUMMON_CODE_DROP_KEEP) -> list[str]:
     """What a summoned creature may drop beyond its usual loot, one short line each ("Lesser Magic Stone: up to 10%"), most valuable first.
     The sums are the player's: the item's own tooltip shows its EMC and the row shows the price."""
     lines = []
@@ -36,7 +41,14 @@ def drop_lines(creature, entry, emc, keep=SUMMON_CODE_DROP_KEEP):
     return lines
 
 
-def build(chapters=ALL, categories=TRAINING_CATEGORIES, summonable=SUMMONABLE, loot=None, emc=None, ranks=None):
+def build(
+    chapters: Sequence['Chapter'] = ALL,
+    categories: Sequence = TRAINING_CATEGORIES,
+    summonable: Iterable[str] = SUMMONABLE,
+    loot: dict | None = None,
+    emc: 'EmcValues | None' = None,
+    ranks: dict | None = None,
+) -> dict:
     loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8')) if loot is None else loot
     emc = EmcValues.load() if emc is None else emc
     ranks = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8')) if ranks is None else ranks
@@ -67,7 +79,7 @@ def build(chapters=ALL, categories=TRAINING_CATEGORIES, summonable=SUMMONABLE, l
     )
 
 
-def main():
+def main() -> None:
     shop = build()
     shops.write_shop(EA_CONFIG_DIR, shop)
     print('%d sigils in %d tabs' % (len(shop['entries']), len(shop['categories'])))

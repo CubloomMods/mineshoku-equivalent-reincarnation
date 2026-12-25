@@ -5,6 +5,12 @@ the next required kill. A WARNING is worth a look: partial overlap, a retry sigi
 `data/reward_ratchet.txt` lists the errors that exist today; a new error fails the build and a listed one that is gone must be removed.
 """
 
+from collections.abc import Sequence
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.economy.emc_values import EmcValues
+    from tools.features.progression.model import Chapter, Give, GiveStack, Quest, Sigil
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -20,7 +26,7 @@ class Finding:
     text: str
 
     @property
-    def key(self):
+    def key(self) -> str:
         return '%s: %s -> %s' % (self.kind, self.where, self.other)
 
 
@@ -29,14 +35,14 @@ class PolicyReport:
     errors: tuple
     warnings: tuple
 
-    def unexpected(self, ratchet):
+    def unexpected(self, ratchet: set[str]) -> list:
         return [f for f in self.errors if f.key not in ratchet]
 
-    def stale(self, ratchet):
+    def stale(self, ratchet: set[str]) -> list[str]:
         return sorted(set(ratchet) - {f.key for f in self.errors})
 
 
-def read_ratchet(path):
+def read_ratchet(path: Path) -> set[str]:
     """The tolerated errors: one finding key per line, `#` starts a comment."""
     return {
         line.strip()
@@ -46,15 +52,17 @@ def read_ratchet(path):
 
 
 class RewardPolicy:
-    def __init__(self, emc_values, item_warn_emc=ITEM_REWARD_WARN_EMC):
+    def __init__(self, emc_values: 'EmcValues', item_warn_emc: int = ITEM_REWARD_WARN_EMC) -> None:
         self.emc, self.item_warn_emc = emc_values, item_warn_emc
 
-    def check(self, chapters):
+    def check(self, chapters: Sequence['Chapter']) -> 'PolicyReport':
         quests = [(chapter.key, quest) for chapter in chapters for quest in chapter.quests()]
         ancestors = {chapter.key: self._ancestors(chapter.quests()) for chapter in chapters}
         item_tasks = [(c, q, t) for c, q in quests for t in q.tasks if isinstance(t, M.Item) and not t.crafted]
         kill_tasks = [(c, q, t) for c, q in quests for t in q.tasks if isinstance(t, M.Kill)]
-        errors, warnings, given = [], [], {}
+        errors: list[Finding] = []
+        warnings: list[Finding] = []
+        given: dict[tuple, list[str]] = {}
         for chapter_key, quest in quests:
             where = '%s/%s' % (chapter_key, quest.key)
             for reward in quest.rewards:
@@ -76,7 +84,7 @@ class RewardPolicy:
         return PolicyReport(tuple(sorted(errors, key=lambda f: f.key)), tuple(sorted(warnings, key=lambda f: f.key)))
 
     @staticmethod
-    def _ancestors(quests):
+    def _ancestors(quests: Sequence['Quest']) -> dict:
         deps = {q.key: set(q.deps) for q in quests}
         out = {}
         for key in deps:
@@ -90,13 +98,25 @@ class RewardPolicy:
         return out
 
     @staticmethod
-    def _reached_first(chapter_key, quest, other_chapter, other_quest, ancestors):
+    def _reached_first(
+        chapter_key: str, quest: 'Quest', other_chapter: str, other_quest: 'Quest', ancestors: dict
+    ) -> bool:
         """True when the player must already have finished `other_quest` before `quest`'s reward exists."""
         return other_chapter == chapter_key and (
             other_quest.key == quest.key or other_quest.key in ancestors[chapter_key][quest.key]
         )
 
-    def _item_reward(self, reward, chapter_key, quest, where, ancestors, item_tasks, errors, warnings):
+    def _item_reward(
+        self,
+        reward: 'Give | GiveStack',
+        chapter_key: str,
+        quest: 'Quest',
+        where: str,
+        ancestors: dict,
+        item_tasks: list,
+        errors: list,
+        warnings: list,
+    ) -> None:
         for task_chapter, task_quest, task in item_tasks:
             if task.item != reward.item or self._reached_first(chapter_key, quest, task_chapter, task_quest, ancestors):
                 continue
@@ -132,7 +152,17 @@ class RewardPolicy:
                 )
             )
 
-    def _sigil(self, reward, chapter_key, quest, where, ancestors, kill_tasks, errors, warnings):
+    def _sigil(
+        self,
+        reward: 'Sigil',
+        chapter_key: str,
+        quest: 'Quest',
+        where: str,
+        ancestors: dict,
+        kill_tasks: list,
+        errors: list,
+        warnings: list,
+    ) -> None:
         for kill_chapter, kill_quest, task in kill_tasks:
             if task.entity != reward.entity:
                 continue

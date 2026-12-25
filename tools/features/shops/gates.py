@@ -10,13 +10,13 @@ SHORT_SCHOOL = {'healing': 'Heal', 'detoxification': 'Detox', 'barrier': 'Barr',
 class Conditions:
     """The Library's requirements, with the words the player reads."""
 
-    def __init__(self, labels):
+    def __init__(self, labels: dict[str, str]) -> None:
         self.label = labels  # school id -> display name
 
-    def short(self, school):
+    def short(self, school: str) -> str:
         return SHORT_SCHOOL.get(school, self.label[school])
 
-    def proficiency(self, school, minimum):
+    def proficiency(self, school: str, minimum: float) -> dict:
         return conditions.at_least(
             FactIds.proficiency(school),
             minimum,
@@ -24,7 +24,7 @@ class Conditions:
             short='%s prof' % self.short(school),
         )
 
-    def knowledge(self, school, minimum):
+    def knowledge(self, school: str, minimum: float) -> dict:
         return conditions.at_least(
             FactIds.knowledge(school),
             minimum,
@@ -32,6 +32,6 @@ class Conditions:
             short='%s know' % self.short(school),
         )
 
-    def can_cast(self):
+    def can_cast(self) -> dict:
         """Players of the manaless origin cannot cast at all, so nothing in the Library is for them."""
         return conditions.below(FactIds.ORIGIN, MANALESS_ORIGIN, label='Your origin cannot use magic', short='No mana')

@@ -11,7 +11,7 @@ import json
 import zipfile
 
 
-def _jar():
+def _jar() -> str:
     jars = glob.glob('cache/jars/*mushoku_tensei*.jar')
     if not jars:
         raise SystemExit(
@@ -20,11 +20,8 @@ def _jar():
     return jars[0]
 
 
-JAR = _jar()
-
-
 class Band:
-    def __init__(self, name, items):
+    def __init__(self, name: str, items: dict[str, int]) -> None:
         self.name, self.items = name, items  # items: {item_id: emc}
 
 
@@ -79,21 +76,21 @@ MANUAL = {'mushoku_tensei:archmage_staff': 500_000}
 OVERHEAD = 4096  # only used by the report below to sanity-check derived values
 
 
-def rare_prices():
-    out = {}
+def rare_prices() -> dict[str, int]:
+    out: dict[str, int] = {}
     for b in BANDS:
         out.update(b.items)
     return out
 
 
-def _ingredients(recipe):
+def _ingredients(recipe: dict) -> dict:
     """Return {item_id: count} for the ingredients of one recipe (shaped, shapeless, smithing, etc.)."""
-    counts = {}
+    counts: dict = {}
 
-    def add(i):
+    def add(i: object) -> None:
         counts[i] = counts.get(i, 0) + 1
 
-    def ing_item(x):
+    def ing_item(x: object) -> str | None:
         if isinstance(x, dict):
             return x.get('item') or x.get('id')
         return x if isinstance(x, str) else None
@@ -116,10 +113,10 @@ def _ingredients(recipe):
     return counts
 
 
-def derived_prices(prices):
+def derived_prices(prices: dict) -> dict[str, int]:
     """Crafted items that contain rare ingredients: sum of rare ingredient prices + OVERHEAD."""
-    out = {}
-    z = zipfile.ZipFile(JAR)
+    out: dict[str, int] = {}
+    z = zipfile.ZipFile(_jar())
     for name in z.namelist():
         if not name.startswith('data/mushoku_tensei/recipe/') or not name.endswith('.json'):
             continue
@@ -135,14 +132,14 @@ def derived_prices(prices):
     return out
 
 
-def all_prices():
+def all_prices() -> dict[str, int]:
     """Explicit values written to custom_emc.json: only the rare drop items themselves."""
     out = rare_prices()
     out.update(MANUAL)
     return out
 
 
-def derived_items():
+def derived_items() -> set[str]:
     """Crafted items that contain rare parts. They get NO explicit/pattern value: ProjectE derives them from the recipe,
     which is exactly 'sum of ingredients', so they can never be cheaper (or dearer) than their parts."""
     return set(derived_prices(rare_prices())) - set(MANUAL)

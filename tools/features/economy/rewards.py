@@ -4,6 +4,12 @@ Every reward that is worth EMC counts: vouchers at face value and items at their
 gives a generator, so it is a grant that raises passive income from that moment. Compasses and sigils are worth nothing here. A chapter's quests are done in the order they unlock inside the chapter's window (an estimate).
 """
 
+from collections.abc import Sequence
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.economy.emc_values import EmcValues
+    from tools.features.progression.model import Chapter, Quest, Reward
 from dataclasses import dataclass
 
 from tools.features.economy.data import CHAPTER_WINDOWS
@@ -21,11 +27,17 @@ class RewardEvent:
 
 
 class RewardSchedule:
-    def __init__(self, chapters, emc_values, generators, windows=CHAPTER_WINDOWS):
+    def __init__(
+        self,
+        chapters: Sequence['Chapter'],
+        emc_values: 'EmcValues',
+        generators: Sequence,
+        windows: dict = CHAPTER_WINDOWS,
+    ) -> None:
         self.chapters, self.emc, self.windows = list(chapters), emc_values, windows
         self.generator_ids = [g.id for g in generators]
 
-    def _value(self, reward):
+    def _value(self, reward: 'Reward') -> tuple:
         """(kind, emc, generator) of one reward; kind None means it is worth nothing."""
         if isinstance(reward, M.Voucher):
             return 'voucher', reward.emc, ''
@@ -36,19 +48,19 @@ class RewardSchedule:
         return None, 0, ''
 
     @staticmethod
-    def _unlock_order(quests):
+    def _unlock_order(quests: Sequence['Quest']) -> list[str]:
         """Quest keys in the order they unlock: by length of the longest chain of dependencies, then as written."""
         deps = {q.key: q.deps for q in quests}
         depth = {}
 
-        def of(key):
+        def of(key: str) -> int:
             if key not in depth:
                 depth[key] = 1 + max((of(d) for d in deps.get(key, ())), default=-1)
             return depth[key]
 
         return [q.key for q in sorted(quests, key=lambda q: (of(q.key), quests.index(q)))]
 
-    def events(self):
+    def events(self) -> list:
         out = []
         for chapter in self.chapters:
             quests = chapter.quests()
@@ -67,21 +79,21 @@ class RewardSchedule:
                         out.append(RewardEvent(hour, emc, chapter.key, quest.key, kind, generator))
         return sorted(out, key=lambda e: (e.hour, e.chapter, e.quest))
 
-    def lumps(self):
+    def lumps(self) -> list:
         """(minute, emc) for the simulator: rewards of the same minute are added together."""
-        merged = {}
+        merged: dict[float, int] = {}
         for event in self.events():
             if event.emc:
                 merged[event.hour * 60] = merged.get(event.hour * 60, 0) + event.emc
         return sorted(merged.items())
 
-    def grants(self):
+    def grants(self) -> list:
         """(minute, generator index) for every Deed, in time order."""
         return [(e.hour * 60, self.generator_ids.index(e.generator)) for e in self.events() if e.kind == 'deed']
 
-    def totals(self):
+    def totals(self) -> dict:
         """EMC paid per chapter and kind (deeds count as how many generators they give)."""
-        out = {}
+        out: dict = {}
         for event in self.events():
             kinds = out.setdefault(event.chapter, {})
             kinds[event.kind] = kinds.get(event.kind, 0) + (1 if event.kind == 'deed' else event.emc)

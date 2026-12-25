@@ -208,7 +208,7 @@ HAUL_EFFICIENCY = 0.5
 STONE_EMC = {LESSER: 100_000, GREATER: 400_000, HIGH: 1_500_000}
 
 
-def stone_hauls(vanilla_kills, mineshoku_kills=0, rank_mix=None):
+def stone_hauls(vanilla_kills: float, mineshoku_kills: float = 0, rank_mix: dict[str, float] | None = None) -> tuple:
     """The magic stones an hour of fighting brings home, by Mineshoku's drop rules (economy/drops.py): a vanilla hostile mob drops a lesser stone
     5% of the time, a Mineshoku creature one by the rank it rolls. `rank_mix` is the share of those kills at each rank, e.g. {'C': 1}.
     The kills per hour and the mix are assumptions about a decent player (nothing was timed)."""

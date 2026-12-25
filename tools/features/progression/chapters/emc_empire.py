@@ -1,3 +1,7 @@
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Quest
 from ..dsl import Book
 from ..model import Chapter, Deed, Item, Voucher
 
@@ -12,7 +16,7 @@ class EmcEmpireChapter(Chapter):
     accent = (92, 200, 232)
     group = 'emc'
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         b = Book()
         b.add(
             'basic_collector',

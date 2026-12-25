@@ -1,5 +1,10 @@
 """Turns chapters into FTB Quests SNBT text. Pure formatting: no validation, no file access."""
 
+from collections.abc import Sequence
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.progression.model import Chapter, Quest, Reward, Task
 from dataclasses import dataclass
 from functools import singledispatch
 
@@ -9,58 +14,58 @@ from tools.integrations.mushoku_tensei import commands as mineshoku
 from tools.shared.ids import hid, quest_id
 
 
-def q(text):
+def q(text: str) -> str:
     return '"' + text.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 
-def item_snbt(item_id, count=1):
+def item_snbt(item_id: str, count: int = 1) -> str:
     return '{id: %s, count: %d}' % (q(item_id), count) if count != 1 else '{id: %s}' % q(item_id)
 
 
-def _stack(item_id, count=1, components=()):
+def _stack(item_id: str, count: int = 1, components: Sequence = ()) -> str:
     comp = (', components: {%s}' % ', '.join('"%s": %s' % kv for kv in components)) if components else ''
     return '{id: "%s", count: %d%s}' % (item_id, count, comp)
 
 
 @singledispatch
-def task_snbt(task, tid):
+def task_snbt(task: 'Task', tid: str) -> str:
     raise NotImplementedError(type(task).__name__)
 
 
 @task_snbt.register
-def _(task: M.Check, tid):
+def _(task: M.Check, tid: str) -> str:
     return '{id: "%s", type: "checkmark"}' % tid
 
 
 @task_snbt.register
-def _(task: M.Custom, tid):
+def _(task: M.Custom, tid: str) -> str:
     title = ', title: %s' % q(task.goal) if task.goal else ''
     icon = ', icon: %s' % item_snbt(task.icon) if task.icon else ''
     return '{id: "%s", type: "custom"%s%s}' % (tid, title, icon)
 
 
 @task_snbt.register
-def _(task: M.Advancement, tid):
+def _(task: M.Advancement, tid: str) -> str:
     return '{id: "%s", type: "advancement", advancement: %s, criterion: ""}' % (tid, q(task.advancement))
 
 
 @task_snbt.register
-def _(task: M.Kill, tid):
+def _(task: M.Kill, tid: str) -> str:
     return '{id: "%s", type: "kill", entity: %s, value: %dL}' % (tid, q(task.entity), task.count)
 
 
 @task_snbt.register
-def _(task: M.Structure, tid):
+def _(task: M.Structure, tid: str) -> str:
     return '{id: "%s", type: "structure", structure: %s}' % (tid, q(task.structure))
 
 
 @task_snbt.register
-def _(task: M.Biome, tid):
+def _(task: M.Biome, tid: str) -> str:
     return '{id: "%s", type: "biome", biome: %s}' % (tid, q(task.biome))
 
 
 @task_snbt.register
-def _(task: M.Item, tid):
+def _(task: M.Item, tid: str) -> str:
     return '{id: "%s", type: "item", item: %s%s%s}' % (
         tid,
         item_snbt(task.item),
@@ -70,25 +75,25 @@ def _(task: M.Item, tid):
 
 
 @task_snbt.register
-def _(task: M.Interact, tid):
+def _(task: M.Interact, tid: str) -> str:
     return '{id: "%s", type: "interaction", interaction_type: "%s", to_interact: %s}' % (tid, task.kind, q(task.target))
 
 
 @task_snbt.register
-def _(task: M.Stat, tid):
+def _(task: M.Stat, tid: str) -> str:
     return '{id: "%s", type: "stat", stat: %s, value: %d}' % (tid, q(task.stat), task.value)
 
 
 @task_snbt.register
-def _(task: M.Dimension, tid):
+def _(task: M.Dimension, tid: str) -> str:
     return '{id: "%s", type: "dimension", dimension: %s}' % (tid, q(task.dimension))
 
 
-def _item_reward(rid, stack):
+def _item_reward(rid: str, stack: str) -> str:
     return '{id: "%s", type: "item", item: %s}' % (rid, stack)
 
 
-def _mod_item_reward(rid, item):
+def _mod_item_reward(rid: str, item: tuple) -> str:
     """A reward for one Equivalent Access item: a whole number is a long, a text is quoted."""
     item_id, component, value = item
     text = '%dL' % value if isinstance(value, int) else q(value)
@@ -96,23 +101,23 @@ def _mod_item_reward(rid, item):
 
 
 @singledispatch
-def reward_snbt(reward, rid):
+def reward_snbt(reward: 'Reward', rid: str) -> str:
     raise NotImplementedError(type(reward).__name__)
 
 
 @reward_snbt.register
-def _(reward: M.Give, rid):
+def _(reward: M.Give, rid: str) -> str:
     return _item_reward(rid, item_snbt(reward.item, reward.count))
 
 
 @reward_snbt.register
-def _(reward: M.GiveStack, rid):
+def _(reward: M.GiveStack, rid: str) -> str:
     components = [(k, q(v) if isinstance(v, str) else str(v)) for k, v in reward.components.items()]
     return _item_reward(rid, _stack(reward.item, reward.count, components))
 
 
 @reward_snbt.register
-def _(reward: M.Teach, rid):
+def _(reward: M.Teach, rid: str) -> str:
     command = '/execute as {p} run ' + mineshoku.give_spell(reward.spell)
     title = ', title: %s' % q(reward.title) if reward.title else ''
     return (
@@ -126,27 +131,27 @@ def _(reward: M.Teach, rid):
 
 
 @reward_snbt.register
-def _(reward: M.Voucher, rid):
+def _(reward: M.Voucher, rid: str) -> str:
     return _mod_item_reward(rid, items.voucher(reward.emc))
 
 
 @reward_snbt.register
-def _(reward: M.Scroll, rid):
+def _(reward: M.Scroll, rid: str) -> str:
     return _mod_item_reward(rid, items.knowledge_scroll(reward.knowledge_set))
 
 
 @reward_snbt.register
-def _(reward: M.Deed, rid):
+def _(reward: M.Deed, rid: str) -> str:
     return _mod_item_reward(rid, items.generator_deed(reward.generator))
 
 
 @reward_snbt.register
-def _(reward: M.Compass, rid):
+def _(reward: M.Compass, rid: str) -> str:
     return _mod_item_reward(rid, items.surveyor_compass(reward.target))
 
 
 @reward_snbt.register
-def _(reward: M.Sigil, rid):
+def _(reward: M.Sigil, rid: str) -> str:
     return _mod_item_reward(rid, items.summon_sigil(reward.entity))
 
 
@@ -156,7 +161,7 @@ BACKGROUND_PADDING = 7.0  # grid units of parchment around the outermost quests
 FEATURED_QUEST_SIZE = 1.4  # first and last quest of a chapter are drawn larger
 
 
-def group_id(group_key):
+def group_id(group_key: str) -> str:
     return hid('group:' + group_key) if group_key else ''
 
 
@@ -170,7 +175,7 @@ class MapBounds:
     height: float
 
     @classmethod
-    def around(cls, quests):
+    def around(cls, quests: Sequence['Quest']) -> 'MapBounds':
         xs, ys = [quest.x for quest in quests], [quest.y for quest in quests]
         return cls(
             (min(xs) + max(xs)) / 2.0,
@@ -180,7 +185,7 @@ class MapBounds:
         )
 
 
-def chapter_groups_snbt(used_group_keys):
+def chapter_groups_snbt(used_group_keys: set[str]) -> str:
     entries = [
         '\t\t{id: "%s", title: %s}' % (group_id(key), q(title))
         for key, title in GROUP_TITLES.items()
@@ -189,11 +194,11 @@ def chapter_groups_snbt(used_group_keys):
     return '{\n\tchapter_groups: [\n' + '\n'.join(entries) + '\n\t]\n}\n'
 
 
-def data_snbt():
+def data_snbt() -> str:
     return '{\n\tversion: 13\n}\n'
 
 
-def chapter_snbt(index, chapter, quests):
+def chapter_snbt(index: int, chapter: 'Chapter', quests: Sequence['Quest']) -> str:
     key = chapter.key
     bounds = MapBounds.around(quests)
     lines = [
@@ -216,7 +221,7 @@ def chapter_snbt(index, chapter, quests):
     return '\n'.join(lines) + '\n'
 
 
-def _quest_lines(chapter_key, quest, is_featured):
+def _quest_lines(chapter_key: str, quest: 'Quest', is_featured: bool) -> list[str]:
     lines = ['\t\t{', '\t\t\ttitle: %s' % q(quest.title)]
     if quest.subtitle:
         lines.append('\t\t\tsubtitle: %s' % q(quest.subtitle))

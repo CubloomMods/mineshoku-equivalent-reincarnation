@@ -11,7 +11,7 @@ class TutorialChapter(Chapter):
     accent = (120, 170, 90)
     group = ''
 
-    def milestones(self):
+    def milestones(self) -> list:
         return [
             (
                 'first_generator',
@@ -22,7 +22,7 @@ class TutorialChapter(Chapter):
             )
         ]
 
-    def quests(self):
+    def quests(self) -> list['Quest']:
         return [
             Quest(
                 'welcome',

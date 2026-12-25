@@ -1,9 +1,15 @@
 """The files under config/equivalent_access: their shapes and how they are written. The numbers come from the caller."""
 
 import json
+from collections.abc import Iterable
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tools.features.economy.model import GeneratorSpec
 
 
-def generator(spec):
+def generator(spec: 'GeneratorSpec') -> dict:
     return {
         'id': spec.id,
         'name': spec.name,
@@ -14,7 +20,15 @@ def generator(spec):
     }
 
 
-def stat_milestone(milestone_id, stat, value, message, task, commands, knowledge=None):
+def stat_milestone(
+    milestone_id: str,
+    stat: str,
+    value: object,
+    message: str,
+    task: str | None,
+    commands: list[str],
+    knowledge: str | None = None,
+) -> dict:
     """Reaching `value` of `stat` runs the commands, and can teach a knowledge set."""
     out = {'id': milestone_id, 'stat': stat, 'emc': value}
     if knowledge is not None:
@@ -22,18 +36,18 @@ def stat_milestone(milestone_id, stat, value, message, task, commands, knowledge
     return {**out, 'message': message, 'task': task, 'commands': commands}
 
 
-def fact_milestone(milestone_id, requires, task, commands, message=''):
+def fact_milestone(milestone_id: str, requires: list, task: str | None, commands: list[str], message: str = '') -> dict:
     out = {'id': milestone_id, 'requires': requires, 'task': task, 'commands': commands}
     if message:
         out['message'] = message
     return out
 
 
-def milestones(facts, entries):
+def milestones(facts: dict | None, entries: list) -> dict:
     return {'facts': facts, 'milestones': entries}
 
 
-def summon(entities, no_loot, cut_items, keep):
+def summon(entities: list[str], no_loot: bool, cut_items: list[str], keep: float) -> dict:
     return {
         'allowed': entities,
         'noLoot': no_loot,
@@ -41,23 +55,23 @@ def summon(entities, no_loot, cut_items, keep):
     }
 
 
-def locator(emc_cost, search_radius_chunks):
+def locator(emc_cost: int, search_radius_chunks: int) -> dict:
     return {'emcCost': emc_cost, 'searchRadiusChunks': search_radius_chunks}
 
 
-def income(base_emc_per_minute, interval_ticks):
+def income(base_emc_per_minute: int, interval_ticks: int) -> dict:
     return {'baseEmcPerMinute': base_emc_per_minute, 'intervalTicks': interval_ticks}
 
 
-def chat_filters(hidden):
+def chat_filters(hidden: list[str]) -> dict:
     return {'hide': hidden}
 
 
-def generators(specs):
+def generators(specs: Iterable) -> dict:
     return {'generators': [generator(s) for s in specs]}
 
 
-def write(config_dir, files):
+def write(config_dir: Path, files: dict) -> None:
     config_dir.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
         with open(config_dir / name, 'w', encoding='utf-8', newline='\n') as f:

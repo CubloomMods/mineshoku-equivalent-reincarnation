@@ -26,7 +26,7 @@ class Custom(Task):
     goal: str = ''
     icon: str = ''
 
-    def for_quest(self, quest):
+    def for_quest(self, quest: 'Quest') -> 'Custom':
         return Custom(self.goal or quest.title, self.icon or quest.icon)
 
 
@@ -191,10 +191,10 @@ class Chapter:
     def quests(self) -> list[Quest]:
         raise NotImplementedError
 
-    def milestones(self):
+    def milestones(self) -> list:
         """Stat triggers that complete this chapter's Custom-task quests: (id, stat, value, quest_key, message)."""
         return []
 
-    def detections(self):
+    def detections(self) -> list:
         """Things in the player's saved data that complete this chapter's Custom-task quests: a list of Detection."""
         return []
