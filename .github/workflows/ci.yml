@@ -19,12 +19,25 @@ jobs:
           repository: CubloomMods/Packwright
           path: .packwright
 
+      # The sync copies rules, not tools. The ref is the one in .engineering-standards.json.
+      - uses: actions/checkout@v4
+        with:
+          repository: Soneka96/engineering-standards
+          ref: f5cc647747bb95946d5ede621000759b5c8eb4df
+          path: .standards-tool
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install
         run: pip install pillow
+
+      - name: Standards
+        run: |
+          python .standards-tool/tooling/sync.py --repo . --check --source .standards-tool
+          python .standards-tool/tooling/check_docs.py --repo .
+          python .standards-tool/tooling/check_tasks.py --repo .
 
       - name: Tests
         run: python -m unittest discover tests
