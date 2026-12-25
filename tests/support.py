@@ -1,14 +1,12 @@
 """Shared test setup: makes tools/ importable and provides small fixtures."""
 
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / 'tools'))
 
-from lib.registry import Registry  # noqa: E402
-from quests import model as M  # noqa: E402
-from quests.registry import OWN_ITEMS, load_registry  # noqa: E402,F401
+from tools.features.progression import model as M  # noqa: E402
+from tools.features.progression.registry import OWN_ITEMS, load_registry  # noqa: E402,F401
+from tools.shared.registry import Registry  # noqa: E402
 
 
 def small_registry():

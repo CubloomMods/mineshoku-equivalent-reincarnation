@@ -9,39 +9,37 @@ python -m venv .venv
 
 Check the code with `.venv/Scripts/ruff format tools tests` and `.venv/Scripts/ruff check tools tests`.
 
-Everything here is run from the **repository root** (`python tools/...`), never from inside `tools/`.
+Everything here runs as a module from the **repository root** (`python -m tools...`). Data dumps are in `data/`.
 
 | Folder | Purpose | Main entry points |
 |---|---|---|
-| `data/` | Inputs the generators need: the item list of the 45-mod set, structure and entity ids, spell data, ProjectE baseline. Regenerate with the dump scripts described in docs/TEST_REPORT.md. | |
-| `quests/` | The quest framework: `chapters/` (one class per chapter), `model.py` (typed tasks and rewards), `snbt.py`, `validate.py`, `registry.py`, `configs.py`, `art.py`; see docs/ARCHITECTURE.md. | `python tools/quests/build.py` writes the FTB Quests files and the Equivalent Access configs, validating every id. `python tools/quests/outline.py` writes docs/QUEST_BOOK.md. `quest_theme.py` writes the quest-book theme. |
-| `economy/data.py` | The pack's economy numbers (generators, EMC milestones, knowledge sets, summonable creatures, per-rank Study and spell prices) as typed dataclasses from `economy/model.py`. `economy/ladder.py` joins the prices with Mineshoku's thresholds (`mineshoku/native_rules.py`); `economy/rewards.py` turns quest rewards into income for the simulator. Edit numbers here only; `quests/build.py`, `library/` and `economy/simulate.py` read them. | `python -m unittest discover tests` checks the ladders |
-| `library/` | The Library shop. | `python tools/library/make_library.py` writes `pack/overrides/config/equivalent_access/shops/library.json` (Study rows and the spell skill tree) from `data/spells.json` and `economy/ladder.py`. `library/study.py` builds the Study rows, `library/gates.py` the facts and conditions both share. |
-| `economy/` | EMC generation, the exploit-checking loop, and the economy model. | `emc_gen.py` (generator), `emc_rarity.py` (rare-item prices), `bash tools/economy/emc_run.sh <name>` (one ProjectE mapping run on the test server, prints the exploit count), `python tools/economy/exploit_report.py test/server/<name>.log` (worst exploits, count-aware), `emc_iterate.sh` / `emc_converge.sh` (staged generation), `python tools/economy/simulate.py` (when an efficient idle player can afford each Library price) |
-| `ui/` | Menu art, loading screens, widget reskin, cover art (Pillow). | `make_menu_scene.py`, `make_menu.py`, `make_widget_pack.py`, `make_cover.py` |
-| `release/` | `check_release.py`: fails while `packwright.json` `ownMods` lists a jar, because a release takes every mod from CurseForge. | `python tools/release/check_release.py` |
-| `locator/` | `make_locator.py` writes the Places shop: a replacement Surveyor's Compass for every place the book hands one out for. | `python tools/locator/make_locator.py` |
-| `steadings/` | What this pack asks of the Steadings mod (`landmarks.py`: the hall's id and who stands in its slots); `make_residents.py` writes `pack/overrides/config/steadings/residents.json`. | `python tools/steadings/make_residents.py` |
-| `training/` | The Training shop of repeatable Summoning Sigils (prices from `economy/training.py`). | `python tools/training/make_training.py` writes `pack/overrides/config/equivalent_access/shops/training.json`. |
-| `mineshoku/` | What Mineshoku itself decides (`dump_loot.py`, `dump_ranks.py` refresh the loot and rank dumps from the pinned jar, needing a JDK): `native_rules.py` (rank thresholds, saved-data paths and the fact ids that name them) and `conditions.py` (conditions over them for quests and shops). | `python -m unittest discover tests` checks them against the spell dump and the pinned build |
-| `lib/` | Reusable code with no Mineshoku knowledge: `registry.py` (what exists in the game, rejects stale dumps), `instance.py` (test instances), `emc_exploits.py` (reads ProjectE's exploit warnings). | |
-| `testing/` | `instance.py` (CLI, see below), `run_client.sh`, window screenshot/close helpers. | See below. |
+| `features/progression/` | The quest book: `chapters/` (one class per chapter), `model.py`, `validate.py`, `reward_policy.py`, `configs.py`, `art.py`; see docs/ARCHITECTURE.md. | `python -m tools.features.progression.build` writes the FTB Quests files and the Equivalent Access configs, validating every id. `...progression.outline` writes docs/QUEST_BOOK.md. `...progression.quest_theme` writes the quest-book theme. |
+| `features/economy/` | The pack's numbers (`data.py`, typed by `model.py`), price ladders, rewards, the simulator, EMC generation and its exploit loop. Edit numbers here only. | `python -m tools.features.economy.simulate`, `bash tools/features/economy/emc_run.sh <name>`, `python -m tools.features.economy.exploit_report test/server/<name>.log`, `emc_iterate.sh` / `emc_converge.sh` |
+| `features/places/` | The Training Hall's residents and the Places shop. | `python -m tools.features.places.make_residents`, `...places.make_locator` |
+| `features/shops/` | The Library (Study rows, spell tree) and the Training shop. | `python -m tools.features.shops.make_library`, `...shops.make_training` |
+| `features/interface/` | Menu art, loading screens, widget reskin, cover (Pillow). | `make_menu_scene`, `make_menu`, `make_widget_pack`, `make_cover` |
+| `integrations/mushoku_tensei/` | What Mineshoku decides: rank thresholds, saved-data paths, loot and rank dumps (needs a JDK). | `dump_loot`, `dump_ranks` |
+| `integrations/ftbquests/` | The SNBT writer. | |
+| `integrations/projecte/` | Reads ProjectE's exploit warnings. | |
+| `shared/` | `registry.py` (what exists in the game, rejects stale dumps), `ids.py`, `instances/` (test instances). | See below. |
+| `core/constants/` | Repository paths. | |
+| `checks/` | `verify.py` (generated files are current) and `check_release.py` (a release takes every mod from CurseForge). | `python -m tools.checks.verify`, `python -m tools.checks.check_release` |
 
 ## Verifying generated files
-`python tools/verify.py` regenerates quests, the Library shop and the quest outline in a scratch copy and fails if any committed generated file differs (hand edits, stale files, forgotten regeneration). `python -m unittest discover tests` runs the tooling tests. Not covered by verify: `quest_theme.py` and `ui/*` (need the cached mod jar / art tooling).
+`python -m tools.checks.verify` regenerates quests, the Library shop and the quest outline in a scratch copy and fails if any committed generated file differs (hand edits, stale files, forgotten regeneration). `python -m unittest discover -s tests -t .` runs the tooling tests. Not covered by verify: `quest_theme.py` and `features/interface/` (need the cached mod jar / art tooling).
 
 ## Test instances
 The pack is tested in isolated folders under `test/` (git-ignored) so it never touches your own Minecraft installs. One CLI manages them:
 ```
-python tools/testing/instance.py guard client|server      refuses (exit 1) if that instance's java process is running
-python tools/testing/instance.py sync-server              locked server mods + own jars + overrides -> test/server
-python tools/testing/instance.py sync-overrides           overrides only (fast; used by the EMC loop)
-python tools/testing/instance.py sync-client              mods + overrides -> test/client/mc (refuses while the client runs)
-python tools/testing/instance.py run-server LOG CMDFILE   scripted console session; log in test/server/LOG.log
+python -m tools.shared.instances.cli guard client|server      refuses (exit 1) if that instance's java process is running
+python -m tools.shared.instances.cli sync-server              locked server mods + own jars + overrides -> test/server
+python -m tools.shared.instances.cli sync-overrides           overrides only (fast; used by the EMC loop)
+python -m tools.shared.instances.cli sync-client              mods + overrides -> test/client/mc (refuses while the client runs)
+python -m tools.shared.instances.cli run-server LOG CMDFILE   scripted console session; log in test/server/LOG.log
 ```
 `CMDFILE` lines are `<seconds to wait> <console command>` (`#` comments allowed); the server needs about 60 s to boot, so wait at least that before the first command.
 The jars come from `cache/jars` (`packwright fetch`); a jar of our own that is not on CurseForge yet from the `ownMods` pattern in `packwright.json`. Every command refuses to touch an instance whose game is running, and nothing here ever launches or closes the client: `run_client.sh` is for scripted runs only and starts with the same guard.
-The reusable code is `tools/lib/instance.py` (layout described by `InstanceLayout`); the CLI only supplies this pack's paths.
+The reusable code is `tools/shared/instances/instance.py` (layout described by `InstanceLayout`); the CLI only supplies this pack's paths.
 
 ## Rules the generators enforce
 - Every item id, kill entity, structure and dimension used by a quest must exist (`data/*`); the dumps must not contain ids of removed mods (`quests/registry.py`).

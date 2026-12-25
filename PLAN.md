@@ -38,8 +38,8 @@ hunger). **No machine mods**: they were removed on purpose, and cozy mods were r
 ## Next
 1. Confirm the workflow goes green on GitHub.
 2. Play-test the changes since the last session (voucher first spell, brief row text, chat filter, Interact/Stat quests).
-3. Replace the provisional active-income numbers (`tools/economy/data.py`, `ACTIVE_STAGES`) with measured ones, then re-read
-   `python tools/economy/simulate.py` and adjust `RANK_PRICES`.
+3. Replace the provisional active-income numbers (`tools/features/economy/data.py`, `ACTIVE_STAGES`) with measured ones, then re-read
+   `python -m tools.features.economy.simulate` and adjust `RANK_PRICES`.
 4. Measure startup time, memory, client FPS and server TPS on the isolated instances; test multiplayer and FTB Teams.
 5. Decide on overlapping maps (Xaero's two mods and FTB Chunks) and Project Expansion's place in progression.
 6. Check where the nine rare items without a data-driven source come from (docs/KNOWN_ISSUES.md).

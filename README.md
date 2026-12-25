@@ -38,7 +38,7 @@ packwright check                        # mod list, lock file and overrides agre
 packwright package                      # -> dist/Mineshoku-Equivalent-Reincarnation-<version>.zip
 ```
 To take a new release of either add-on, change its file ID in `pack/mods.txt` and run `packwright lock`.
-Continuous integration (`.github/workflows/ci.yml`) runs the tests, `tools/verify.py` and the packaging on every push.
+Continuous integration (`.github/workflows/ci.yml`) runs the tests, `tools/checks/verify.py` and the packaging on every push.
 To change the mod list: edit `pack/mods.txt`, then `packwright lock` (needs network). To regenerate generated content see [tools/README.md](tools/README.md).
 
 ## Repository layout
@@ -46,7 +46,7 @@ To change the mod list: edit `pack/mods.txt`, then `packwright lock` (needs netw
 packwright.json      pack metadata for Packwright (name, version, loader)
 pack/mods.txt        the mod list (human-edited)           pack/mods.lock.json   exact pinned files (generated)
 pack/overrides/      configs, KubeJS scripts, quests, ProjectE values, Equivalent Access config and shops
-tools/               generators and test harness, grouped by purpose (see tools/README.md)
+tools/               features, one integration per mod, shared code and checks (see tools/README.md)
 docs/                design notes, EMC tables, mod inventory, test reports, quest outline
 assets/              cover art (original)
 ```

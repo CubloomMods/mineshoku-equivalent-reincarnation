@@ -2,7 +2,7 @@
 
 What the scripted runs could not do: they loaded the quest book and the add-on on a server and a real client, fired the Mage and Swordsman
 detections by command, and placed and located the Training Hall. Everything below needs a person in a fresh world. Tick, and write down
-what surprised you. Run `python tools/economy/simulate.py` for the pacing the numbers below are checked against.
+what surprised you. Run `python -m tools.features.economy.simulate` for the pacing the numbers below are checked against.
 
 ## Library and Study (Equivalent Access shop)
 - [ ] Codex > Library: a spell row is locked until the school's proficiency and Knowledge reach the rank's thresholds (Elementary 10/0, Intermediate 40/25,
