@@ -1,19 +1,24 @@
 """Shared test setup: makes tools/ importable and provides small fixtures."""
+
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 
-from quests import model as M            # noqa: E402
-from lib.registry import Registry        # noqa: E402
+from lib.registry import Registry  # noqa: E402
+from quests import model as M  # noqa: E402
 from quests.registry import OWN_ITEMS, load_registry  # noqa: E402,F401
 
 
 def small_registry():
-    return Registry(items=frozenset({'minecraft:stone', 'minecraft:book', 'ftbquests:book'}),
-                    structures=frozenset({'mushoku_tensei:labyrinth_e'}),
-                    entities=frozenset({'mushoku_tensei:goblin'}), stats=frozenset({'minecraft:jump'}), extra_items=OWN_ITEMS)
+    return Registry(
+        items=frozenset({'minecraft:stone', 'minecraft:book', 'ftbquests:book'}),
+        structures=frozenset({'mushoku_tensei:labyrinth_e'}),
+        entities=frozenset({'mushoku_tensei:goblin'}),
+        stats=frozenset({'minecraft:jump'}),
+        extra_items=OWN_ITEMS,
+    )
 
 
 class FakeChapter:
@@ -30,8 +35,27 @@ class FakeChapter:
 
 
 def demo_quests():
-    return [M.Quest('first', 'First', 'minecraft:stone', 0, 0, tasks=[M.Check()], desc=['Say "hi"\\there']),
-            M.Quest('middle', 'Middle', 'minecraft:stone', 2, 1, deps=['first'], tasks=[M.Item('minecraft:stone', 4, crafted=True)],
-                    rewards=[M.Voucher(500)]),
-            M.Quest('last', 'Last', 'minecraft:book', 4, 2, deps=['middle'], tasks=[M.Kill('mushoku_tensei:goblin', 3)],
-                    rewards=[M.Give('minecraft:stone', 2)], subtitle='The end')]
+    return [
+        M.Quest('first', 'First', 'minecraft:stone', 0, 0, tasks=[M.Check()], desc=['Say "hi"\\there']),
+        M.Quest(
+            'middle',
+            'Middle',
+            'minecraft:stone',
+            2,
+            1,
+            deps=['first'],
+            tasks=[M.Item('minecraft:stone', 4, crafted=True)],
+            rewards=[M.Voucher(500)],
+        ),
+        M.Quest(
+            'last',
+            'Last',
+            'minecraft:book',
+            4,
+            2,
+            deps=['middle'],
+            tasks=[M.Kill('mushoku_tensei:goblin', 3)],
+            rewards=[M.Give('minecraft:stone', 2)],
+            subtitle='The end',
+        ),
+    ]

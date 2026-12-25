@@ -1,10 +1,12 @@
 """Typed economy definitions. The numbers live in data.py; generators and validators only read them."""
+
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
 class GeneratorSpec:
     """A virtual Estate generator (Equivalent Access generators.json)."""
+
     id: str
     name: str
     icon: str
@@ -17,13 +19,20 @@ class GeneratorSpec:
             raise ValueError('generator %s: cost and income must be positive and growth >= 1' % self.id)
 
     def to_config(self):
-        return {'id': self.id, 'name': self.name, 'icon': self.icon, 'baseCost': self.base_cost,
-                'incomePerMinute': self.income_per_minute, 'costGrowth': self.cost_growth}
+        return {
+            'id': self.id,
+            'name': self.name,
+            'icon': self.icon,
+            'baseCost': self.base_cost,
+            'incomePerMinute': self.income_per_minute,
+            'costGrowth': self.cost_growth,
+        }
 
 
 @dataclass(frozen=True)
 class EmcMilestone:
     """Holding `emc` grants a knowledge set and completes a quest."""
+
     id: str
     emc: int
     knowledge_set: str
@@ -35,6 +44,7 @@ class EmcMilestone:
 @dataclass(frozen=True)
 class RankPrice:
     """What the pack charges for one magic rank: per Knowledge point of its Study, and for one spell of it."""
+
     name: str
     per_knowledge: float
     spell_price: int
@@ -43,6 +53,7 @@ class RankPrice:
 @dataclass(frozen=True)
 class Haul:
     """Something a player brings home and burns: `per_hour` of `item`, each worth `emc` (the ProjectE value in this pack)."""
+
     item: str
     emc: int
     per_hour: float
@@ -55,6 +66,7 @@ class Haul:
 @dataclass(frozen=True)
 class ActiveStage:
     """What an adventuring player earns per hour of play once they have reached `from_hour`: mining, kills, relics."""
+
     name: str
     from_hour: float
     hauls: tuple
@@ -67,13 +79,15 @@ class ActiveStage:
 @dataclass(frozen=True)
 class Playstyle:
     """One way of moving through magic: how many schools are mastered and how much Knowledge is found in treatises instead of bought."""
+
     name: str
     schools: int
-    found_knowledge: int = 0     # Knowledge already in each mastered school from treatises found by exploring
+    found_knowledge: int = 0  # Knowledge already in each mastered school from treatises found by exploring
 
 
 @dataclass(frozen=True)
 class ChapterWindow:
     """When a chapter's quests are done, in hours of play: from `start` over `duration`. An estimate of overlapping progress, not a rule."""
+
     start: float
     duration: float

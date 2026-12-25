@@ -2,7 +2,6 @@ import collections
 import json
 import unittest
 
-import support
 from economy.ladder import RANKS
 from library.gates import SHORT_SCHOOL
 from library.make_library import SCHOOLS, TEACH_COMMAND, LibraryBuilder
@@ -84,7 +83,9 @@ class SpellGateTest(unittest.TestCase):
 
     def test_a_melded_spell_needs_both_schools_in_proficiency_and_knowledge(self):
         facts = {r['fact'] for r in conditions(SPELL_ROWS['lightning'], 'fact')}
-        self.assertEqual(facts, {'origin', 'water_proficiency', 'water_knowledge', 'wind_proficiency', 'wind_knowledge'})
+        self.assertEqual(
+            facts, {'origin', 'water_proficiency', 'water_knowledge', 'wind_proficiency', 'wind_knowledge'}
+        )
 
     def test_no_spell_asks_for_earlier_spells(self):
         for sid, entry in SPELL_ROWS.items():
@@ -103,40 +104,70 @@ class SpellGateTest(unittest.TestCase):
 
     def test_the_manaless_origin_cannot_buy_anything(self):
         for entry in SHOP['entries']:
-            self.assertEqual(entry['requires'][0], {'fact': 'origin', 'below': MANALESS_ORIGIN, 'label': 'Your origin cannot use magic', 'short': 'No mana'})
+            self.assertEqual(
+                entry['requires'][0],
+                {
+                    'fact': 'origin',
+                    'below': MANALESS_ORIGIN,
+                    'label': 'Your origin cannot use magic',
+                    'short': 'No mana',
+                },
+            )
 
 
 class StudyTest(unittest.TestCase):
     def test_a_study_row_sets_the_schools_knowledge_to_the_rank_threshold(self):
         for entry in STUDY_ROWS.values():
             _, school, rank = entry['id'].split('_', 2)
-            self.assertEqual(entry['commands'], [STUDY_COMMAND.format(school=school, knowledge=RANK_BY_NAME[rank].knowledge)], entry['id'])
+            self.assertEqual(
+                entry['commands'],
+                [STUDY_COMMAND.format(school=school, knowledge=RANK_BY_NAME[rank].knowledge)],
+                entry['id'],
+            )
 
     def test_it_charges_for_what_is_missing_up_to_that_threshold_at_that_ranks_rate(self):
         for entry in STUDY_ROWS.values():
             _, school, rank = entry['id'].split('_', 2)
-            self.assertEqual(entry['price'], {'perMissing': RANK_BY_NAME[rank].per_knowledge, 'fact': school + '_knowledge',
-                                              'target': RANK_BY_NAME[rank].knowledge}, entry['id'])
+            self.assertEqual(
+                entry['price'],
+                {
+                    'perMissing': RANK_BY_NAME[rank].per_knowledge,
+                    'fact': school + '_knowledge',
+                    'target': RANK_BY_NAME[rank].knowledge,
+                },
+                entry['id'],
+            )
 
     def test_it_is_open_only_between_the_previous_threshold_and_this_one(self):
         for entry in STUDY_ROWS.values():
             _, school, rank = entry['id'].split('_', 2)
             r = RANK_BY_NAME[rank]
-            self.assertEqual(minimum(entry, school + '_knowledge'), [r.previous_knowledge] if r.previous_knowledge else [], entry['id'])
-            (below,) = [c['below'] for c in entry['requires'] if c.get('fact') == school + '_knowledge' and 'below' in c]
+            self.assertEqual(
+                minimum(entry, school + '_knowledge'),
+                [r.previous_knowledge] if r.previous_knowledge else [],
+                entry['id'],
+            )
+            (below,) = [
+                c['below'] for c in entry['requires'] if c.get('fact') == school + '_knowledge' and 'below' in c
+            ]
             self.assertEqual(below, r.knowledge)
 
     def test_it_needs_the_proficiency_of_the_rank_it_opens(self):
         for entry in STUDY_ROWS.values():
             _, school, rank = entry['id'].split('_', 2)
             r = RANK_BY_NAME[rank]
-            self.assertEqual(minimum(entry, school + '_proficiency'), [r.proficiency] if r.proficiency else [], entry['id'])
+            self.assertEqual(
+                minimum(entry, school + '_proficiency'), [r.proficiency] if r.proficiency else [], entry['id']
+            )
 
     def test_it_never_sells_the_same_study_twice_and_checks_the_result(self):
         for entry in STUDY_ROWS.values():
             self.assertEqual(entry['limit'], 0)
             _, school, rank = entry['id'].split('_', 2)
-            self.assertEqual([(v['fact'], v['min']) for v in entry['verify']], [(school + '_knowledge', RANK_BY_NAME[rank].knowledge)])
+            self.assertEqual(
+                [(v['fact'], v['min']) for v in entry['verify']],
+                [(school + '_knowledge', RANK_BY_NAME[rank].knowledge)],
+            )
 
     def test_a_study_row_never_hands_out_a_spell(self):
         for entry in STUDY_ROWS.values():
@@ -146,7 +177,11 @@ class StudyTest(unittest.TestCase):
 class FactsTest(unittest.TestCase):
     def test_every_fact_a_row_uses_is_declared(self):
         for entry in SHOP['entries']:
-            for r in entry['requires'] + entry.get('verify', []) + [entry['price']] if isinstance(entry['price'], dict) else entry['requires'] + entry.get('verify', []):
+            for r in (
+                entry['requires'] + entry.get('verify', []) + [entry['price']]
+                if isinstance(entry['price'], dict)
+                else entry['requires'] + entry.get('verify', [])
+            ):
                 used = r.get('fact') or r.get('lacks')
                 if used:
                     self.assertIn(used, SHOP['facts'], entry['id'])
@@ -192,6 +227,7 @@ class NarrowRowTest(unittest.TestCase):
 class BuilderMechanicsTest(unittest.TestCase):
     def shop(self, spells):
         from economy.ladder import Rank
+
         ranks = (Rank('low', 0, 10, 0, 1, 10), Rank('mid', 5, 20, 10, 2, 100))
         return LibraryBuilder(spells, {}, ranks=ranks, schools=[('s', 'S', 'minecraft:stone')]).build()
 

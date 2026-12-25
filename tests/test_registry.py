@@ -3,13 +3,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import support
 from lib.registry import Registry, StaleRegistryError
 from quests.registry import REMOVED_MOD_NAMESPACES, load_registry
 from repo import DATA
 
 
-def write_dumps(directory, items=('minecraft:stone',), structures=('minecraft:village_plains',), entities=('minecraft:zombie',)):
+def write_dumps(
+    directory, items=('minecraft:stone',), structures=('minecraft:village_plains',), entities=('minecraft:zombie',)
+):
     (directory / 'all_items.json').write_text(json.dumps({'items': list(items)}))
     (directory / 'structure_ids.txt').write_text('\n'.join(structures))
     (directory / 'entity_ids.txt').write_text('\n'.join(entities))
@@ -45,7 +46,7 @@ class RegistryTest(unittest.TestCase):
 
     def test_removed_namespaces_only_match_whole_namespaces(self):
         write_dumps(self.dir, items=('creatembly:thing',))
-        Registry.load(self.dir, removed_namespaces=['create'])   # must not raise
+        Registry.load(self.dir, removed_namespaces=['create'])  # must not raise
 
     def test_ids_in_namespaces_is_sorted(self):
         write_dumps(self.dir, items=('b:x', 'a:y', 'c:z'))
@@ -54,7 +55,7 @@ class RegistryTest(unittest.TestCase):
 
 class PackRegistryTest(unittest.TestCase):
     def test_the_pack_dumps_contain_nothing_from_removed_mods(self):
-        load_registry()   # raises StaleRegistryError if they do
+        load_registry()  # raises StaleRegistryError if they do
 
     def test_the_pack_dumps_are_not_empty(self):
         reg = load_registry(DATA)
@@ -69,7 +70,15 @@ class PackRegistryTest(unittest.TestCase):
         self.assertTrue(load_registry().has_item('equivalent_access:emc_voucher_gold'))
 
     def test_removed_list_matches_the_documented_removals(self):
-        for namespace in ('create', 'mekanism', 'ae2', 'industrialforegoing', 'mysticalagriculture', 'fluxnetworks', 'pipez'):
+        for namespace in (
+            'create',
+            'mekanism',
+            'ae2',
+            'industrialforegoing',
+            'mysticalagriculture',
+            'fluxnetworks',
+            'pipez',
+        ):
             self.assertIn(namespace, REMOVED_MOD_NAMESPACES)
 
 

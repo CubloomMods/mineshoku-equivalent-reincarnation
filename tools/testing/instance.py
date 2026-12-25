@@ -7,22 +7,38 @@
   python tools/testing/instance.py run-server LOG CMDFILE     run the server with scripted console commands, log to test/server/LOG.log
 Never launches or closes the client: that is always the user's call.
 """
+
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from lib.instance import AmbiguousJarError, InstanceLayout, InstanceRunningError, MissingJarError, ServerRunner, TestInstance, parse_commands
+from lib.instance import (
+    AmbiguousJarError,
+    InstanceLayout,
+    InstanceRunningError,
+    MissingJarError,
+    ServerRunner,
+    TestInstance,
+    parse_commands,
+)
 from repo import OVERRIDES, ROOT
 
 
 def pack_layout():
     config = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))
-    return InstanceLayout(root=ROOT, lock_file=ROOT / config['lockFile'], jar_cache=ROOT / config['cache'] / 'jars',
-                          overrides=OVERRIDES, server_dir=ROOT / 'test' / 'server', client_dir=ROOT / 'test' / 'client',
-                          client_game_dir=ROOT / 'test' / 'client' / 'mc', own_jar_patterns=tuple(config.get('ownMods', [])),
-                          loader_version=config['loaderVersion'])
+    return InstanceLayout(
+        root=ROOT,
+        lock_file=ROOT / config['lockFile'],
+        jar_cache=ROOT / config['cache'] / 'jars',
+        overrides=OVERRIDES,
+        server_dir=ROOT / 'test' / 'server',
+        client_dir=ROOT / 'test' / 'client',
+        client_game_dir=ROOT / 'test' / 'client' / 'mc',
+        own_jar_patterns=tuple(config.get('ownMods', [])),
+        loader_version=config['loaderVersion'],
+    )
 
 
 def main(argv):
@@ -47,7 +63,9 @@ def main(argv):
             client.install_overrides()
         elif command == 'run-server' and len(args) == 2:
             commands = parse_commands(Path(args[1]).read_text(encoding='utf-8'))
-            return ServerRunner.for_neoforge(server, layout.loader_version).run(commands, layout.server_dir / (args[0] + '.log'))
+            return ServerRunner.for_neoforge(server, layout.loader_version).run(
+                commands, layout.server_dir / (args[0] + '.log')
+            )
         else:
             print(__doc__)
             return 2

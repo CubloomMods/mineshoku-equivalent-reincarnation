@@ -4,20 +4,34 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import support
 from lib import instance as I
-from lib.instance import (AmbiguousJarError, InstanceLayout, InstanceRunningError, MissingJarError, ProcessInfo, ServerRunner, TestInstance,
-                          parse_commands, parse_process_json)
+from lib.instance import (
+    AmbiguousJarError,
+    InstanceLayout,
+    InstanceRunningError,
+    MissingJarError,
+    ProcessInfo,
+    ServerRunner,
+    TestInstance,
+    parse_commands,
+    parse_process_json,
+)
 
 
 class ProcessTest(unittest.TestCase):
-    CLIENT = ProcessInfo(10, 'javaw.exe', r'javaw.exe -cp x --gameDir C:\Projects\Pack\test\client\mc --username DevTester')
-    SERVER = ProcessInfo(11, 'java.exe', 'java.exe @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.268/win_args.txt nogui')
+    CLIENT = ProcessInfo(
+        10, 'javaw.exe', r'javaw.exe -cp x --gameDir C:\Projects\Pack\test\client\mc --username DevTester'
+    )
+    SERVER = ProcessInfo(
+        11, 'java.exe', 'java.exe @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.268/win_args.txt nogui'
+    )
     OTHER = ProcessInfo(12, 'javaw.exe', r'javaw.exe --gameDir C:\Users\me\AppData\Roaming\.minecraft')
     NOTJAVA = ProcessInfo(13, 'notepad.exe', r'notepad.exe C:\Projects\Pack\test\client\notes.txt')
 
     def test_client_is_found_by_its_folder_regardless_of_slashes_and_case(self):
-        folder = Path(tempfile.gettempdir()).resolve() / 'Pack' / 'test' / 'client'    # absolute on Windows and Linux alike
+        folder = (
+            Path(tempfile.gettempdir()).resolve() / 'Pack' / 'test' / 'client'
+        )  # absolute on Windows and Linux alike
         for spelled in (str(folder).replace('/', '\\').upper(), str(folder).replace('\\', '/').lower()):
             client = ProcessInfo(10, 'javaw.exe', 'javaw.exe -cp x --gameDir %s --username DevTester' % spelled)
             found = I.java_processes_in(folder, [client, self.OTHER, self.NOTJAVA])
@@ -32,7 +46,9 @@ class ProcessTest(unittest.TestCase):
     def test_parse_process_json_handles_one_many_and_none(self):
         one = json.dumps({'ProcessId': 5, 'Name': 'java.exe', 'CommandLine': None})
         self.assertEqual(parse_process_json(one), [ProcessInfo(5, 'java.exe', '')])
-        self.assertEqual(len(parse_process_json(json.dumps([{'ProcessId': 1, 'Name': 'a', 'CommandLine': 'b'}] * 3))), 3)
+        self.assertEqual(
+            len(parse_process_json(json.dumps([{'ProcessId': 1, 'Name': 'a', 'CommandLine': 'b'}] * 3))), 3
+        )
         self.assertEqual(parse_process_json(''), [])
 
     def test_the_real_process_list_works_and_contains_this_python(self):
@@ -46,15 +62,25 @@ def make_layout(root):
     (root / 'overrides' / 'config' / 'a.toml').write_text('x')
     (root / 'own').mkdir()
     (root / 'own' / 'addon-1.0.jar').write_text('own')
-    lock = [{'fileID': 1, 'file': 'both.jar', 'sides': ['Client', 'Server']},
-            {'fileID': 2, 'file': 'ui.jar', 'sides': ['Client']},
-            {'fileID': 3, 'file': 'srv.jar', 'sides': ['Server']}]
+    lock = [
+        {'fileID': 1, 'file': 'both.jar', 'sides': ['Client', 'Server']},
+        {'fileID': 2, 'file': 'ui.jar', 'sides': ['Client']},
+        {'fileID': 3, 'file': 'srv.jar', 'sides': ['Server']},
+    ]
     (root / 'lock.json').write_text(json.dumps(lock))
     for m in lock:
         (root / 'cache' / 'jars' / ('%d-%s' % (m['fileID'], m['file']))).write_text('jar')
-    return InstanceLayout(root=root, lock_file=root / 'lock.json', jar_cache=root / 'cache' / 'jars', overrides=root / 'overrides',
-                          server_dir=root / 'server', client_dir=root / 'client', client_game_dir=root / 'client' / 'mc',
-                          own_jar_patterns=('own/addon-*.jar',), loader_version='1')
+    return InstanceLayout(
+        root=root,
+        lock_file=root / 'lock.json',
+        jar_cache=root / 'cache' / 'jars',
+        overrides=root / 'overrides',
+        server_dir=root / 'server',
+        client_dir=root / 'client',
+        client_game_dir=root / 'client' / 'mc',
+        own_jar_patterns=('own/addon-*.jar',),
+        loader_version='1',
+    )
 
 
 class InstallTest(unittest.TestCase):
@@ -81,7 +107,9 @@ class InstallTest(unittest.TestCase):
     def test_client_gets_every_mod(self):
         count = self.instance('client').install_mods()
         self.assertEqual(count, 4)
-        self.assertEqual(self.names(self.layout.client_game_dir / 'mods'), ['addon-1.0.jar', 'both.jar', 'srv.jar', 'ui.jar'])
+        self.assertEqual(
+            self.names(self.layout.client_game_dir / 'mods'), ['addon-1.0.jar', 'both.jar', 'srv.jar', 'ui.jar']
+        )
 
     def test_stale_jars_are_removed(self):
         mods = self.layout.server_dir / 'mods'
@@ -113,18 +141,25 @@ class InstallTest(unittest.TestCase):
         self.assertEqual((self.layout.server_dir / 'config' / 'a.toml').read_text(), 'x')
 
     def test_nothing_is_touched_while_the_instance_runs(self):
-        client_running = lambda: [ProcessInfo(99, 'javaw.exe', 'javaw.exe --gameDir %s' % (self.layout.client_dir / 'mc'))]
+        def client_running():
+            return [ProcessInfo(99, 'javaw.exe', 'javaw.exe --gameDir %s' % (self.layout.client_dir / 'mc'))]
+
         client = self.instance('client', client_running)
         for action in (client.install_mods, client.install_overrides, client.ensure_stopped):
             with self.assertRaises(InstanceRunningError) as caught:
                 action()
             self.assertIn('99', str(caught.exception))
-        self.assertFalse((self.layout.client_game_dir / 'mods').exists(), 'a running client must not even get a mods folder')
+        self.assertFalse(
+            (self.layout.client_game_dir / 'mods').exists(), 'a running client must not even get a mods folder'
+        )
 
 
 class CommandFileTest(unittest.TestCase):
     def test_parse_skips_blanks_and_comments(self):
-        self.assertEqual(parse_commands('# boot\n\n45 projecte reloadEMC\n 2.5   say hi there \n'), [(45.0, 'projecte reloadEMC'), (2.5, 'say hi there')])
+        self.assertEqual(
+            parse_commands('# boot\n\n45 projecte reloadEMC\n 2.5   say hi there \n'),
+            [(45.0, 'projecte reloadEMC'), (2.5, 'say hi there')],
+        )
 
     def test_bad_lines_are_reported_with_their_number(self):
         with self.assertRaisesRegex(ValueError, 'line 2'):
@@ -139,10 +174,14 @@ class ServerRunnerTest(unittest.TestCase):
             root = Path(tmp)
             layout = make_layout(root)
             layout.server_dir.mkdir()
-            fake_server = ('import sys\nfor line in sys.stdin:\n    print("GOT", line.strip(), flush=True)\n    if line.strip() == "stop": break\n')
+            fake_server = 'import sys\nfor line in sys.stdin:\n    print("GOT", line.strip(), flush=True)\n    if line.strip() == "stop": break\n'
             (root / 'fake.py').write_text(fake_server)
-            runner = ServerRunner(TestInstance(layout, layout.server_dir, 'server', lambda: []), [sys.executable, str(root / 'fake.py')],
-                                  stop_delay=0, shutdown_timeout=30)
+            runner = ServerRunner(
+                TestInstance(layout, layout.server_dir, 'server', lambda: []),
+                [sys.executable, str(root / 'fake.py')],
+                stop_delay=0,
+                shutdown_timeout=30,
+            )
             code = runner.run([(0, 'list'), (0, 'say hi')], root / 'run.log')
             self.assertEqual(code, 0)
             self.assertEqual((root / 'run.log').read_text().split(), ['GOT', 'list', 'GOT', 'say', 'hi', 'GOT', 'stop'])
@@ -150,7 +189,10 @@ class ServerRunnerTest(unittest.TestCase):
     def test_refuses_to_start_over_a_running_server(self):
         with tempfile.TemporaryDirectory() as tmp:
             layout = make_layout(Path(tmp))
-            busy = lambda: [ProcessInfo(7, 'java.exe', 'java.exe nogui net.neoforged')]
+
+            def busy():
+                return [ProcessInfo(7, 'java.exe', 'java.exe nogui net.neoforged')]
+
             runner = ServerRunner(TestInstance(layout, layout.server_dir, 'server', busy), ['never-run'])
             with self.assertRaises(InstanceRunningError):
                 runner.run([], Path(tmp) / 'x.log')
@@ -160,6 +202,7 @@ class ServerRunnerTest(unittest.TestCase):
 class PackPinTest(unittest.TestCase):
     def test_a_jar_of_our_own_is_listed_by_one_exact_file_name(self):
         from repo import ROOT
+
         patterns = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))['ownMods']
         for pattern in patterns:
             self.assertNotIn('*', pattern, 'pin the exact jar so two versions can never be installed')

@@ -1,4 +1,5 @@
 """Conditions for quests and milestones, in Equivalent Access's requirement form, over Mineshoku's saved data (ids: native_rules.FactIds)."""
+
 from mineshoku.native_rules import FactIds
 
 

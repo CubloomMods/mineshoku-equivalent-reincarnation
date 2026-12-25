@@ -4,6 +4,7 @@
 Only the plain shape these tables use is understood (fixed or uniform `set_count`); anything else stops the dump rather than guess.
 Stones, dragon parts and other rare drops that Mineshoku adds in code are NOT in the tables (see docs/KNOWN_ISSUES.md).
 """
+
 import json
 import sys
 import zipfile
@@ -51,7 +52,7 @@ def dump(jar):
     with zipfile.ZipFile(jar) as z:
         for name in sorted(z.namelist()):
             if name.startswith(PREFIX) and name.endswith('.json'):
-                out['mushoku_tensei:' + name[len(PREFIX):-5]] = parse_table(json.loads(z.read(name)))
+                out['mushoku_tensei:' + name[len(PREFIX) : -5]] = parse_table(json.loads(z.read(name)))
     return out
 
 

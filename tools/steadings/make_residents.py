@@ -1,4 +1,5 @@
 """Writes pack/overrides/config/steadings/residents.json: who stands in the resident slots of Steadings' structures."""
+
 import json
 import sys
 from pathlib import Path
@@ -6,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from repo import OVERRIDES
+
 from steadings.landmarks import residents_file
 
 OUT = OVERRIDES / 'config' / 'steadings' / 'residents.json'

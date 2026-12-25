@@ -1,5 +1,14 @@
 # Tools
 
+Set up once (PY-001, versions are pinned in `pyproject.toml`):
+
+```
+python -m venv .venv
+.venv/Scripts/python -m pip install --group dev
+```
+
+Check the code with `.venv/Scripts/ruff format tools tests` and `.venv/Scripts/ruff check tools tests`.
+
 Everything here is run from the **repository root** (`python tools/...`), never from inside `tools/`.
 
 | Folder | Purpose | Main entry points |

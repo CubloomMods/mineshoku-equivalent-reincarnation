@@ -1,9 +1,11 @@
 """What a training sigil costs: a little less than the creature is expected to drop as a summon (where Mineshoku's code drops come less often),
 so a sigil is a small win on average and never a loss. The Guild bounty of a kill quest plays no part: it is paid once and a sigil only
 unlocks after a first kill."""
+
+from quests import model as M
+
 from economy.data import SUMMON_CODE_DROP_KEEP, TRAINING_FLOOR_EMC, TRAINING_MARGIN
 from economy.drops import expected_code_drops
-from quests import model as M
 
 
 def table_value(pools, emc):
@@ -13,14 +15,25 @@ def table_value(pools, emc):
         weight = sum(e['weight'] for e in pool['entries'])
         if not weight:
             continue
-        per_roll = sum(e['weight'] * (e['min'] + e['max']) / 2 * emc.of(e['item']) for e in pool['entries'] if e['item']) / weight
+        per_roll = (
+            sum(e['weight'] * (e['min'] + e['max']) / 2 * emc.of(e['item']) for e in pool['entries'] if e['item'])
+            / weight
+        )
         total += pool['rolls'] * per_roll
     return total
 
 
 class TrainingPrices:
-    def __init__(self, chapters, floor=TRAINING_FLOOR_EMC, loot=None, emc=None, loot_margin=TRAINING_MARGIN,
-                 ranks=None, code_keep=SUMMON_CODE_DROP_KEEP):
+    def __init__(
+        self,
+        chapters,
+        floor=TRAINING_FLOOR_EMC,
+        loot=None,
+        emc=None,
+        loot_margin=TRAINING_MARGIN,
+        ranks=None,
+        code_keep=SUMMON_CODE_DROP_KEEP,
+    ):
         self.floor, self.loot_margin, self.code_keep = floor, loot_margin, code_keep
         self.loot, self.emc, self.ranks = loot or {}, emc, ranks or {}
         self._bounty = {}
@@ -41,7 +54,9 @@ class TrainingPrices:
             return 0
         pools = self.loot.get('mushoku_tensei:' + creature)
         entry = self.ranks.get('mushoku_tensei:' + creature)
-        return (table_value(pools, self.emc) if pools else 0) + (expected_code_drops(creature, entry, self.emc) if entry else 0)
+        return (table_value(pools, self.emc) if pools else 0) + (
+            expected_code_drops(creature, entry, self.emc) if entry else 0
+        )
 
     def expected_loot(self, creature):
         """Expected EMC of one kill of a summon: the loot table plus what Mineshoku adds in code by the rank the creature rolls, at the reduced rate."""
@@ -49,7 +64,9 @@ class TrainingPrices:
             return 0
         pools = self.loot.get('mushoku_tensei:' + creature)
         entry = self.ranks.get('mushoku_tensei:' + creature)
-        return (table_value(pools, self.emc) if pools else 0) + (self.code_keep * expected_code_drops(creature, entry, self.emc) if entry else 0)
+        return (table_value(pools, self.emc) if pools else 0) + (
+            self.code_keep * expected_code_drops(creature, entry, self.emc) if entry else 0
+        )
 
     def price(self, creature):
         return max(self.floor, int(self.expected_loot(creature) * self.loot_margin))

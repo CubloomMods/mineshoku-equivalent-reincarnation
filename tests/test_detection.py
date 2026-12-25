@@ -1,9 +1,6 @@
 import json
-import re
 import unittest
 
-import support
-from support import M
 from economy.data import EMC_MILESTONES
 from economy.ladder import RANKS
 from mineshoku import conditions as when
@@ -13,6 +10,7 @@ from quests.chapters import ALL
 from quests.ids import quest_id
 from quests.validate import Problems
 from repo import DATA, EA_CONFIG_DIR
+from support import M
 
 MILESTONES = json.loads((EA_CONFIG_DIR / 'milestones.json').read_text(encoding='utf-8'))
 MAGE = next(c for c in ALL if c.key == 'path_of_the_mage')
@@ -38,7 +36,16 @@ class FactIdsTest(unittest.TestCase):
         self.assertEqual(list(facts), ['spells', 'water_knowledge'])
 
     def test_every_path_is_inside_the_attachments_so_the_cheap_snapshot_applies(self):
-        for fact_id in ('water_knowledge', 'fire_proficiency', 'spells', 'skills', 'origin', 'sword_techniques', 'touki_discipline', 'touki_active'):
+        for fact_id in (
+            'water_knowledge',
+            'fire_proficiency',
+            'spells',
+            'skills',
+            'origin',
+            'sword_techniques',
+            'touki_discipline',
+            'touki_active',
+        ):
             self.assertTrue(FactIds.path(fact_id).startswith('neoforge:attachments.'), fact_id)
 
 
@@ -50,11 +57,14 @@ class ConditionsTest(unittest.TestCase):
         self.assertEqual(when.knows_one_of_spells({'b', 'a'}), {'known': 'spells', 'count': 1, 'of': ['a', 'b']})
 
     def test_the_facts_a_set_of_conditions_reads(self):
-        self.assertEqual(when.fact_ids([when.knowledge('fire', 1), when.has_skill('x'), when.proficiency('fire', 2)]),
-                         {'fire_knowledge', 'skills', 'fire_proficiency'})
+        self.assertEqual(
+            when.fact_ids([when.knowledge('fire', 1), when.has_skill('x'), when.proficiency('fire', 2)]),
+            {'fire_knowledge', 'skills', 'fire_proficiency'},
+        )
 
     def test_the_normal_schools_are_the_ones_the_library_sells(self):
         from library.make_library import SCHOOLS
+
         self.assertEqual(tuple(s for s, _, _ in SCHOOLS), NORMAL_SCHOOLS)
 
 
@@ -117,8 +127,10 @@ class MagePathTest(unittest.TestCase):
         for rank in RANKS[2:]:
             alternatives = self.DETECTIONS[rank.name].alternatives
             self.assertEqual(len(alternatives), len(NORMAL_SCHOOLS))
-            for school, conditions in zip(NORMAL_SCHOOLS, alternatives):
-                self.assertEqual(conditions, (when.proficiency(school, rank.proficiency), when.knowledge(school, rank.knowledge)))
+            for school, conditions in zip(NORMAL_SCHOOLS, alternatives, strict=True):
+                self.assertEqual(
+                    conditions, (when.proficiency(school, rank.proficiency), when.knowledge(school, rank.knowledge))
+                )
 
     def test_any_school_means_one_alternative_per_school(self):
         self.assertEqual(len(self.DETECTIONS['study'].alternatives), len(NORMAL_SCHOOLS))
@@ -126,6 +138,7 @@ class MagePathTest(unittest.TestCase):
 
     def test_only_the_first_quest_pays_money_and_it_is_the_stipend(self):
         from economy.ladder import first_spell_stipend
+
         vouchers = [(q.key, r.emc) for q in self.QUESTS.values() for r in q.rewards if isinstance(r, M.Voucher)]
         self.assertEqual(vouchers, [('notes', first_spell_stipend())])
 
@@ -168,12 +181,15 @@ class SwordsmanPathTest(unittest.TestCase):
         self.assertEqual(self.DETECTIONS['trial'].alternatives, ((when.has_skill('mushoku_tensei:touki'),),))
 
     def test_the_styles_quest_accepts_any_of_the_three_style_skills(self):
-        (conditions,), = self.DETECTIONS['styles'].alternatives
-        self.assertEqual(conditions['of'], ['mushoku_tensei:north_god_style', 'mushoku_tensei:sword_god_style', 'mushoku_tensei:water_god_style'])
+        ((conditions,),) = self.DETECTIONS['styles'].alternatives
+        self.assertEqual(
+            conditions['of'],
+            ['mushoku_tensei:north_god_style', 'mushoku_tensei:sword_god_style', 'mushoku_tensei:water_god_style'],
+        )
 
     def test_the_technique_quest_accepts_any_technique_of_the_mod(self):
         ids = {t['id'] for t in json.loads((DATA / 'techniques.json').read_text(encoding='utf-8'))}
-        (conditions,), = self.DETECTIONS['technique'].alternatives
+        ((conditions,),) = self.DETECTIONS['technique'].alternatives
         self.assertEqual(set(conditions['of']), ids)
         self.assertGreaterEqual(len(ids), 5)
 
@@ -190,8 +206,17 @@ class SwordsmanPathTest(unittest.TestCase):
 
     def test_the_rewards_are_modest_gear_and_food_and_the_bounty(self):
         paid = {q.key: [type(r).__name__ for r in q.rewards] for q in self.QUESTS.values() if q.rewards}
-        self.assertEqual(paid, {'blade': ['Compass'], 'conditioning': ['Give'], 'discipline': ['Give'], 'trial': ['Give'], 'goblin_village': ['Compass'],
-                                'executioner': ['Voucher']})
+        self.assertEqual(
+            paid,
+            {
+                'blade': ['Compass'],
+                'conditioning': ['Give'],
+                'discipline': ['Give'],
+                'trial': ['Give'],
+                'goblin_village': ['Compass'],
+                'executioner': ['Voucher'],
+            },
+        )
 
     def test_the_trial_text_names_the_real_condition(self):
         text = ' '.join(self.QUESTS['trial'].desc)

@@ -1,5 +1,7 @@
 """Checks a quest book against what exists in the game and against the economy data. Collects problems; never raises."""
+
 from economy.data import CONJURED_ITEMS, GENERATORS, STARTING_ITEMS, SUMMONABLE
+
 from quests import model as M
 
 
@@ -18,13 +20,22 @@ class Problems:
 
 
 class QuestValidator:
-    def __init__(self, registry, problems, generators=GENERATORS, summonable=SUMMONABLE, starting_items=STARTING_ITEMS, spells=None, conjured=CONJURED_ITEMS):
+    def __init__(
+        self,
+        registry,
+        problems,
+        generators=GENERATORS,
+        summonable=SUMMONABLE,
+        starting_items=STARTING_ITEMS,
+        spells=None,
+        conjured=CONJURED_ITEMS,
+    ):
         self.registry = registry
         self.problems = problems
         self.generator_ids = {g.id for g in generators}
         self.summonable = set(summonable)
         self.starting_items = starting_items
-        self.spells = spells   # None = do not check spell rewards
+        self.spells = spells  # None = do not check spell rewards
         self.conjured = conjured
 
     def check_chapter(self, chapter, quests):
@@ -38,7 +49,10 @@ class QuestValidator:
                 if dep not in keys:
                     self.problems.add('%s: unknown dependency %s' % (where, dep))
                 elif quest.key in stat_quests and dep in manual_quests:
-                    self.problems.add('%s: completes itself from a statistic but depends on the manual quest %s; it could finish first and show as locked' % (where, dep))
+                    self.problems.add(
+                        '%s: completes itself from a statistic but depends on the manual quest %s; it could finish first and show as locked'
+                        % (where, dep)
+                    )
             self._item(where, 'icon', quest.icon)
             for task in quest.tasks:
                 self._task(where, task)
@@ -85,5 +99,9 @@ class QuestValidator:
             self.problems.add('%s: sigil %s is not summonable (economy/data.py SUMMONABLE)' % (where, reward.entity))
         elif isinstance(reward, M.Deed) and reward.generator not in self.generator_ids:
             self.problems.add('%s: deed for unknown generator %s' % (where, reward.generator))
-        elif isinstance(reward, M.Compass) and not reward.target.startswith('#') and reward.target not in self.registry.structures:
+        elif (
+            isinstance(reward, M.Compass)
+            and not reward.target.startswith('#')
+            and reward.target not in self.registry.structures
+        ):
             self.problems.add('%s: compass target %s is not a known structure' % (where, reward.target))

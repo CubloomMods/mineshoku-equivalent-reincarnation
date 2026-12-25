@@ -10,6 +10,7 @@ A spell of rank R can be bought when, in its school (and in its second school if
 Nothing else is asked: casting lower-rank spells already earns proficiency more slowly, and Knowledge already asks for study.
 Buying runs `mushoku spell give`, so the player gets the skill, not a consumable. Study rows come from library/study.py.
 """
+
 import json
 import sys
 from pathlib import Path
@@ -18,15 +19,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from economy.ladder import RANKS
 from library.gates import Conditions
-from mineshoku.native_rules import FactIds
 from library.study import StudyBuilder
+from mineshoku.native_rules import FactIds
 from repo import DATA, EA_CONFIG_DIR
 
-SCHOOLS = [('water', 'Water', 'minecraft:water_bucket'), ('fire', 'Fire', 'minecraft:blaze_powder'),
-           ('earth', 'Earth', 'minecraft:dirt'), ('wind', 'Wind', 'minecraft:feather'),
-           ('healing', 'Healing', 'minecraft:golden_apple'), ('detoxification', 'Detox', 'minecraft:milk_bucket'),
-           ('barrier', 'Barrier', 'minecraft:shield'), ('summoning', 'Summoning', 'minecraft:ender_pearl'),
-           ('unique', 'Unique', 'minecraft:nether_star')]
+SCHOOLS = [
+    ('water', 'Water', 'minecraft:water_bucket'),
+    ('fire', 'Fire', 'minecraft:blaze_powder'),
+    ('earth', 'Earth', 'minecraft:dirt'),
+    ('wind', 'Wind', 'minecraft:feather'),
+    ('healing', 'Healing', 'minecraft:golden_apple'),
+    ('detoxification', 'Detox', 'minecraft:milk_bucket'),
+    ('barrier', 'Barrier', 'minecraft:shield'),
+    ('summoning', 'Summoning', 'minecraft:ender_pearl'),
+    ('unique', 'Unique', 'minecraft:nether_star'),
+]
 TEACH_COMMAND = 'execute as %player% run mushoku spell give {spell}'
 
 
@@ -38,7 +45,9 @@ class LibraryBuilder:
         self.study = StudyBuilder(ranks, schools)
 
     def spell_name(self, spell):
-        return self.names.get('spell.' + spell['id'].replace(':', '.'), spell['id'].split(':')[1].replace('_', ' ').title())
+        return self.names.get(
+            'spell.' + spell['id'].replace(':', '.'), spell['id'].split(':')[1].replace('_', ' ').title()
+        )
 
     def requirements(self, spell):
         rank = self.ranks[self.rank_index[spell['rank']]]
@@ -54,17 +63,31 @@ class LibraryBuilder:
 
     def entry(self, spell):
         rank = self.ranks[self.rank_index[spell['rank']]]
-        return {'id': spell['id'].split(':')[1], 'category': spell['school'], 'name': self.spell_name(spell),
-                'note': spell['rank'].title(), 'details': ['Mana cost: %g' % spell['mana']], 'price': rank.spell_price, 'limit': 1,
-                'stack': {'id': 'mushoku_tensei:spell_tome', 'count': 1, 'components': {'mushoku_tensei:spell': spell['id']}},
-                'commands': [TEACH_COMMAND.format(spell=spell['id'])],
-                'requires': self.requirements(spell)}
+        return {
+            'id': spell['id'].split(':')[1],
+            'category': spell['school'],
+            'name': self.spell_name(spell),
+            'note': spell['rank'].title(),
+            'details': ['Mana cost: %g' % spell['mana']],
+            'price': rank.spell_price,
+            'limit': 1,
+            'stack': {
+                'id': 'mushoku_tensei:spell_tome',
+                'count': 1,
+                'components': {'mushoku_tensei:spell': spell['id']},
+            },
+            'commands': [TEACH_COMMAND.format(spell=spell['id'])],
+            'requires': self.requirements(spell),
+        }
 
     def rows(self, school):
         """Study and spells of one school in the order a player meets them: each rank's Study, then that rank's spells."""
-        spells = sorted((s for s in self.spells if s['school'] == school), key=lambda s: (self.rank_index[s['rank']], self.spell_name(s)))
+        spells = sorted(
+            (s for s in self.spells if s['school'] == school),
+            key=lambda s: (self.rank_index[s['rank']], self.spell_name(s)),
+        )
         rows = []
-        for index, rank in enumerate(self.ranks):
+        for index, _rank in enumerate(self.ranks):
             rows.append(self.study.entry(school, index))
             rows += [self.entry(s) for s in spells if self.rank_index[s['rank']] == index]
         return rows
@@ -79,9 +102,15 @@ class LibraryBuilder:
         entries = []
         for school, _, _ in self.schools:
             entries += self.rows(school)
-        return {'id': 'library', 'title': 'Library', 'icon': 'mushoku_tensei:spell_tome', 'order': 20, 'facts': self.facts(),
-                'categories': [{'id': s, 'name': l, 'icon': i} for s, l, i in self.schools],
-                'entries': entries}
+        return {
+            'id': 'library',
+            'title': 'Library',
+            'icon': 'mushoku_tensei:spell_tome',
+            'order': 20,
+            'facts': self.facts(),
+            'categories': [{'id': s, 'name': label, 'icon': i} for s, label, i in self.schools],
+            'entries': entries,
+        }
 
 
 def main():

@@ -3,8 +3,7 @@
 Run from anywhere:  python tools/verify.py
 Exit code 0 = committed generated files are exactly what the generators produce.
 """
-import filecmp
-import os
+
 import shutil
 import subprocess
 import sys
@@ -15,13 +14,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Working folders that are large, regenerated, or irrelevant to generation.
-IGNORED_DIRS = {'cache', 'test', 'dist', '.git', '.step-build', '__pycache__'}
+IGNORED_DIRS = {'cache', 'test', 'dist', '.git', '.step-build', '__pycache__', '.venv', '.ruff_cache', '.mypy_cache'}
 
 # Every generator and the paths (globs, relative to the repo root) it owns.
 # NOT covered: tools/quests/quest_theme.py and tools/ui/* (they need the cached mod jar or art tooling); rerun them by hand.
 DEFAULT_GENERATORS = (
-    ('tools/quests/build.py', ('pack/overrides/config/ftbquests', 'pack/overrides/config/equivalent_access',
-                               'pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_*.png')),
+    (
+        'tools/quests/build.py',
+        (
+            'pack/overrides/config/ftbquests',
+            'pack/overrides/config/equivalent_access',
+            'pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_*.png',
+        ),
+    ),
     ('tools/library/make_library.py', ('pack/overrides/config/equivalent_access/shops/library.json',)),
     ('tools/locator/make_locator.py', ('pack/overrides/config/equivalent_access/shops/locator.json',)),
     ('tools/training/make_training.py', ('pack/overrides/config/equivalent_access/shops/training.json',)),
@@ -55,6 +60,7 @@ def _content(path):
     (Windows and Linux Pillow wheels differ)."""
     if path.suffix == '.png':
         from PIL import Image
+
         with Image.open(path) as image:
             return image.mode, image.size, image.convert('RGBA').tobytes()
     return _normalised(path)
@@ -93,6 +99,7 @@ class Verifier:
     def _copy_to(self, scratch):
         def ignore(_dir, names):
             return [n for n in names if n in IGNORED_DIRS]
+
         shutil.copytree(self.root, scratch, ignore=ignore)
 
     def _clear_owned(self, scratch):
@@ -114,7 +121,9 @@ class Verifier:
             for gen in self.generators:
                 proc = subprocess.run([sys.executable, gen.script], cwd=scratch, capture_output=True, text=True)
                 if proc.returncode != 0:
-                    report.failed_generators.append('%s: %s' % (gen.script, (proc.stderr or proc.stdout).strip()[-300:]))
+                    report.failed_generators.append(
+                        '%s: %s' % (gen.script, (proc.stderr or proc.stdout).strip()[-300:])
+                    )
             report.differences = compare_paths(self.root, scratch, [p for g in self.generators for p in g.owned])
         return report
 

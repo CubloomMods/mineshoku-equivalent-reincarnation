@@ -5,6 +5,7 @@ and relic hunts (active, see ACTIVE_STAGES). They always buy the generator unit 
 the best moment to stop investing and save. Every quest reward worth EMC is added as income inside its chapter's window (economy/rewards.py).
 Three playstyles (economy/data.py PLAYSTYLES) pay for Study and spells differently. All hours are estimates from an assumed income, not measurements.
 """
+
 import sys
 from bisect import bisect_right
 from dataclasses import dataclass
@@ -27,7 +28,9 @@ class ActiveIncome:
         self.lumps = dict(lumps)
         if any(minute <= 0 for minute in self.lumps):
             raise ValueError('a lump at minute 0 or before would be counted twice')
-        self._changes = sorted(set(self.starts) | set(self.lumps))     # every minute at which the rate or the balance jumps
+        self._changes = sorted(
+            set(self.starts) | set(self.lumps)
+        )  # every minute at which the rate or the balance jumps
 
     @classmethod
     def none(cls):
@@ -35,7 +38,7 @@ class ActiveIncome:
 
     def per_minute(self, minute):
         rate = 0.0
-        for start, r in zip(self.starts, self.rates):
+        for start, r in zip(self.starts, self.rates, strict=True):
             if minute >= start:
                 rate = r
         return rate
@@ -68,7 +71,7 @@ class ActiveIncome:
 class Snapshot:
     minute: float
     balance: float
-    income_per_minute: float     # passive income only (generators and the base income)
+    income_per_minute: float  # passive income only (generators and the base income)
 
 
 class Timeline:
@@ -96,7 +99,10 @@ class EfficientPlayer:
         owned = [0] * len(self.generators)
         minute, balance, passive = 0.0, float(self.starting_emc), float(self.base_income)
         snapshots = [Snapshot(minute, balance, passive)]
-        cost = lambda i: self.generators[i].base_cost * self.generators[i].cost_growth ** owned[i]
+
+        def cost(i):
+            return self.generators[i].base_cost * self.generators[i].cost_growth ** owned[i]
+
         grants = list(self.grants)
         while minute < horizon_hours * 60:
             best = min(range(len(self.generators)), key=lambda i: cost(i) / self.generators[i].income_per_minute)
@@ -120,9 +126,11 @@ class EfficientPlayer:
 
 def reward_schedule():
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from quests.chapters import ALL
+
     from economy.emc_values import EmcValues
     from economy.rewards import RewardSchedule
-    from quests.chapters import ALL
+
     return RewardSchedule(ALL, EmcValues.load(), GENERATORS)
 
 
@@ -137,7 +145,9 @@ def path_rows(timeline, ranks=RANKS, playstyles=PLAYSTYLES):
     rows = []
     for i, r in enumerate(ranks):
         costs = {p.name: path_cost(ranks, i, p.schools, p.found_knowledge) for p in playstyles}
-        rows.append((r.name, r.spell_price, {name: (cost, timeline.hours_to_afford(cost)) for name, cost in costs.items()}))
+        rows.append(
+            (r.name, r.spell_price, {name: (cost, timeline.hours_to_afford(cost)) for name, cost in costs.items()})
+        )
     return rows
 
 
@@ -145,21 +155,40 @@ def main(argv):
     schedule = reward_schedule()
     totals = schedule.totals()
     timeline = default_timeline()
-    print('Efficient adventuring player: base %d EMC/min, active income (provisional, %.0f%% of an hour hauling):' % (BASE_EMC_PER_MINUTE, HAUL_EFFICIENCY * 100))
+    print(
+        'Efficient adventuring player: base %d EMC/min, active income (provisional, %.0f%% of an hour hauling):'
+        % (BASE_EMC_PER_MINUTE, HAUL_EFFICIENCY * 100)
+    )
     for stage in ACTIVE_STAGES:
-        print('   from hour %-4g %-38s %12s EMC/hour' % (stage.from_hour, stage.name, format(round(stage.emc_per_hour(HAUL_EFFICIENCY)), ',')))
+        print(
+            '   from hour %-4g %-38s %12s EMC/hour'
+            % (stage.from_hour, stage.name, format(round(stage.emc_per_hour(HAUL_EFFICIENCY)), ','))
+        )
     all_events = schedule.events()
-    print('\nQuest rewards counted as income (estimated windows): %s EMC in all' % format(sum(e.emc for e in all_events), ','))
+    print(
+        '\nQuest rewards counted as income (estimated windows): %s EMC in all'
+        % format(sum(e.emc for e in all_events), ',')
+    )
     for chapter, kinds in sorted(totals.items(), key=lambda c: -sum(c[1].values())):
-        print('   %-24s %14s   %s' % (chapter, format(sum(kinds.values()), ','), ', '.join('%s %s' % (k, format(v, ',')) for k, v in sorted(kinds.items()))))
+        print(
+            '   %-24s %14s   %s'
+            % (
+                chapter,
+                format(sum(kinds.values()), ','),
+                ', '.join('%s %s' % (k, format(v, ',')) for k, v in sorted(kinds.items())),
+            )
+        )
     names = [p.name for p in PLAYSTYLES]
     print('\n%-14s %14s' % ('rank', 'spell price') + ''.join('%26s' % ('%s: EMC / hours' % n) for n in names))
     for name, price, per_style in path_rows(timeline):
-        print('%-14s %14s' % (name, format(price, ',')) + ''.join('%26s' % ('%s / %.1f' % (format(round(per_style[n][0]), ','), per_style[n][1])) for n in names))
+        print(
+            '%-14s %14s' % (name, format(price, ','))
+            + ''.join('%26s' % ('%s / %.1f' % (format(round(per_style[n][0]), ','), per_style[n][1])) for n in names)
+        )
     if '--no-rewards' in argv:
         bare = default_timeline(rewards=False)
         print('\nSame without quest rewards (hours):')
-        for name, price, per_style in path_rows(bare):
+        for name, _price, per_style in path_rows(bare):
             print('%-14s' % name + ''.join('%26.1f' % per_style[n][1] for n in names))
     return 0
 

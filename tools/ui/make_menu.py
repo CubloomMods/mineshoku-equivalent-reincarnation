@@ -1,7 +1,10 @@
 """Mineshoku title-screen HUB for FancyMenu (all art original). Generates textures + the layout file.
 Run order: python tools/ui/make_menu_scene.py ; python tools/ui/make_menu.py
 Layout units are GUI units (scale-independent); designed to fit a 427x240 GUI area and still look right at larger sizes."""
+
 import os
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
 A = 'pack/overrides/config/fancymenu/assets'
@@ -67,42 +70,124 @@ box('panel', (8, 10, 32, 205), (214, 170, 70, 255), (255, 226, 140, 255))
 box('btn_normal', (16, 20, 50, 225), (150, 120, 55, 255), (214, 170, 70, 255), (96, 24), 2)
 box('btn_hover', (36, 52, 112, 240), (120, 225, 255, 255), (190, 245, 255, 255), (96, 24), 2)
 
+
 # ---------------- layout ----------------
 # Designed on a 480x270 GUI-unit canvas. FancyMenu auto-scale (setscale + autoscale) makes 1 unit = min(W/480, H/270) pixels,
 # so the same layout fills 1080p, 1440p and 3440x1440 identically (extra ultrawide width just extends the scene).
-SRC = lambda f: f'[source:local]/config/fancymenu/assets/{f}'
+def SRC(f):
+    return f'[source:local]/config/fancymenu/assets/{f}'
+
+
 BASE_W, BASE_H = 480, 270
-out = ['type = fancymenu_layout', '',
-       'layout-meta {', '  identifier = net.minecraft.client.gui.screens.TitleScreen', '  render_custom_elements_behind_vanilla = false',
-       '  is_enabled = true', '  randommode = false', '  randomgroup = 1', '  randomonlyfirsttime = false', '  layout_index = 1000', '}', '',
-       'menu_background {', '  instance_identifier = mineshoku_scene', '  background_type = image', f'  image_path = {SRC("mineshoku_menu_bg.png")}', '}', '',
-       'customization {', '  action = backgroundoptions', '  keepaspectratio = false', '}', '',
-       'customization {', '  action = setscale', '  scale = 1', '}', '',
-       'customization {', '  action = autoscale', f'  basewidth = {BASE_W}', f'  baseheight = {BASE_H}', '}', '']
+out = [
+    'type = fancymenu_layout',
+    '',
+    'layout-meta {',
+    '  identifier = net.minecraft.client.gui.screens.TitleScreen',
+    '  render_custom_elements_behind_vanilla = false',
+    '  is_enabled = true',
+    '  randommode = false',
+    '  randomgroup = 1',
+    '  randomonlyfirsttime = false',
+    '  layout_index = 1000',
+    '}',
+    '',
+    'menu_background {',
+    '  instance_identifier = mineshoku_scene',
+    '  background_type = image',
+    f'  image_path = {SRC("mineshoku_menu_bg.png")}',
+    '}',
+    '',
+    'customization {',
+    '  action = backgroundoptions',
+    '  keepaspectratio = false',
+    '}',
+    '',
+    'customization {',
+    '  action = setscale',
+    '  scale = 1',
+    '}',
+    '',
+    'customization {',
+    '  action = autoscale',
+    f'  basewidth = {BASE_W}',
+    f'  baseheight = {BASE_H}',
+    '}',
+    '',
+]
 
 
 def hide(ident):
-    out.extend(['vanilla_button {', '  element_type = vanilla_button', f'  instance_identifier = {ident}', '  is_hidden = true', '}', ''])
+    out.extend(
+        [
+            'vanilla_button {',
+            '  element_type = vanilla_button',
+            f'  instance_identifier = {ident}',
+            '  is_hidden = true',
+            '}',
+            '',
+        ]
+    )
 
 
-for i_ in ('minecraft_logo_widget', 'minecraft_splash_widget', 'minecraft_branding_widget',
-           'minecraft_realms_notification_icons_widget', 'mc_titlescreen_realms_button'):
+for i_ in (
+    'minecraft_logo_widget',
+    'minecraft_splash_widget',
+    'minecraft_branding_widget',
+    'minecraft_realms_notification_icons_widget',
+    'mc_titlescreen_realms_button',
+):
     hide(i_)
 
 
 def el(typ, ident, anchor, x, y, w, h, extra=()):
     sticky = ['sticky_anchor = true'] if anchor != 'top-left' else []
-    out.extend(['element {', f'  element_type = {typ}', f'  instance_identifier = {ident}', f'  anchor_point = {anchor}',
-                f'  x = {x}', f'  y = {y}', f'  width = {w}', f'  height = {h}', *[f'  {e}' for e in sticky + list(extra)], '}', ''])
+    out.extend(
+        [
+            'element {',
+            f'  element_type = {typ}',
+            f'  instance_identifier = {ident}',
+            f'  anchor_point = {anchor}',
+            f'  x = {x}',
+            f'  y = {y}',
+            f'  width = {w}',
+            f'  height = {h}',
+            *[f'  {e}' for e in sticky + list(extra)],
+            '}',
+            '',
+        ]
+    )
 
 
 def text(ident, anchor, x, y, w, h, md):
-    el('text_v2', ident, anchor, x, y, w, h, ['source_mode = direct', 'source = ' + md.replace('\n', '%n%'), 'interactable = false'])
+    el(
+        'text_v2',
+        ident,
+        anchor,
+        x,
+        y,
+        w,
+        h,
+        ['source_mode = direct', 'source = ' + md.replace('\n', '%n%'), 'interactable = false'],
+    )
 
 
 def panel(ident, x, y, w, h):
-    el('image', ident, 'top-right', x, y, w, h,
-       [f'source = {SRC("panel.png")}', 'nine_slice_texture = true', 'nine_slice_texture_border_x = 6', 'nine_slice_texture_border_y = 6'])
+    el(
+        'image',
+        ident,
+        'top-right',
+        x,
+        y,
+        w,
+        h,
+        [
+            f'source = {SRC("panel.png")}',
+            'nine_slice_texture = true',
+            'nine_slice_texture_border_x = 6',
+            'nine_slice_texture_border_y = 6',
+        ],
+    )
 
 
 # left column: logo, tagline, buttons
@@ -111,11 +196,29 @@ text('mineshoku_tagline', 'top-left', 28, 88, 200, 26, '*Reborn into a world of 
 
 
 def vb(ident, label, y, x=32, w=150, h=20):
-    out.extend(['vanilla_button {', '  element_type = vanilla_button', f'  instance_identifier = {ident}', '  anchor_point = top-left',
-                f'  x = {x}', f'  y = {y}', f'  width = {w}', f'  height = {h}', f'  label = {label}',
-                f'  backgroundnormal = {SRC("btn_normal.png")}', f'  backgroundhovered = {SRC("btn_hover.png")}',
-                '  nine_slice_custom_background = true', '  nine_slice_border_x = 3', '  nine_slice_border_y = 3',
-                '  label_base_color = #F2D98A', '  label_hover_color = #9FEAFF', '  is_hidden = false', '}', ''])
+    out.extend(
+        [
+            'vanilla_button {',
+            '  element_type = vanilla_button',
+            f'  instance_identifier = {ident}',
+            '  anchor_point = top-left',
+            f'  x = {x}',
+            f'  y = {y}',
+            f'  width = {w}',
+            f'  height = {h}',
+            f'  label = {label}',
+            f'  backgroundnormal = {SRC("btn_normal.png")}',
+            f'  backgroundhovered = {SRC("btn_hover.png")}',
+            '  nine_slice_custom_background = true',
+            '  nine_slice_border_x = 3',
+            '  nine_slice_border_y = 3',
+            '  label_base_color = #F2D98A',
+            '  label_hover_color = #9FEAFF',
+            '  is_hidden = false',
+            '}',
+            '',
+        ]
+    )
 
 
 vb('mc_titlescreen_singleplayer_button', 'Singleplayer', 120)
@@ -126,8 +229,21 @@ vb('mc_titlescreen_quit_button', 'Quit Game', 216)
 
 
 def pos(ident, x, y):
-    out.extend(['vanilla_button {', '  element_type = vanilla_button', f'  instance_identifier = {ident}', '  anchor_point = top-left',
-                f'  x = {x}', f'  y = {y}', '  width = 20', '  height = 20', '  is_hidden = false', '}', ''])
+    out.extend(
+        [
+            'vanilla_button {',
+            '  element_type = vanilla_button',
+            f'  instance_identifier = {ident}',
+            '  anchor_point = top-left',
+            f'  x = {x}',
+            f'  y = {y}',
+            '  width = 20',
+            '  height = 20',
+            '  is_hidden = false',
+            '}',
+            '',
+        ]
+    )
 
 
 pos('mc_titlescreen_language_button', 32, 242)
@@ -136,38 +252,110 @@ pos('mc_titlescreen_accessibility_button', 58, 242)
 # right side: hub cards. top-right anchor + sticky_anchor => x is the gap from the right edge (negative = inwards).
 PW, GAP = 170, -24
 panel('hub_panel_news', GAP, 26, PW, 84)
-text('hub_text_news', 'top-right', GAP - 8, 32, PW - 16, 74,
-     "**WHAT'S NEW - 0.1.0**\n- Magic, machines and EMC\n- 101 quests, 11 chapters\n- Starter kit and 8192 EMC\n- Wood and gold UI")
+text(
+    'hub_text_news',
+    'top-right',
+    GAP - 8,
+    32,
+    PW - 16,
+    74,
+    "**WHAT'S NEW - 0.1.0**\n- Magic, machines and EMC\n- 101 quests, 11 chapters\n- Starter kit and 8192 EMC\n- Wood and gold UI",
+)
 panel('hub_panel_path', GAP, 118, PW, 84)
-text('hub_text_path', 'top-right', GAP - 8, 124, PW - 16, 74,
-     "**YOUR JOURNEY**\n1. Reincarnation\n2. Equivalent Exchange\n3. Mechanical Revolution\n4. Digital Storage\n5. The EMC Empire")
+text(
+    'hub_text_path',
+    'top-right',
+    GAP - 8,
+    124,
+    PW - 16,
+    74,
+    '**YOUR JOURNEY**\n1. Reincarnation\n2. Equivalent Exchange\n3. Mechanical Revolution\n4. Digital Storage\n5. The EMC Empire',
+)
 panel('hub_panel_tip', GAP, 208, PW, 52)
-text('hub_text_tip', 'top-right', GAP - 8, 213, PW - 16, 44,
-     "**TIP**\nBurn items in the table\nto learn them.")
+text('hub_text_tip', 'top-right', GAP - 8, 213, PW - 16, 44, '**TIP**\nBurn items in the table\nto learn them.')
 
-open(C + '/mineshoku_title_screen.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
+Path(C + '/mineshoku_title_screen.txt').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
 print('layout lines', len(out))
 
 
 # ================= loading screens (Drippy) =================
 import shutil
+
 shutil.copy(A + '/mineshoku_menu_bg.png', A + '/loading_bg.png')
 
 # 2) in-game loading overlay (resource reload): FancyMenu-style layout for Drippy's overlay screen.
-ov = ['type = fancymenu_layout', '',
-      'layout-meta {', '  identifier = de.keksuccino.drippyloadingscreen.customization.DrippyOverlayScreen', '  render_custom_elements_behind_vanilla = false',
-      '  is_enabled = true', '  randommode = false', '  randomgroup = 1', '  randomonlyfirsttime = false', '  layout_index = 1000', '}', '',
-      'menu_background {', '  instance_identifier = mineshoku_loading_scene', '  background_type = image', f'  image_path = {SRC("loading_bg.png")}', '}', '',
-      'customization {', '  action = backgroundoptions', '  keepaspectratio = false', '}', '',
-      ]
+ov = [
+    'type = fancymenu_layout',
+    '',
+    'layout-meta {',
+    '  identifier = de.keksuccino.drippyloadingscreen.customization.DrippyOverlayScreen',
+    '  render_custom_elements_behind_vanilla = false',
+    '  is_enabled = true',
+    '  randommode = false',
+    '  randomgroup = 1',
+    '  randomonlyfirsttime = false',
+    '  layout_index = 1000',
+    '}',
+    '',
+    'menu_background {',
+    '  instance_identifier = mineshoku_loading_scene',
+    '  background_type = image',
+    f'  image_path = {SRC("loading_bg.png")}',
+    '}',
+    '',
+    'customization {',
+    '  action = backgroundoptions',
+    '  keepaspectratio = false',
+    '}',
+    '',
+]
 for w in ('mojang_logo', 'progress_bar'):
-    ov.extend(['vanilla_button {', '  element_type = vanilla_button', f'  instance_identifier = {w}', '  is_hidden = true', '}', ''])
+    ov.extend(
+        [
+            'vanilla_button {',
+            '  element_type = vanilla_button',
+            f'  instance_identifier = {w}',
+            '  is_hidden = true',
+            '}',
+            '',
+        ]
+    )
+
+
 def ovel(typ, ident, anchor, x, y, w, h, extra=()):
-    ov.extend(['element {', f'  element_type = {typ}', f'  instance_identifier = {ident}', f'  anchor_point = {anchor}', f'  x = {x}', f'  y = {y}',
-               f'  width = {w}', f'  height = {h}', '  sticky_anchor = true', *[f'  {e}' for e in extra], '}', ''])
+    ov.extend(
+        [
+            'element {',
+            f'  element_type = {typ}',
+            f'  instance_identifier = {ident}',
+            f'  anchor_point = {anchor}',
+            f'  x = {x}',
+            f'  y = {y}',
+            f'  width = {w}',
+            f'  height = {h}',
+            '  sticky_anchor = true',
+            *[f'  {e}' for e in extra],
+            '}',
+            '',
+        ]
+    )
+
+
 ovel('image', 'loading_logo', 'mid-centered', -120, -80, 240, 75, [f'source = {SRC("mineshoku_logo.png")}'])
 ovel('drippy_vanilla_bar', 'loading_bar', 'bottom-centered', -100, -50, 200, 8, ['color = #E8C060'])
-ovel('text_v2', 'loading_text', 'bottom-centered', -100, -36, 200, 24, ['source_mode = direct',
-     'source = *Reborn into a world of magic...* {"placeholder":"drippy_gl_percent"}%', 'interactable = false'])
-open(C + '/mineshoku_loading_overlay.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(ov) + '\n')
+ovel(
+    'text_v2',
+    'loading_text',
+    'bottom-centered',
+    -100,
+    -36,
+    200,
+    24,
+    [
+        'source_mode = direct',
+        'source = *Reborn into a world of magic...* {"placeholder":"drippy_gl_percent"}%',
+        'interactable = false',
+    ],
+)
+Path(C + '/mineshoku_loading_overlay.txt').write_text('\n'.join(ov) + '\n', encoding='utf-8', newline='\n')
 print('loading screens written')

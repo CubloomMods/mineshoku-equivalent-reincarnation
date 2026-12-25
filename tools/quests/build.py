@@ -5,18 +5,20 @@ Reads  : tools/quests/chapters (the quests), tools/economy/data.py (the numbers)
 Writes : pack/overrides/config/ftbquests/quests/**, pack/overrides/config/equivalent_access/*.json, parchment art in kubejs/assets
 Exit code 1 if any reference does not exist in the game.
 """
+
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from economy.emc_values import EmcValues
+from repo import DATA, EA_CONFIG_DIR, QUEST_ART_DIR, QUEST_DIR
+
 from quests import art, configs, snbt
 from quests.chapters import ALL as CHAPTERS
-from economy.emc_values import EmcValues
 from quests.registry import load_registry, load_spell_ids
 from quests.reward_policy import RewardPolicy, read_ratchet
 from quests.validate import Problems, QuestValidator
-from repo import DATA, EA_CONFIG_DIR, QUEST_ART_DIR, QUEST_DIR
 
 
 def write_text(path, text):

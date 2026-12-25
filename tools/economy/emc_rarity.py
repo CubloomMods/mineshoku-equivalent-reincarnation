@@ -5,12 +5,18 @@ from hundreds of thousands (early) to tens of millions (end game). Anything CRAF
 at the sum of its rare ingredients plus a labour overhead, so players can never buy a crafted item cheaper than
 the rare drops it needs.
 """
-import json, re, zipfile, glob
+
+import glob
+import json
+import zipfile
+
 
 def _jar():
     jars = glob.glob('cache/jars/*mushoku_tensei*.jar')
     if not jars:
-        raise SystemExit("emc_rarity: the Mineshoku jar is not in cache/jars (recipes are read from it). Run `packwright fetch` first.")
+        raise SystemExit(
+            'emc_rarity: the Mineshoku jar is not in cache/jars (recipes are read from it). Run `packwright fetch` first.'
+        )
     return jars[0]
 
 
@@ -19,41 +25,58 @@ JAR = _jar()
 
 class Band:
     def __init__(self, name, items):
-        self.name, self.items = name, items          # items: {item_id: emc}
+        self.name, self.items = name, items  # items: {item_id: emc}
 
 
 BANDS = [
-    Band('early', {   # first dungeons, common mobs: 100k - 500k
-        'mushoku_tensei:lesser_magic_stone': 100_000,
-        'mushoku_tensei:greater_magic_stone': 400_000,
-        'mushoku_tensei:executioner_hood': 300_000, 'mushoku_tensei:executioner_cuirass': 300_000,
-        'mushoku_tensei:executioner_greaves': 300_000, 'mushoku_tensei:executioner_boots': 300_000,
-    }),
-    Band('mid', {     # dragons and strong mobs: 0.5M - 3M
-        'mushoku_tensei:mana_crystal': 1_000_000,
-        'mushoku_tensei:high_magic_stone': 1_500_000,
-        'mushoku_tensei:imbued_gem': 2_000_000,
-        'mushoku_tensei:dragon_bone': 800_000,
-        **{'mushoku_tensei:dragon_scale_' + c: 1_500_000 for c in ('blue', 'earth', 'red', 'snow_dragon', 'snow_drake', 'wyvern')},
-    }),
-    Band('late', {    # bosses: 3M - 15M
-        'mushoku_tensei:behemoth_core': 6_000_000,
-        'mushoku_tensei:fenris_fang': 8_000_000,
-        'mushoku_tensei:treant_heartwood': 8_000_000,
-        'mushoku_tensei:blue_dragon_pearl': 10_000_000,
-        'mushoku_tensei:red_dragon_heartstone': 12_000_000,
-    }),
-    Band('end', {     # labyrinth bosses / legendary: 15M - 50M
-        'mushoku_tensei:labyrinth_circle': 30_000_000,
-        'mushoku_tensei:labyrinth_core': 40_000_000,
-    }),
+    Band(
+        'early',
+        {  # first dungeons, common mobs: 100k - 500k
+            'mushoku_tensei:lesser_magic_stone': 100_000,
+            'mushoku_tensei:greater_magic_stone': 400_000,
+            'mushoku_tensei:executioner_hood': 300_000,
+            'mushoku_tensei:executioner_cuirass': 300_000,
+            'mushoku_tensei:executioner_greaves': 300_000,
+            'mushoku_tensei:executioner_boots': 300_000,
+        },
+    ),
+    Band(
+        'mid',
+        {  # dragons and strong mobs: 0.5M - 3M
+            'mushoku_tensei:mana_crystal': 1_000_000,
+            'mushoku_tensei:high_magic_stone': 1_500_000,
+            'mushoku_tensei:imbued_gem': 2_000_000,
+            'mushoku_tensei:dragon_bone': 800_000,
+            **{
+                'mushoku_tensei:dragon_scale_' + c: 1_500_000
+                for c in ('blue', 'earth', 'red', 'snow_dragon', 'snow_drake', 'wyvern')
+            },
+        },
+    ),
+    Band(
+        'late',
+        {  # bosses: 3M - 15M
+            'mushoku_tensei:behemoth_core': 6_000_000,
+            'mushoku_tensei:fenris_fang': 8_000_000,
+            'mushoku_tensei:treant_heartwood': 8_000_000,
+            'mushoku_tensei:blue_dragon_pearl': 10_000_000,
+            'mushoku_tensei:red_dragon_heartstone': 12_000_000,
+        },
+    ),
+    Band(
+        'end',
+        {  # labyrinth bosses / legendary: 15M - 50M
+            'mushoku_tensei:labyrinth_circle': 30_000_000,
+            'mushoku_tensei:labyrinth_core': 40_000_000,
+        },
+    ),
 ]
 
 # Crafted from rare parts AND an ingredient that has no EMC (so ProjectE cannot derive it): manual price = sum of parts.
 # archmage_staff = greater_magic_stone 400,000 + diamond_block 73,728 + gold_block 18,432 + echo_shard/amethyst/mage_staff ~ 8,000
 MANUAL = {'mushoku_tensei:archmage_staff': 500_000}
 
-OVERHEAD = 4096   # only used by the report below to sanity-check derived values
+OVERHEAD = 4096  # only used by the report below to sanity-check derived values
 
 
 def rare_prices():
@@ -130,4 +153,4 @@ if __name__ == '__main__':
     d = derived_prices(rare_prices())
     print(len(rare_prices()), 'rare,', len(d), 'derived')
     for k, v in sorted(d.items()):
-        print('  derived %-45s %s' % (k, '{:,}'.format(v)))
+        print('  derived %-45s %s' % (k, f'{v:,}'))

@@ -1,11 +1,24 @@
 """Writes the Equivalent Access configuration (config/equivalent_access/*.json) from the economy data and the chapters' milestones."""
+
 import json
 
-from economy.data import (BASE_EMC_PER_MINUTE, EMC_MILESTONES, GENERATORS, HIDDEN_CHAT, INCOME_INTERVAL_TICKS, KNOWLEDGE_SETS,
-                          LOCATOR_EMC_COST, LOCATOR_SEARCH_RADIUS_CHUNKS, SUMMON_CODE_DROP_KEEP, SUMMON_NO_LOOT, SUMMONABLE)
+from economy.data import (
+    BASE_EMC_PER_MINUTE,
+    EMC_MILESTONES,
+    GENERATORS,
+    HIDDEN_CHAT,
+    INCOME_INTERVAL_TICKS,
+    KNOWLEDGE_SETS,
+    LOCATOR_EMC_COST,
+    LOCATOR_SEARCH_RADIUS_CHUNKS,
+    SUMMON_CODE_DROP_KEEP,
+    SUMMON_NO_LOOT,
+    SUMMONABLE,
+)
 from economy.drops import CODE_DROP_ITEMS
 from mineshoku.conditions import fact_ids
 from mineshoku.native_rules import FactIds
+
 from quests import model as M
 from quests.ids import hid, quest_id
 
@@ -34,19 +47,37 @@ def build_milestones(chapters, problems):
     for m in EMC_MILESTONES:
         if m.knowledge_set not in KNOWLEDGE_SETS:
             problems.add('milestone %s: unknown knowledge set %s' % (m.id, m.knowledge_set))
-        milestones.append({'id': m.id, 'stat': 'emc', 'emc': m.emc, 'knowledge': m.knowledge_set, 'message': m.message,
-                           'task': task_code(chapters, m.chapter, m.quest, problems),
-                           'commands': [_complete_quest_command(m.chapter, m.quest)]})
+        milestones.append(
+            {
+                'id': m.id,
+                'stat': 'emc',
+                'emc': m.emc,
+                'knowledge': m.knowledge_set,
+                'message': m.message,
+                'task': task_code(chapters, m.chapter, m.quest, problems),
+                'commands': [_complete_quest_command(m.chapter, m.quest)],
+            }
+        )
     for chapter in chapters:
         for mid, stat, value, quest_key, message in chapter.milestones():
-            milestones.append({'id': mid, 'stat': stat, 'emc': value, 'message': message,
-                               'task': task_code(chapters, chapter.key, quest_key, problems),
-                               'commands': [_complete_quest_command(chapter.key, quest_key)]})
+            milestones.append(
+                {
+                    'id': mid,
+                    'stat': stat,
+                    'emc': value,
+                    'message': message,
+                    'task': task_code(chapters, chapter.key, quest_key, problems),
+                    'commands': [_complete_quest_command(chapter.key, quest_key)],
+                }
+            )
         for detection in chapter.detections():
             for n, conditions in enumerate(detection.alternatives):
-                milestone = {'id': '%s_%d' % (detection.id, n + 1) if len(detection.alternatives) > 1 else detection.id,
-                             'requires': list(conditions), 'task': task_code(chapters, chapter.key, detection.quest, problems),
-                             'commands': [_complete_quest_command(chapter.key, detection.quest)]}
+                milestone = {
+                    'id': '%s_%d' % (detection.id, n + 1) if len(detection.alternatives) > 1 else detection.id,
+                    'requires': list(conditions),
+                    'task': task_code(chapters, chapter.key, detection.quest, problems),
+                    'commands': [_complete_quest_command(chapter.key, detection.quest)],
+                }
                 if detection.message:
                     milestone['message'] = detection.message
                 milestones.append(milestone)
@@ -76,9 +107,17 @@ def write_all(out_dir, chapters, registry, problems):
         'knowledge_sets.json': KNOWLEDGE_SETS,
         'generators.json': {'generators': [g.to_config() for g in GENERATORS]},
         'milestones.json': milestones_file(chapters, problems),
-        'summon.json': {'allowed': ['mushoku_tensei:' + e for e in SUMMONABLE], 'noLoot': SUMMON_NO_LOOT,
-                        'lootCuts': [{'entities': ['mushoku_tensei:' + e for e in SUMMONABLE], 'items': list(CODE_DROP_ITEMS),
-                                      'keep': SUMMON_CODE_DROP_KEEP}]},
+        'summon.json': {
+            'allowed': ['mushoku_tensei:' + e for e in SUMMONABLE],
+            'noLoot': SUMMON_NO_LOOT,
+            'lootCuts': [
+                {
+                    'entities': ['mushoku_tensei:' + e for e in SUMMONABLE],
+                    'items': list(CODE_DROP_ITEMS),
+                    'keep': SUMMON_CODE_DROP_KEEP,
+                }
+            ],
+        },
         'locator.json': {'emcCost': LOCATOR_EMC_COST, 'searchRadiusChunks': LOCATOR_SEARCH_RADIUS_CHUNKS},
         'income.json': {'baseEmcPerMinute': BASE_EMC_PER_MINUTE, 'intervalTicks': INCOME_INTERVAL_TICKS},
         'chat_filters.json': {'hide': list(HIDDEN_CHAT)},

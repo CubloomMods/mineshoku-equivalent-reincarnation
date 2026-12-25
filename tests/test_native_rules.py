@@ -1,7 +1,6 @@
 import json
 import unittest
 
-import support
 from mineshoku.native_rules import MANALESS_ORIGIN, MINESHOKU_FILE, NATIVE_RANKS, MagicFacts
 from repo import DATA, ROOT
 
@@ -39,13 +38,22 @@ class NativeThresholdsTest(unittest.TestCase):
 
     def test_the_numbers_were_read_from_the_pinned_mineshoku_build(self):
         lock = json.loads((ROOT / 'pack' / 'mods.lock.json').read_text(encoding='utf-8'))
-        self.assertEqual([m['file'] for m in lock if m['slug'] == 'mineshoku'], [MINESHOKU_FILE],
-                         'Mineshoku was updated: re-read Progression, the tier table and the commands, then update native_rules.py')
+        self.assertEqual(
+            [m['file'] for m in lock if m['slug'] == 'mineshoku'],
+            [MINESHOKU_FILE],
+            'Mineshoku was updated: re-read Progression, the tier table and the commands, then update native_rules.py',
+        )
 
 
 class FactPathsTest(unittest.TestCase):
     def test_paths_point_into_the_attachments_so_the_cheap_snapshot_applies(self):
-        for path in (MagicFacts.knowledge('water'), MagicFacts.proficiency('fire'), MagicFacts.SPELLS, MagicFacts.SKILLS, MagicFacts.ORIGIN):
+        for path in (
+            MagicFacts.knowledge('water'),
+            MagicFacts.proficiency('fire'),
+            MagicFacts.SPELLS,
+            MagicFacts.SKILLS,
+            MagicFacts.ORIGIN,
+        ):
             self.assertTrue(path.startswith('neoforge:attachments.'), path)
 
     def test_the_paths_are_the_ones_the_probe_read_in_game(self):

@@ -1,7 +1,5 @@
 import unittest
 
-import support
-from economy import ladder
 from economy.data import RANK_PRICES
 from economy.ladder import RANKS, Rank, build_ranks, first_spell_stipend, path_cost
 from mineshoku.native_rules import NATIVE_RANKS
@@ -62,7 +60,7 @@ class LadderTest(unittest.TestCase):
         self.assertEqual(path_cost(RANKS, 3, schools=9), 9 * path_cost(RANKS, 3))
 
     def test_knowledge_found_in_treatises_is_not_bought(self):
-        have = 170        # tiers 1 to 3: past Elementary, Intermediate and Advanced
+        have = 170  # tiers 1 to 3: past Elementary, Intermediate and Advanced
         free = sum(r.study_price(have) for r in RANKS[:3])
         self.assertEqual(free, 0)
         self.assertEqual(path_cost(RANKS, 3, found_knowledge=have), RANKS[3].study_price(have) + RANKS[3].spell_price)

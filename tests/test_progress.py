@@ -1,12 +1,11 @@
 import json
 import unittest
 
-import support
-from support import M
 from quests.chapters import ALL
 from quests.configs import build_milestones, task_code
 from quests.ids import hid
 from repo import EA_CONFIG_DIR, QUEST_DIR
+from support import M
 
 
 class Problems:
@@ -18,7 +17,13 @@ class Problems:
 
 
 def custom_task_codes():
-    return {hid('task:%s:%s:%d' % (c.key, q.key, n)) for c in ALL for q in c.quests() for n, t in enumerate(q.tasks) if isinstance(t, M.Custom)}
+    return {
+        hid('task:%s:%s:%d' % (c.key, q.key, n))
+        for c in ALL
+        for q in c.quests()
+        for n, t in enumerate(q.tasks)
+        if isinstance(t, M.Custom)
+    }
 
 
 class ProgressLinkTest(unittest.TestCase):

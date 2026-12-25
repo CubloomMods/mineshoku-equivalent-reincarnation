@@ -1,12 +1,11 @@
 import json
 import unittest
 
-import support
-from economy.data import (COMPASS_DANGEROUS_EMC, COMPASS_EARLY_EMC, COMPASS_MIDDLE_EMC, COMPASS_NAME_MAX, COMPASS_PLACES)
+from economy.data import COMPASS_DANGEROUS_EMC, COMPASS_EARLY_EMC, COMPASS_MIDDLE_EMC, COMPASS_NAME_MAX, COMPASS_PLACES
+from locator.make_locator import build, place, targets
 from quests import model as M
 from quests.chapters import ALL
 from repo import EA_CONFIG_DIR
-from locator.make_locator import build, place, targets
 
 SHOP = build()
 
@@ -38,7 +37,9 @@ class LocatorShopTest(unittest.TestCase):
 
     def test_prices_follow_the_tiers(self):
         self.assertTrue(COMPASS_EARLY_EMC < COMPASS_MIDDLE_EMC < COMPASS_DANGEROUS_EMC)
-        self.assertEqual({p for _, p in COMPASS_PLACES.values()}, {COMPASS_EARLY_EMC, COMPASS_MIDDLE_EMC, COMPASS_DANGEROUS_EMC})
+        self.assertEqual(
+            {p for _, p in COMPASS_PLACES.values()}, {COMPASS_EARLY_EMC, COMPASS_MIDDLE_EMC, COMPASS_DANGEROUS_EMC}
+        )
         self.assertEqual(place('minecraft:shipwreck')[1], COMPASS_EARLY_EMC)
         self.assertEqual(place('minecraft:ancient_city')[1], COMPASS_MIDDLE_EMC)
         self.assertEqual(place('mushoku_tensei:labyrinth_s')[1], COMPASS_DANGEROUS_EMC)

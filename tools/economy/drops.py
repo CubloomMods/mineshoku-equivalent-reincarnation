@@ -8,23 +8,39 @@ By the rank the creature rolled (between its kind's min and max rank, see tools/
 A dragon (shape DRAGON) also drops 1 to 3 dragon bones and dragon scales of its kind. The scale count depends on a table in the mod that is not
 read here: SCALES_PER_KILL is an input, marked assumed, to be replaced by a measurement. Vanilla hostile mobs drop a lesser stone 5% of the time.
 """
+
 RANK_ORDER = ('F', 'E', 'D', 'C', 'B', 'A', 'S')
 
 HIGH, GREATER, LESSER = ('mushoku_tensei:%s_magic_stone' % name for name in ('high', 'greater', 'lesser'))
 DRAGON_BONE = 'mushoku_tensei:dragon_bone'
-BONES_PER_KILL = 2.0                  # 1 + nextInt(3)
+BONES_PER_KILL = 2.0  # 1 + nextInt(3)
 VANILLA_LESSER_STONE_CHANCE = 0.05
 # [assumed] Expected dragon scales per dragon kill, by the rank rolled. The mod's table (DragonScale.dropCount) gives 0 to 14 by stage.
 SCALES_PER_KILL = {'C': 1.0, 'B': 1.0, 'A': 3.0, 'S': 6.0}
 
 # What Mineshoku adds in code, as items: the stones, dragon bones and every dragon scale.
-CODE_DROP_ITEMS = (LESSER, GREATER, HIGH, DRAGON_BONE, 'mushoku_tensei:dragon_scale_wyvern', 'mushoku_tensei:dragon_scale_red',
-                   'mushoku_tensei:dragon_scale_blue', 'mushoku_tensei:dragon_scale_earth', 'mushoku_tensei:dragon_scale_snow_drake',
-                   'mushoku_tensei:dragon_scale_snow_dragon')
+CODE_DROP_ITEMS = (
+    LESSER,
+    GREATER,
+    HIGH,
+    DRAGON_BONE,
+    'mushoku_tensei:dragon_scale_wyvern',
+    'mushoku_tensei:dragon_scale_red',
+    'mushoku_tensei:dragon_scale_blue',
+    'mushoku_tensei:dragon_scale_earth',
+    'mushoku_tensei:dragon_scale_snow_drake',
+    'mushoku_tensei:dragon_scale_snow_dragon',
+)
 
 # scale item by creature kind (DragonScale.of)
-SCALE_ITEM = {'wyvern': 'wyvern', 'red_dragon': 'red', 'blue_dragon': 'blue', 'earth_dragon': 'earth', 'snow_drake': 'snow_drake',
-              'snow_dragon': 'snow_dragon'}
+SCALE_ITEM = {
+    'wyvern': 'wyvern',
+    'red_dragon': 'red',
+    'blue_dragon': 'blue',
+    'earth_dragon': 'earth',
+    'snow_drake': 'snow_drake',
+    'snow_dragon': 'snow_dragon',
+}
 
 
 def stone_drop(rank):
@@ -41,7 +57,7 @@ def stone_drop(rank):
 def ranks_between(low, high):
     """Every rank from `low` to `high` inclusive, as Mineshoku rolls them (taken as equally likely)."""
     a, b = RANK_ORDER.index(low), RANK_ORDER.index(high)
-    return RANK_ORDER[min(a, b):max(a, b) + 1]
+    return RANK_ORDER[min(a, b) : max(a, b) + 1]
 
 
 def expected_code_drops(creature, entry, emc):

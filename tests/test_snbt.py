@@ -1,12 +1,11 @@
 import re
 import unittest
 
-import support
-from support import M, FakeChapter, demo_quests
 from quests import snbt
 from quests.chapters import ALL
 from quests.ids import hid
 from repo import QUEST_DIR
+from support import FakeChapter, M, demo_quests
 
 
 class TextHelpersTest(unittest.TestCase):
@@ -22,7 +21,7 @@ class TextHelpersTest(unittest.TestCase):
         for n in range(3000):
             value = hid('seed%d' % n)
             self.assertRegex(value, r'^[0-9A-F]{16}$')
-            self.assertLess(int(value, 16), 2 ** 63, 'FTB Quests cannot target ids with the top bit set from a command')
+            self.assertLess(int(value, 16), 2**63, 'FTB Quests cannot target ids with the top bit set from a command')
 
 
 class SerialisationTest(unittest.TestCase):
@@ -33,11 +32,15 @@ class SerialisationTest(unittest.TestCase):
         self.assertIn('value: 3L', M.Kill('e:x', 3).snbt('T', snbt.CTX))
 
     def test_interaction_and_stat_tasks_use_ftb_field_names(self):
-        self.assertEqual(M.Interact('lootr:lootr_chest').snbt('T', snbt.CTX),
-                         '{id: "T", type: "interaction", interaction_type: "block", to_interact: "lootr:lootr_chest"}')
+        self.assertEqual(
+            M.Interact('lootr:lootr_chest').snbt('T', snbt.CTX),
+            '{id: "T", type: "interaction", interaction_type: "block", to_interact: "lootr:lootr_chest"}',
+        )
         self.assertIn('interaction_type: "entity_type"', M.Interact('a:b', kind='entity_type').snbt('T', snbt.CTX))
-        self.assertEqual(M.Stat('minecraft:interact_with_furnace').snbt('T', snbt.CTX),
-                         '{id: "T", type: "stat", stat: "minecraft:interact_with_furnace", value: 1}')
+        self.assertEqual(
+            M.Stat('minecraft:interact_with_furnace').snbt('T', snbt.CTX),
+            '{id: "T", type: "stat", stat: "minecraft:interact_with_furnace", value: 1}',
+        )
 
     def test_teach_reward_is_an_ftb_command_reward_run_as_the_player(self):
         text = M.Teach('mushoku_tensei:water_ball', 'Learn Water Ball').snbt('R', snbt.CTX)
@@ -74,7 +77,9 @@ class CommittedBookTest(unittest.TestCase):
 
     def test_every_committed_chapter_equals_writer_output(self):
         for index, chapter in enumerate(ALL):
-            committed = (QUEST_DIR / 'chapters' / (chapter.key + '.snbt')).read_bytes().replace(b'\r\n', b'\n').decode('utf-8')
+            committed = (
+                (QUEST_DIR / 'chapters' / (chapter.key + '.snbt')).read_bytes().replace(b'\r\n', b'\n').decode('utf-8')
+            )
             self.assertEqual(committed, snbt.chapter_snbt(index, chapter, chapter.quests()), chapter.key)
 
     def test_all_committed_ids_are_signed_long_safe(self):
@@ -83,7 +88,7 @@ class CommittedBookTest(unittest.TestCase):
             ids += re.findall(r'id: "([0-9A-F]{16})"', path.read_text(encoding='utf-8'))
         self.assertGreater(len(ids), 500)
         self.assertEqual(len(ids), len(set(ids)), 'object ids must be unique')
-        self.assertTrue(all(int(i, 16) < 2 ** 63 for i in ids))
+        self.assertTrue(all(int(i, 16) < 2**63 for i in ids))
 
     def test_quest_keys_are_unique_within_each_chapter(self):
         for chapter in ALL:

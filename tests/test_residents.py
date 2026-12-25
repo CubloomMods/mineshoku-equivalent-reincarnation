@@ -1,14 +1,13 @@
 import json
 import unittest
 
-import support
-from support import M
+from locator.make_locator import targets
+from quests.chapters import ALL
 from quests.chapters.swordsman import SwordsmanChapter
 from quests.registry import load_registry
 from repo import DATA, OVERRIDES, ROOT
 from steadings.landmarks import HALL, RESIDENTS, residents_file
-from locator.make_locator import targets
-from quests.chapters import ALL
+from support import M
 
 ENTITIES = frozenset((DATA / 'entity_ids.txt').read_text(encoding='utf-8').split())
 COMMITTED = json.loads((OVERRIDES / 'config' / 'steadings' / 'residents.json').read_text(encoding='utf-8'))
@@ -60,13 +59,17 @@ class HallQuestTest(unittest.TestCase):
 
 class NoOldIdTest(unittest.TestCase):
     def test_nothing_in_the_repository_still_uses_the_old_namespace(self):
-        old = 'equivalent_' + 'reincarnation:'   # split so that this file does not match itself
+        old = 'equivalent_' + 'reincarnation:'  # split so that this file does not match itself
         hits = []
         for folder in ('tools', 'tests', 'pack/overrides/config', 'docs'):
             for path in (ROOT / folder).rglob('*'):
-                if path.is_file() and path.suffix in ('.py', '.json', '.snbt', '.md', '.txt') and '__pycache__' not in path.parts:
-                    if old in path.read_text(encoding='utf-8', errors='ignore'):
-                        hits.append(path.relative_to(ROOT).as_posix())
+                if (
+                    path.is_file()
+                    and path.suffix in ('.py', '.json', '.snbt', '.md', '.txt')
+                    and '__pycache__' not in path.parts
+                    and old in path.read_text(encoding='utf-8', errors='ignore')
+                ):
+                    hits.append(path.relative_to(ROOT).as_posix())
         self.assertEqual(hits, [])
 
 

@@ -1,6 +1,7 @@
 """Reads a ProjectE exploit log; any exploit whose OUTPUT item currently has a heuristic (pattern) value is dropped from the
 pattern set so ProjectE derives it from the recipe instead.  python tools/economy/emc_autofix.py test/server/<log>
 Writes tools/data/emc_pattern_drop.json and cache/exploits_remaining.txt; prints how many exploits remain."""
+
 import json
 import sys
 from pathlib import Path
@@ -9,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib.emc_exploits import ExploitReport
 from repo import DATA, ROOT
 
-SOURCES = ROOT / 'docs' / 'emc_sources.json'          # item -> [source, ...] written by emc_gen.py
+SOURCES = ROOT / 'docs' / 'emc_sources.json'  # item -> [source, ...] written by emc_gen.py
 DROP_FILE = DATA / 'emc_pattern_drop.json'
 REMAINING = ROOT / 'cache' / 'exploits_remaining.txt'
 

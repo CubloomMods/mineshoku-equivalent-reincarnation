@@ -1,7 +1,6 @@
 import json
 import unittest
 
-import support
 from release import check_release
 from repo import ROOT
 

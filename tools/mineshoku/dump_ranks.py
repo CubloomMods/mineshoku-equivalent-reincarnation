@@ -5,6 +5,7 @@ It reads the constructor calls in the enum's static initialiser with `javap` (a 
 rolls each creature's rank between `min` and `max`, and what drops (magic stones, dragon parts) depends on the rank that was rolled
 (`ForgingEvents.onDrops`, see economy/drops.py).
 """
+
 import json
 import re
 import subprocess
@@ -42,7 +43,11 @@ def parse(javap_text):
         if shape and current['shape'] is None:
             current['shape'] = shape.group(1)
         if 'putstatic' in line and len(current['ranks']) == 2:
-            out['mushoku_tensei:' + current['id']] = {'min': current['ranks'][0], 'max': current['ranks'][1], 'shape': current['shape']}
+            out['mushoku_tensei:' + current['id']] = {
+                'min': current['ranks'][0],
+                'max': current['ranks'][1],
+                'shape': current['shape'],
+            }
             current = None
     return out
 
@@ -51,8 +56,12 @@ def dump(jar):
     with tempfile.TemporaryDirectory() as tmp:
         with zipfile.ZipFile(jar) as z:
             z.extract(CLASS + '.class', tmp)
-        text = subprocess.run(['javap', '-p', '-c', '-constants', '-cp', tmp, CLASS.replace('/', '.')], capture_output=True, text=True,
-                              check=True).stdout
+        text = subprocess.run(
+            ['javap', '-p', '-c', '-constants', '-cp', tmp, CLASS.replace('/', '.')],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
     return parse(text)
 
 

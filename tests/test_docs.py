@@ -1,17 +1,23 @@
 """The documents must not rot: removed mods stay in history, quoted counts match the data, links resolve."""
+
 import json
 import re
 import unittest
 
-import support
 from quests.chapters import ALL
 from repo import ROOT
 
-CURRENT = [ROOT / 'README.md', ROOT / 'PLAN.md', ROOT / 'CHANGELOG.md', ROOT / 'tools' / 'README.md'] + \
-          [p for p in sorted((ROOT / 'docs').glob('*.md'))]
-GENERATED = {'QUEST_BOOK.md', 'MOD_INVENTORY.md'}     # written by tools; the first lists chapters, the second the rejected mods
-REMOVED = re.compile(r'\b(Create|Mekanism|Industrial Foregoing|Titanium|Mystical Agriculture|Cucumber|AE2|Applied Energistics|GuideME|'
-                     r'Flux Networks|Pipez)\b|\b(ae2|mekanism|industrialforegoing|mysticalagriculture|fluxnetworks|pipez):')
+CURRENT = [ROOT / 'README.md', ROOT / 'PLAN.md', ROOT / 'CHANGELOG.md', ROOT / 'tools' / 'README.md'] + [
+    p for p in sorted((ROOT / 'docs').glob('*.md'))
+]
+GENERATED = {
+    'QUEST_BOOK.md',
+    'MOD_INVENTORY.md',
+}  # written by tools; the first lists chapters, the second the rejected mods
+REMOVED = re.compile(
+    r'\b(Create|Mekanism|Industrial Foregoing|Titanium|Mystical Agriculture|Cucumber|AE2|Applied Energistics|GuideME|'
+    r'Flux Networks|Pipez)\b|\b(ae2|mekanism|industrialforegoing|mysticalagriculture|fluxnetworks|pipez):'
+)
 EXPLAINS_REMOVAL = re.compile(r'removed|no longer|rejected|earlier|older|52-mod|machine mods|history|was|were', re.I)
 NOT_THE_MOD = re.compile(r'Create Custom Profile|Create one back|Create a ')
 
@@ -27,13 +33,20 @@ class RemovedModsTest(unittest.TestCase):
                 continue
             for number, line in enumerate(lines(path), 1):
                 if REMOVED.search(line) and not NOT_THE_MOD.search(line):
-                    self.assertRegex(line, EXPLAINS_REMOVAL, '%s:%d talks about a removed mod as if it were installed: %s' % (path.name, number, line.strip()[:100]))
+                    self.assertRegex(
+                        line,
+                        EXPLAINS_REMOVAL,
+                        '%s:%d talks about a removed mod as if it were installed: %s'
+                        % (path.name, number, line.strip()[:100]),
+                    )
 
     def test_history_is_marked_as_history(self):
         readme = (ROOT / 'docs' / 'history' / 'README.md').read_text(encoding='utf-8')
         self.assertIn('different pack', readme)
         for path in (ROOT / 'docs' / 'history').glob('*.md'):
-            self.assertTrue(path.name == 'README.md' or path.name in readme, '%s is not listed in the history README' % path.name)
+            self.assertTrue(
+                path.name == 'README.md' or path.name in readme, '%s is not listed in the history README' % path.name
+            )
 
 
 class QuotedNumbersTest(unittest.TestCase):
@@ -72,7 +85,9 @@ class LinksTest(unittest.TestCase):
             for target in re.findall(r'\]\(([^)#\s]+)(?:#[^)]*)?\)', path.read_text(encoding='utf-8')):
                 if re.match(r'[a-z]+://', target) or target.startswith('mailto:'):
                     continue
-                self.assertTrue((path.parent / target).exists(), '%s links to %s which does not exist' % (path.name, target))
+                self.assertTrue(
+                    (path.parent / target).exists(), '%s links to %s which does not exist' % (path.name, target)
+                )
 
     def test_every_document_the_readme_names_exists(self):
         text = (ROOT / 'README.md').read_text(encoding='utf-8')

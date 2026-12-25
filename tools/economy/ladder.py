@@ -3,19 +3,21 @@
 Study (buying the Knowledge a rank needs) and spells are priced per rank. A rank's Study costs `per_knowledge` for every Knowledge point
 between the previous rank's threshold and this rank's, so a player who already has some of it (from treatises or casting) pays only the rest.
 """
+
 from dataclasses import dataclass
 
-from economy.data import RANK_PRICES
 from mineshoku.native_rules import NATIVE_RANKS
+
+from economy.data import RANK_PRICES
 
 
 @dataclass(frozen=True)
 class Rank:
     name: str
     proficiency: int
-    knowledge: int            # Knowledge in a school at which this rank's spells open
-    previous_knowledge: int   # the previous rank's threshold (0 for the first rank)
-    per_knowledge: float      # EMC for each Knowledge point of this rank's Study
+    knowledge: int  # Knowledge in a school at which this rank's spells open
+    previous_knowledge: int  # the previous rank's threshold (0 for the first rank)
+    per_knowledge: float  # EMC for each Knowledge point of this rank's Study
     spell_price: int
 
     @property
@@ -38,7 +40,9 @@ def build_ranks(natives=NATIVE_RANKS, prices=RANK_PRICES):
     ranks, previous = [], 0
     for native in natives:
         price = by_name[native.name]
-        ranks.append(Rank(native.name, native.proficiency, native.knowledge, previous, price.per_knowledge, price.spell_price))
+        ranks.append(
+            Rank(native.name, native.proficiency, native.knowledge, previous, price.per_knowledge, price.spell_price)
+        )
         previous = native.knowledge
     return tuple(ranks)
 
@@ -54,5 +58,8 @@ def first_spell_stipend(ranks=RANKS):
 def path_cost(ranks, rank_index, schools=1, found_knowledge=0):
     """EMC to reach `rank_index` and buy one spell of it in each of `schools` schools. Knowledge already found in treatises
     (`found_knowledge` per school) is not bought."""
-    per_school = sum(r.study_price(found_knowledge) if found_knowledge else r.study_total for r in ranks[:rank_index + 1]) + ranks[rank_index].spell_price
+    per_school = (
+        sum(r.study_price(found_knowledge) if found_knowledge else r.study_total for r in ranks[: rank_index + 1])
+        + ranks[rank_index].spell_price
+    )
     return schools * per_school

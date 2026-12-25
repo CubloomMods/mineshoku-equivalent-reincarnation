@@ -1,5 +1,6 @@
 """Writes pack/overrides/config/equivalent_access/shops/locator.json: a Surveyor's Compass for every place a quest hands one out for, to buy again
 when one is lost. Using a compass is free (locator.json)."""
+
 import json
 import sys
 from pathlib import Path
@@ -29,13 +30,31 @@ def place(target):
 
 
 def build(chapters=ALL):
-    entries = [{'id': target.replace('#', 'tag_').replace(':', '__'), 'category': 'places', 'name': place(target)[0], 'note': 'Compass',
-                'limit': 0, 'price': place(target)[1],
-                'details': [],
-                'stack': {'id': 'equivalent_access:surveyor_compass', 'count': 1, 'components': {'equivalent_access:locate': target}}}
-               for target in targets(chapters)]
-    return {'id': 'locator', 'title': 'Places', 'icon': 'minecraft:compass', 'order': 30,
-            'categories': [{'id': 'places', 'name': 'Places', 'icon': 'minecraft:compass'}], 'entries': entries}
+    entries = [
+        {
+            'id': target.replace('#', 'tag_').replace(':', '__'),
+            'category': 'places',
+            'name': place(target)[0],
+            'note': 'Compass',
+            'limit': 0,
+            'price': place(target)[1],
+            'details': [],
+            'stack': {
+                'id': 'equivalent_access:surveyor_compass',
+                'count': 1,
+                'components': {'equivalent_access:locate': target},
+            },
+        }
+        for target in targets(chapters)
+    ]
+    return {
+        'id': 'locator',
+        'title': 'Places',
+        'icon': 'minecraft:compass',
+        'order': 30,
+        'categories': [{'id': 'places', 'name': 'Places', 'icon': 'minecraft:compass'}],
+        'entries': entries,
+    }
 
 
 def main():

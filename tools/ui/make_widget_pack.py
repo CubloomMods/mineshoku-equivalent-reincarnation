@@ -1,7 +1,12 @@
 """Mineshoku UI widget reskin (wood + gold + parchment), original pixel art drawn from the palette in docs/UI_STYLE_GUIDE.md.
 Writes into the always-on KubeJS resource pack: pack/overrides/kubejs/assets/minecraft/textures/gui/...
 Sizes and 9-slice rules mirror vanilla 1.21.1 exactly (read from the vanilla jar) so every widget keeps scaling correctly."""
-import json, os, random
+
+import json
+import os
+import random
+from pathlib import Path
+
 from PIL import Image, ImageDraw
 
 ROOT = 'pack/overrides/kubejs/assets/minecraft/textures/gui'
@@ -27,7 +32,7 @@ def save(img, rel, meta=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     img.save(path)
     if meta is not None:
-        json.dump({'gui': {'scaling': meta}}, open(path + '.mcmeta', 'w'))
+        Path(path + '.mcmeta').write_text(json.dumps({'gui': {'scaling': meta}}), encoding='utf-8')
 
 
 def nine(w, h, border):
@@ -52,7 +57,11 @@ def block(w, h, fill_top, fill_bot, outline, hi, lo):
 # ---------------- buttons ----------------
 save(block(200, 20, (112, 79, 44), (92, 62, 32), OUTLINE, WOOD_L, WOOD_D), 'widget/button', nine(200, 20, 3))
 save(block(200, 20, (140, 98, 54), (118, 80, 42), GOLD_B, GOLD_B, GOLD), 'widget/button_highlighted', nine(200, 20, 3))
-save(block(200, 20, DISABLED, DISABLED, DISABLED_O, (92, 76, 58, 255), (60, 48, 36, 255)), 'widget/button_disabled', nine(200, 20, 1))
+save(
+    block(200, 20, DISABLED, DISABLED, DISABLED_O, (92, 76, 58, 255), (60, 48, 36, 255)),
+    'widget/button_disabled',
+    nine(200, 20, 1),
+)
 
 # ---------------- sliders ----------------
 track = block(200, 20, NIGHT, NIGHT_L, OUTLINE, (60, 44, 30, 255), (20, 14, 10, 255))
@@ -60,12 +69,24 @@ save(track, 'widget/slider', nine(200, 20, 1))
 tr_h = block(200, 20, NIGHT, NIGHT_L, GOLD, (60, 44, 30, 255), (20, 14, 10, 255))
 save(tr_h, 'widget/slider_highlighted', nine(200, 20, 1))
 handle_border = {'left': 2, 'top': 2, 'right': 2, 'bottom': 3}
-save(block(8, 20, (150, 106, 56), (112, 76, 40), OUTLINE, GOLD_B, WOOD_D), 'widget/slider_handle', nine(8, 20, handle_border))
-save(block(8, 20, (190, 146, 70), (150, 108, 48), GOLD_B, GOLD_B, GOLD), 'widget/slider_handle_highlighted', nine(8, 20, handle_border))
+save(
+    block(8, 20, (150, 106, 56), (112, 76, 40), OUTLINE, GOLD_B, WOOD_D),
+    'widget/slider_handle',
+    nine(8, 20, handle_border),
+)
+save(
+    block(8, 20, (190, 146, 70), (150, 108, 48), GOLD_B, GOLD_B, GOLD),
+    'widget/slider_handle_highlighted',
+    nine(8, 20, handle_border),
+)
 
 # ---------------- text fields ----------------
 save(block(200, 20, NIGHT, NIGHT, OUTLINE, (40, 30, 22, 255), (20, 14, 10, 255)), 'widget/text_field', nine(200, 20, 1))
-save(block(200, 20, NIGHT, NIGHT, GOLD_B, (40, 30, 22, 255), (20, 14, 10, 255)), 'widget/text_field_highlighted', nine(200, 20, 1))
+save(
+    block(200, 20, NIGHT, NIGHT, GOLD_B, (40, 30, 22, 255), (20, 14, 10, 255)),
+    'widget/text_field_highlighted',
+    nine(200, 20, 1),
+)
 
 # ---------------- scroll bars ----------------
 bg = Image.new('RGBA', (6, 32), NIGHT)
@@ -117,6 +138,8 @@ def tile(base, var):
 
 
 os.makedirs(ROOT, exist_ok=True)
+
+
 def tile_a(base, var, alpha):
     im = Image.new('RGBA', (16, 16))
     px = im.load()

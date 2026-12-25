@@ -3,6 +3,7 @@
 Reusable across packs: describe your layout with `InstanceLayout` and the classes do the rest.
 The one rule everything here enforces: never touch an instance whose game process is running (it may hold a world someone is playing in).
 """
+
 import glob
 import json
 import os
@@ -36,7 +37,9 @@ def list_processes():
     """All running processes (Windows via PowerShell, elsewhere via ps)."""
     if os.name == 'nt':
         script = 'Get-CimInstance Win32_Process | Select-Object ProcessId,Name,CommandLine | ConvertTo-Json -Compress'
-        out = subprocess.run(['powershell', '-NoProfile', '-Command', script], capture_output=True, text=True, check=True).stdout
+        out = subprocess.run(
+            ['powershell', '-NoProfile', '-Command', script], capture_output=True, text=True, check=True
+        ).stdout
         return parse_process_json(out)
     out = subprocess.run(['ps', '-eo', 'pid=,comm=,args='], capture_output=True, text=True, check=True).stdout
     found = []
@@ -67,7 +70,11 @@ def java_processes_in(directory, processes):
 def dedicated_servers(processes):
     """A dedicated NeoForge server is started with relative arguments, so its folder never appears in the command line.
     Be conservative: any java process running `nogui` with NeoForge counts, whichever folder it belongs to."""
-    return [p for p in processes if p.name.lower().startswith('java') and 'nogui' in p.command_line and 'neoforged' in p.command_line.lower()]
+    return [
+        p
+        for p in processes
+        if p.name.lower().startswith('java') and 'nogui' in p.command_line and 'neoforged' in p.command_line.lower()
+    ]
 
 
 @dataclass(frozen=True)
@@ -77,9 +84,9 @@ class InstanceLayout:
     jar_cache: Path
     overrides: Path
     server_dir: Path
-    client_dir: Path                      # the folder holding the launcher's `mc` game directory
+    client_dir: Path  # the folder holding the launcher's `mc` game directory
     client_game_dir: Path
-    own_jar_patterns: tuple = ()          # globs relative to root: jars built by the pack's own add-ons
+    own_jar_patterns: tuple = ()  # globs relative to root: jars built by the pack's own add-ons
     loader_version: str = ''
 
     def own_jars(self):
@@ -90,13 +97,16 @@ class InstanceLayout:
             if not found:
                 raise MissingJarError('no jar matches %s: build that project first' % pattern)
             if len(found) > 1:
-                raise AmbiguousJarError('%s matches %d jars (%s): name the exact file' % (pattern, len(found), ', '.join(Path(f).name for f in found)))
+                raise AmbiguousJarError(
+                    '%s matches %d jars (%s): name the exact file'
+                    % (pattern, len(found), ', '.join(Path(f).name for f in found))
+                )
             jars.append(Path(found[0]))
         return jars
 
 
 class TestInstance:
-    __test__ = False   # not a unittest case
+    __test__ = False  # not a unittest case
 
     def __init__(self, layout, directory, side, lister=list_processes):
         self.layout, self.directory, self.side, self._list = layout, Path(directory), side, lister
@@ -112,8 +122,10 @@ class TestInstance:
     def ensure_stopped(self):
         found = self.running()
         if found:
-            raise InstanceRunningError('the %s instance is running (pid %s). Close it first; it may hold a world in use.'
-                                       % (self.side, ', '.join(str(p.pid) for p in found)))
+            raise InstanceRunningError(
+                'the %s instance is running (pid %s). Close it first; it may hold a world in use.'
+                % (self.side, ', '.join(str(p.pid) for p in found))
+            )
 
     def install_mods(self):
         """Replace the instance's mods with the locked set (server skips client-only mods) plus the pack's own jars."""
@@ -159,6 +171,7 @@ def parse_commands(text):
 @dataclass
 class ServerRunner:
     """Starts the dedicated server, types the scripted console commands, then stops it. Only ever stops the process it started."""
+
     instance: TestInstance
     java_command: list = field(default_factory=list)
     stop_delay: float = 5.0
@@ -167,14 +180,23 @@ class ServerRunner:
     @classmethod
     def for_neoforge(cls, instance, loader_version):
         args = 'win_args.txt' if os.name == 'nt' else 'unix_args.txt'
-        return cls(instance, ['java', '@user_jvm_args.txt', '@libraries/net/neoforged/neoforge/%s/%s' % (loader_version, args), 'nogui'])
+        return cls(
+            instance,
+            ['java', '@user_jvm_args.txt', '@libraries/net/neoforged/neoforge/%s/%s' % (loader_version, args), 'nogui'],
+        )
 
     def run(self, commands, log_path):
         self.instance.ensure_stopped()
         server_dir = self.instance.layout.server_dir
         with open(log_path, 'w', encoding='utf-8') as log:
-            process = subprocess.Popen(self.java_command, cwd=server_dir, stdin=subprocess.PIPE, stdout=log,
-                                       stderr=subprocess.STDOUT, text=True)
+            process = subprocess.Popen(
+                self.java_command,
+                cwd=server_dir,
+                stdin=subprocess.PIPE,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                text=True,
+            )
             try:
                 for delay, command in commands:
                     time.sleep(delay)

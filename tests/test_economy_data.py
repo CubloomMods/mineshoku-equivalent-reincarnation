@@ -19,7 +19,7 @@ class GeneratorLadderTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_cost_and_income_rise_with_each_generator(self):
-        for a, b in zip(data.GENERATORS, data.GENERATORS[1:]):
+        for a, b in zip(data.GENERATORS, data.GENERATORS[1:], strict=False):
             self.assertLess(a.base_cost, b.base_cost, b.id)
             self.assertLess(a.income_per_minute, b.income_per_minute, b.id)
 
@@ -50,8 +50,13 @@ class LibraryPricesTest(unittest.TestCase):
 
     def test_the_chat_filter_hides_both_lines_the_library_makes_mineshoku_print(self):
         import re
+
         patterns = [re.compile(p) for p in data.HIDDEN_CHAT]
-        for line in ('Learned spell: mushoku_tensei:water_ball', 'WATER knowledge: 40.00', 'DETOXIFICATION knowledge: 12.50'):
+        for line in (
+            'Learned spell: mushoku_tensei:water_ball',
+            'WATER knowledge: 40.00',
+            'DETOXIFICATION knowledge: 12.50',
+        ):
             self.assertTrue(any(p.search(line) for p in patterns), line)
         for line in ('You learned Water Ball.', 'Water knowledge is great'):
             self.assertFalse(any(p.search(line) for p in patterns), line)
@@ -60,7 +65,13 @@ class LibraryPricesTest(unittest.TestCase):
 class StoneIncomeTest(unittest.TestCase):
     def test_the_stone_values_are_the_ones_the_pack_sets(self):
         from repo import OVERRIDES
-        custom = {e['id']: e['emc'] for e in json.loads((OVERRIDES / 'config' / 'ProjectE' / 'custom_emc.json').read_text(encoding='utf-8'))['entries']}
+
+        custom = {
+            e['id']: e['emc']
+            for e in json.loads((OVERRIDES / 'config' / 'ProjectE' / 'custom_emc.json').read_text(encoding='utf-8'))[
+                'entries'
+            ]
+        }
         for item, emc in data.STONE_EMC.items():
             self.assertEqual(custom[item], emc, item)
 

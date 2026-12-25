@@ -1,9 +1,8 @@
 import unittest
 
-import support
-from support import M
 from quests.chapters import ALL
 from quests.snbt import CTX
+from support import M
 
 
 class CustomTaskTest(unittest.TestCase):
@@ -23,13 +22,16 @@ class CustomTaskTest(unittest.TestCase):
         self.assertIn('icon: {id: "minecraft:stone"}', text)
 
     def test_no_custom_task_in_the_book_is_left_without_a_goal_of_its_own(self):
-        bare = [(c.key, q.key) for c in ALL for q in c.quests() for t in q.tasks if isinstance(t, M.Custom) and not t.goal]
+        bare = [
+            (c.key, q.key) for c in ALL for q in c.quests() for t in q.tasks if isinstance(t, M.Custom) and not t.goal
+        ]
         self.assertEqual(bare, [])
 
 
 class FirstSpellTest(unittest.TestCase):
     def test_the_first_spell_comes_with_a_staff_to_cast_with(self):
         from quests.chapters.mage import MageChapter
+
         quest = {q.key: q for q in MageChapter().quests()}['first_spell']
         self.assertEqual([r.item for r in quest.rewards if isinstance(r, M.Give)], ['mushoku_tensei:mage_staff'])
 

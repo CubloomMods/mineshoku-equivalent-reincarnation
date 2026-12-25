@@ -1,6 +1,10 @@
 """Original procedural menu scene (2560x1080, no text, no hard circles so any stretch looks natural).
 Output: pack/overrides/config/fancymenu/assets/mineshoku_menu_bg.png"""
-import math, random, os
+
+import math
+import os
+import random
+
 from PIL import Image, ImageDraw, ImageFilter
 
 random.seed(2026)
@@ -16,7 +20,13 @@ def lerp(a, b, t):
 # ---- sky
 img = Image.new('RGB', (W, H))
 d = ImageDraw.Draw(img)
-stops = [(0.0, (6, 7, 28)), (0.40, (30, 22, 78)), (0.62, (96, 52, 120)), (0.78, (208, 110, 116)), (0.90, (255, 186, 120))]
+stops = [
+    (0.0, (6, 7, 28)),
+    (0.40, (30, 22, 78)),
+    (0.62, (96, 52, 120)),
+    (0.78, (208, 110, 116)),
+    (0.90, (255, 186, 120)),
+]
 for y in range(H):
     t = y / H
     for i in range(len(stops) - 1):
@@ -83,18 +93,35 @@ def island(cx, cy, scale, towers=True):
         pts.append((x, top + 14 * scale + depth))
     d.polygon(pts, fill=(28, 22, 52, 255))
     # grass cap
-    d.polygon([(cx - w, top), (cx + w, top), (cx + w - 14 * scale, top + 20 * scale), (cx - w + 14 * scale, top + 20 * scale)], fill=(36, 70, 70, 255))
+    d.polygon(
+        [
+            (cx - w, top),
+            (cx + w, top),
+            (cx + w - 14 * scale, top + 20 * scale),
+            (cx - w + 14 * scale, top + 20 * scale),
+        ],
+        fill=(36, 70, 70, 255),
+    )
     if towers:
-        for k, (dx, h) in enumerate([(-0.45, 70), (-0.1, 130), (0.3, 90)]):
+        for _k, (dx, h) in enumerate([(-0.45, 70), (-0.1, 130), (0.3, 90)]):
             bx = cx + dx * w
             bw = 26 * scale
             d.rectangle([bx - bw / 2, top - h * scale, bx + bw / 2, top], fill=(22, 18, 44, 255))
-            d.polygon([(bx - bw / 2 - 4 * scale, top - h * scale), (bx, top - (h + 42) * scale), (bx + bw / 2 + 4 * scale, top - h * scale)], fill=(40, 28, 70, 255))
+            d.polygon(
+                [
+                    (bx - bw / 2 - 4 * scale, top - h * scale),
+                    (bx, top - (h + 42) * scale),
+                    (bx + bw / 2 + 4 * scale, top - h * scale),
+                ],
+                fill=(40, 28, 70, 255),
+            )
             for wy in range(int(top - h * scale + 14 * scale), int(top - 8 * scale), int(22 * scale) or 1):
                 d.rectangle([bx - 3 * scale, wy, bx + 3 * scale, wy + 7 * scale], fill=(255, 205, 110, 230))
+
     # magic glow under island
     def g(dr):
         dr.ellipse([cx - w * 0.5, top + 150 * scale, cx + w * 0.5, top + 230 * scale], fill=(120, 200, 255, 45))
+
     glow(g, 60)
 
 
@@ -108,15 +135,21 @@ d = ImageDraw.Draw(img, 'RGBA')
 def ridge(base_y, amp, rough, seed):
     random.seed(seed)
     pts = [(0, base_y + random.randint(-amp, amp)), (W, base_y + random.randint(-amp, amp))]
+
     def mid(a, b, a_amp, depth):
         if depth == 0:
             return [a, b]
         m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + random.uniform(-a_amp, a_amp))
         return mid(a, m, a_amp * rough, depth - 1)[:-1] + mid(m, b, a_amp * rough, depth - 1)
+
     return mid(pts[0], pts[1], amp, 8)
 
 
-for base, amp, col, haze in [(640, 150, (88, 60, 120), 0.35), (730, 120, (52, 36, 88), 0.22), (820, 90, (30, 22, 60), 0.1)]:
+for base, amp, col, haze in [
+    (640, 150, (88, 60, 120), 0.35),
+    (730, 120, (52, 36, 88), 0.22),
+    (820, 90, (30, 22, 60), 0.1),
+]:
     r = ridge(base, amp, 0.55, int(base))
     d.polygon(r + [(W, H), (0, H)], fill=col + (255,))
     hz = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -135,7 +168,9 @@ for x0 in range(1250, 2300, 70):
     h = random.randint(34, 76)
     w = random.randint(34, 52)
     d.rectangle([x0, yb - h, x0 + w, yb + 6], fill=(22, 17, 44, 255))
-    d.polygon([(x0 - 6, yb - h), (x0 + w / 2, yb - h - random.randint(22, 38)), (x0 + w + 6, yb - h)], fill=(36, 24, 62, 255))
+    d.polygon(
+        [(x0 - 6, yb - h), (x0 + w / 2, yb - h - random.randint(22, 38)), (x0 + w + 6, yb - h)], fill=(36, 24, 62, 255)
+    )
     for wx in range(x0 + 8, x0 + w - 6, 14):
         if random.random() < 0.7:
             d.rectangle([wx, yb - h + 12, wx + 6, yb - h + 22], fill=(255, 198, 100, 235))

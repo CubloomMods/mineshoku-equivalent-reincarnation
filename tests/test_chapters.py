@@ -1,4 +1,5 @@
 """Structural rules for the quest book. Content choices (which quests exist) are not tested; their shape is."""
+
 import collections
 import glob
 import json
@@ -6,19 +7,42 @@ import re
 import unittest
 import zipfile
 
-import support
-from support import M
 from quests.chapters import ALL
 from repo import ROOT
+from support import M
 
 # Ratchets: today's counts. A change that adds one must raise the number here on purpose (and say why in the commit).
-MAX_POSSESSION_TASKS = {'equivalent_exchange': 4, 'emc_empire': 1, 'path_of_the_mage': 2, 'path_of_the_swordsman': 0, 'forge': 1,
-                        'relics': 13, 'comfortable_life': 1, 'adventurer': 2, 'transcendence': 1}
+MAX_POSSESSION_TASKS = {
+    'equivalent_exchange': 4,
+    'emc_empire': 1,
+    'path_of_the_mage': 2,
+    'path_of_the_swordsman': 0,
+    'forge': 1,
+    'relics': 13,
+    'comfortable_life': 1,
+    'adventurer': 2,
+    'transcendence': 1,
+}
 # path_of_the_mage 0: every step of the magic path is detected from the player's saved data.
-MAX_CHECKBOX_QUESTS = {'welcome_guide': 12, 'tutorial': 8, 'equivalent_exchange': 1, 'path_of_the_mage': 0, 'path_of_the_swordsman': 1,
-                       'labyrinths': 2, 'comfortable_life': 1, 'exploration': 1, 'transcendence': 1}
-INFORMATIONAL_CHAPTERS = {'welcome_guide'}      # a guide: ticking is the point
-VANILLA_CRAFTABLE = {'minecraft:beacon', 'minecraft:book', 'minecraft:furnace', 'minecraft:oak_door', 'minecraft:stone_sword'}   # recipes live in the game, not in mod jars
+MAX_CHECKBOX_QUESTS = {
+    'welcome_guide': 12,
+    'tutorial': 8,
+    'equivalent_exchange': 1,
+    'path_of_the_mage': 0,
+    'path_of_the_swordsman': 1,
+    'labyrinths': 2,
+    'comfortable_life': 1,
+    'exploration': 1,
+    'transcendence': 1,
+}
+INFORMATIONAL_CHAPTERS = {'welcome_guide'}  # a guide: ticking is the point
+VANILLA_CRAFTABLE = {
+    'minecraft:beacon',
+    'minecraft:book',
+    'minecraft:furnace',
+    'minecraft:oak_door',
+    'minecraft:stone_sword',
+}  # recipes live in the game, not in mod jars
 
 
 def has_cycle(quests):
@@ -35,6 +59,7 @@ def has_cycle(quests):
             return True
         state[key] = 'done'
         return False
+
     return any(visit(k) for k in deps)
 
 
@@ -69,11 +94,14 @@ class ChapterShapeTest(unittest.TestCase):
         from quests.configs import build_milestones
         from quests.ids import quest_id
         from quests.validate import Problems
+
         commands = ' '.join(c for m in build_milestones(ALL, Problems()) for c in m['commands'])
         for chapter in ALL:
             for q in chapter.quests():
                 if any(isinstance(t, M.Custom) for t in q.tasks):
-                    self.assertIn(quest_id(chapter.key, q.key), commands, '%s/%s can never complete' % (chapter.key, q.key))
+                    self.assertIn(
+                        quest_id(chapter.key, q.key), commands, '%s/%s can never complete' % (chapter.key, q.key)
+                    )
 
 
 class FirstSpellTest(unittest.TestCase):
@@ -85,11 +113,13 @@ class FirstSpellTest(unittest.TestCase):
 
     def test_the_reward_is_a_voucher_for_the_first_rank_study_and_one_spell(self):
         from economy.ladder import first_spell_stipend
+
         self.assertEqual([type(r) for r in self.first_spell_rewards()], [M.Voucher])
         self.assertEqual(self.first_spell_rewards()[0].emc, first_spell_stipend())
 
     def test_the_voucher_cannot_pay_for_the_next_rank(self):
         from economy.ladder import RANKS
+
         self.assertLess(self.first_spell_rewards()[0].emc, RANKS[1].study_total + RANKS[1].spell_price)
 
     def test_no_quest_forces_a_school_by_teaching_a_spell(self):
@@ -110,14 +140,22 @@ class RatchetTest(unittest.TestCase):
         counts = self.count(lambda t: isinstance(t, M.Item) and not t.crafted)
         for chapter, n in counts.items():
             if n:
-                self.assertLessEqual(n, MAX_POSSESSION_TASKS.get(chapter, 0), '%s: new "have the item" task; prefer crafted=True or a detection task' % chapter)
+                self.assertLessEqual(
+                    n,
+                    MAX_POSSESSION_TASKS.get(chapter, 0),
+                    '%s: new "have the item" task; prefer crafted=True or a detection task' % chapter,
+                )
 
     def test_manual_checkboxes_do_not_grow_outside_the_guide(self):
         counts = collections.Counter()
         for chapter in ALL:
             counts[chapter.key] = sum(1 for q in chapter.quests() if any(isinstance(t, M.Check) for t in q.tasks))
         for chapter, n in counts.items():
-            self.assertLessEqual(n, MAX_CHECKBOX_QUESTS.get(chapter, 0), '%s: new manual checkbox; prefer real gameplay detection' % chapter)
+            self.assertLessEqual(
+                n,
+                MAX_CHECKBOX_QUESTS.get(chapter, 0),
+                '%s: new manual checkbox; prefer real gameplay detection' % chapter,
+            )
 
     def test_guide_chapters_are_the_only_all_checkbox_chapters(self):
         for chapter in ALL:
@@ -139,7 +177,9 @@ class AchievableInSurvivalTest(unittest.TestCase):
                         data = json.loads(z.read(name))
                     except ValueError:
                         continue
-                    if str(data.get('type', '')).endswith(('crafting_shaped', 'crafting_shapeless', 'generic_wood_storage')):
+                    if str(data.get('type', '')).endswith(
+                        ('crafting_shaped', 'crafting_shapeless', 'generic_wood_storage')
+                    ):
                         result = data.get('result')
                         if isinstance(result, dict):
                             found.add(result.get('id') or result.get('item'))
@@ -151,7 +191,12 @@ class AchievableInSurvivalTest(unittest.TestCase):
             for q in chapter.quests():
                 for t in q.tasks:
                     if isinstance(t, M.Item) and t.crafted:
-                        self.assertIn(t.item, craftable, '%s/%s: only_from_crafting item has no crafting recipe, so it can never complete' % (chapter.key, q.key))
+                        self.assertIn(
+                            t.item,
+                            craftable,
+                            '%s/%s: only_from_crafting item has no crafting recipe, so it can never complete'
+                            % (chapter.key, q.key),
+                        )
 
 
 if __name__ == '__main__':
@@ -160,9 +205,19 @@ if __name__ == '__main__':
 
 class DetectionTest(unittest.TestCase):
     """The conversions from checkbox/possession to real gameplay detection must stay in place."""
+
     # The pattern bench, gem cutting table and tailor's loom no longer have a quest of their own (the quest book was cut down).
-    STATIONS = ['smithing_hearth', 'smithing_anvil', 'casting_table', 'assembly_table', 'smeltery_controller',
-                'magic_stone_refinery', 'research_desk', 'inscription_table', 'infusion_altar']
+    STATIONS = [
+        'smithing_hearth',
+        'smithing_anvil',
+        'casting_table',
+        'assembly_table',
+        'smeltery_controller',
+        'magic_stone_refinery',
+        'research_desk',
+        'inscription_table',
+        'infusion_altar',
+    ]
 
     def tasks(self, chapter_key, quest_key):
         chapter = next(c for c in ALL if c.key == chapter_key)
@@ -194,11 +249,23 @@ class DetectionTest(unittest.TestCase):
 
 class QuestTextKeyNamesTest(unittest.TestCase):
     """Quest text names a key binding by its language id ({key.<id>}), never by the letter, so it stays true after a rebind."""
-    ALLOWED = {line.strip() for line in (ROOT / 'tools' / 'data' / 'key_lang_ids.txt').read_text(encoding='utf-8').splitlines()
-               if line.strip() and not line.startswith('#')}
+
+    ALLOWED = {
+        line.strip()
+        for line in (ROOT / 'tools' / 'data' / 'key_lang_ids.txt').read_text(encoding='utf-8').splitlines()
+        if line.strip() and not line.startswith('#')
+    }
     SUBSTITUTE = re.compile(r'\{(key\.[A-Za-z0-9_.]+)\}')
-    HARDCODED = [re.compile(p) for p in (r'(?i)\bapostrophe\b', r'\bLeft Alt\b', r'(?i)\bmiddle mouse\b',
-                                         r'\b(?:[Pp]ress|[Hh]old|[Tt]ap|[Ww]ith|[Kk]ey)\s+\(?[A-Z]\)?(?![\w\'])', r'\([A-Z]\)')]
+    HARDCODED = [
+        re.compile(p)
+        for p in (
+            r'(?i)\bapostrophe\b',
+            r'\bLeft Alt\b',
+            r'(?i)\bmiddle mouse\b',
+            r'\b(?:[Pp]ress|[Hh]old|[Tt]ap|[Ww]ith|[Kk]ey)\s+\(?[A-Z]\)?(?![\w\'])',
+            r'\([A-Z]\)',
+        )
+    ]
 
     def texts(self):
         for chapter in ALL:
@@ -220,8 +287,10 @@ class QuestTextKeyNamesTest(unittest.TestCase):
         self.assertGreater(found, 0)
 
     def test_every_listed_binding_has_a_language_entry_in_its_mod(self):
-        mods = {'key.mushoku_tensei.': 'cache/jars/10372391-mushoku_tensei-0.1.0-alpha-m195.jar',
-                'key.ftbchunks.': 'cache/jars/10122163-ftb-chunks-neoforge-2101.1.25.jar'}
+        mods = {
+            'key.mushoku_tensei.': 'cache/jars/10372391-mushoku_tensei-0.1.0-alpha-m195.jar',
+            'key.ftbchunks.': 'cache/jars/10122163-ftb-chunks-neoforge-2101.1.25.jar',
+        }
         for prefix, jar in mods.items():
             path = ROOT / jar
             if not path.exists():

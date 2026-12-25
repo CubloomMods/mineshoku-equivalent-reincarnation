@@ -1,7 +1,6 @@
 import json
 import unittest
 
-import support
 from quests.registry import REMOVED_MOD_NAMESPACES, load_registry
 from repo import OVERRIDES
 
@@ -32,12 +31,14 @@ class CustomEmcFileTest(unittest.TestCase):
     def test_nothing_a_spell_can_conjure_has_emc(self):
         """Ice Blade makes the real ice_blade item in your hand for a few mana; at 25 million EMC it would be an unlimited money printer."""
         from economy.data import CONJURED_ITEMS
+
         for e in CUSTOM:
             self.assertNotIn(e['id'], CONJURED_ITEMS)
 
     def test_the_rarity_table_does_not_price_conjured_items(self):
         from economy.data import CONJURED_ITEMS
         from repo import ROOT
+
         text = (ROOT / 'tools' / 'economy' / 'emc_rarity.py').read_text(encoding='utf-8')
         for item in CONJURED_ITEMS:
             self.assertNotIn("'%s'" % item, text)

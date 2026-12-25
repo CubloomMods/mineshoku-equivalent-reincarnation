@@ -3,10 +3,12 @@
 Every reward that is worth EMC counts: vouchers at face value and items at their ProjectE value, paid as lumps. A Deed is not money: it
 gives a generator, so it is a grant that raises passive income from that moment. Compasses and sigils are worth nothing here. A chapter's quests are done in the order they unlock inside the chapter's window (an estimate).
 """
+
 from dataclasses import dataclass
 
-from economy.data import CHAPTER_WINDOWS
 from quests import model as M
+
+from economy.data import CHAPTER_WINDOWS
 
 
 @dataclass(frozen=True)
@@ -15,8 +17,8 @@ class RewardEvent:
     emc: int
     chapter: str
     quest: str
-    kind: str          # voucher, item or deed
-    generator: str = ''   # for a deed: which generator it gives (emc is 0)
+    kind: str  # voucher, item or deed
+    generator: str = ''  # for a deed: which generator it gives (emc is 0)
 
 
 class RewardSchedule:
@@ -44,6 +46,7 @@ class RewardSchedule:
             if key not in depth:
                 depth[key] = 1 + max((of(d) for d in deps.get(key, ())), default=-1)
             return depth[key]
+
         return [q.key for q in sorted(quests, key=lambda q: (of(q.key), quests.index(q)))]
 
     def events(self):
@@ -54,7 +57,9 @@ class RewardSchedule:
             if not any(emc or kind == 'deed' for _, values in paid for kind, emc, _ in values):
                 continue
             if chapter.key not in self.windows:
-                raise ValueError('chapter %s pays EMC but has no window in economy/data.py CHAPTER_WINDOWS' % chapter.key)
+                raise ValueError(
+                    'chapter %s pays EMC but has no window in economy/data.py CHAPTER_WINDOWS' % chapter.key
+                )
             window, order = self.windows[chapter.key], self._unlock_order(quests)
             for quest, values in paid:
                 hour = window.start + window.duration * (order.index(quest.key) + 1) / len(order)

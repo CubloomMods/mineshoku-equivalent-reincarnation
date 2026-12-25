@@ -4,10 +4,12 @@ An ERROR is a reward that defeats what a quest asks for: an item that completes 
 the next required kill. A WARNING is worth a look: partial overlap, a retry sigil, a very valuable item, the same reward given twice.
 `tools/data/reward_ratchet.txt` lists the errors that exist today; a new error fails the build and a listed one that is gone must be removed.
 """
+
 from dataclasses import dataclass
 from pathlib import Path
 
 from economy.data import ITEM_REWARD_WARN_EMC
+
 from quests import model as M
 
 
@@ -37,7 +39,11 @@ class PolicyReport:
 
 def read_ratchet(path):
     """The tolerated errors: one finding key per line, `#` starts a comment."""
-    return {line.strip() for line in Path(path).read_text(encoding='utf-8').splitlines() if line.strip() and not line.startswith('#')}
+    return {
+        line.strip()
+        for line in Path(path).read_text(encoding='utf-8').splitlines()
+        if line.strip() and not line.startswith('#')
+    }
 
 
 class RewardPolicy:
@@ -58,10 +64,16 @@ class RewardPolicy:
                     given.setdefault((chapter_key, reward.item, reward.count), []).append(where)
                 elif isinstance(reward, M.Sigil):
                     self._sigil(reward, chapter_key, quest, where, ancestors, kill_tasks, errors, warnings)
-        for (chapter_key, item, count), places in given.items():
+        for (_chapter_key, item, count), places in given.items():
             if len(places) > 1:
-                warnings.append(Finding('duplicate-reward', places[0], places[1],
-                                        '%s: %d x %s is also given by %s' % (places[0], count, item, ', '.join(places[1:]))))
+                warnings.append(
+                    Finding(
+                        'duplicate-reward',
+                        places[0],
+                        places[1],
+                        '%s: %d x %s is also given by %s' % (places[0], count, item, ', '.join(places[1:])),
+                    )
+                )
         return PolicyReport(tuple(sorted(errors, key=lambda f: f.key)), tuple(sorted(warnings, key=lambda f: f.key)))
 
     @staticmethod
@@ -81,7 +93,9 @@ class RewardPolicy:
     @staticmethod
     def _reached_first(chapter_key, quest, other_chapter, other_quest, ancestors):
         """True when the player must already have finished `other_quest` before `quest`'s reward exists."""
-        return other_chapter == chapter_key and (other_quest.key == quest.key or other_quest.key in ancestors[chapter_key][quest.key])
+        return other_chapter == chapter_key and (
+            other_quest.key == quest.key or other_quest.key in ancestors[chapter_key][quest.key]
+        )
 
     def _item_reward(self, reward, chapter_key, quest, where, ancestors, item_tasks, errors, warnings):
         for task_chapter, task_quest, task in item_tasks:
@@ -89,14 +103,35 @@ class RewardPolicy:
                 continue
             other = '%s/%s' % (task_chapter, task_quest.key)
             if reward.count >= task.count:
-                errors.append(Finding('completes-later', where, other,
-                                      '%s: %d x %s completes the later quest %s on its own' % (where, reward.count, reward.item, other)))
+                errors.append(
+                    Finding(
+                        'completes-later',
+                        where,
+                        other,
+                        '%s: %d x %s completes the later quest %s on its own'
+                        % (where, reward.count, reward.item, other),
+                    )
+                )
             else:
-                warnings.append(Finding('partial-overlap', where, other,
-                                        '%s: %d x %s counts towards %d required by %s' % (where, reward.count, reward.item, task.count, other)))
+                warnings.append(
+                    Finding(
+                        'partial-overlap',
+                        where,
+                        other,
+                        '%s: %d x %s counts towards %d required by %s'
+                        % (where, reward.count, reward.item, task.count, other),
+                    )
+                )
         value = self.emc.of(reward.item) * reward.count
         if value > self.item_warn_emc:
-            warnings.append(Finding('item-value', where, reward.item, '%s: %d x %s is worth %s EMC' % (where, reward.count, reward.item, format(value, ','))))
+            warnings.append(
+                Finding(
+                    'item-value',
+                    where,
+                    reward.item,
+                    '%s: %d x %s is worth %s EMC' % (where, reward.count, reward.item, format(value, ',')),
+                )
+            )
 
     def _sigil(self, reward, chapter_key, quest, where, ancestors, kill_tasks, errors, warnings):
         for kill_chapter, kill_quest, task in kill_tasks:
@@ -104,6 +139,21 @@ class RewardPolicy:
                 continue
             other = '%s/%s' % (kill_chapter, kill_quest.key)
             if self._reached_first(chapter_key, quest, kill_chapter, kill_quest, ancestors):
-                warnings.append(Finding('sigil-retry', where, other, '%s: the sigil summons %s again, which %s already required' % (where, reward.entity, other)))
+                warnings.append(
+                    Finding(
+                        'sigil-retry',
+                        where,
+                        other,
+                        '%s: the sigil summons %s again, which %s already required' % (where, reward.entity, other),
+                    )
+                )
             else:
-                errors.append(Finding('sigil-shortcut', where, other, '%s: the sigil summons %s, which the later quest %s asks you to kill' % (where, reward.entity, other)))
+                errors.append(
+                    Finding(
+                        'sigil-shortcut',
+                        where,
+                        other,
+                        '%s: the sigil summons %s, which the later quest %s asks you to kill'
+                        % (where, reward.entity, other),
+                    )
+                )

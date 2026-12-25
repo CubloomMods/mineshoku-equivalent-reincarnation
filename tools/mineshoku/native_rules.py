@@ -6,20 +6,21 @@ Verified against mushoku_tensei-0.1.0-alpha-m195 (decompiled `Progression`, `Spe
   - a Magic tab is visible when the player's *best* school reaches `tab_knowledge`. For three ranks that is more than learning needs, so a
     spell bought at the learning threshold could be hidden: the Library asks for the larger of the two in the spell's own school.
 """
+
 from dataclasses import dataclass
 
-MINESHOKU_FILE = 'mushoku_tensei-0.1.0-alpha-m195.jar'   # the build these numbers were read from; test_native_rules fails when the pin moves
+MINESHOKU_FILE = 'mushoku_tensei-0.1.0-alpha-m195.jar'  # the build these numbers were read from; test_native_rules fails when the pin moves
 MAGIC_ATTACHMENT = 'neoforge:attachments."mushoku_tensei:magic"'
 ORIGIN_ATTACHMENT = 'neoforge:attachments."mushoku_tensei:origin"'
-MANALESS_ORIGIN = 2        # `Origin.TRANSPORTED`: cannot cast or awaken
+MANALESS_ORIGIN = 2  # `Origin.TRANSPORTED`: cannot cast or awaken
 
 
 @dataclass(frozen=True)
 class NativeRank:
     name: str
-    proficiency: int        # school proficiency needed to cast a spell of this rank
-    learn_knowledge: int    # school Knowledge needed to learn a spell of this rank
-    tab_knowledge: int      # best-school Knowledge needed to open this rank's Magic tab
+    proficiency: int  # school proficiency needed to cast a spell of this rank
+    learn_knowledge: int  # school Knowledge needed to learn a spell of this rank
+    tab_knowledge: int  # best-school Knowledge needed to open this rank's Magic tab
 
     @property
     def knowledge(self):
@@ -44,7 +45,7 @@ RACE_CAP_NOTE = 'Some races cannot use ranks above Intermediate or Advanced.'
 
 TOUKI_ATTACHMENT = 'neoforge:attachments."mushoku_tensei:touki"'
 SWORD_ATTACHMENT = 'neoforge:attachments."mushoku_tensei:sword"'
-TOUKI_FIELDS = ('conditioning', 'discipline', 'proficiency', 'active')    # the numbers Mineshoku saves for Battle Aura
+TOUKI_FIELDS = ('conditioning', 'discipline', 'proficiency', 'active')  # the numbers Mineshoku saves for Battle Aura
 
 
 # The nine schools a player can study (Mineshoku's tenth, dragon magic, is special and locked).
@@ -74,6 +75,7 @@ class MagicFacts:
 
 class FactIds:
     """The names Equivalent Access config files give those paths (`facts`), and the way back from a name to its path."""
+
     SPELLS = 'spells'
     SKILLS = 'skills'
     ORIGIN = 'origin'
@@ -95,14 +97,19 @@ class FactIds:
 
     @classmethod
     def path(cls, fact_id):
-        fixed = {cls.SPELLS: MagicFacts.SPELLS, cls.SKILLS: MagicFacts.SKILLS, cls.ORIGIN: MagicFacts.ORIGIN, cls.TECHNIQUES: MagicFacts.TECHNIQUES}
+        fixed = {
+            cls.SPELLS: MagicFacts.SPELLS,
+            cls.SKILLS: MagicFacts.SKILLS,
+            cls.ORIGIN: MagicFacts.ORIGIN,
+            cls.TECHNIQUES: MagicFacts.TECHNIQUES,
+        }
         if fact_id in fixed:
             return fixed[fact_id]
         if fact_id.startswith('touki_'):
-            return MagicFacts.touki(fact_id[len('touki_'):])
+            return MagicFacts.touki(fact_id[len('touki_') :])
         for suffix, build in (('_knowledge', MagicFacts.knowledge), ('_proficiency', MagicFacts.proficiency)):
             if fact_id.endswith(suffix):
-                return build(fact_id[:-len(suffix)])
+                return build(fact_id[: -len(suffix)])
         raise KeyError('no known path for fact %r' % fact_id)
 
     @classmethod

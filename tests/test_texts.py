@@ -6,7 +6,10 @@ from quests.chapters import ALL
 from quests.chapters.mage import MageChapter
 from repo import EA_CONFIG_DIR
 
-SHOPS = {name: json.loads((EA_CONFIG_DIR / 'shops' / (name + '.json')).read_text(encoding='utf-8')) for name in ('library', 'locator', 'training')}
+SHOPS = {
+    name: json.loads((EA_CONFIG_DIR / 'shops' / (name + '.json')).read_text(encoding='utf-8'))
+    for name in ('library', 'locator', 'training')
+}
 MAGE = {q.key: q for q in MageChapter().quests()}
 
 
@@ -29,9 +32,14 @@ class QuestTextTest(unittest.TestCase):
             self.assertLessEqual(len(MAGE[rank].desc[0]), 100, rank)
             self.assertRegex(MAGE[rank].desc[0], r'\d+ Proficiency and \d+ Knowledge', rank)
 
-
     def test_no_quest_says_a_compass_costs_emc_to_use(self):
-        said = [(c.key, q.key) for c in ALL for q in c.quests() for line in q.desc if 'compass' in line.lower() and ('costs' in line and 'EMC' in line)]
+        said = [
+            (c.key, q.key)
+            for c in ALL
+            for q in c.quests()
+            for line in q.desc
+            if 'compass' in line.lower() and ('costs' in line and 'EMC' in line)
+        ]
         self.assertEqual(said, [])
 
     def test_the_compass_is_free_to_use(self):

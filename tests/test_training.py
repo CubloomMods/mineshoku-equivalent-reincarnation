@@ -1,14 +1,24 @@
 import json
 import unittest
 
-import support
-from support import M
-from economy.data import (SUMMON_CODE_DROP_KEEP, SUMMONABLE, BOUNTY_VALUE_LIMIT, TRAINING_CATEGORIES, TRAINING_FLOOR_EMC, TRAINING_MARGIN, TRAINING_UNLOCK_KILLS)
-from economy.drops import CODE_DROP_ITEMS, GREATER as STONE_GREATER, HIGH as STONE_HIGH, LESSER as STONE_LESSER
+from economy.data import (
+    BOUNTY_VALUE_LIMIT,
+    SUMMON_CODE_DROP_KEEP,
+    SUMMONABLE,
+    TRAINING_CATEGORIES,
+    TRAINING_FLOOR_EMC,
+    TRAINING_MARGIN,
+    TRAINING_UNLOCK_KILLS,
+)
+from economy.drops import CODE_DROP_ITEMS
+from economy.drops import GREATER as STONE_GREATER
+from economy.drops import HIGH as STONE_HIGH
+from economy.drops import LESSER as STONE_LESSER
 from economy.emc_values import EmcValues
 from economy.training import TrainingPrices, table_value
 from quests.chapters import ALL
 from repo import DATA, EA_CONFIG_DIR
+from support import M
 from training.make_training import build, drop_lines, item_name
 
 RANKS = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8'))
@@ -49,21 +59,39 @@ class PricesTest(unittest.TestCase):
 
 
 class LootPriceTest(unittest.TestCase):
-    EMC = EmcValues({'m:gem': 1_000, 'm:bone': 10, STONE_LESSER: 100_000, STONE_GREATER: 400_000, STONE_HIGH: 1_500_000})
-    POOLS = [{'rolls': 1, 'entries': [{'item': 'm:gem', 'weight': 1, 'min': 1, 'max': 3}]},
-             {'rolls': 2, 'entries': [{'item': 'm:bone', 'weight': 3, 'min': 0, 'max': 2}, {'item': None, 'weight': 1, 'min': 0, 'max': 0}]}]
+    EMC = EmcValues(
+        {'m:gem': 1_000, 'm:bone': 10, STONE_LESSER: 100_000, STONE_GREATER: 400_000, STONE_HIGH: 1_500_000}
+    )
+    POOLS = [
+        {'rolls': 1, 'entries': [{'item': 'm:gem', 'weight': 1, 'min': 1, 'max': 3}]},
+        {
+            'rolls': 2,
+            'entries': [
+                {'item': 'm:bone', 'weight': 3, 'min': 0, 'max': 2},
+                {'item': None, 'weight': 1, 'min': 0, 'max': 0},
+            ],
+        },
+    ]
 
     def test_a_table_is_worth_its_expected_drops(self):
         # gem: avg 2 x 1000 = 2000; bone: 2 rolls x (3/4 x avg 1 x 10) = 15
         self.assertAlmostEqual(table_value(self.POOLS, self.EMC), 2015)
 
     def test_the_price_follows_the_loot(self):
-        prices = TrainingPrices([Chapter([hunt('mushoku_tensei:x', 100)])], floor=1, loot={'mushoku_tensei:x': self.POOLS},
-                                emc=self.EMC, loot_margin=1.2)
+        prices = TrainingPrices(
+            [Chapter([hunt('mushoku_tensei:x', 100)])],
+            floor=1,
+            loot={'mushoku_tensei:x': self.POOLS},
+            emc=self.EMC,
+            loot_margin=1.2,
+        )
         self.assertEqual(prices.price('x'), int(2015 * 1.2))
 
     def test_the_stones_a_creature_drops_in_code_are_in_the_price(self):
-        ranks = {'mushoku_tensei:e': {'min': 'E', 'max': 'E', 'shape': 'BIPED'}, 'mushoku_tensei:b': {'min': 'B', 'max': 'B', 'shape': 'BIPED'}}
+        ranks = {
+            'mushoku_tensei:e': {'min': 'E', 'max': 'E', 'shape': 'BIPED'},
+            'mushoku_tensei:b': {'min': 'B', 'max': 'B', 'shape': 'BIPED'},
+        }
         prices = TrainingPrices([Chapter([])], floor=1, emc=self.EMC, ranks=ranks, loot_margin=1.0, code_keep=1.0)
         self.assertEqual((prices.price('e'), prices.price('b')), (50_000, 400_000))
 
@@ -74,7 +102,9 @@ class LootPriceTest(unittest.TestCase):
         self.assertEqual(prices.price('e'), 7_000)
 
     def test_the_loot_table_is_not_thinned_for_a_summon(self):
-        prices = TrainingPrices([Chapter([])], floor=1, emc=self.EMC, loot={'mushoku_tensei:x': self.POOLS}, loot_margin=1.0, code_keep=0.2)
+        prices = TrainingPrices(
+            [Chapter([])], floor=1, emc=self.EMC, loot={'mushoku_tensei:x': self.POOLS}, loot_margin=1.0, code_keep=0.2
+        )
         self.assertAlmostEqual(prices.expected_loot('x'), 2015)
 
     def test_without_emc_values_only_the_floor_counts(self):
@@ -82,7 +112,15 @@ class LootPriceTest(unittest.TestCase):
         self.assertEqual((prices.expected_loot('x'), prices.price('x')), (0, 500))
 
     def test_kills_of_other_mods_and_rewards_that_are_not_vouchers_do_not_count(self):
-        quest = M.Quest('q', 'Q', 'minecraft:stone', 0, 0, tasks=[M.Kill('minecraft:zombie')], rewards=[M.Give('minecraft:bread', 1)])
+        quest = M.Quest(
+            'q',
+            'Q',
+            'minecraft:stone',
+            0,
+            0,
+            tasks=[M.Kill('minecraft:zombie')],
+            rewards=[M.Give('minecraft:bread', 1)],
+        )
         self.assertEqual(TrainingPrices([Chapter([quest])]).bounty('zombie'), 0)
 
     def test_a_creature_without_data_costs_the_floor(self):
@@ -93,7 +131,9 @@ class LootPriceTest(unittest.TestCase):
         emc = EmcValues.load()
         prices = TrainingPrices(ALL, loot=loot, emc=emc, ranks=RANKS)
         for creature in SUMMONABLE:
-            self.assertGreaterEqual(ENTRIES[creature]['price'], prices.expected_loot(creature) * TRAINING_MARGIN - 1, creature)
+            self.assertGreaterEqual(
+                ENTRIES[creature]['price'], prices.expected_loot(creature) * TRAINING_MARGIN - 1, creature
+            )
 
 
 class ShopTest(unittest.TestCase):
@@ -117,7 +157,9 @@ class ShopTest(unittest.TestCase):
 
     def test_a_sigil_is_sold_only_after_a_kill_of_that_creature(self):
         for creature, entry in ENTRIES.items():
-            self.assertEqual(entry['unlock'], {'stat': 'killed:mushoku_tensei:' + creature, 'value': TRAINING_UNLOCK_KILLS}, creature)
+            self.assertEqual(
+                entry['unlock'], {'stat': 'killed:mushoku_tensei:' + creature, 'value': TRAINING_UNLOCK_KILLS}, creature
+            )
 
     def test_at_least_one_kill_unlocks_a_sigil(self):
         self.assertGreaterEqual(TRAINING_UNLOCK_KILLS, 1)
@@ -139,11 +181,19 @@ class TooltipTest(unittest.TestCase):
 
     def test_a_dragon_lists_its_valuable_parts_most_valuable_first(self):
         lines = drop_lines('red_dragon', RANKS['mushoku_tensei:red_dragon'], self.EMC)
-        self.assertEqual([l.split(':')[0] for l in lines], ['High Magic Stone', 'Red Dragon Scale', 'Dragon Bone'])
+        self.assertEqual(
+            [line.split(':')[0] for line in lines], ['High Magic Stone', 'Red Dragon Scale', 'Dragon Bone']
+        )
 
     def test_names_read_plainly(self):
-        self.assertEqual((item_name('mushoku_tensei:dragon_scale_snow_drake'), item_name('mushoku_tensei:dragon_scale_blue'),
-                          item_name('mushoku_tensei:greater_magic_stone')), ('Snow Drake Scale', 'Blue Dragon Scale', 'Greater Magic Stone'))
+        self.assertEqual(
+            (
+                item_name('mushoku_tensei:dragon_scale_snow_drake'),
+                item_name('mushoku_tensei:dragon_scale_blue'),
+                item_name('mushoku_tensei:greater_magic_stone'),
+            ),
+            ('Snow Drake Scale', 'Blue Dragon Scale', 'Greater Magic Stone'),
+        )
 
     def test_a_tooltip_is_only_the_chances_and_each_line_is_short(self):
         for entry in ENTRIES.values():
@@ -167,7 +217,11 @@ class SummonPolicyTest(unittest.TestCase):
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
         prices = TrainingPrices(ALL, loot=loot, emc=EmcValues.load(), ranks=RANKS)
         for creature in SUMMONABLE:
-            self.assertLessEqual(ENTRIES[creature]['price'], max(TRAINING_FLOOR_EMC, prices.expected_loot(creature) * TRAINING_MARGIN), creature)
+            self.assertLessEqual(
+                ENTRIES[creature]['price'],
+                max(TRAINING_FLOOR_EMC, prices.expected_loot(creature) * TRAINING_MARGIN),
+                creature,
+            )
             if ENTRIES[creature]['price'] > TRAINING_FLOOR_EMC:
                 self.assertLess(ENTRIES[creature]['price'], prices.expected_loot(creature), creature)
 
@@ -175,14 +229,20 @@ class SummonPolicyTest(unittest.TestCase):
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
         prices = TrainingPrices(ALL, loot=loot, emc=EmcValues.load(), ranks=RANKS)
         for creature in SUMMONABLE:
-            self.assertEqual(ENTRIES[creature]['price'], max(TRAINING_FLOOR_EMC, int(prices.expected_loot(creature) * TRAINING_MARGIN)), creature)
+            self.assertEqual(
+                ENTRIES[creature]['price'],
+                max(TRAINING_FLOOR_EMC, int(prices.expected_loot(creature) * TRAINING_MARGIN)),
+                creature,
+            )
 
     def test_no_kill_bounty_is_more_than_half_of_what_the_creature_is_worth(self):
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
         prices = TrainingPrices(ALL, loot=loot, emc=EmcValues.load(), ranks=RANKS)
         for creature in SUMMONABLE:
             if prices.bounty(creature):
-                self.assertLessEqual(prices.bounty(creature), prices.wild_value(creature) * BOUNTY_VALUE_LIMIT, creature)
+                self.assertLessEqual(
+                    prices.bounty(creature), prices.wild_value(creature) * BOUNTY_VALUE_LIMIT, creature
+                )
 
 
 if __name__ == '__main__':

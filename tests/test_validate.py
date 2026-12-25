@@ -1,15 +1,17 @@
 import unittest
 
-import support
-from support import M, FakeChapter, small_registry
 from quests.chapters import ALL
 from quests.registry import load_registry
 from quests.validate import Problems, QuestValidator
+from support import FakeChapter, M, small_registry
 
 
-def validate(quests, chapter=FakeChapter(), starting=frozenset({'ftbquests:book'})):
+def validate(quests, chapter=None, starting=frozenset({'ftbquests:book'})):
+    chapter = chapter or FakeChapter()
     problems = Problems()
-    QuestValidator(small_registry(), problems, summonable=['goblin'], starting_items=starting).check_chapter(chapter, quests)
+    QuestValidator(small_registry(), problems, summonable=['goblin'], starting_items=starting).check_chapter(
+        chapter, quests
+    )
     return list(problems)
 
 
@@ -21,10 +23,14 @@ def quest(**kw):
 
 class ValidatorTest(unittest.TestCase):
     def test_clean_quest_has_no_problems(self):
-        self.assertEqual(validate([quest(tasks=[M.Kill('mushoku_tensei:goblin')], rewards=[M.Give('minecraft:stone')])]), [])
+        self.assertEqual(
+            validate([quest(tasks=[M.Kill('mushoku_tensei:goblin')], rewards=[M.Give('minecraft:stone')])]), []
+        )
 
     def test_unknown_items_are_located(self):
-        found = validate([quest(icon='x:icon', tasks=[M.Item('x:task')], rewards=[M.Give('x:reward'), M.GiveStack('x:stack', {})])])
+        found = validate(
+            [quest(icon='x:icon', tasks=[M.Item('x:task')], rewards=[M.Give('x:reward'), M.GiveStack('x:stack', {})])]
+        )
         self.assertEqual(len(found), 4)
         self.assertTrue(all(line.startswith('demo/q: unknown item') for line in found))
 
@@ -47,11 +53,18 @@ class ValidatorTest(unittest.TestCase):
         self.assertEqual(len(validate([quest(rewards=[M.Deed('nonsense')])])), 1)
 
     def test_compass_target_structure_or_tag(self):
-        self.assertEqual(validate([quest(rewards=[M.Compass('mushoku_tensei:labyrinth_e'), M.Compass('#minecraft:village')])]), [])
+        self.assertEqual(
+            validate([quest(rewards=[M.Compass('mushoku_tensei:labyrinth_e'), M.Compass('#minecraft:village')])]), []
+        )
         self.assertEqual(len(validate([quest(rewards=[M.Compass('mushoku_tensei:nowhere')])])), 1)
 
     def test_interactions_and_stats_must_exist(self):
-        self.assertEqual(validate([quest(tasks=[M.Interact('minecraft:stone'), M.Interact('mushoku_tensei:goblin', kind='entity_type')])]), [])
+        self.assertEqual(
+            validate(
+                [quest(tasks=[M.Interact('minecraft:stone'), M.Interact('mushoku_tensei:goblin', kind='entity_type')])]
+            ),
+            [],
+        )
         self.assertEqual(len(validate([quest(tasks=[M.Interact('x:nothing')])])), 1)
         self.assertEqual(len(validate([quest(tasks=[M.Interact('x:nothing', kind='entity_type')])])), 1)
         self.assertEqual(len(validate([quest(tasks=[M.Interact('minecraft:stone', kind='sky')])])), 1)
@@ -80,7 +93,8 @@ class ValidatorTest(unittest.TestCase):
     def test_a_spell_conjured_item_is_neither_a_task_nor_a_reward(self):
         problems = Problems()
         QuestValidator(small_registry(), problems, conjured=frozenset({'minecraft:stone'})).check_chapter(
-            FakeChapter(), [quest(tasks=[M.Item('minecraft:stone')], rewards=[M.Give('minecraft:stone')])])
+            FakeChapter(), [quest(tasks=[M.Item('minecraft:stone')], rewards=[M.Give('minecraft:stone')])]
+        )
         found = list(problems)
         self.assertEqual(len(found), 2)
         self.assertTrue(all('conjured by a spell' in line for line in found))

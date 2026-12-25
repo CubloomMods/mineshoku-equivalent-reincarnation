@@ -54,7 +54,9 @@ class VerifierTest(unittest.TestCase):
     def test_ignored_folders_are_not_copied_to_scratch(self):
         (self.root / 'cache').mkdir()
         (self.root / 'cache' / 'big.jar').write_text('x')
-        (self.root / 'probe.py').write_text("import pathlib, sys\nif pathlib.Path('cache').exists(): sys.exit('cache was copied')\n" + GENERATOR)
+        (self.root / 'probe.py').write_text(
+            "import pathlib, sys\nif pathlib.Path('cache').exists(): sys.exit('cache was copied')\n" + GENERATOR
+        )
         self.assertTrue(self.run_verify((('probe.py', ('out',)),)).ok)
 
     def test_glob_ownership_ignores_unowned_files(self):
@@ -63,6 +65,7 @@ class VerifierTest(unittest.TestCase):
 
     def test_images_are_compared_by_their_pixels_not_their_compression(self):
         from PIL import Image
+
         for folder, colour, level in (('a', 'red', 0), ('b', 'red', 9), ('c', 'blue', 9)):
             (self.root / folder).mkdir()
             Image.new('RGB', (32, 32), colour).save(self.root / folder / 'art.png', compress_level=level)

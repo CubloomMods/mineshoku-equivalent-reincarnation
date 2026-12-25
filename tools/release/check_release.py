@@ -4,6 +4,7 @@
 
 CI runs it on `v*` tags and on pull requests from `release/*` branches.
 """
+
 import json
 import sys
 from pathlib import Path

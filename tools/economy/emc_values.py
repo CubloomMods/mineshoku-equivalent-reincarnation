@@ -1,8 +1,9 @@
 """What an item is worth in EMC in this pack: ProjectE's own value, unless the pack's custom_emc.json sets one."""
+
 import json
 from pathlib import Path
 
-from repo import OVERRIDES, DATA
+from repo import DATA, OVERRIDES
 
 BASELINE = DATA / 'emc_baseline.json'
 CUSTOM = OVERRIDES / 'config' / 'ProjectE' / 'custom_emc.json'
@@ -15,7 +16,9 @@ class EmcValues:
     @classmethod
     def load(cls, baseline=BASELINE, custom=CUSTOM):
         values = {e['item']: e['emc'] for e in json.loads(Path(baseline).read_text(encoding='utf-8'))}
-        values.update({e['id']: e['emc'] for e in json.loads(Path(custom).read_text(encoding='utf-8')).get('entries', [])})
+        values.update(
+            {e['id']: e['emc'] for e in json.loads(Path(custom).read_text(encoding='utf-8')).get('entries', [])}
+        )
         return cls(values)
 
     def of(self, item):
