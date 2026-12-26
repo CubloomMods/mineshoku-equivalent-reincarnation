@@ -50,7 +50,7 @@ class QuestTextKeyNamesTests(unittest.TestCase):
 
     def test_every_listed_binding_has_a_language_entry_in_its_mod(self) -> None:
         mods = {
-            'key.mushoku_tensei.': 'cache/jars/10372391-mushoku_tensei-0.1.0-alpha-m195.jar',
+            'key.mushoku_tensei.': 'cache/jars/10574126-mineshoku-0.2.0-alpha-m421.jar',
             'key.ftbchunks.': 'cache/jars/10122163-ftb-chunks-neoforge-2101.1.25.jar',
         }
         for prefix, jar in mods.items():

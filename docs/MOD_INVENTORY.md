@@ -7,7 +7,7 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 
 | Mod | File | projectID | fileID | Side |
 |---|---|---|---|---|
-| Mineshoku | mushoku_tensei-0.1.0-alpha-m195.jar | 1864484 | 10372391 | both |
+| Mineshoku | mineshoku-0.2.0-alpha-m421.jar | 1864484 | 10574126 | both |
 | GeckoLib | geckolib-neoforge-1.21.1-4.9.6.jar | 388172 | 9939003 | both |
 | Curios API | curios-neoforge-9.6.1-1.21.1.jar | 309927 | 9806453 | both |
 

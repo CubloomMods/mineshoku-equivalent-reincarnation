@@ -15,7 +15,7 @@ from tools.features.economy.band import Band
 
 def _jar() -> str:
     """The downloaded Mineshoku jar. Raises if it has not been fetched."""
-    jars = glob.glob('cache/jars/*mushoku_tensei*.jar')
+    jars = glob.glob('cache/jars/*mineshoku*.jar')
     if not jars:
         raise SystemExit(
             'emc_rarity: the Mineshoku jar is not in cache/jars (recipes are read from it). Run `packwright fetch` first.'

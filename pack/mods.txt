@@ -1,5 +1,5 @@
 # slug-or-projectId  [category]
-mineshoku core
+mineshoku core 10574126
 # our own mods (Equivalent Access, Steadings), pinned to their 0.1.0 files
 1895762 own 10536970
 1895675 own 10536345

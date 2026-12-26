@@ -3,15 +3,16 @@
   "slug": "mineshoku",
   "title": "Mineshoku",
   "projectID": 1864484,
-  "fileID": 10372391,
-  "file": "mushoku_tensei-0.1.0-alpha-m195.jar",
-  "size": 10724448,
+  "fileID": 10574126,
+  "file": "mineshoku-0.2.0-alpha-m421.jar",
+  "size": 75021534,
   "type": "release",
   "cat": "core",
   "sides": [
    "Client",
    "Server"
-  ]
+  ],
+  "pin": 10574126
  },
  {
   "slug": "1895762",
