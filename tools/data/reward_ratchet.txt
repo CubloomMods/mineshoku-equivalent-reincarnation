@@ -1,2 +1,0 @@
-# Reward-policy errors that exist today (none: keep it empty) (tools/quests/reward_policy.py). A new error fails the build; an entry whose error is gone must be
-# removed. Rewards are being reworked step by step until this file is empty.

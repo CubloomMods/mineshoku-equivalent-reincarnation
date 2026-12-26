@@ -1,6 +1,6 @@
 name: ci
 
-# Proves that a fresh checkout is enough: tests pass, generated files are current and the CurseForge ZIP builds. No cache, no mod jars and no sibling repository are needed.
+# Proves that a fresh checkout is enough: tests pass, generated files are current and the CurseForge ZIP builds. No cache or mod jars are needed.
 on:
   push:
     branches: [main]
@@ -11,35 +11,49 @@ jobs:
   pack:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      # Packwright builds the ZIP. It is a separate repository; the pack needs its code, not its history.
-      - uses: actions/checkout@v4
-        with:
-          repository: CubloomMods/Packwright
-          path: .packwright
+      # The sync copies rules, not tools. Its lockfile records the standards commit to run them from.
+      - id: standards
+        run: echo "commit=$(python3 -c 'import json; print(json.load(open("ai/standards.lock.json"))["commit"])')" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
         with:
-          python-version: '3.12'
+          repository: Soneka96/engineering-standards
+          ref: ${{ steps.standards.outputs.commit }}
+          path: .standards-tool
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
 
       - name: Install
-        run: pip install pillow
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --group dev
+
+      - name: Standards
+        run: |
+          python .standards-tool/tooling/sync.py --repo . --check --source .standards-tool
+          python .standards-tool/tooling/check_docs.py --repo .
+          python .standards-tool/tooling/check_tasks.py --repo .
+          python .standards-tool/tooling/hooks/install.py --repo . --source .standards-tool --check
+
+      - name: Format, lint, types and comments
+        run: python .standards-hooks/pre_commit.py --all
 
       - name: Tests
-        run: python -m unittest discover tests
+        run: python -m unittest discover -s tests -t .
 
       - name: Generated files are up to date
-        run: python tools/verify.py
+        run: python -m tools.checks.verify
 
       - name: Check and package
-        env:
-          PYTHONPATH: .packwright
         run: |
           python -m packwright check
           python -m packwright package
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: modpack
           path: dist/*.zip
@@ -47,4 +61,4 @@ jobs:
       # Last, so a release branch still shows whether everything else passes.
       - name: Release rule (every mod comes from CurseForge)
         if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.head_ref, 'release/')
-        run: python tools/release/check_release.py
+        run: python -m tools.checks.check_release

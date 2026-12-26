@@ -8,9 +8,9 @@ The report of the earlier 52-mod beta is in docs/history/.
 ## Automated, executed
 | What | Result |
 |---|---|
-| Pack tooling tests (`python -m unittest discover tests`) | all pass: quest model/writer/validator, economy data, price solver, simulation, Library builder, EMC exploit parser, instance manager, docs checks |
+| Pack tooling tests (`python -m unittest discover -s tests -t .`) | all pass: quest model/writer/validator, economy data, price solver, simulation, Library builder, EMC exploit parser, instance manager, docs checks |
 | Add-on unit tests (`./gradlew test` in equivalent-access) | all pass: requirements, purchase rules, shop parsing, row text, chat filter |
-| Reproducibility gate (`python tools/verify.py`) | every generated file equals what its generator produces |
+| Reproducibility gate (`python -m tools.checks.verify`) | every generated file equals what its generator produces |
 | Package (`packwright check` / `package`) | 45 mods pinned, 97 override files, exactly one own jar (`equivalent_access-0.1.0.jar`), about 1.8 MB |
 | Dedicated server start | reaches `Done`; FTB Quests loads 14 chapters, 172 quests, 0 reward tables, no quest errors |
 | `/equivalentaccess shop check library` | all 86 entries resolve (items, teach commands parse, fact paths valid) |
@@ -42,7 +42,7 @@ with the sentence in the tooltip; chat filter for the raw "Learned spell" line; 
 - **In a client:** the voucher first spell, brief row text, tooltip details, the chat filter, and Interact/Stat quests (craft stations, Lootr chest,
   furnace). They load without errors; completion has never been seen.
 - **Proficiency beyond Intermediate:** the 40-hour pacing for the high ranks is a model (anchored on the measured early rate), not observation.
-- **Active income:** the EMC-per-hour figures in `tools/economy/data.py` are assumptions about a decent player.
+- **Active income:** the EMC-per-hour figures in `tools/features/economy/data.py` are assumptions about a decent player.
 - **Performance:** startup time, memory, client FPS, server TPS: never measured. The recommended 8-10 GB is a guess.
 - **Multiplayer and FTB Teams**, existing saves, shaders, a dedicated server with real clients.
 - **GitHub Actions**: neither workflow (`equivalent-access` build and release, pack `ci`) has run on GitHub.

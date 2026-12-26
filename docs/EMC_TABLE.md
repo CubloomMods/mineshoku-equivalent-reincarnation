@@ -1,6 +1,6 @@
 # EMC table
 
-How every item gets its value, in one place. The generator is `tools/economy/emc_gen.py`; rare items live in `tools/economy/emc_rarity.py`.
+How every item gets its value, in one place. The generator is `tools/features/economy/emc_gen.py`; rare items live in `tools/features/economy/emc_rarity.py`.
 
 ## Rules (in priority order)
 1. **Excluded** - no EMC, on purpose: ores and raw materials (must be smelted first), spawn eggs, creative/admin/utility items, spell tomes and treatises, quest/guide items.
@@ -8,7 +8,7 @@ How every item gets its value, in one place. The generator is `tools/economy/emc
 3. **Crafted from rare parts** - never given a heuristic value. ProjectE derives it from its recipe, so it always costs at least the sum of its parts. (One manual exception: `archmage_staff`, because its recipe contains an amethyst cluster, which has no EMC.)
 4. **Explicit values** - hand-set foundations (metals, gems, machine parts that ProjectE cannot derive).
 5. **Derived by ProjectE** from recipes (about 1,850 items in the 45-mod pack).
-6. **Heuristic patterns** - last resort for items with no derivable recipe, by namespace/name pattern. Any pattern value that the exploit logger flags is dropped (`tools/data/emc_pattern_drop.json`) so ProjectE derives it instead.
+6. **Heuristic patterns** - last resort for items with no derivable recipe, by namespace/name pattern. Any pattern value that the exploit logger flags is dropped (`data/emc_pattern_drop.json`) so ProjectE derives it instead.
 
 ## Common value bands (reference)
 | Band | Typical EMC | Examples |
@@ -44,8 +44,8 @@ Healing/Wind Circle Scroll about 100k; Barrier Circle Scroll about 400k; bracers
 
 ## Consequences and caveats
 - **Burning pays full value.** Rare drops are worth millions when burned, so boss loot must not be farmable; one-time summon sigils keep it that way. Spell tomes and treatises have NO EMC (they cannot be burned or transmuted): all tomes share one item id, so a flat price would be an exploit against any cheaper shop price.
-- **Not yet calibrated against late-game income.** Project Expansion's top collectors may out-earn these prices; retune in `tools/economy/emc_rarity.py` after play-testing (one table, rerun the pipeline).
+- **Not yet calibrated against late-game income.** Project Expansion's top collectors may out-earn these prices; retune in `tools/features/economy/emc_rarity.py` after play-testing (one table, rerun the pipeline).
 - 9 residual exploit lines remain, all rounding-class (nugget/ingot pairs, glass panes, andesite; at most a few EMC). 2,100 of the pack's 2,323 items have EMC (90%). See `docs/EMC_BALANCING.md`.
 
 ## Rerunning
-`bash tools/economy/emc_iterate.sh` (staged generation) then `bash tools/economy/emc_converge.sh cache/pass2_emc.json`. Requires the test server config `usePregenerated = true` (test only, never shipped).
+`bash tools/features/economy/emc_iterate.sh` (staged generation) then `bash tools/features/economy/emc_converge.sh cache/pass2_emc.json`. Requires the test server config `usePregenerated = true` (test only, never shipped).

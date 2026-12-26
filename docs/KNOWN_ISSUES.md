@@ -4,7 +4,7 @@ Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not 
 
 ## Gameplay and economy
 1. **Pacing numbers are provisional.** Hours are estimated from an assumed active income (mining, kills, relic drops) and generator income.
-   Relic drops dominate the late game and their rates are guesses. Rerun `python tools/economy/simulate.py` after editing
+   Relic drops dominate the late game and their rates are guesses. Rerun `python -m tools.features.economy.simulate` after editing
    `ACTIVE_STAGES` with measured values. Proficiency beyond Intermediate is a model, not observed. Library prices are first inputs, not solved.
 2. **Nine rare items have no loot table or recipe in Mineshoku's data files** and are priced as drops: the four Executioner armour pieces,
    Fenris Fang, Imbued Gem, Labyrinth Circle, Labyrinth Core and Treant Heartwood. They probably drop from code, but this was not
