@@ -14,4 +14,5 @@ ENTRIES = {e['id']: e for e in SHOP['entries']}
 
 
 def hunt(entity: str, paid: int) -> object:
+    """A quest to kill a creature, paying a voucher when `paid` is not zero."""
     return M.Quest('q', 'Q', 'minecraft:stone', 0, 0, tasks=[M.Kill(entity)], rewards=[M.Voucher(paid)] if paid else [])

@@ -10,6 +10,7 @@ class NarrowRowTests(unittest.TestCase):
     """Class NarrowRow behaves correctly"""
 
     def brief(self, r: object) -> object:
+        """The short text a row shows for one requirement."""
         return r['short'] + (' %d' % r['min'] if 'min' in r else '')
 
     def test_every_brief_reason_fits(self) -> None:

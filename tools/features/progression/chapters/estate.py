@@ -1,3 +1,5 @@
+from typing import override
+
 from packwright.features.quests.model import Chapter, Custom, Deed, Quest, Voucher
 
 
@@ -111,6 +113,7 @@ class EstateChapter(Chapter):
         'earned': 'Only EMC from your income counts, not vouchers or burning items.',
     }
 
+    @override
     def quests(self) -> list[Quest]:
         out = []
         for stat, x, rows in self.TRACKS:
@@ -132,6 +135,7 @@ class EstateChapter(Chapter):
                 prev = key
         return out
 
+    @override
     def milestones(self) -> list:
         return [
             (key, stat, value, key, 'Achievement: %s' % title)

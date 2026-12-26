@@ -11,6 +11,7 @@ class MobRanksTests(unittest.TestCase):
     """Class MobRanks behaves correctly"""
 
     def bounds(self, creature: str) -> object:
+        """The lowest and highest rank a creature can have."""
         entry = RANKS['mushoku_tensei:' + creature]
         return entry['min'], entry['max']
 

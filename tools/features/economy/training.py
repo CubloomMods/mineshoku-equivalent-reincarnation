@@ -25,7 +25,7 @@ def training_prices(
     ranks: dict | None = None,
     code_keep: float = SUMMON_CODE_DROP_KEEP,
 ) -> TrainingPrices:
-    """The prices of this pack."""
+    """Sigil prices using this pack's floor, margin and drop rate."""
     return TrainingPrices(
         chapters,
         floor,

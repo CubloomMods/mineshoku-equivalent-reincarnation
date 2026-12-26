@@ -38,7 +38,7 @@ __all__ = [
 
 
 def active_income(lumps: Sequence = ()) -> ActiveIncome:
-    """This pack's assumed active income."""
+    """What this pack assumes a player earns by playing. The numbers are guesses, not measurements."""
     return ActiveIncome(ACTIVE_STAGES, HAUL_EFFICIENCY, lumps)
 
 
@@ -54,7 +54,7 @@ def player(
 
 
 def reward_schedule() -> RewardSchedule:
-    """The pack's real reward schedule."""
+    """When the real quest book pays out."""
 
     return RewardSchedule(ALL, emc_values(), GENERATORS, CHAPTER_WINDOWS)
 

@@ -7,6 +7,7 @@ class BuilderMechanicsTests(unittest.TestCase):
     """Class BuilderMechanics behaves correctly"""
 
     def shop(self, spells: list) -> object:
+        """A Library built from made-up spells and two ranks."""
         from tools.features.economy.ladder import Rank
 
         ranks = (Rank('low', 0, 10, 0, 1, 10), Rank('mid', 5, 20, 10, 2, 100))
@@ -14,6 +15,7 @@ class BuilderMechanicsTests(unittest.TestCase):
 
     @staticmethod
     def spell(name: str, rank: str) -> object:
+        """A made-up spell of one rank."""
         return {'id': 'm:' + name, 'school': 's', 'rank': rank, 'mana': 5, 'secondary': ''}
 
     def test_a_tiny_tree_gets_a_study_row_per_rank_then_its_spells(self) -> None:

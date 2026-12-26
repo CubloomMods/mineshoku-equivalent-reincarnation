@@ -1,3 +1,5 @@
+from typing import override
+
 from packwright.features.quests.model import Advancement, Chapter, Compass, Custom, Give, Kill, Quest, Voucher
 
 
@@ -11,6 +13,7 @@ class TutorialChapter(Chapter):
     accent = (120, 170, 90)
     group = ''
 
+    @override
     def milestones(self) -> list:
         return [
             (
@@ -22,6 +25,7 @@ class TutorialChapter(Chapter):
             )
         ]
 
+    @override
     def quests(self) -> list[Quest]:
         return [
             Quest(

@@ -5,7 +5,7 @@ import zipfile
 
 
 def main() -> None:
-    """Run the tool."""
+    """Prints the recipes in a jar that make the named items."""
     target = sys.argv[1]
     for j in glob.glob('test/server/mods/*.jar'):
         z = zipfile.ZipFile(j)

@@ -39,10 +39,12 @@ VANILLA_CRAFTABLE = {
 
 
 def has_cycle(quests: list) -> object:
+    """Whether quests depend on each other in a circle."""
     deps = {q.key: q.deps for q in quests}
     state = {}
 
     def visit(key: str) -> bool:
+        """Follows the dependencies of one quest, looking for a way back to it."""
         if state.get(key) == 'done':
             return False
         if state.get(key) == 'open':

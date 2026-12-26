@@ -32,6 +32,7 @@ from tools.features.economy.data import (
 
 
 def _complete_quest_command(chapter_key: str, quest_key: str) -> str:
+    """The command that marks one quest done for the player."""
     return complete_quest(quest_id(chapter_key, quest_key))
 
 
@@ -101,7 +102,7 @@ def milestone_facts(milestones: list[dict]) -> dict:
 
 
 def milestones_file(chapters: Sequence[Chapter], problems: Problems) -> dict:
-    """The milestones with the saved-data paths they read."""
+    """The milestones, plus where to find each player value they look at."""
     milestones = build_milestones(chapters, problems)
     return config_files.milestones(milestone_facts(milestones), milestones)
 

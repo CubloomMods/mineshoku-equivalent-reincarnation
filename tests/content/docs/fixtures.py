@@ -27,4 +27,5 @@ NOT_THE_MOD = re.compile(r'Create Custom Profile|Create one back|Create a ')
 
 
 def lines(path: Path) -> object:
+    """The lines of a document."""
     return path.read_text(encoding='utf-8').splitlines()

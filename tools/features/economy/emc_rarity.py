@@ -14,6 +14,7 @@ from tools.features.economy.band import Band
 
 
 def _jar() -> str:
+    """The downloaded Mineshoku jar. Raises if it has not been fetched."""
     jars = glob.glob('cache/jars/*mushoku_tensei*.jar')
     if not jars:
         raise SystemExit(
@@ -73,7 +74,7 @@ MANUAL = {'mushoku_tensei:archmage_staff': 500_000}
 
 
 def rare_prices() -> dict[str, int]:
-    """The price of every rare drop-only item."""
+    """The price set by hand for each item that only drops or is found."""
     out: dict[str, int] = {}
     for b in BANDS:
         out.update(b.items)
@@ -85,9 +86,11 @@ def _ingredients(recipe: dict) -> dict:
     counts: dict = {}
 
     def add(i: object) -> None:
+        """Counts one ingredient."""
         counts[i] = counts.get(i, 0) + 1
 
     def ing_item(x: object) -> str | None:
+        """The item id of an ingredient, or None when it is a tag."""
         if isinstance(x, dict):
             return x.get('item') or x.get('id')
         return x if isinstance(x, str) else None

@@ -18,6 +18,7 @@ class ActiveIncomeTests(unittest.TestCase):
     )  # 3600 then 36000 per hour
 
     def income(self, efficiency: float = 1.0) -> object:
+        """The two made-up stages at the given efficiency."""
         return ActiveIncome(self.STAGES, efficiency)
 
     def test_the_rate_changes_at_each_stage_start(self) -> None:

@@ -15,6 +15,7 @@ RANK_BY_NAME = {r.name: r for r in RANKS}
 
 
 def minimum(entry: dict, fact: str) -> object:
+    """The minimum a row asks of one player value."""
     return [r['min'] for r in entry['requires'] if r.get('fact') == fact and 'min' in r]
 
 

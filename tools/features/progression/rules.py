@@ -13,7 +13,7 @@ GROUP_TITLES = {'emc': 'Equivalent Exchange', 'mineshoku': 'Mineshoku', 'world':
 
 
 def emc_values() -> EmcValues:
-    """ProjectE's baseline with this pack's custom values."""
+    """What each item is worth in this pack: ProjectE's value unless the pack sets its own."""
     return EmcValues.load(DATA / 'emc_baseline.json', OVERRIDES / 'config' / 'ProjectE' / 'custom_emc.json')
 
 
@@ -31,5 +31,5 @@ def validator(registry: Registry, problems: Problems, spells: frozenset[str] | N
 
 
 def reward_policy(values: EmcValues | None = None) -> RewardPolicy:
-    """The economy rules with this pack's warning limit."""
+    """The reward rules with this pack's limit for a valuable item."""
     return RewardPolicy(values or emc_values(), item_warn_emc=ITEM_REWARD_WARN_EMC)

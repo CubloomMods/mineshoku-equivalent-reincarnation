@@ -17,6 +17,7 @@ class EveryDetectedQuestTests(unittest.TestCase):
     """Class EveryDetectedQuest behaves correctly"""
 
     def completing_commands(self) -> object:
+        """The command each milestone runs to complete its quest."""
         return ' '.join(c for m in MILESTONES['milestones'] for c in m['commands'])
 
     def test_every_quest_that_completes_by_itself_is_completed_by_a_milestone(self) -> None:

@@ -29,6 +29,7 @@ class QuestTextKeyNamesTests(unittest.TestCase):
     ]
 
     def texts(self) -> object:
+        """Every piece of quest text the player reads."""
         for chapter in ALL:
             for quest in chapter.quests():
                 for line in [quest.title, quest.subtitle or ''] + list(quest.desc):

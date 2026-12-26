@@ -5,6 +5,7 @@ from pathlib import Path
 
 
 def _normalised(path: Path) -> bytes:
+    """A file's bytes with Windows line endings removed, so the same text compares equal."""
     return path.read_bytes().replace(b'\r\n', b'\n')
 
 

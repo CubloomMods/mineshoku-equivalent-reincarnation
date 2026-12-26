@@ -22,10 +22,12 @@ class DetectionTests(unittest.TestCase):
     ]
 
     def tasks(self, chapter_key: str, quest_key: str) -> object:
+        """The requirements of one real quest."""
         chapter = next(c for c in ALL if c.key == chapter_key)
         return next(q for q in chapter.quests() if q.key == quest_key).tasks
 
     def interactions(self) -> object:
+        """Every block or creature a quest asks the player to right-click."""
         return {t.target for c in ALL for q in c.quests() for t in q.tasks if isinstance(t, M.Interact)}
 
     def test_every_craft_station_must_be_used_not_only_crafted(self) -> None:

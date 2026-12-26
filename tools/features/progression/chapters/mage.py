@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 from tools.core.constants.progression import CHANTLESS
 
@@ -24,7 +24,7 @@ def in_any_school(*conditions: Callable[..., dict]) -> tuple:
 
 
 class MageChapter(Chapter):
-    """The path of the mage."""
+    """The quests that take a player from the first spell to the highest ranks."""
 
     key = 'path_of_the_mage'
     title = 'Path of the Mage'
@@ -33,6 +33,7 @@ class MageChapter(Chapter):
     accent = (138, 108, 216)
     group = 'mineshoku'
 
+    @override
     def quests(self) -> list[Quest]:
         b = Book()
         # --- the first steps: Knowledge, a spell, a cast
@@ -290,6 +291,7 @@ class MageChapter(Chapter):
         )
         return b.quests
 
+    @override
     def detections(self) -> list:
         spells = load_spell_ids()
         out = [

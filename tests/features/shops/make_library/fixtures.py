@@ -32,8 +32,10 @@ ROW_CHARS = 16
 
 
 def conditions(entry: dict, key: str) -> object:
+    """The requirements of a shop row that look at one player value."""
     return [r for r in entry['requires'] if key in r]
 
 
 def minimum(entry: dict, fact: str) -> object:
+    """The minimum a row asks of one player value."""
     return [r['min'] for r in entry['requires'] if r.get('fact') == fact and 'min' in r]

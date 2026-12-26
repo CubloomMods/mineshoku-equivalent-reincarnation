@@ -11,6 +11,7 @@ class QuotedNumbersTests(unittest.TestCase):
     """Class QuotedNumbers behaves correctly"""
 
     def text(self) -> object:
+        """All the documents that quote numbers about the pack, joined."""
         return {p: p.read_text(encoding='utf-8') for p in CURRENT if p.name != 'QUEST_BOOK.md'}
 
     def test_chapter_and_quest_counts_match_the_book(self) -> None:

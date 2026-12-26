@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
@@ -16,6 +16,7 @@ class AdventurerChapter(Chapter):
     accent = (150, 130, 80)
     group = 'world'
 
+    @override
     def quests(self) -> list[Quest]:
         b = Book()
         b.add(

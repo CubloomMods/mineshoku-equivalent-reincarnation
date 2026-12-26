@@ -13,7 +13,7 @@ __all__ = ['RANKS', 'Rank', 'build_ranks', 'first_spell_stipend', 'path_cost']
 
 
 def build_ranks(natives: Sequence = NATIVE_RANKS, prices: Sequence = RANK_PRICES) -> tuple:
-    """The ranks, lowest first."""
+    """Joins what Mineshoku requires with what this pack charges, lowest rank first."""
     return ladder.build_ranks(natives, prices)
 
 
@@ -21,5 +21,5 @@ RANKS = build_ranks()
 
 
 def first_spell_stipend(ranks: Sequence = RANKS) -> int:
-    """What the first quest pays."""
+    """The EMC the first quest pays: enough to study and buy one first spell."""
     return ladder.first_spell_stipend(ranks)

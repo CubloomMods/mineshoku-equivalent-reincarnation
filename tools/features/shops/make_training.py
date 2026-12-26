@@ -35,7 +35,7 @@ def build(
     emc: EmcValues | None = None,
     ranks: dict | None = None,
 ) -> dict:
-    """The Training shop of this pack."""
+    """The Training shop with this pack's creatures and prices."""
     loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8')) if loot is None else loot
     emc = emc_values() if emc is None else emc
     ranks = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8')) if ranks is None else ranks
@@ -45,7 +45,7 @@ def build(
 
 
 def main() -> None:
-    """Write the shop."""
+    """Writes that shop into the pack."""
     shop = build()
     shops.write_shop(EA_CONFIG_DIR, shop)
     print('%d sigils in %d tabs' % (len(shop['entries']), len(shop['categories'])))

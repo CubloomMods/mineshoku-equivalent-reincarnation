@@ -8,7 +8,7 @@ from tools.features.progression.rules import GROUP_TITLES
 
 
 def whats_new() -> str:
-    """The news panel."""
+    """The title screen's news box, with the real numbers of chapters, quests and spells."""
     version = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))['version']
     spells = len(json.loads((DATA / 'spells.json').read_text(encoding='utf-8')))
     quests = sum(len(chapter.quests()) for chapter in ALL)
@@ -26,5 +26,5 @@ def journey() -> str:
 
 
 def tip() -> str:
-    """The tip panel."""
+    """The title screen's tip box."""
     return '**TIP**\nBurn items in the Codex\nto learn them.'

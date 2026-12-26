@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 from tools.core.constants.progression import TOUKI
 
@@ -28,7 +28,7 @@ CONDITIONING, DISCIPLINE = 50, 100  # Mineshoku's own targets (ToukiManager)
 
 
 class SwordsmanChapter(Chapter):
-    """The path of the swordsman."""
+    """The quests that take a player through the sword styles and Battle Aura."""
 
     key = 'path_of_the_swordsman'
     title = 'Path of the Swordsman'
@@ -37,6 +37,7 @@ class SwordsmanChapter(Chapter):
     accent = (190, 90, 80)
     group = 'mineshoku'
 
+    @override
     def quests(self) -> list[Quest]:
         b = Book()
         # --- before the aura: three things you can start at once
@@ -285,6 +286,7 @@ class SwordsmanChapter(Chapter):
         )
         return b.quests
 
+    @override
     def detections(self) -> list:
         touki_rank = {r.name: r for r in RANKS}['intermediate'].proficiency
         return [

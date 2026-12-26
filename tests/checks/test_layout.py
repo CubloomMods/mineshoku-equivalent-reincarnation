@@ -10,6 +10,7 @@ class LayoutTests(unittest.TestCase):
     """Class Layout behaves correctly"""
 
     def sources(self) -> object:
+        """Every Python file of the tools and tests."""
         return [p for folder in ('tools', 'tests') for p in (ROOT / folder).rglob('*.py')]
 
     def test_sources_never_edit_the_import_path(self) -> None:

@@ -15,11 +15,15 @@ class Verifier:
     """Regenerates a copy of the repository and compares it with the committed files."""
 
     def __init__(self, root: Path, generators: Sequence) -> None:
+        """`root` is the repository to check."""
         self.root = Path(root)
         self.generators = [Generator(*g) if not isinstance(g, Generator) else g for g in generators]
 
     def _copy_to(self, scratch: Path) -> None:
+        """Copies the repository to a temporary folder, without downloads and caches."""
+
         def ignore(_dir: str, names: list[str]) -> list[str]:
+            """Tells the copy which folders to skip."""
             return [n for n in names if n in IGNORED_DIRS]
 
         shutil.copytree(self.root, scratch, ignore=ignore)

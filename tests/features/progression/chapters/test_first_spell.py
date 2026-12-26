@@ -9,6 +9,7 @@ class FirstSpellTests(unittest.TestCase):
     """Class FirstSpell behaves correctly"""
 
     def first_spell_rewards(self) -> object:
+        """What the first-spell quest hands out."""
         chapter = next(c for c in ALL if c.key == 'path_of_the_mage')
         return next(q for q in chapter.quests() if q.key == 'notes').rewards
 

@@ -21,7 +21,10 @@ from tools.features.progression.rules import GROUP_TITLES, reward_policy, valida
 
 
 def main() -> int:
-    """Validate and write the book and its configuration."""
+    """Writes the quest book and Equivalent Access configs into the pack.
+
+    Returns 1 and lists the problems if any id or reward is wrong.
+    """
     registry, problems = load_registry(), Problems()
     configs.write_all(EA_CONFIG_DIR, CHAPTERS, registry, problems)
     writer = FtbQuestsWriter(QUEST_DIR, QUEST_ART_DIR, GROUP_TITLES)

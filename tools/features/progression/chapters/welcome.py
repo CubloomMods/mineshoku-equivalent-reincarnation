@@ -1,3 +1,5 @@
+from typing import override
+
 from packwright.features.quests.model import Chapter, Quest
 
 
@@ -11,6 +13,7 @@ class WelcomeChapter(Chapter):
     accent = (232, 192, 96)
     group = ''
 
+    @override
     def quests(self) -> list[Quest]:
         return [
             Quest(

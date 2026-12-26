@@ -52,6 +52,7 @@ class ConfigsTests(unittest.TestCase):
         patterns = [re.compile(p) for p in HIDDEN_CHAT]  # every entry must be a valid regular expression
 
         def hidden(text: str) -> object:
+            """Whether any chat filter would hide this line."""
             return any(p.search(text) for p in patterns)
 
         self.assertTrue(hidden('Learned spell: mushoku_tensei:water_arrow'))

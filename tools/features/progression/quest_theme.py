@@ -19,6 +19,7 @@ def main() -> None:
     os.makedirs(TEX, exist_ok=True)
 
     def tile(name: str, base: tuple[int, int, int], grain_dir: str, var: int) -> None:
+        """Writes one background texture of the quest screen, grained like wood or leather."""
         im = Image.new('RGB', (64, 64), base)
         px = im.load()
         assert px is not None

@@ -20,6 +20,7 @@ def main() -> None:
     os.makedirs(C, exist_ok=True)
 
     def font(sz: int) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
+        """The first installed font of this size, or Pillow's plain one."""
         for p in ('C:/Windows/Fonts/georgiab.ttf', 'C:/Windows/Fonts/arialbd.ttf'):
             try:
                 return ImageFont.truetype(p, sz)
@@ -33,6 +34,7 @@ def main() -> None:
     ld = ImageDraw.Draw(L)
 
     def fit(text: str, max_w: int, start: int) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
+        """The largest font at which the text still fits the width."""
         sz = start
         while sz > 10:
             f = font(sz)
@@ -42,6 +44,7 @@ def main() -> None:
         return font(10)
 
     def centered(text: str, y: float, f: ImageFont.ImageFont | ImageFont.FreeTypeFont, fill: tuple) -> None:
+        """Writes text centred at this height."""
         w = ld.textlength(text, font=f)
         x = (LW - w) / 2
         ld.text((x + 7, y + 7), text, font=f, fill=(0, 0, 0, 200))
@@ -58,6 +61,7 @@ def main() -> None:
     def box(
         name: str, fill: tuple, border: tuple, accent: tuple, size: tuple[int, int] = (48, 48), thick: int = 2
     ) -> None:
+        """Saves a panel or button image with a border."""
         w, h = size
         im = Image.new('RGBA', size, (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
@@ -76,6 +80,7 @@ def main() -> None:
     # Designed on a 480x270 GUI-unit canvas. FancyMenu auto-scale (setscale + autoscale) makes 1 unit = min(W/480, H/270) pixels,
     # so the same layout fills 1080p, 1440p and 3440x1440 identically (extra ultrawide width just extends the scene).
     def SRC(f: str) -> str:
+        """The path FancyMenu uses for one of the menu images."""
         return f'[source:local]/config/fancymenu/assets/{f}'
 
     BASE_W, BASE_H = 480, 270
@@ -117,6 +122,7 @@ def main() -> None:
     ]
 
     def hide(ident: str) -> None:
+        """Removes one of Minecraft's own buttons from the title screen."""
         out.extend(
             [
                 'vanilla_button {',
@@ -138,6 +144,7 @@ def main() -> None:
         hide(i_)
 
     def el(typ: str, ident: str, anchor: str, x: float, y: float, w: int, h: int, extra: Sequence = ()) -> None:
+        """Adds one element to the title screen layout."""
         sticky = ['sticky_anchor = true'] if anchor != 'top-left' else []
         out.extend(
             [
@@ -156,6 +163,7 @@ def main() -> None:
         )
 
     def text(ident: str, anchor: str, x: float, y: float, w: int, h: int, md: str) -> None:
+        """Adds a block of text to the title screen."""
         el(
             'text_v2',
             ident,
@@ -168,6 +176,7 @@ def main() -> None:
         )
 
     def panel(ident: str, x: float, y: float, w: int, h: int) -> None:
+        """Adds a framed panel behind some text."""
         el(
             'image',
             ident,
@@ -189,6 +198,7 @@ def main() -> None:
     text('mineshoku_tagline', 'top-left', 28, 88, 200, 26, '*Reborn into a world of magic.*')
 
     def vb(ident: str, label: str, y: float, x: float = 32, w: int = 150, h: int = 20) -> None:
+        """Moves and renames one of Minecraft's buttons."""
         out.extend(
             [
                 'vanilla_button {',
@@ -220,6 +230,7 @@ def main() -> None:
     vb('mc_titlescreen_quit_button', 'Quit Game', 216)
 
     def pos(ident: str, x: float, y: float) -> None:
+        """Places one of the small icon buttons."""
         out.extend(
             [
                 'vanilla_button {',
@@ -310,6 +321,7 @@ def main() -> None:
         )
 
     def ovel(typ: str, ident: str, anchor: str, x: float, y: float, w: int, h: int, extra: Sequence = ()) -> None:
+        """Adds one element to the loading screen layout."""
         ov.extend(
             [
                 'element {',

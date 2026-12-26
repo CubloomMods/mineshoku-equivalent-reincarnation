@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
@@ -7,7 +7,7 @@ from packwright.features.quests.model import Advancement, Chapter, Give, Interac
 
 
 class HomeChapter(Chapter):
-    """Quests about a comfortable home."""
+    """The quests about building a comfortable home."""
 
     key = 'comfortable_life'
     title = 'A Comfortable Life'
@@ -16,6 +16,7 @@ class HomeChapter(Chapter):
     accent = (120, 170, 90)
     group = 'world'
 
+    @override
     def quests(self) -> list[Quest]:
         b = Book()
         b.add(

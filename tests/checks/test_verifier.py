@@ -23,6 +23,7 @@ class VerifierTests(unittest.TestCase):
         self._tmp.cleanup()
 
     def run_verify(self, generators: tuple = (('gen.py', ('out',)),)) -> object:
+        """Verifies the temporary repository with these generators."""
         return Verifier(self.root, generators).run()
 
     def test_clean_tree_passes(self) -> None:

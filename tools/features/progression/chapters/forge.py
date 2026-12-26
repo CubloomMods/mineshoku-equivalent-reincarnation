@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
@@ -7,7 +7,7 @@ from packwright.features.quests.model import Chapter, Deed, Interact, Item, Vouc
 
 
 class ForgeChapter(Chapter):
-    """Quests about forging and crafting stations."""
+    """The quests that teach forging and the magic crafting stations."""
 
     key = 'forge'
     title = 'The Forge'
@@ -16,6 +16,7 @@ class ForgeChapter(Chapter):
     accent = (196, 120, 70)
     group = 'mineshoku'
 
+    @override
     def quests(self) -> list[Quest]:
         b = Book()
         b.add(

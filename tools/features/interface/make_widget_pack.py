@@ -28,6 +28,7 @@ def main() -> None:
     DISABLED_O = (50, 40, 30, 255)
 
     def save(img: Image.Image, rel: str, meta: dict | None = None) -> None:
+        """Writes one button image, with how Minecraft should stretch it."""
         path = f'{SP}/{rel}.png'
         os.makedirs(os.path.dirname(path), exist_ok=True)
         img.save(path)
@@ -35,6 +36,7 @@ def main() -> None:
             Path(path + '.mcmeta').write_text(json.dumps({'gui': {'scaling': meta}}), encoding='utf-8')
 
     def nine(w: int, h: int, border: int | dict) -> dict:
+        """Tells Minecraft to stretch the middle of an image and keep its corners."""
         return {'type': 'nine_slice', 'width': w, 'height': h, 'border': border}
 
     def block(w: int, h: int, fill_top: tuple, fill_bot: tuple, outline: tuple, hi: tuple, lo: tuple) -> Image.Image:
@@ -103,6 +105,7 @@ def main() -> None:
     tab_b = {'left': 2, 'top': 2, 'right': 2, 'bottom': 0}
 
     def tab(top: tuple, bot: tuple, line: tuple) -> Image.Image:
+        """A tab of the options screen."""
         im = block(130, 24, top, bot, OUTLINE, line, WOOD_D)
         ImageDraw.Draw(im).line([(0, 23), (129, 23)], fill=(0, 0, 0, 0))
         return im
@@ -114,6 +117,7 @@ def main() -> None:
 
     # ---------------- checkboxes (20x20, no scaling meta) ----------------
     def checkbox(selected: bool, hover: bool) -> Image.Image:
+        """A checkbox, ticked or not."""
         im = block(20, 20, NIGHT, NIGHT_L, GOLD_B if hover else OUTLINE, (60, 44, 30, 255), (20, 14, 10, 255))
         if selected:
             d = ImageDraw.Draw(im)
@@ -128,6 +132,7 @@ def main() -> None:
 
     # ---------------- menu backgrounds (tiled 16x16) + separators (32x2) ----------------
     def tile(base: tuple[int, int, int], var: int) -> Image.Image:
+        """A small repeating background with some grain."""
         im = Image.new('RGBA', (16, 16), base)
         px = im.load()
         assert px is not None
@@ -140,6 +145,7 @@ def main() -> None:
     os.makedirs(ROOT, exist_ok=True)
 
     def tile_a(base: tuple[int, int, int], var: int, alpha: int) -> Image.Image:
+        """The same, partly see-through."""
         im = Image.new('RGBA', (16, 16))
         px = im.load()
         assert px is not None
@@ -154,6 +160,7 @@ def main() -> None:
     tile_a((30, 18, 8), 5, 80).save(ROOT + '/inworld_menu_background.png')
 
     def sep(top: tuple, bot: tuple) -> Image.Image:
+        """The line that separates two parts of a menu."""
         im = Image.new('RGBA', (32, 2), top)
         ImageDraw.Draw(im).line([(0, 1), (31, 1)], fill=bot)
         return im

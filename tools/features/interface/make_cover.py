@@ -38,6 +38,7 @@ def main() -> None:
     cx, cy = 512, 470
 
     def ring(r: int, w: int, col: tuple) -> None:
+        """Draws one circle of the emblem."""
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col, width=w)
 
     gold = (255, 205, 90, 235)
@@ -74,6 +75,7 @@ def main() -> None:
 
     # isometric block-city silhouette (EMC empire)
     def iso(x: float, y: float, s: float, top: tuple, left: tuple, right: tuple) -> None:
+        """Draws one block seen at an angle."""
         d.polygon([(x, y), (x + s, y + s / 2), (x, y + s), (x - s, y + s / 2)], fill=top)
         d.polygon([(x - s, y + s / 2), (x, y + s), (x, y + 2 * s), (x - s, y + 1.5 * s)], fill=left)
         d.polygon([(x + s, y + s / 2), (x, y + s), (x, y + 2 * s), (x + s, y + 1.5 * s)], fill=right)
@@ -97,6 +99,7 @@ def main() -> None:
     d = ImageDraw.Draw(img, 'RGBA')
 
     def font(sz: int, bold: bool = True) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
+        """The first installed font that fits, or Pillow's plain one."""
         for f in ('C:/Windows/Fonts/georgiab.ttf', 'C:/Windows/Fonts/segoeuib.ttf', 'C:/Windows/Fonts/arialbd.ttf'):
             try:
                 return ImageFont.truetype(f, sz)
@@ -107,6 +110,7 @@ def main() -> None:
     def center(
         text: str, y: float, f: ImageFont.ImageFont | ImageFont.FreeTypeFont, fill: tuple, shadow: bool = True
     ) -> None:
+        """Writes text centred on the image, with a shadow."""
         w = d.textlength(text, font=f)
         if shadow:
             d.text(((W - w) / 2 + 3, y + 3), text, font=f, fill=(0, 0, 0, 200))

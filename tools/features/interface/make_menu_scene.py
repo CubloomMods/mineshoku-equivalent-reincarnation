@@ -17,6 +17,7 @@ def main() -> None:
     os.makedirs(OUT, exist_ok=True)
 
     def lerp(a: tuple, b: tuple, t: float) -> tuple:
+        """A colour part of the way between two colours."""
         return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
     # ---- sky
@@ -47,6 +48,7 @@ def main() -> None:
         d.ellipse([x, y, x + s, y + s], fill=(255, 255, 240, min(a, 255)))
 
     def glow(layer_fn: Callable, blur: float, base: Image.Image = img) -> None:
+        """Draws something blurred over an image, to make it shine."""
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         layer_fn(ImageDraw.Draw(L))
         L = L.filter(ImageFilter.GaussianBlur(blur))
@@ -54,6 +56,7 @@ def main() -> None:
 
     # ---- aurora ribbons
     def aurora(dr: ImageDraw.ImageDraw) -> None:
+        """Draws the coloured lights in the sky."""
         for k, col in enumerate([(80, 255, 190, 70), (110, 170, 255, 60), (190, 120, 255, 55)]):
             pts_top, pts_bot = [], []
             for x in range(0, W + 40, 40):
@@ -68,6 +71,7 @@ def main() -> None:
     MX, MY = 1900, 330
 
     def halo(dr: ImageDraw.ImageDraw) -> None:
+        """Draws the soft ring around the moon."""
         dr.ellipse([MX - 220, MY - 220, MX + 220, MY + 220], fill=(255, 235, 200, 90))
 
     glow(halo, 70)
@@ -78,6 +82,7 @@ def main() -> None:
 
     # ---- floating islands
     def island(cx: float, cy: float, scale: float, towers: int = True) -> None:
+        """Draws one floating island with towers."""
         w = int(230 * scale)
         top = cy
         # underside rock
@@ -116,6 +121,7 @@ def main() -> None:
 
         # magic glow under island
         def g(dr: ImageDraw.ImageDraw) -> None:
+            """Draws the light of the island's windows."""
             dr.ellipse([cx - w * 0.5, top + 150 * scale, cx + w * 0.5, top + 230 * scale], fill=(120, 200, 255, 45))
 
         glow(g, 60)
@@ -127,10 +133,12 @@ def main() -> None:
 
     # ---- mountains (3 layers)
     def ridge(base_y: float, amp: int, rough: float, seed: int) -> list:
+        """The outline of a mountain range; the same seed gives the same shape."""
         random.seed(seed)
         pts = [(0, base_y + random.randint(-amp, amp)), (W, base_y + random.randint(-amp, amp))]
 
         def mid(a: tuple, b: tuple, a_amp: float, depth: int) -> list:
+            """Makes a line jagged by moving its middle point, over and over."""
             if depth == 0:
                 return [a, b]
             m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + random.uniform(-a_amp, a_amp))
@@ -176,6 +184,7 @@ def main() -> None:
         d.rectangle([tx - 4, wy, tx + 4, wy + 14], fill=(255, 205, 110, 240))
 
     def crystal(dr: ImageDraw.ImageDraw) -> None:
+        """Draws one glowing crystal."""
         dr.ellipse([tx - 60, ty - 190, tx + 60, ty - 70], fill=(120, 230, 255, 160))
 
     glow(crystal, 22)

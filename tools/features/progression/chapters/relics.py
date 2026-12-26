@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
@@ -84,6 +84,7 @@ class RelicsChapter(Chapter):
         ),
     ]
 
+    @override
     def quests(self) -> list[Quest]:
         b = Book()
         prev = None

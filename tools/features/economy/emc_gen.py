@@ -248,6 +248,7 @@ def main() -> None:
     }
 
     def special(it: str) -> int | None:
+        """The value a hand-written rule gives this item, or None when no rule applies."""
         ns, n = it.split(':')
         m = re.match(r'^(dust|crushed_raw|clump|dirty_dust|crystal|shard)_(\w+)$', n)
         if m and m.group(2) in RES:
@@ -279,6 +280,7 @@ def main() -> None:
             EXPLICIT[it] = base['minecraft:' + m.group(1)]
 
     def level(it: str) -> int:
+        """In which round a guessed value is added: tools and armour wait for the later one."""
         n = it.split(':')[1]
         if re.search(
             r'(ingot|nugget|essence|dust|crystal|gem|shard|sheet|plastic|slime|flour|alloy|_bucket|seeds|pellet|clump|substrate|fragment|sawdust|lens|scale|bone|heart|core$|pearl|stone$)',

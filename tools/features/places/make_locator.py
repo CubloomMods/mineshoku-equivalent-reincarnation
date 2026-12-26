@@ -11,7 +11,7 @@ from tools.features.progression.chapters import ALL
 
 
 def targets(chapters: Sequence = ALL) -> list[str]:
-    """Every compass target of the book."""
+    """Every structure the quest book hands out a compass for."""
     return locator_shop.targets(chapters)
 
 
@@ -21,12 +21,12 @@ def place(target: str) -> tuple:
 
 
 def build(chapters: Sequence = ALL) -> dict:
-    """The Places shop of this pack."""
+    """The shop where a lost compass can be bought again."""
     return locator_shop.build(chapters, COMPASS_PLACES)
 
 
 def main() -> None:
-    """Write the shop."""
+    """Writes that shop into the pack."""
     shop = build()
     shops.write_shop(EA_CONFIG_DIR, shop)
     print('%d compasses' % len(shop['entries']))

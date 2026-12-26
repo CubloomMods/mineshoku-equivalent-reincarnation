@@ -15,6 +15,7 @@ class RatchetTests(unittest.TestCase):
     """Class Ratchet behaves correctly"""
 
     def count(self, predicate: Callable) -> object:
+        """How many requirements in the whole book match the test."""
         counts = collections.Counter()
         for chapter in ALL:
             for q in chapter.quests():

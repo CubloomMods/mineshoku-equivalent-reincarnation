@@ -15,6 +15,7 @@ class AchievableInSurvivalTests(unittest.TestCase):
 
     @staticmethod
     def crafting_results() -> object:
+        """Every item some recipe in the mod jars makes."""
         found = set()
         for jar in glob.glob(str(ROOT / 'cache' / 'jars' / '*.jar')):
             z = zipfile.ZipFile(jar)
