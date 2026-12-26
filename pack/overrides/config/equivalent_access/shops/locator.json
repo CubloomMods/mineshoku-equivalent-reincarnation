@@ -76,6 +76,22 @@
    }
   },
   {
+   "id": "mushoku_tensei__artificer_workshop",
+   "category": "places",
+   "name": "Workshop",
+   "note": "Compass",
+   "limit": 0,
+   "price": 5000,
+   "details": [],
+   "stack": {
+    "id": "equivalent_access:surveyor_compass",
+    "count": 1,
+    "components": {
+     "equivalent_access:locate": "mushoku_tensei:artificer_workshop"
+    }
+   }
+  },
+  {
    "id": "mushoku_tensei__labyrinth_d",
    "category": "places",
    "name": "D Labyrinth",

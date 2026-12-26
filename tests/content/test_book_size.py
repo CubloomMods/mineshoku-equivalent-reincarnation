@@ -15,6 +15,7 @@ EXPECTED = {
     'path_of_the_mage': (22, 1800, ['tower']),
     'path_of_the_swordsman': (19, 25_000, []),
     'forge': (12, 596_000, ['spring']),
+    'artificer': (11, 112_500, []),
     'labyrinths': (22, 4_333_000, ['hall']),
     'relics': (10, 13_355_000, ['vault']),
     'comfortable_life': (13, 17_000, []),
@@ -38,8 +39,8 @@ class BookSizeTests(unittest.TestCase):
             )
         self.assertEqual(got, EXPECTED)
 
-    def test_the_book_has_172_quests(self) -> None:
-        self.assertEqual(sum(len(c.quests()) for c in ALL), 172)
+    def test_the_book_has_183_quests(self) -> None:
+        self.assertEqual(sum(len(c.quests()) for c in ALL), 183)
 
     def test_every_dependency_names_a_quest_of_its_chapter(self) -> None:
         for c in ALL:

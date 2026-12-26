@@ -1,7 +1,7 @@
 {
 	id: "75401AC18B418BDE"
 	group: "472ED17B131E9B43"
-	order_index: 11
+	order_index: 12
 	filename: "exploration"
 	title: "Exploration"
 	icon: {id: "minecraft:compass"}

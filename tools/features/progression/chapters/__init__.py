@@ -1,4 +1,5 @@
 from .adventurer import AdventurerChapter
+from .artificer import ArtificerChapter
 from .emc_empire import EmcEmpireChapter
 from .estate import EstateChapter
 from .exchange import ExchangeChapter
@@ -23,6 +24,7 @@ ALL = [
     MageChapter(),
     SwordsmanChapter(),
     ForgeChapter(),
+    ArtificerChapter(),
     LabyrinthsChapter(),
     RelicsChapter(),
     HomeChapter(),

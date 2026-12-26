@@ -8,8 +8,8 @@ PRICES = {
     'mushoku_tensei:calibrated_limb': 192,
     'mushoku_tensei:limb_assembly': 192,
     'mushoku_tensei:engraved_core_stone': 400_072,
-    'mushoku_tensei:assembled_core': 427_528,
-    'mushoku_tensei:automaton_core': 427_528,
+    'mushoku_tensei:assembled_core': 2_827_960,
+    'mushoku_tensei:automaton_core': 2_827_960,
     'mushoku_tensei:layered_circle': 426,
     'mushoku_tensei:circle_floor': 72,
     # its recipe takes a part nothing makes, so ProjectE cannot work it out: the sum of the other parts
