@@ -30,7 +30,7 @@ Each item says how sure it is. See docs/TEST_REPORT.md for what was and was not 
 12. FTB Quests shows the raw command in the tooltip of command rewards. The book no longer uses any; the `Teach` reward still exists.
 
 ## Mineshoku 0.2.0
-- **Nothing was seen in a client.** Equivalent Access 0.1.0, the Library, Study, quests and the screens are untested in play.
+- **Only partly played.** Buying, two Artificer quests and the screens were tried; casting, research and automatons were not.
 - **Research cannot be detected by quests.** The Artificer chapter checks crafted inputs instead.
 - **Two values are estimates:** the calibrated limb and limb assembly (192 EMC).
 
