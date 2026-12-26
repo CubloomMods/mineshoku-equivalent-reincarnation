@@ -34,6 +34,8 @@ class ImportsTests(unittest.TestCase):
     """Class Imports behaves correctly"""
 
     def test_importing_every_tool_opens_no_file(self) -> None:
-        done = subprocess.run([sys.executable, '-c', PROBE], cwd=ROOT, capture_output=True, text=True, check=False)
+        done = subprocess.run(
+            [sys.executable, '-B', '-c', PROBE], cwd=ROOT, capture_output=True, text=True, check=False
+        )
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(done.stdout.strip(), '')
