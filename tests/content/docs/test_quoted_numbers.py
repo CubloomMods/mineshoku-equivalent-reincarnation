@@ -5,6 +5,7 @@ import unittest
 from tests.content.docs.fixtures import CURRENT
 from tools.core.constants.paths import ROOT
 from tools.features.progression.chapters import ALL
+from tools.features.shops.make_library import sold
 
 
 class QuotedNumbersTests(unittest.TestCase):
@@ -33,7 +34,7 @@ class QuotedNumbersTests(unittest.TestCase):
         self.assertGreater(found, 0)
 
     def test_spell_count_matches_the_library(self) -> None:
-        spells = len(json.loads((ROOT / 'data' / 'spells.json').read_text(encoding='utf-8')))
+        spells = len(sold(json.loads((ROOT / 'data' / 'spells.json').read_text(encoding='utf-8'))))
         for path, text in self.text().items():
             for n in re.findall(r'(\d+) (?:Mineshoku )?spells\b', text):
                 if int(n) > 20:

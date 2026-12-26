@@ -12,12 +12,14 @@ Buying runs `mushoku spell give`, so the player gets the skill, not a consumable
 """
 
 import json
+import re
 from collections.abc import Sequence
 
 from packwright.integrations.equivalent_access import shops
 from packwright.integrations.mushoku_tensei.library_builder import LibraryBuilder
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
+from tools.core.constants.spells import UNSOLD_SPELLS
 from tools.features.economy.ladder import RANKS
 
 SCHOOLS = [
@@ -33,11 +35,16 @@ SCHOOLS = [
 ]
 
 
+def sold(spells: list) -> list:
+    """The spells of a dump that the Library offers."""
+    return [s for s in spells if not re.match(UNSOLD_SPELLS, s['id'])]
+
+
 def library_builder(
     spells: list, names: dict[str, str], ranks: Sequence = RANKS, schools: Sequence = SCHOOLS
 ) -> LibraryBuilder:
     """The builder with this pack's ranks and school tabs."""
-    return LibraryBuilder(spells, names, ranks, schools)
+    return LibraryBuilder(sold(spells), names, ranks, schools)
 
 
 def main() -> None:
@@ -46,7 +53,7 @@ def main() -> None:
     names = json.loads((DATA / 'spell_names.json').read_text(encoding='utf-8'))
     shop = library_builder(spells, names).build()
     shops.write_shop(EA_CONFIG_DIR, shop)
-    print('%d rows (%d spells) in %d schools' % (len(shop['entries']), len(spells), len(shop['categories'])))
+    print('%d rows (%d spells) in %d schools' % (len(shop['entries']), len(sold(spells)), len(shop['categories'])))
 
 
 if __name__ == '__main__':
