@@ -5,7 +5,8 @@ requires-python = ">=3.15"
 
 [dependency-groups]
 # A local checkout replaces this with: pip install -e ../Packwright
-run = ["packwright @ git+https://github.com/CubloomMods/Packwright@96bf00e55849cb4264c8ad9adc8ba2a15d4394a1", "pillow==13.0.0"]
+# After the commit changes, add --force-reinstall: pip keeps the old Packwright otherwise.
+run = ["packwright @ git+https://github.com/CubloomMods/Packwright@16e4af6c2a4f4ce16e7d020bae0ae459ad757f23", "pillow==13.0.0"]
 dev = [{ include-group = "run" }, "ruff==0.16.8", "mypy==2.5.0"]
 
 [tool.ruff]
