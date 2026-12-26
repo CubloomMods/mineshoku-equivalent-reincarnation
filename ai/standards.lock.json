@@ -1,5 +1,5 @@
 {
-  "commit": "f330fbac903d7ea9ab15bad49a561aac0bb18b4f",
+  "commit": "f7ba90fc21da7bf680f397d87e3bddf42e0afade",
   "files": {
     "architectures/feature-first.md": "627c89d8d66db07f9fd9095e4307f129e2d4ba1973ef393c82546ab6d84d247d",
     "frameworks/minecraft-modpack.md": "78c67b767d8bae37a95d958b502cb9c3f3ce701f98c7be484d097d8e76b84ebf",
@@ -19,7 +19,7 @@
   "modules": [
     "profiles/minecraft-modpack.md"
   ],
-  "ref": "f330fbac903d7ea9ab15bad49a561aac0bb18b4f",
+  "ref": "f7ba90fc21da7bf680f397d87e3bddf42e0afade",
   "repository": "https://github.com/Soneka96/engineering-standards.git",
   "resolved_modules": [
     "architectures/feature-first.md",
