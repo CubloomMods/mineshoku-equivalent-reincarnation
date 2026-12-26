@@ -9,7 +9,7 @@ magic and the sword. Economy: ProjectE's EMC plus our own add-on **Equivalent Ac
 hunger). **No machine mods**: they were removed on purpose, and cozy mods were rejected too.
 
 ## Decisions (kept unless evidence says otherwise)
-- 48 pinned mods (`pack/mods.txt` -> `pack/mods.lock.json`, resolved through the CFWidget mirror). No third-party jar is redistributed.
+- 44 pinned mods (`pack/mods.txt` -> `pack/mods.lock.json`, resolved through the CFWidget mirror). No third-party jar is redistributed.
 - EMC is the currency. The Codex (apostrophe) replaces ProjectE's Transmutation screen on the client; ProjectE's rules are untouched.
 - Spells are skills, not items: the Library teaches them directly (`mushoku spell give`), gated by Mineshoku's own rank proficiency and a
   skill tree. Tomes and treatises are not sold and have no EMC.
@@ -22,7 +22,7 @@ hunger). **No machine mods**: they were removed on purpose, and cozy mods were r
 | Area | State |
 |---|---|
 | Mod set, lock file, ZIP (45 mods, 1 own jar) | [verified] `packwright check` / `package` |
-| Quest book: 14 chapters, 172 quests, all ids validated | [verified] server loads it; validators and tests |
+| Quest book: 15 chapters, 183 quests, all ids validated | [verified] server loads it; validators and tests |
 | Quest detection: crafting, kills, structures, advancements | [verified] loads; [played] kills/structures/crafting earlier |
 | Quest detection: Interact (12 craft stations, Lootr chest), Stat (furnace) | [assumed] loads, completion never seen |
 | EMC: 2,099 of 2,323 items valued, 9 residual exploit lines | [verified] ProjectE mapping run on the 45-mod set |

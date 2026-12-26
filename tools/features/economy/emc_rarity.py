@@ -15,7 +15,7 @@ from tools.features.economy.band import Band
 
 def _jar() -> str:
     """The downloaded Mineshoku jar. Raises if it has not been fetched."""
-    jars = glob.glob('cache/jars/*mushoku_tensei*.jar')
+    jars = glob.glob('cache/jars/*mineshoku*.jar')
     if not jars:
         raise SystemExit(
             'emc_rarity: the Mineshoku jar is not in cache/jars (recipes are read from it). Run `packwright fetch` first.'
@@ -33,6 +33,10 @@ BANDS = [
             'mushoku_tensei:executioner_cuirass': 300_000,
             'mushoku_tensei:executioner_greaves': 300_000,
             'mushoku_tensei:executioner_boots': 300_000,
+            # salvaged from automaton wrecks, or found in artificer and labyrinth chests
+            'mushoku_tensei:ancient_fragment': 100_000,
+            'mushoku_tensei:automaton_schematic': 150_000,
+            **{'mushoku_tensei:ancient_automaton_' + p: 200_000 for p in ('arm', 'core', 'frame', 'head', 'leg')},
         },
     ),
     Band(

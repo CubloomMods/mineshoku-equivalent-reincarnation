@@ -12,12 +12,12 @@ Philosophy: *eliminate tedious work, not meaningful work.* The pack uses vanilla
 3. Give the profile **8-10 GB RAM**.
 4. Play. On first login choose your soul origin and race (Mineshoku screen), then open the **Quest Book**.
 
-The ZIP contains only `manifest.json` (48 pinned mods by projectID/fileID), `modlist.html` and `overrides/` (configs, KubeJS scripts, quests). No third-party jars are redistributed; CurseForge downloads them.
+The ZIP contains only `manifest.json` (44 pinned mods by projectID/fileID), `modlist.html` and `overrides/` (configs, KubeJS scripts, quests). No third-party jars are redistributed; CurseForge downloads them.
 
 ## How you play
 - **First join:** you get the Quest Book only. The first quest rewards a backpack; the tutorial vouchers buy your first generator.
 - **The Codex** (key: apostrophe, rebindable in Options > Controls > Equivalent Access): ProjectE's Transmutation in one window, plus an **Estate** tab (virtual generators that earn EMC every few ticks) and a **Library** tab (Study for the Knowledge each magic rank needs, and every Mineshoku spell, gated by Mineshoku's own proficiency and Knowledge).
-- **Quest book:** 14 chapters, 172 quests. Outline in [docs/QUEST_BOOK.md](docs/QUEST_BOOK.md).
+- **Quest book:** 15 chapters, 183 quests. Outline in [docs/QUEST_BOOK.md](docs/QUEST_BOOK.md).
 
 ## Repositories
 This pack is one of three repositories. Building the pack needs only this one plus Packwright's code: our mods are downloaded from CurseForge like every other mod.

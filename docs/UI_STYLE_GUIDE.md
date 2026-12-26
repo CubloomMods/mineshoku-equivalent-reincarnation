@@ -1,7 +1,7 @@
 # Mineshoku: Equivalent Reincarnation - UI Style Guide (v1)
 
 **Principle: follow Mineshoku.** Its inventory, HUD, journal and spell screens are the screens players see most, so the rest of the pack
-(menus, buttons, tooltips, cover art) is styled to sit next to them. Colors below were *measured* from Mineshoku's own UI textures
+(buttons, tooltips, cover art) is styled to sit next to them. Colors below were *measured* from Mineshoku's own UI textures
 (only the colors are reused, no artwork is copied).
 
 ## Palette
@@ -39,9 +39,9 @@ Rule: **warm browns/golds for chrome, cool accents only for meaning** (cyan = EM
 ## Where it applies (and who controls it)
 | Screen | How | Status |
 |---|---|---|
-| Title hub, pause menu, world select, options | FancyMenu layouts + vanilla widget sprites | planned |
+| Title screen, loading screen, menu music | Mineshoku's own; the pack changes nothing | n/a |
+| Pause menu, world select, options | vanilla widget sprites | planned |
 | All vanilla-styled widgets | sprite overrides in the always-on KubeJS resource pack | planned |
-| Loading screen | Drippy Loading Screen (NeoForge's red startup window can only be resized) | planned |
 | Mineshoku inventory/HUD/journal | untouched (reference style) | n/a |
 | Quest book, Jade, Sodium/Iris, JEI | per-mod themes where available, otherwise left | later |
 

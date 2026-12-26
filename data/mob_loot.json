@@ -104,6 +104,18 @@
     }
    ],
    "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "mushoku_tensei:behemoth_core",
+     "max": 1,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "player_only": true,
+   "rolls": 1
   }
  ],
  "mushoku_tensei:blue_dragon": [
@@ -149,6 +161,19 @@
      "weight": 1
     }
    ],
+   "rolls": 1
+  },
+  {
+   "chance": 0.35,
+   "entries": [
+    {
+     "item": "mushoku_tensei:blue_dragon_pearl",
+     "max": 1,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "player_only": true,
    "rolls": 1
   }
  ],
@@ -231,6 +256,19 @@
     }
    ],
    "rolls": 1
+  },
+  {
+   "chance": 0.5,
+   "entries": [
+    {
+     "item": "mushoku_tensei:treant_heartwood",
+     "max": 1,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "player_only": true,
+   "rolls": 1
   }
  ],
  "mushoku_tensei:executioner": [
@@ -278,6 +316,18 @@
      "weight": 1
     }
    ],
+   "rolls": 1
+  },
+  {
+   "entries": [
+    {
+     "item": "mushoku_tensei:fenris_fang",
+     "max": 1,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "player_only": true,
    "rolls": 1
   }
  ],
@@ -444,6 +494,19 @@
      "weight": 1
     }
    ],
+   "rolls": 1
+  },
+  {
+   "chance": 0.35,
+   "entries": [
+    {
+     "item": "mushoku_tensei:red_dragon_heartstone",
+     "max": 1,
+     "min": 1,
+     "weight": 1
+    }
+   ],
+   "player_only": true,
    "rolls": 1
   }
  ],

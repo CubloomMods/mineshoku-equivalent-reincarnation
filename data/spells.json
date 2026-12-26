@@ -1,690 +1,794 @@
 [
  {
-  "id": "mushoku_tensei:water_barrier",
+  "id": "mushoku_tensei:absolute_zero",
   "school": "water",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:wind_slice",
-  "school": "wind",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 8.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:healing",
-  "school": "healing",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 12.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:exorcistrate",
-  "school": "healing",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:quagmire",
-  "school": "earth",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 25.0,
-  "secondary": "water"
- },
- {
-  "id": "mushoku_tensei:magma_gush",
-  "school": "fire",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
-  "secondary": "earth"
- },
- {
-  "id": "mushoku_tensei:howling",
-  "school": "unique",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:sonic_blast",
-  "school": "wind",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:fire_ball",
-  "school": "fire",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 12.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:tornado",
-  "school": "wind",
-  "rank": "saint",
-  "knowledge": 300.0,
-  "mana": 120.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:detoxification",
-  "school": "detoxification",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:flame_pillar",
-  "school": "fire",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 24.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:magic_shield",
-  "school": "barrier",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:x_healing",
-  "school": "healing",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 25.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:ice_smash",
-  "school": "water",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:stone_cannon",
-  "school": "earth",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 20.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:flash_over",
-  "school": "fire",
-  "rank": "saint",
-  "knowledge": 300.0,
-  "mana": 120.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:summon_light_spirits",
-  "school": "summoning",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:spirit_summon",
-  "school": "summoning",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:gravity_magic",
-  "school": "unique",
-  "rank": "saint",
-  "knowledge": 300.0,
-  "mana": 120.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:sonic_boom",
-  "school": "wind",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 18.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:blizzard_storm",
-  "school": "water",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:confinement_barrier",
-  "school": "barrier",
-  "rank": "king",
-  "knowledge": 600.0,
-  "mana": 300.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:water_shield",
-  "school": "water",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:ice_pillar",
-  "school": "water",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 24.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:flamethrower",
-  "school": "fire",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:ex_flame",
-  "school": "fire",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:disturb_magic",
-  "school": "unique",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:time_travel",
-  "school": "unique",
-  "rank": "god",
-  "knowledge": 2000.0,
-  "mana": 1500.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:water_cannon",
-  "school": "water",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:dragon_gate",
-  "school": "summoning",
-  "rank": "saint",
-  "knowledge": 300.0,
-  "mana": 120.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:earth_lance",
-  "school": "earth",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 20.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:explosion",
-  "school": "fire",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:spirit_sealing_barrier",
-  "school": "barrier",
-  "rank": "saint",
-  "knowledge": 300.0,
-  "mana": 120.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:icicle_break",
-  "school": "water",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:deep_mist",
-  "school": "water",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 20.0,
-  "secondary": "fire"
- },
- {
-  "id": "mushoku_tensei:frost_nova",
-  "school": "water",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:water_splash",
-  "school": "water",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:mud_rain",
-  "school": "earth",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": "water"
- },
- {
-  "id": "mushoku_tensei:flame_slice",
-  "school": "fire",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:violent_storm",
-  "school": "wind",
-  "rank": "saint",
-  "knowledge": 300.0,
-  "mana": 120.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:ice_lance",
-  "school": "water",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:waterfall",
-  "school": "water",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:icicle_edge",
-  "school": "water",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
+  "rank": "emperor",
+  "knowledge": 1000,
+  "mana": 600,
   "secondary": ""
  },
  {
   "id": "mushoku_tensei:badigadi_sealing_barrier",
   "school": "barrier",
   "rank": "god",
-  "knowledge": 2000.0,
-  "mana": 1500.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:absolute_zero",
-  "school": "water",
-  "rank": "emperor",
-  "knowledge": 1000.0,
-  "mana": 600.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:heat_island",
-  "school": "fire",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:earth_pillar",
-  "school": "earth",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:detoxification_5",
-  "school": "detoxification",
-  "rank": "king",
-  "knowledge": 600.0,
-  "mana": 300.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:detoxification_4",
-  "school": "detoxification",
-  "rank": "saint",
-  "knowledge": 300.0,
-  "mana": 120.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:detoxification_3",
-  "school": "detoxification",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:detoxification_2",
-  "school": "detoxification",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:physical_shield",
-  "school": "barrier",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:sand_cloud",
-  "school": "earth",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 20.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:detoxification_7",
-  "school": "detoxification",
-  "rank": "god",
-  "knowledge": 2000.0,
-  "mana": 1500.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:detoxification_6",
-  "school": "detoxification",
-  "rank": "emperor",
-  "knowledge": 1000.0,
-  "mana": 600.0,
+  "knowledge": 2000,
+  "mana": 1500,
   "secondary": ""
  },
  {
   "id": "mushoku_tensei:blast",
   "school": "wind",
   "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 8.0,
+  "knowledge": 10,
+  "mana": 8,
   "secondary": ""
  },
  {
-  "id": "mushoku_tensei:squall",
+  "id": "mushoku_tensei:blizzard_storm",
   "school": "water",
   "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:cumulonimbus",
-  "school": "water",
-  "rank": "saint",
-  "knowledge": 300.0,
-  "mana": 120.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:sandstorm",
-  "school": "earth",
-  "rank": "saint",
-  "knowledge": 300.0,
-  "mana": 120.0,
-  "secondary": "wind"
- },
- {
-  "id": "mushoku_tensei:water_ball",
-  "school": "water",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:shine_healing",
-  "school": "healing",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 60.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:water_arrow",
-  "school": "water",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:nuclear_explosion",
-  "school": "unique",
-  "rank": "emperor",
-  "knowledge": 1000.0,
-  "mana": 600.0,
-  "secondary": "fire"
- },
- {
-  "id": "mushoku_tensei:icicle_field",
-  "school": "water",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:flood_flush",
-  "school": "water",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:earth_wall",
-  "school": "earth",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:hypnosis",
-  "school": "unique",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:ice_blade",
-  "school": "water",
-  "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:otherworld_summon",
-  "school": "summoning",
-  "rank": "king",
-  "knowledge": 600.0,
-  "mana": 300.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:wind_blast",
-  "school": "wind",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:monster_summon",
-  "school": "summoning",
-  "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:earth_fortress",
-  "school": "earth",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
+  "knowledge": 100,
+  "mana": 50,
   "secondary": ""
  },
  {
   "id": "mushoku_tensei:bora_blast",
   "school": "water",
   "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
+  "knowledge": 40,
+  "mana": 22,
   "secondary": "wind"
  },
  {
-  "id": "mushoku_tensei:earth_hedgehog",
-  "school": "earth",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 55.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:electric",
-  "school": "water",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 30.0,
-  "secondary": "wind"
- },
- {
-  "id": "mushoku_tensei:exodus_flame",
+  "id": "mushoku_tensei:burning_place",
   "school": "fire",
-  "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
-  "secondary": ""
- },
- {
-  "id": "mushoku_tensei:wind_bind",
-  "school": "wind",
   "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
+  "knowledge": 40,
+  "mana": 22,
   "secondary": ""
  },
  {
-  "id": "mushoku_tensei:lightning",
-  "school": "water",
+  "id": "mushoku_tensei:confinement_barrier",
+  "school": "barrier",
   "rank": "king",
-  "knowledge": 600.0,
-  "mana": 300.0,
-  "secondary": "wind"
+  "knowledge": 600,
+  "mana": 300,
+  "secondary": ""
  },
  {
-  "id": "mushoku_tensei:heat_hand",
-  "school": "fire",
+  "id": "mushoku_tensei:cumulonimbus",
+  "school": "water",
+  "rank": "saint",
+  "knowledge": 300,
+  "mana": 120,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:deep_mist",
+  "school": "water",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 20,
+  "secondary": "fire"
+ },
+ {
+  "id": "mushoku_tensei:detoxification",
+  "school": "detoxification",
   "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:detoxification_2",
+  "school": "detoxification",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:detoxification_3",
+  "school": "detoxification",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 50,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:detoxification_4",
+  "school": "detoxification",
+  "rank": "saint",
+  "knowledge": 300,
+  "mana": 120,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:detoxification_5",
+  "school": "detoxification",
+  "rank": "king",
+  "knowledge": 600,
+  "mana": 300,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:detoxification_6",
+  "school": "detoxification",
+  "rank": "emperor",
+  "knowledge": 1000,
+  "mana": 600,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:detoxification_7",
+  "school": "detoxification",
+  "rank": "god",
+  "knowledge": 2000,
+  "mana": 1500,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:disturb_magic",
+  "school": "unique",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 50,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:dragon_gate",
+  "school": "summoning",
+  "rank": "saint",
+  "knowledge": 300,
+  "mana": 120,
   "secondary": ""
  },
  {
   "id": "mushoku_tensei:dust_storm",
   "school": "earth",
   "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
+  "knowledge": 100,
+  "mana": 50,
   "secondary": "wind"
  },
  {
-  "id": "mushoku_tensei:tornado_impact",
-  "school": "wind",
+  "id": "mushoku_tensei:earth_fortress",
+  "school": "earth",
   "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 45.0,
+  "knowledge": 100,
+  "mana": 50,
   "secondary": ""
  },
  {
-  "id": "mushoku_tensei:teleportation",
-  "school": "unique",
+  "id": "mushoku_tensei:earth_hedgehog",
+  "school": "earth",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 55,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:earth_lance",
+  "school": "earth",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 20,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:earth_pillar",
+  "school": "earth",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:earth_wall",
+  "school": "earth",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:electric",
+  "school": "water",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 30,
+  "secondary": "wind"
+ },
+ {
+  "id": "mushoku_tensei:ex_flame",
+  "school": "fire",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:exodus_flame",
+  "school": "fire",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 50,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:exorcistrate",
+  "school": "healing",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:explosion",
+  "school": "fire",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:fire_ball",
+  "school": "fire",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 12,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:flame_pillar",
+  "school": "fire",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 24,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:flame_slice",
+  "school": "fire",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:flamethrower",
+  "school": "fire",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:flash_over",
+  "school": "fire",
   "rank": "saint",
-  "knowledge": 300.0,
-  "mana": 120.0,
+  "knowledge": 300,
+  "mana": 120,
   "secondary": ""
  },
  {
-  "id": "mushoku_tensei:rock_bullet",
+  "id": "mushoku_tensei:flood_flush",
+  "school": "water",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_earth_1",
   "school": "earth",
   "rank": "elementary",
-  "knowledge": 10.0,
-  "mana": 10.0,
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_earth_2",
+  "school": "earth",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_earth_3",
+  "school": "earth",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_fire_1",
+  "school": "fire",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_fire_2",
+  "school": "fire",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_fire_3",
+  "school": "fire",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_water_1",
+  "school": "water",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_water_2",
+  "school": "water",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_water_3",
+  "school": "water",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_wind_1",
+  "school": "wind",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_wind_2",
+  "school": "wind",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:formula_wind_3",
+  "school": "wind",
+  "rank": "elementary",
+  "knowledge": 0,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:frost_nova",
+  "school": "water",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 50,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:gravity_magic",
+  "school": "unique",
+  "rank": "saint",
+  "knowledge": 300,
+  "mana": 120,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:healing",
+  "school": "healing",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 12,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:heat_hand",
+  "school": "fire",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:heat_island",
+  "school": "fire",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:howling",
+  "school": "unique",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:hypnosis",
+  "school": "unique",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:ice_blade",
+  "school": "water",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
   "secondary": ""
  },
  {
   "id": "mushoku_tensei:ice_fortress",
   "school": "water",
   "rank": "advanced",
-  "knowledge": 100.0,
-  "mana": 50.0,
+  "knowledge": 100,
+  "mana": 50,
   "secondary": ""
  },
  {
-  "id": "mushoku_tensei:burning_place",
-  "school": "fire",
+  "id": "mushoku_tensei:ice_lance",
+  "school": "water",
   "rank": "intermediate",
-  "knowledge": 40.0,
-  "mana": 22.0,
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:ice_pillar",
+  "school": "water",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 24,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:ice_smash",
+  "school": "water",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:icicle_break",
+  "school": "water",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:icicle_edge",
+  "school": "water",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:icicle_field",
+  "school": "water",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:lightning",
+  "school": "water",
+  "rank": "king",
+  "knowledge": 600,
+  "mana": 300,
+  "secondary": "wind"
+ },
+ {
+  "id": "mushoku_tensei:magic_shield",
+  "school": "barrier",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:magma_gush",
+  "school": "fire",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 50,
+  "secondary": "earth"
+ },
+ {
+  "id": "mushoku_tensei:monster_summon",
+  "school": "summoning",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:mud_rain",
+  "school": "earth",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": "water"
+ },
+ {
+  "id": "mushoku_tensei:nuclear_explosion",
+  "school": "unique",
+  "rank": "emperor",
+  "knowledge": 1000,
+  "mana": 600,
+  "secondary": "fire"
+ },
+ {
+  "id": "mushoku_tensei:otherworld_summon",
+  "school": "summoning",
+  "rank": "king",
+  "knowledge": 600,
+  "mana": 300,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:physical_shield",
+  "school": "barrier",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:quagmire",
+  "school": "earth",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 25,
+  "secondary": "water"
+ },
+ {
+  "id": "mushoku_tensei:rock_bullet",
+  "school": "earth",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:sand_cloud",
+  "school": "earth",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 20,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:sandstorm",
+  "school": "earth",
+  "rank": "saint",
+  "knowledge": 300,
+  "mana": 120,
+  "secondary": "wind"
+ },
+ {
+  "id": "mushoku_tensei:shine_healing",
+  "school": "healing",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 60,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:sonic_blast",
+  "school": "wind",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 50,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:sonic_boom",
+  "school": "wind",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 18,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:spirit_sealing_barrier",
+  "school": "barrier",
+  "rank": "saint",
+  "knowledge": 300,
+  "mana": 120,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:spirit_summon",
+  "school": "summoning",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 50,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:squall",
+  "school": "water",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 50,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:stone_cannon",
+  "school": "earth",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 20,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:stone_needle",
+  "school": "earth",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 23,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:summon_light_spirits",
+  "school": "summoning",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:teleportation",
+  "school": "unique",
+  "rank": "saint",
+  "knowledge": 300,
+  "mana": 120,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:time_travel",
+  "school": "unique",
+  "rank": "god",
+  "knowledge": 2000,
+  "mana": 1500,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:tornado",
+  "school": "wind",
+  "rank": "saint",
+  "knowledge": 300,
+  "mana": 120,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:tornado_impact",
+  "school": "wind",
+  "rank": "advanced",
+  "knowledge": 100,
+  "mana": 45,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:violent_storm",
+  "school": "wind",
+  "rank": "saint",
+  "knowledge": 300,
+  "mana": 120,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:water_arrow",
+  "school": "water",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:water_ball",
+  "school": "water",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:water_barrier",
+  "school": "water",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:water_cannon",
+  "school": "water",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:water_shield",
+  "school": "water",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:water_splash",
+  "school": "water",
+  "rank": "elementary",
+  "knowledge": 10,
+  "mana": 10,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:waterfall",
+  "school": "water",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:wind_bind",
+  "school": "wind",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:wind_blast",
+  "school": "wind",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 22,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:wind_slice",
+  "school": "wind",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 8,
+  "secondary": ""
+ },
+ {
+  "id": "mushoku_tensei:x_healing",
+  "school": "healing",
+  "rank": "intermediate",
+  "knowledge": 40,
+  "mana": 25,
   "secondary": ""
  }
 ]

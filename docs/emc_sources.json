@@ -827,6 +827,30 @@ null
 "excluded",
 null
 ],
+"mushoku_tensei:ancient_automaton_arm": [
+"explicit",
+200000
+],
+"mushoku_tensei:ancient_automaton_core": [
+"explicit",
+200000
+],
+"mushoku_tensei:ancient_automaton_frame": [
+"explicit",
+200000
+],
+"mushoku_tensei:ancient_automaton_head": [
+"explicit",
+200000
+],
+"mushoku_tensei:ancient_automaton_leg": [
+"explicit",
+200000
+],
+"mushoku_tensei:ancient_fragment": [
+"explicit",
+100000
+],
 "mushoku_tensei:archmage_staff": [
 "explicit",
 500000
@@ -835,13 +859,113 @@ null
 "pattern",
 256
 ],
+"mushoku_tensei:artificer_arm": [
+"explicit",
+1024904
+],
+"mushoku_tensei:ash_block": [
+"excluded",
+null
+],
 "mushoku_tensei:assault_dog_spawn_egg": [
 "excluded",
 null
 ],
+"mushoku_tensei:assembled_core": [
+"explicit",
+2827960
+],
 "mushoku_tensei:asura_knight_crest": [
 "excluded",
 null
+],
+"mushoku_tensei:auto_ankle_joint": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_chest_frame": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_core_housing": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_elbow_joint": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_eye_lenses": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_foot": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_forearm": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_hand": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_head_shell": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_hip_joint": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_jaw": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_knee_joint": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_neck_joint": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_shin": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_shoulder_joint": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_thigh": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_upper_arm": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_waist_joint": [
+"excluded",
+null
+],
+"mushoku_tensei:auto_wrist_joint": [
+"excluded",
+null
+],
+"mushoku_tensei:automaton_core": [
+"explicit",
+2827960
+],
+"mushoku_tensei:automaton_frame": [
+"explicit",
+1152
+],
+"mushoku_tensei:automaton_schematic": [
+"explicit",
+150000
 ],
 "mushoku_tensei:axe_head": [
 "pattern",
@@ -891,9 +1015,25 @@ null
 "pattern",
 256
 ],
+"mushoku_tensei:broken_automaton": [
+"explicit",
+1152
+],
+"mushoku_tensei:calibrated_hinge": [
+"explicit",
+192
+],
+"mushoku_tensei:calibrated_limb": [
+"explicit",
+192
+],
 "mushoku_tensei:chest_shell": [
 "pattern",
 256
+],
+"mushoku_tensei:circle_floor": [
+"explicit",
+72
 ],
 "mushoku_tensei:cut_diamond": [
 "pattern",
@@ -966,6 +1106,10 @@ null
 "mushoku_tensei:engineering_treatise": [
 "excluded",
 null
+],
+"mushoku_tensei:engraved_core_stone": [
+"explicit",
+400072
 ],
 "mushoku_tensei:excavator_head": [
 "pattern",
@@ -1070,6 +1214,14 @@ null
 "mushoku_tensei:forged_war_hammer": [
 "pattern",
 3072
+],
+"mushoku_tensei:formula_scroll": [
+"explicit",
+32
+],
+"mushoku_tensei:formula_tablet": [
+"explicit",
+1
 ],
 "mushoku_tensei:frame": [
 "pattern",
@@ -1179,6 +1331,10 @@ null
 "explicit",
 40000000
 ],
+"mushoku_tensei:layered_circle": [
+"explicit",
+426
+],
 "mushoku_tensei:legs_shell": [
 "pattern",
 256
@@ -1186,6 +1342,10 @@ null
 "mushoku_tensei:lesser_magic_stone": [
 "explicit",
 100000
+],
+"mushoku_tensei:limb_assembly": [
+"explicit",
+192
 ],
 "mushoku_tensei:luster_grizzly_spawn_egg": [
 "excluded",
@@ -1263,6 +1423,10 @@ null
 "pattern",
 256
 ],
+"mushoku_tensei:porcelain_shell": [
+"explicit",
+64
+],
 "mushoku_tensei:ranoa_badge": [
 "excluded",
 null
@@ -1276,6 +1440,10 @@ null
 12000000
 ],
 "mushoku_tensei:red_dragon_spawn_egg": [
+"excluded",
+null
+],
+"mushoku_tensei:rune_pillar": [
 "excluded",
 null
 ],
@@ -1299,6 +1467,10 @@ null
 "excluded",
 null
 ],
+"mushoku_tensei:sensor_head": [
+"explicit",
+320
+],
 "mushoku_tensei:shovel_head": [
 "pattern",
 256
@@ -1310,6 +1482,10 @@ null
 "mushoku_tensei:snow_drake_spawn_egg": [
 "excluded",
 null
+],
+"mushoku_tensei:sokas_grass": [
+"explicit",
+64
 ],
 "mushoku_tensei:spear_head": [
 "pattern",

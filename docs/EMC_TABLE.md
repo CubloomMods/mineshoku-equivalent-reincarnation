@@ -26,6 +26,8 @@ Early: 100k - 500k. Mid: 0.5M - 3M. Late: 3M - 15M. End: 15M - 50M.
 |---|---|---|
 | Early | Lesser Magic Stone / Greater Magic Stone | 100,000 / 400,000 |
 | Early | Executioner armour pieces (each) | 300,000 |
+| Early | Ancient Fragment / Automaton Schematic | 100,000 / 150,000 |
+| Early | Ancient Automaton parts (each) | 200,000 |
 | Mid | Mana Crystal | 1,000,000 |
 | Mid | High Magic Stone | 1,500,000 |
 | Mid | Imbued Gem | 2,000,000 |
@@ -42,10 +44,13 @@ Spell tomes and the Ice Blade are deliberately **not** here: tomes have no EMC, 
 ## Crafted from rare parts (derived, examples)
 Healing/Wind Circle Scroll about 100k; Barrier Circle Scroll about 400k; bracers about 400k; mage staffs about 1.0 - 1.4M; Demon Lord Axe about 6.0M; Mirror Blade about 3.4M; Aqua Heartia about 11.5M; Wyrmfang about 14.4M; Archmage Staff 500k (manual).
 
+## Built at a workshop station
+ProjectE cannot see station recipes, so these are set in `tools/features/economy/emc_workshop.py` to what goes into them. An Automaton Core, with seven engraved stones, is about 2.8M.
+
 ## Consequences and caveats
 - **Burning pays full value.** Rare drops are worth millions when burned, so boss loot must not be farmable; one-time summon sigils keep it that way. Spell tomes and treatises have NO EMC (they cannot be burned or transmuted): all tomes share one item id, so a flat price would be an exploit against any cheaper shop price.
 - **Not yet calibrated against late-game income.** Project Expansion's top collectors may out-earn these prices; retune in `tools/features/economy/emc_rarity.py` after play-testing (one table, rerun the pipeline).
-- 9 residual exploit lines remain, all rounding-class (nugget/ingot pairs, glass panes, andesite; at most a few EMC). 2,100 of the pack's 2,323 items have EMC (90%). See `docs/EMC_BALANCING.md`.
+- 9 residual exploit lines remain, all rounding-class (nugget/ingot pairs, glass panes, andesite; at most a few EMC). 2,158 of the pack's 2,403 items have EMC (90%). See `docs/EMC_BALANCING.md`.
 
 ## Rerunning
 `bash tools/features/economy/emc_iterate.sh` (staged generation) then `bash tools/features/economy/emc_converge.sh cache/pass2_emc.json`. Requires the test server config `usePregenerated = true` (test only, never shipped).
