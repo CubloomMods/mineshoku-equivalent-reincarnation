@@ -17,6 +17,7 @@ def bundled_jars(config: dict) -> list:
 
 
 def main() -> int:
+    """Run the tool; the module doc string says what it does."""
     jars = bundled_jars(json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8')))
     for jar in jars:
         print('NOT FROM CURSEFORGE', jar)

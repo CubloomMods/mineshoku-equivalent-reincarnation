@@ -5,6 +5,7 @@ from pathlib import Path
 
 
 def main() -> None:
+    """Run the tool."""
     pre = {e['item']: e['emc'] for e in json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))}
     items = json.loads(Path('test/server/kubejs/exported/all_items.json').read_text(encoding='utf-8'))['items']
     by: dict[str, list[int]] = collections.defaultdict(lambda: [0, 0])

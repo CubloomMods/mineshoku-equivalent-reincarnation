@@ -1,6 +1,6 @@
 name: ci
 
-# Proves that a fresh checkout is enough: tests pass, generated files are current and the CurseForge ZIP builds. No cache, no mod jars and no sibling repository are needed.
+# Proves that a fresh checkout is enough: tests pass, generated files are current and the CurseForge ZIP builds. No cache or mod jars are needed.
 on:
   push:
     branches: [main]
@@ -11,24 +11,18 @@ jobs:
   pack:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      # Packwright builds the ZIP. It is a separate repository; the pack needs its code, not its history.
-      - uses: actions/checkout@v4
-        with:
-          repository: CubloomMods/Packwright
-          path: .packwright
+      - uses: actions/checkout@v7
 
       # The sync copies rules, not tools. The ref is the one in .engineering-standards.json.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: Soneka96/engineering-standards
-          ref: f5cc647747bb95946d5ede621000759b5c8eb4df
+          ref: c0d061d29eb9f702777afbf0e093f3305de7430c
           path: .standards-tool
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.15'
 
       - name: Install
         run: |
@@ -46,6 +40,7 @@ jobs:
           python .standards-tool/tooling/sync.py --repo . --check --source .standards-tool
           python .standards-tool/tooling/check_docs.py --repo .
           python .standards-tool/tooling/check_tasks.py --repo .
+          python .standards-tool/tooling/hooks/install.py --repo . --source .standards-tool --check
 
       - name: Tests
         run: python -m unittest discover -s tests -t .
@@ -54,13 +49,11 @@ jobs:
         run: python -m tools.checks.verify
 
       - name: Check and package
-        env:
-          PYTHONPATH: .packwright
         run: |
           python -m packwright check
           python -m packwright package
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: modpack
           path: dist/*.zip

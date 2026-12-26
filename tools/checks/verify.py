@@ -145,6 +145,7 @@ class Verifier:
 
 
 def main() -> int:
+    """Run the tool; the module doc string says what it does."""
     report = Verifier(ROOT, DEFAULT_GENERATORS).run()
     for line in report.failed_generators:
         print('GENERATOR FAILED', line)

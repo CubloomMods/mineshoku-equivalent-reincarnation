@@ -5,6 +5,7 @@ import zipfile
 
 
 def main() -> None:
+    """Run the tool."""
     target = sys.argv[1]
     for j in glob.glob('test/server/mods/*.jar'):
         z = zipfile.ZipFile(j)

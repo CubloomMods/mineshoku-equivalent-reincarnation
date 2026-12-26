@@ -228,7 +228,7 @@ element {
   height = 74
   sticky_anchor = true
   source_mode = direct
-  source = **WHAT'S NEW - 0.1.0**%n%- Magic, machines and EMC%n%- 101 quests, 11 chapters%n%- Starter kit and 8192 EMC%n%- Wood and gold UI
+  source = **WHAT'S NEW - 0.1.0**%n%- 14 chapters, 172 quests%n%- A tree of 86 spells%n%- An EMC economy%n%- Wood and gold UI
   interactable = false
 }
 
@@ -257,7 +257,7 @@ element {
   height = 74
   sticky_anchor = true
   source_mode = direct
-  source = **YOUR JOURNEY**%n%1. Reincarnation%n%2. Equivalent Exchange%n%3. Mechanical Revolution%n%4. Digital Storage%n%5. The EMC Empire
+  source = **YOUR JOURNEY**%n%1. Start Here%n%2. Equivalent Exchange%n%3. Mineshoku%n%4. Home and World
   interactable = false
 }
 
@@ -286,7 +286,7 @@ element {
   height = 44
   sticky_anchor = true
   source_mode = direct
-  source = **TIP**%n%Burn items in the table%n%to learn them.
+  source = **TIP**%n%Burn items in the Codex%n%to learn them.
   interactable = false
 }
 

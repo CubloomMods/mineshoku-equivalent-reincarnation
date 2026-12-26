@@ -9,8 +9,11 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from tools.features.interface import menu_text
+
 
 def main() -> None:
+    """Run the tool; the module doc string says what it does."""
     A = 'pack/overrides/config/fancymenu/assets'
     C = 'pack/overrides/config/fancymenu/customization'
     os.makedirs(A, exist_ok=True)
@@ -246,7 +249,7 @@ def main() -> None:
         32,
         PW - 16,
         74,
-        "**WHAT'S NEW - 0.1.0**\n- Magic, machines and EMC\n- 101 quests, 11 chapters\n- Starter kit and 8192 EMC\n- Wood and gold UI",
+        menu_text.whats_new(),
     )
     panel('hub_panel_path', GAP, 118, PW, 84)
     text(
@@ -256,10 +259,10 @@ def main() -> None:
         124,
         PW - 16,
         74,
-        '**YOUR JOURNEY**\n1. Reincarnation\n2. Equivalent Exchange\n3. Mechanical Revolution\n4. Digital Storage\n5. The EMC Empire',
+        menu_text.journey(),
     )
     panel('hub_panel_tip', GAP, 208, PW, 52)
-    text('hub_text_tip', 'top-right', GAP - 8, 213, PW - 16, 44, '**TIP**\nBurn items in the table\nto learn them.')
+    text('hub_text_tip', 'top-right', GAP - 8, 213, PW - 16, 44, menu_text.tip())
 
     Path(C + '/mineshoku_title_screen.txt').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
     print('layout lines', len(out))

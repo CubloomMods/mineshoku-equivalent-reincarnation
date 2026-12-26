@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
 def main() -> None:
+    """Run the tool; the module doc string says what it does."""
     random.seed(7)
     W = H = 1024
     img = Image.new('RGB', (W, H))

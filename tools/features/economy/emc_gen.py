@@ -20,6 +20,7 @@ from tools.features.economy.data import CONJURED_ITEMS  # items a spell can crea
 
 
 def main() -> None:
+    """Run the tool; the module doc string says what it does."""
     items = json.loads(Path('data/all_items.json').read_text(encoding='utf-8'))['items']
     LEVEL = int(sys.argv[1]) if len(sys.argv) > 1 else 2  # -1 = explicit only
 

@@ -41,6 +41,7 @@ def library_builder(
 
 
 def main() -> None:
+    """Run the tool; the module doc string says what it does."""
     spells = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
     names = json.loads((DATA / 'spell_names.json').read_text(encoding='utf-8'))
     shop = library_builder(spells, names).build()

@@ -13,6 +13,7 @@ from PIL import Image, ImageFilter
 
 
 def main() -> None:
+    """Run the tool; the module doc string says what it does."""
     random.seed(11)
     TEX = 'pack/overrides/kubejs/assets/kubejs/textures/gui/quests'
     os.makedirs(TEX, exist_ok=True)

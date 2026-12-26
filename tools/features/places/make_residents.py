@@ -9,6 +9,7 @@ OUT = OVERRIDES / 'config' / 'steadings' / 'residents.json'
 
 
 def main() -> None:
+    """Run the tool; the module doc string says what it does."""
     content = residents_file(RESIDENTS)
     write_residents(OUT, content)
     print('%d resident slot(s)' % len(content['residents']))

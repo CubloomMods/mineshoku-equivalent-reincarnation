@@ -72,6 +72,7 @@ def path_rows(timeline: Timeline, ranks: Sequence = RANKS, playstyles: Sequence 
 
 
 def main(argv: list[str]) -> int:
+    """Run the tool; the module doc string says what it does."""
     schedule = reward_schedule()
     totals = schedule.totals()
     timeline = default_timeline()

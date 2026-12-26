@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw
 
 
 def main() -> None:
+    """Run the tool; the module doc string says what it does."""
     ROOT = 'pack/overrides/kubejs/assets/minecraft/textures/gui'
     SP = ROOT + '/sprites'
     random.seed(7)
