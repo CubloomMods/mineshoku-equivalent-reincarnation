@@ -3,9 +3,9 @@
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
-from packwright.features.economy.training import table_value
-from packwright.features.economy.training_prices import TrainingPrices
+from packwright.features.economy.table_value import table_value
 from packwright.integrations.mushoku_tensei.drops import expected_code_drops
+from packwright.integrations.mushoku_tensei.training_prices import TrainingPrices
 
 from tools.features.economy.data import SUMMON_CODE_DROP_KEEP, TRAINING_FLOOR_EMC, TRAINING_MARGIN
 

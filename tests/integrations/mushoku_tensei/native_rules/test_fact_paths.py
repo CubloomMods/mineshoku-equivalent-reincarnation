@@ -1,6 +1,6 @@
 import unittest
 
-from packwright.core.constants.mushoku_tensei import MANALESS_ORIGIN
+from packwright.integrations.mushoku_tensei.constants import MANALESS_ORIGIN
 from packwright.integrations.mushoku_tensei.native_rules import MagicFacts
 
 

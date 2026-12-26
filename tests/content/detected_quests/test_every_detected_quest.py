@@ -3,8 +3,8 @@ import unittest
 
 from packwright.features.quests.validate import Problems
 from packwright.integrations.equivalent_access.conditions import fact_ids
+from packwright.integrations.ftbquests.ids import quest_id
 from packwright.integrations.mushoku_tensei.native_rules import FactIds
-from packwright.shared.ids import quest_id
 
 from tests.content.detected_quests.fixtures import MILESTONES
 from tests.fake_chapter import M

@@ -1,6 +1,8 @@
 import unittest
 
-from tests.fake_chapter import M
+from packwright.integrations.equivalent_access.rewards import Voucher
+from packwright.integrations.mushoku_tensei.teach import Teach
+
 from tools.features.progression.chapters import ALL
 
 
@@ -16,7 +18,7 @@ class FirstSpellTests(unittest.TestCase):
     def test_the_reward_is_a_voucher_for_the_first_rank_study_and_one_spell(self) -> None:
         from tools.features.economy.ladder import first_spell_stipend
 
-        self.assertEqual([type(r) for r in self.first_spell_rewards()], [M.Voucher])
+        self.assertEqual([type(r) for r in self.first_spell_rewards()], [Voucher])
         self.assertEqual(self.first_spell_rewards()[0].emc, first_spell_stipend())
 
     def test_the_voucher_cannot_pay_for_the_next_rank(self) -> None:
@@ -27,4 +29,4 @@ class FirstSpellTests(unittest.TestCase):
     def test_no_quest_forces_a_school_by_teaching_a_spell(self) -> None:
         for chapter in ALL:
             for q in chapter.quests():
-                self.assertFalse([r for r in q.rewards if isinstance(r, M.Teach)], '%s/%s' % (chapter.key, q.key))
+                self.assertFalse([r for r in q.rewards if isinstance(r, Teach)], '%s/%s' % (chapter.key, q.key))

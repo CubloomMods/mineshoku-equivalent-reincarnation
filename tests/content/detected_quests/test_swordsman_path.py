@@ -1,6 +1,7 @@
 import json
 import unittest
 
+from packwright.integrations.equivalent_access.rewards import Sigil
 from packwright.integrations.mushoku_tensei import conditions as when
 
 from tests.content.detected_quests.fixtures import SWORD
@@ -55,7 +56,7 @@ class SwordsmanPathTests(unittest.TestCase):
             for task in quest.tasks:
                 self.assertFalse(isinstance(task, M.Item) and 'forged_sword' in task.item, quest.key)
             for reward in quest.rewards:
-                self.assertFalse(isinstance(reward, M.Sigil), quest.key)
+                self.assertFalse(isinstance(reward, Sigil), quest.key)
                 self.assertFalse(isinstance(reward, (M.Give, M.GiveStack)) and 'forged' in reward.item, quest.key)
 
     def test_the_rewards_are_modest_gear_and_food_and_the_bounty(self) -> None:

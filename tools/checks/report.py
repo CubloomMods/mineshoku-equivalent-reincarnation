@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 class Report:
     """What a check of the generated files found: scripts that failed and files that differ."""
 
-    failed_generators: list = field(default_factory=list)
-    differences: list = field(default_factory=list)
+    failed_generators: list = field(default_factory=list)  # scripts that failed, with their error
+    differences: list = field(default_factory=list)  # files that differ from what is committed
 
     @property
     def ok(self) -> bool:

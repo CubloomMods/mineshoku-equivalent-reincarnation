@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from packwright.integrations.equivalent_access.rewards import Voucher
+
 ROOT = Path(__file__).resolve().parent.parent
 
 from packwright.features.quests import model as M  # noqa: E402
@@ -51,7 +53,7 @@ def demo_quests() -> object:
             1,
             deps=['first'],
             tasks=[M.Item('minecraft:stone', 4, crafted=True)],
-            rewards=[M.Voucher(500)],
+            rewards=[Voucher(500)],
         ),
         M.Quest(
             'last',

@@ -4,6 +4,7 @@ import collections
 from pathlib import Path
 
 from packwright.features.quests import model as M
+from packwright.integrations.equivalent_access.rewards import Voucher
 
 from tools.features.progression.chapters import ALL
 from tools.features.progression.rules import GROUP_TITLES
@@ -67,9 +68,7 @@ def main() -> None:
                 for t in q.tasks
             )
             rew = (
-                ', '.join(
-                    type(r).__name__ + (' ' + f'{r.emc:,}' if isinstance(r, M.Voucher) else '') for r in q.rewards
-                )
+                ', '.join(type(r).__name__ + (' ' + f'{r.emc:,}' if isinstance(r, Voucher) else '') for r in q.rewards)
                 or '-'
             )
             lines.append('| %s | %s | %s |' % (q.title, task, rew))

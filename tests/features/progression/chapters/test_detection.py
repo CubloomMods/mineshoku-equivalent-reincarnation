@@ -1,5 +1,7 @@
 import unittest
 
+from packwright.integrations.equivalent_access.rewards import Compass
+
 from tests.fake_chapter import M
 from tools.features.progression.chapters import ALL
 
@@ -47,5 +49,5 @@ class DetectionTests(unittest.TestCase):
     def test_the_nest_the_quest_asks_for_is_the_nest_the_compass_points_at(self) -> None:
         nest = self.tasks('labyrinths', 'dragons')[0].structure
         chapter = next(c for c in ALL if c.key == 'labyrinths')
-        compasses = [r.target for q in chapter.quests() for r in q.rewards if isinstance(r, M.Compass)]
+        compasses = [r.target for q in chapter.quests() for r in q.rewards if isinstance(r, Compass)]
         self.assertIn(nest, compasses)

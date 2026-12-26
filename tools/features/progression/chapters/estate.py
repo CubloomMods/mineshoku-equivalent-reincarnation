@@ -1,6 +1,7 @@
 from typing import override
 
-from packwright.features.quests.model import Chapter, Custom, Deed, Quest, Voucher
+from packwright.features.quests.model import Chapter, Custom, Quest
+from packwright.integrations.equivalent_access.rewards import Deed, Voucher
 
 
 class EstateChapter(Chapter):

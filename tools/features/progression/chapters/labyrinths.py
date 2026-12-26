@@ -3,7 +3,8 @@ from typing import TYPE_CHECKING, override
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
 from packwright.features.quests.book import Book
-from packwright.features.quests.model import Chapter, Compass, Deed, Kill, Reward, Structure, Voucher
+from packwright.features.quests.model import Chapter, Kill, Reward, Structure
+from packwright.integrations.equivalent_access.rewards import Compass, Deed, Voucher
 
 
 class LabyrinthsChapter(Chapter):

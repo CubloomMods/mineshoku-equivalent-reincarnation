@@ -2,8 +2,8 @@ import collections
 import json
 import unittest
 
-from packwright.core.constants.mushoku_tensei import PLAYER
 from packwright.integrations.mushoku_tensei import commands
+from packwright.integrations.mushoku_tensei.constants import PLAYER
 
 from tests.features.shops.make_library.fixtures import RANK, RANK_BY_NAME, SHOP, SPELL_ROWS, SPELLS, STUDY_ROWS
 from tools.features.economy.ladder import RANKS

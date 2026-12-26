@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from packwright.features.quests import model as M
+from packwright.integrations.equivalent_access.rewards import Compass
 
 from tools.core.constants.paths import EA_CONFIG_DIR
 from tools.features.economy.data import (
@@ -21,7 +21,7 @@ class LocatorShopTests(unittest.TestCase):
     """Class LocatorShop behaves correctly"""
 
     def test_every_compass_the_book_gives_can_be_bought_again_once(self) -> None:
-        given = {r.target for c in ALL for q in c.quests() for r in q.rewards if isinstance(r, M.Compass)}
+        given = {r.target for c in ALL for q in c.quests() for r in q.rewards if isinstance(r, Compass)}
         sold = [e['stack']['components']['equivalent_access:locate'] for e in SHOP['entries']]
         self.assertEqual(sorted(sold), sorted(given))
         self.assertEqual(len(sold), len(set(sold)))

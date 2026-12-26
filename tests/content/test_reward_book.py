@@ -1,7 +1,7 @@
 import unittest
 
-from packwright.features.quests import model as M
 from packwright.features.quests.reward_policy import read_ratchet
+from packwright.integrations.equivalent_access.rewards import Sigil
 
 from tools.core.constants.paths import DATA
 from tools.features.progression.chapters import ALL
@@ -21,5 +21,5 @@ class RewardBookTests(unittest.TestCase):
         self.assertEqual(read_ratchet(DATA / 'reward_ratchet.txt'), set())
 
     def test_no_chapter_hands_out_a_sigil(self) -> None:
-        given = [(c.key, q.key) for c in ALL for q in c.quests() for r in q.rewards if isinstance(r, M.Sigil)]
+        given = [(c.key, q.key) for c in ALL for q in c.quests() for r in q.rewards if isinstance(r, Sigil)]
         self.assertEqual(given, [], 'sigils are sold in the Training shop')

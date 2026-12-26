@@ -1,4 +1,4 @@
-from packwright.shared.ids import hid
+from packwright.integrations.ftbquests.ids import hid
 
 from tests.fake_chapter import M
 from tools.features.progression.chapters import ALL

@@ -2,10 +2,10 @@
 
 from collections.abc import Sequence
 
-from packwright.features.economy import ladder
-from packwright.features.economy.ladder import path_cost
-from packwright.features.economy.rank import Rank
+from packwright.integrations.mushoku_tensei import ladder
+from packwright.integrations.mushoku_tensei.ladder import path_cost
 from packwright.integrations.mushoku_tensei.native_rules import NATIVE_RANKS
+from packwright.integrations.mushoku_tensei.rank import Rank
 
 from tools.features.economy.data import RANK_PRICES
 

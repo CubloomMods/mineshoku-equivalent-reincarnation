@@ -2,6 +2,10 @@
 
 from packwright.features.quests.reward_policy import RewardPolicy
 from packwright.features.quests.validate import Problems, QuestValidator
+from packwright.features.quests.validate.reward_check import RewardCheck
+from packwright.integrations.equivalent_access.equivalent_access_reward_check import EquivalentAccessRewardCheck
+from packwright.integrations.equivalent_access.sigil_rule import SigilRule
+from packwright.integrations.mushoku_tensei.spell_reward_check import SpellRewardCheck
 from packwright.shared.emc_values import EmcValues
 from packwright.shared.registry import Registry
 
@@ -19,17 +23,18 @@ def emc_values() -> EmcValues:
 
 def validator(registry: Registry, problems: Problems, spells: frozenset[str] | None = None) -> QuestValidator:
     """The validator with what this pack's generators, sigils and starting kit allow."""
+    checks: list[RewardCheck] = [EquivalentAccessRewardCheck(registry, GENERATORS, SUMMONABLE)]
+    if spells is not None:
+        checks.append(SpellRewardCheck(spells))
     return QuestValidator(
         registry,
         problems,
-        generators=GENERATORS,
-        summonable=SUMMONABLE,
         starting_items=STARTING_ITEMS,
-        spells=spells,
-        conjured=CONJURED_ITEMS,
+        temporary_items=CONJURED_ITEMS,
+        reward_checks=checks,
     )
 
 
 def reward_policy(values: EmcValues | None = None) -> RewardPolicy:
     """The reward rules with this pack's limit for a valuable item."""
-    return RewardPolicy(values or emc_values(), item_warn_emc=ITEM_REWARD_WARN_EMC)
+    return RewardPolicy(values or emc_values(), item_warn_emc=ITEM_REWARD_WARN_EMC, rules=[SigilRule()])

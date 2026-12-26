@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from packwright.core.constants.mushoku_tensei import MINESHOKU_FILE
+from packwright.integrations.mushoku_tensei.constants import MINESHOKU_FILE
 from packwright.integrations.mushoku_tensei.native_rules import NATIVE_RANKS
 
 from tests.integrations.mushoku_tensei.native_rules.fixtures import SPELLS

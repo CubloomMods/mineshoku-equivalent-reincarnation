@@ -9,9 +9,9 @@ Three playstyles (economy/data.py PLAYSTYLES) pay for Study and spells different
 import sys
 from collections.abc import Sequence
 
-from packwright.features.economy import simulate
 from packwright.features.economy.rewards import RewardSchedule
 from packwright.features.economy.simulate import ActiveIncome, EfficientPlayer, Snapshot, Timeline
+from packwright.integrations.mushoku_tensei.path_rows import path_rows as rows_of
 
 from tools.features.economy.data import (
     ACTIVE_STAGES,
@@ -68,7 +68,7 @@ def default_timeline(rewards: bool = True) -> Timeline:
 
 def path_rows(timeline: Timeline, ranks: Sequence = RANKS, playstyles: Sequence = PLAYSTYLES) -> list:
     """The cost and hours of each rank for this pack's playstyles."""
-    return simulate.path_rows(timeline, ranks, playstyles)
+    return rows_of(timeline, ranks, playstyles)
 
 
 def main(argv: list[str]) -> int:

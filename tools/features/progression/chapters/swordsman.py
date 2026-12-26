@@ -5,18 +5,8 @@ from tools.core.constants.progression import TOUKI
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
 from packwright.features.quests.book import Book
-from packwright.features.quests.model import (
-    Chapter,
-    Check,
-    Compass,
-    Custom,
-    Detection,
-    Give,
-    Item,
-    Kill,
-    Structure,
-    Voucher,
-)
+from packwright.features.quests.model import Chapter, Check, Custom, Detection, Give, Item, Kill, Structure
+from packwright.integrations.equivalent_access.rewards import Compass, Voucher
 from packwright.integrations.mushoku_tensei import conditions as when
 
 from tools.core.constants.places import HALL

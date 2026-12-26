@@ -1,5 +1,7 @@
 import unittest
 
+from packwright.integrations.equivalent_access.rewards import Compass
+
 from tests.fake_chapter import M
 from tools.core.constants.places import HALL
 from tools.features.places.make_locator import targets
@@ -20,7 +22,7 @@ class HallQuestTests(unittest.TestCase):
 
     def test_the_way_arrives_before_the_place(self) -> None:
         before = self.QUESTS[self.QUESTS['hall'].deps[0]]
-        self.assertEqual([r.target for r in before.rewards if isinstance(r, M.Compass)], [HALL])
+        self.assertEqual([r.target for r in before.rewards if isinstance(r, Compass)], [HALL])
 
     def test_the_quest_names_the_teacher_and_what_she_wants(self) -> None:
         text = ' '.join(self.QUESTS['hall'].desc)

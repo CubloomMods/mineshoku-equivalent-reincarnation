@@ -1,6 +1,6 @@
 import unittest
 
-from packwright.features.quests import model as M
+from packwright.integrations.equivalent_access.rewards import Deed, Voucher
 
 from tools.features.progression.chapters import ALL
 
@@ -33,8 +33,8 @@ class BookSizeTests(unittest.TestCase):
             quests = c.quests()
             got[c.key] = (
                 len(quests),
-                sum(r.emc for q in quests for r in q.rewards if isinstance(r, M.Voucher)),
-                sorted(r.generator for q in quests for r in q.rewards if isinstance(r, M.Deed)),
+                sum(r.emc for q in quests for r in q.rewards if isinstance(r, Voucher)),
+                sorted(r.generator for q in quests for r in q.rewards if isinstance(r, Deed)),
             )
         self.assertEqual(got, EXPECTED)
 

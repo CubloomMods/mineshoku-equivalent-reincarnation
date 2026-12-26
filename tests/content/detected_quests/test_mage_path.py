@@ -1,5 +1,6 @@
 import unittest
 
+from packwright.integrations.equivalent_access.rewards import Voucher
 from packwright.integrations.mushoku_tensei import conditions as when
 from packwright.integrations.mushoku_tensei.native_rules import NORMAL_SCHOOLS
 
@@ -40,7 +41,7 @@ class MagePathTests(unittest.TestCase):
     def test_only_the_first_quest_pays_money_and_it_is_the_stipend(self) -> None:
         from tools.features.economy.ladder import first_spell_stipend
 
-        vouchers = [(q.key, r.emc) for q in self.QUESTS.values() for r in q.rewards if isinstance(r, M.Voucher)]
+        vouchers = [(q.key, r.emc) for q in self.QUESTS.values() for r in q.rewards if isinstance(r, Voucher)]
         self.assertEqual(vouchers, [('notes', first_spell_stipend())])
 
     def test_a_spell_tome_is_not_rewarded_for_holding_one(self) -> None:

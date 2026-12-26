@@ -5,8 +5,8 @@ Writes data/emc_pattern_drop.json and cache/exploits_remaining.txt; prints how m
 import json
 import sys
 
-from packwright.features.economy.pattern_dropper import PatternDropper
 from packwright.integrations.projecte.exploits import ExploitReport
+from packwright.integrations.projecte.pattern_dropper import PatternDropper
 
 from tools.core.constants.paths import DATA, ROOT
 

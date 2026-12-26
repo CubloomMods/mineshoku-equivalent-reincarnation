@@ -37,7 +37,7 @@ class ChapterShapeTests(unittest.TestCase):
 
     def test_custom_tasks_have_a_milestone_that_completes_them(self) -> None:
         from packwright.features.quests.validate import Problems
-        from packwright.shared.ids import quest_id
+        from packwright.integrations.ftbquests.ids import quest_id
 
         from tools.features.progression.configs import build_milestones
 
