@@ -12,8 +12,11 @@ class QuotedNumbersTests(unittest.TestCase):
     """Class QuotedNumbers behaves correctly"""
 
     def text(self) -> object:
-        """All the documents that quote numbers about the pack, joined."""
-        return {p: p.read_text(encoding='utf-8') for p in CURRENT if p.name != 'QUEST_BOOK.md'}
+        """What each document says about the pack today: released changelog entries and the test report are history."""
+        texts = {p: p.read_text(encoding='utf-8') for p in CURRENT if p.name not in ('QUEST_BOOK.md', 'TEST_REPORT.md')}
+        changelog = ROOT / 'CHANGELOG.md'
+        texts[changelog] = re.split(r'(?m)^## \d', texts[changelog])[0]
+        return texts
 
     def test_chapter_and_quest_counts_match_the_book(self) -> None:
         chapters, quests = len(ALL), sum(len(c.quests()) for c in ALL)
