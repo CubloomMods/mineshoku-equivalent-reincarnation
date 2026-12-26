@@ -1,8 +1,9 @@
 """Writes pack/overrides/config/steadings/residents.json: who stands in the resident slots of Steadings' structures."""
 
+from packwright.integrations.steadings.residents import residents_file, write_residents
+
 from tools.core.constants.paths import OVERRIDES
 from tools.features.places.landmarks import RESIDENTS
-from tools.integrations.steadings.residents import residents_file, write_residents
 
 OUT = OVERRIDES / 'config' / 'steadings' / 'residents.json'
 

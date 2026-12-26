@@ -4,8 +4,9 @@ from collections.abc import Iterable, Iterator, Sequence
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from packwright.shared.registry import Registry
+
     from tools.features.progression.model import Chapter, Quest, Reward, Task
-    from tools.shared.registry import Registry
 from tools.features.economy.data import CONJURED_ITEMS, GENERATORS, STARTING_ITEMS, SUMMONABLE
 from tools.features.progression import model as M
 

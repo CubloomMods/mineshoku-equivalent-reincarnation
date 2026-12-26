@@ -1,8 +1,9 @@
 import unittest
 
+from packwright.integrations.mushoku_tensei.native_rules import NATIVE_RANKS
+
 from tools.features.economy.data import RANK_PRICES
 from tools.features.economy.ladder import RANKS, Rank, build_ranks, first_spell_stipend, path_cost
-from tools.integrations.mushoku_tensei.native_rules import NATIVE_RANKS
 
 
 class RankTests(unittest.TestCase):

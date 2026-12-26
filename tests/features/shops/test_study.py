@@ -1,10 +1,11 @@
 import json
 import unittest
 
+from packwright.integrations.mushoku_tensei import commands
+
 from tools.core.constants.paths import DATA
 from tools.features.economy.ladder import RANKS
 from tools.features.shops.make_library import LibraryBuilder
-from tools.integrations.mushoku_tensei import commands
 
 SPELLS = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
 NAMES = json.loads((DATA / 'spell_names.json').read_text(encoding='utf-8'))

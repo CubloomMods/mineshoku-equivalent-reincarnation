@@ -3,9 +3,10 @@
 import json
 from pathlib import Path
 
+from packwright.shared.registry import Registry
+
 from tools.core.constants.paths import DATA
 from tools.features.places.landmarks import HALL
-from tools.shared.registry import Registry
 
 # Items from our own add-on are not in the item dump but are real.
 OWN_ITEMS = frozenset(

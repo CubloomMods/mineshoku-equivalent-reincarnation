@@ -13,9 +13,10 @@ import re
 import sys
 from pathlib import Path
 
+from packwright.integrations.projecte.custom_emc import write_custom_emc
+
 from tools.features.economy import emc_rarity
 from tools.features.economy.data import CONJURED_ITEMS  # items a spell can create: never worth EMC
-from tools.integrations.projecte.custom_emc import write_custom_emc
 
 
 def main() -> None:

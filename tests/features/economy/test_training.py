@@ -3,10 +3,7 @@ import unittest
 
 from tests.support import M
 from tools.core.constants.paths import DATA
-from tools.features.economy.data import (
-    SUMMONABLE,
-    TRAINING_MARGIN,
-)
+from tools.features.economy.data import SUMMONABLE, TRAINING_MARGIN
 from tools.features.economy.drops import GREATER as STONE_GREATER
 from tools.features.economy.drops import HIGH as STONE_HIGH
 from tools.features.economy.drops import LESSER as STONE_LESSER

@@ -93,9 +93,10 @@ class ChapterShapeTests(unittest.TestCase):
                 self.assertTrue(q.desc, where)
 
     def test_custom_tasks_have_a_milestone_that_completes_them(self):
+        from packwright.shared.ids import quest_id
+
         from tools.features.progression.configs import build_milestones
         from tools.features.progression.validate import Problems
-        from tools.shared.ids import quest_id
 
         commands = ' '.join(c for m in build_milestones(ALL, Problems()) for c in m['commands'])
         for chapter in ALL:

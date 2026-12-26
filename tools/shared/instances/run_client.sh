@@ -4,7 +4,7 @@
 # For a normal play session do NOT use this: start the client by hand so nothing is closed under you.
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)"
 cd "$ROOT"
-python -m tools.shared.instances.cli guard client || exit 1   # never start over a running client
+python -m packwright.features.testing.cli guard client || exit 1   # never start over a running client
 cd "$ROOT/test/client"
 mkdir -p mc/kubejs/server_scripts
 cp "$ROOT/tools/shared/instances/devtest/zz_test_autostop.js" mc/kubejs/server_scripts/

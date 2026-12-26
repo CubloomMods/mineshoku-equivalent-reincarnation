@@ -2,12 +2,13 @@ import collections
 import json
 import unittest
 
+from packwright.integrations.mushoku_tensei import commands
+from packwright.integrations.mushoku_tensei.native_rules import MANALESS_ORIGIN, NATIVE_RANKS, MagicFacts
+
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.ladder import RANKS
 from tools.features.shops.gates import SHORT_SCHOOL
 from tools.features.shops.make_library import SCHOOLS, LibraryBuilder
-from tools.integrations.mushoku_tensei import commands
-from tools.integrations.mushoku_tensei.native_rules import MANALESS_ORIGIN, NATIVE_RANKS, MagicFacts
 
 SPELLS = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
 NAMES = json.loads((DATA / 'spell_names.json').read_text(encoding='utf-8'))

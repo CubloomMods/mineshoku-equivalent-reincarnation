@@ -7,8 +7,9 @@ between the previous rank's threshold and this rank's, so a player who already h
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from packwright.integrations.mushoku_tensei.native_rules import NATIVE_RANKS
+
 from tools.features.economy.data import RANK_PRICES
-from tools.integrations.mushoku_tensei.native_rules import NATIVE_RANKS
 
 
 @dataclass(frozen=True)

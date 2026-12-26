@@ -33,15 +33,15 @@ Everything here runs as a module from the **repository root** (`python -m tools.
 ## Test instances
 The pack is tested in isolated folders under `test/` (git-ignored) so it never touches your own Minecraft installs. One CLI manages them:
 ```
-python -m tools.shared.instances.cli guard client|server      refuses (exit 1) if that instance's java process is running
-python -m tools.shared.instances.cli sync-server              locked server mods + own jars + overrides -> test/server
-python -m tools.shared.instances.cli sync-overrides           overrides only (fast; used by the EMC loop)
-python -m tools.shared.instances.cli sync-client              mods + overrides -> test/client/mc (refuses while the client runs)
-python -m tools.shared.instances.cli run-server LOG CMDFILE   scripted console session; log in test/server/LOG.log
+python -m packwright.features.testing.cli guard client|server      refuses (exit 1) if that instance's java process is running
+python -m packwright.features.testing.cli sync-server              locked server mods + own jars + overrides -> test/server
+python -m packwright.features.testing.cli sync-overrides           overrides only (fast; used by the EMC loop)
+python -m packwright.features.testing.cli sync-client              mods + overrides -> test/client/mc (refuses while the client runs)
+python -m packwright.features.testing.cli run-server LOG CMDFILE   scripted console session; log in test/server/LOG.log
 ```
 `CMDFILE` lines are `<seconds to wait> <console command>` (`#` comments allowed); the server needs about 60 s to boot, so wait at least that before the first command.
 The jars come from `cache/jars` (`packwright fetch`); a jar of our own that is not on CurseForge yet from the `ownMods` pattern in `packwright.json`. Every command refuses to touch an instance whose game is running, and nothing here ever launches or closes the client: `run_client.sh` is for scripted runs only and starts with the same guard.
-The reusable code is `tools/shared/instances/instance.py` (layout described by `InstanceLayout`); the CLI only supplies this pack's paths.
+The reusable code is `packwright/features/testing/instance.py` (layout described by `InstanceLayout`); the CLI only supplies this pack's paths.
 
 ## Rules the generators enforce
 - Every item id, kill entity, structure and dimension used by a quest must exist (`data/*`); the dumps must not contain ids of removed mods (`quests/registry.py`).

@@ -1,8 +1,9 @@
 import unittest
 
+from packwright.shared.ids import hid
+
 from tests.support import FakeChapter, M, demo_quests
 from tools.integrations.ftbquests import snbt
-from tools.shared.ids import hid
 
 
 class TextHelpersTests(unittest.TestCase):

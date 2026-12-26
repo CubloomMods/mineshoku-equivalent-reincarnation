@@ -1,6 +1,11 @@
 import json
 import unittest
 
+from packwright.integrations.equivalent_access.conditions import fact_ids
+from packwright.integrations.mushoku_tensei import conditions as when
+from packwright.integrations.mushoku_tensei.native_rules import NORMAL_SCHOOLS, FactIds, MagicFacts
+from packwright.shared.ids import quest_id
+
 from tests.support import M
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.data import EMC_MILESTONES
@@ -8,10 +13,6 @@ from tools.features.economy.ladder import RANKS
 from tools.features.progression import configs
 from tools.features.progression.chapters import ALL
 from tools.features.progression.validate import Problems
-from tools.integrations.equivalent_access.conditions import fact_ids
-from tools.integrations.mushoku_tensei import conditions as when
-from tools.integrations.mushoku_tensei.native_rules import NORMAL_SCHOOLS, FactIds, MagicFacts
-from tools.shared.ids import quest_id
 
 MILESTONES = json.loads((EA_CONFIG_DIR / 'milestones.json').read_text(encoding='utf-8'))
 MAGE = next(c for c in ALL if c.key == 'path_of_the_mage')

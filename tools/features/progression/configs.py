@@ -5,9 +5,15 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from packwright.shared.registry import Registry
+
     from tools.features.progression.model import Chapter
     from tools.features.progression.validate import Problems
-    from tools.shared.registry import Registry
+from packwright.integrations.equivalent_access import config_files
+from packwright.integrations.equivalent_access.conditions import fact_ids
+from packwright.integrations.mushoku_tensei.native_rules import FactIds
+from packwright.shared.ids import hid, quest_id
+
 from tools.features.economy.data import (
     BASE_EMC_PER_MINUTE,
     EMC_MILESTONES,
@@ -23,11 +29,7 @@ from tools.features.economy.data import (
 )
 from tools.features.economy.drops import CODE_DROP_ITEMS
 from tools.features.progression import model as M
-from tools.integrations.equivalent_access import config_files
-from tools.integrations.equivalent_access.conditions import fact_ids
 from tools.integrations.ftbquests.commands import complete_quest
-from tools.integrations.mushoku_tensei.native_rules import FactIds
-from tools.shared.ids import hid, quest_id
 
 
 def _complete_quest_command(chapter_key: str, quest_key: str) -> str:

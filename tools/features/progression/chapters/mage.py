@@ -3,10 +3,11 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from tools.features.progression.model import Quest
+from packwright.integrations.mushoku_tensei import conditions as when
+from packwright.integrations.mushoku_tensei.native_rules import NORMAL_SCHOOLS
+
 from tools.features.economy.ladder import RANKS, first_spell_stipend
 from tools.features.progression.registry import load_spell_ids
-from tools.integrations.mushoku_tensei import conditions as when
-from tools.integrations.mushoku_tensei.native_rules import NORMAL_SCHOOLS
 
 from ..dsl import Book
 from ..model import Chapter, Custom, Deed, Detection, Give, Interact, Item, Kill, Voucher

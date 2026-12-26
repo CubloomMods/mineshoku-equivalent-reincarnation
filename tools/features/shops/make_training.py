@@ -11,13 +11,14 @@ if TYPE_CHECKING:
     from tools.features.progression.model import Chapter
 import json
 
+from packwright.integrations.equivalent_access import items, shops
+
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.data import SUMMON_CODE_DROP_KEEP, SUMMONABLE, TRAINING_CATEGORIES, TRAINING_UNLOCK_KILLS
 from tools.features.economy.drops import code_drop_chances
 from tools.features.economy.emc_values import EmcValues
 from tools.features.economy.training import TrainingPrices
 from tools.features.progression.chapters import ALL
-from tools.integrations.equivalent_access import items, shops
 
 
 def display_name(creature: str) -> str:

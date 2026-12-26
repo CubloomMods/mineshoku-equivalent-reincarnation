@@ -1,11 +1,12 @@
 import json
 import unittest
 
+from packwright.shared.ids import hid
+
 from tests.support import M
 from tools.core.constants.paths import EA_CONFIG_DIR, QUEST_DIR
 from tools.features.progression.chapters import ALL
 from tools.features.progression.configs import build_milestones, task_code
-from tools.shared.ids import hid
 
 
 class Problems:

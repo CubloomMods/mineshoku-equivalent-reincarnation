@@ -1,8 +1,14 @@
 import json
 import unittest
 
+from packwright.integrations.mushoku_tensei.native_rules import (
+    MANALESS_ORIGIN,
+    MINESHOKU_FILE,
+    NATIVE_RANKS,
+    MagicFacts,
+)
+
 from tools.core.constants.paths import DATA, ROOT
-from tools.integrations.mushoku_tensei.native_rules import MANALESS_ORIGIN, MINESHOKU_FILE, NATIVE_RANKS, MagicFacts
 
 SPELLS = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
 

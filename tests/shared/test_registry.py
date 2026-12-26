@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.shared.registry import Registry, StaleRegistryError
+from packwright.shared.registry import Registry, StaleRegistryError
 
 
 def write_dumps(

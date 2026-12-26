@@ -8,10 +8,11 @@ if TYPE_CHECKING:
 from dataclasses import dataclass
 from functools import singledispatch
 
+from packwright.integrations.equivalent_access import items
+from packwright.integrations.mushoku_tensei import commands as mineshoku
+from packwright.shared.ids import hid, quest_id
+
 from tools.features.progression import model as M
-from tools.integrations.equivalent_access import items
-from tools.integrations.mushoku_tensei import commands as mineshoku
-from tools.shared.ids import hid, quest_id
 
 
 def q(text: str) -> str:

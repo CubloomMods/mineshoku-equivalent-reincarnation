@@ -1,8 +1,8 @@
 import unittest
 
-from tools.integrations.equivalent_access.conditions import fact_ids
-from tools.integrations.mushoku_tensei import conditions as when
-from tools.integrations.mushoku_tensei.native_rules import NORMAL_SCHOOLS
+from packwright.integrations.equivalent_access.conditions import fact_ids
+from packwright.integrations.mushoku_tensei import conditions as when
+from packwright.integrations.mushoku_tensei.native_rules import NORMAL_SCHOOLS
 
 
 class ConditionsTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 """Writes pack/overrides/config/equivalent_access/shops/library.json: Study rows and every Mineshoku spell, taught directly when bought.
 
 Inputs : data/spells.json (dumped from the game's spell registry), data/spell_names.json (Mineshoku's English lang)
-Numbers: tools/features/economy/ladder.py (ranks: proficiency, Knowledge, prices), built from tools/integrations/mushoku_tensei/native_rules.py and tools/features/economy/data.py
+Numbers: tools/features/economy/ladder.py (ranks: proficiency, Knowledge, prices), built from packwright/integrations/mushoku_tensei/native_rules.py and tools/features/economy/data.py
 
 A spell of rank R can be bought when, in its school (and in its second school if it is melded),
   - proficiency has reached what Mineshoku demands to cast rank R (earned by casting),
@@ -14,13 +14,14 @@ Buying runs `mushoku spell give`, so the player gets the skill, not a consumable
 import json
 from collections.abc import Iterable, Sequence
 
+from packwright.integrations.equivalent_access import conditions, shops
+from packwright.integrations.mushoku_tensei import commands, items
+from packwright.integrations.mushoku_tensei.native_rules import FactIds
+
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.ladder import RANKS
 from tools.features.shops.gates import Conditions
 from tools.features.shops.study import StudyBuilder
-from tools.integrations.equivalent_access import conditions, shops
-from tools.integrations.mushoku_tensei import commands, items
-from tools.integrations.mushoku_tensei.native_rules import FactIds
 
 SCHOOLS = [
     ('water', 'Water', 'minecraft:water_bucket'),

@@ -2,12 +2,7 @@ import json
 import unittest
 
 from tools.core.constants.paths import DATA
-from tools.features.economy.data import (
-    SUMMONABLE,
-    TRAINING_CATEGORIES,
-    TRAINING_FLOOR_EMC,
-    TRAINING_UNLOCK_KILLS,
-)
+from tools.features.economy.data import SUMMONABLE, TRAINING_CATEGORIES, TRAINING_FLOOR_EMC, TRAINING_UNLOCK_KILLS
 from tools.features.economy.emc_values import EmcValues
 from tools.features.shops.make_training import build, drop_lines, item_name
 

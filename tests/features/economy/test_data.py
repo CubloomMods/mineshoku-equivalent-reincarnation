@@ -1,10 +1,11 @@
 import json
 import unittest
 
+from packwright.integrations.equivalent_access import config_files
+
 from tools.core.constants.paths import ROOT
 from tools.features.economy import data
 from tools.features.economy.model import GeneratorSpec
-from tools.integrations.equivalent_access import config_files
 
 
 def read_ids(name):

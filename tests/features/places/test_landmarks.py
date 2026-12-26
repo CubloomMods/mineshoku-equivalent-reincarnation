@@ -1,9 +1,10 @@
 import json
 import unittest
 
+from packwright.integrations.steadings.residents import residents_file
+
 from tools.core.constants.paths import DATA, OVERRIDES
 from tools.features.places.landmarks import RESIDENTS
-from tools.integrations.steadings.residents import residents_file
 
 ENTITIES = frozenset((DATA / 'entity_ids.txt').read_text(encoding='utf-8').split())
 COMMITTED = json.loads((OVERRIDES / 'config' / 'steadings' / 'residents.json').read_text(encoding='utf-8'))

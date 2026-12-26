@@ -6,8 +6,9 @@ import json
 import sys
 from collections.abc import Iterable
 
+from packwright.integrations.projecte.exploits import ExploitReport
+
 from tools.core.constants.paths import DATA, ROOT
-from tools.integrations.projecte.exploits import ExploitReport
 
 SOURCES = ROOT / 'docs' / 'emc_sources.json'  # item -> [source, ...] written by emc_gen.py
 DROP_FILE = DATA / 'emc_pattern_drop.json'

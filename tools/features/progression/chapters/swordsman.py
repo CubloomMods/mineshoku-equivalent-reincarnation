@@ -2,10 +2,11 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from tools.features.progression.model import Quest
+from packwright.integrations.mushoku_tensei import conditions as when
+
 from tools.features.economy.ladder import RANKS
 from tools.features.places.landmarks import HALL
 from tools.features.progression.registry import load_technique_ids
-from tools.integrations.mushoku_tensei import conditions as when
 
 from ..dsl import Book
 from ..model import Chapter, Check, Compass, Custom, Detection, Give, Item, Kill, Structure, Voucher
