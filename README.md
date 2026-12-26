@@ -12,7 +12,7 @@ Philosophy: *eliminate tedious work, not meaningful work.* The pack uses vanilla
 3. Give the profile **8-10 GB RAM**.
 4. Play. On first login choose your soul origin and race (Mineshoku screen), then open the **Quest Book**.
 
-The ZIP contains only `manifest.json` (48 pinned mods by projectID/fileID), `modlist.html` and `overrides/` (configs, KubeJS scripts, quests). No third-party jars are redistributed; CurseForge downloads them.
+The ZIP contains only `manifest.json` (44 pinned mods by projectID/fileID), `modlist.html` and `overrides/` (configs, KubeJS scripts, quests). No third-party jars are redistributed; CurseForge downloads them.
 
 ## How you play
 - **First join:** you get the Quest Book only. The first quest rewards a backpack; the tutorial vouchers buy your first generator.

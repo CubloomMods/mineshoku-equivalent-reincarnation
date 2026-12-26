@@ -596,54 +596,5 @@
    "Client",
    "Server"
   ]
- },
- {
-  "slug": "fancymenu",
-  "title": "FancyMenu",
-  "projectID": 367706,
-  "fileID": 10203525,
-  "file": "fancymenu_neoforge_3.11.2_MC_1.21.1.jar",
-  "size": 37876692,
-  "type": "release",
-  "cat": "qol",
-  "sides": [
-   "Client",
-   "Server"
-  ]
- },
- {
-  "slug": "konkrete",
-  "title": "Konkrete",
-  "projectID": 410295,
-  "fileID": 5453385,
-  "file": "konkrete_neoforge_1.9.9_MC_1.21.jar",
-  "size": 618842,
-  "type": "release",
-  "cat": "lib",
-  "sides": []
- },
- {
-  "slug": "melody",
-  "title": "Melody",
-  "projectID": 938643,
-  "fileID": 5453382,
-  "file": "melody_neoforge_1.0.10_MC_1.21.jar",
-  "size": 36096,
-  "type": "release",
-  "cat": "lib",
-  "sides": []
- },
- {
-  "slug": "drippy-loading-screen",
-  "title": "Drippy Loading Screen",
-  "projectID": 511770,
-  "fileID": 10238421,
-  "file": "drippyloadingscreen_neoforge_3.2.1_MC_1.21.1.jar",
-  "size": 281063,
-  "type": "release",
-  "cat": "qol",
-  "sides": [
-   "Client"
-  ]
  }
 ]

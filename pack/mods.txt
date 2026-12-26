@@ -44,7 +44,3 @@ cristel-lib lib
 mezzconfig lib
 mezzconfiggui lib
 257814 lib
-fancymenu qol
-konkrete lib
-melody lib
-drippy-loading-screen qol

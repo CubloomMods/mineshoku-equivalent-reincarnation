@@ -1,4 +1,4 @@
-# Mod Inventory (48 mods, pinned)
+# Mod Inventory (44 mods, pinned)
 
 Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 
@@ -28,8 +28,6 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 | MezzConfig | mezz_config-1.21.1-neoforge-0.7.6-standalone.jar | 1689768 | 10459378 | both |
 | MezzConfigGUI | mezz_config_gui-1.21.1-neoforge-mc1.21.1-0.7.1.jar | 1700987 | 9701162 | both |
 | CreativeCore | CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar | 257814 | 10385702 | both |
-| Konkrete | konkrete_neoforge_1.9.9_MC_1.21.jar | 410295 | 5453385 | both |
-| Melody | melody_neoforge_1.0.10_MC_1.21.jar | 938643 | 5453382 | both |
 
 ## own - Our own mods: Equivalent Access and Steadings
 
@@ -49,7 +47,7 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 | ImmediatelyFast | ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar | 686911 | 9165518 | client |
 | Entity Culling Fabric/Forge | entityculling-neoforge-1.12.3-mc1.21.1.jar | 448233 | 10144400 | client |
 
-## qol - JEI, Jade, AppleSkin, Mouse Tweaks, Xaero maps, FTB Chunks, FancyMenu + Drippy (menus and loading screens)
+## qol - JEI, Jade, AppleSkin, Mouse Tweaks, Xaero maps, FTB Chunks
 
 | Mod | File | projectID | fileID | Side |
 |---|---|---|---|---|
@@ -60,8 +58,6 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 | Xaero's Minimap | xaerominimap-neoforge-1.21.1-26.6.0.jar | 263420 | 9067173 | both |
 | Xaero's World Map | xaeroworldmap-neoforge-1.21.1-1.47.0.jar | 317780 | 9067277 | both |
 | FTB Chunks (NeoForge) | ftb-chunks-neoforge-2101.1.25.jar | 314906 | 10122163 | both |
-| FancyMenu | fancymenu_neoforge_3.11.2_MC_1.21.1.jar | 367706 | 10203525 | both |
-| Drippy Loading Screen | drippyloadingscreen_neoforge_3.2.1_MC_1.21.1.jar | 511770 | 10238421 | client |
 
 ## quests - FTB Quests stack
 
@@ -112,5 +108,5 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 - Biome/terrain overhauls (Mineshoku has custom worldgen), extra combat mods, competing magic mods.
 
 ## Compatibility facts (verified by loading)
-- JEI 19.x needs the separate MezzConfig library; AmbientSounds needs CreativeCore (found only on a real client); Waystones needs Balm; Towns & Towers needs Cristel Lib; KubeJS needs Rhino + Architectury; FTB Quests needs FTB Library + Teams + Architectury; YUNG's mods need YUNG's API; FancyMenu needs Konkrete + Melody; Drippy Loading Screen is a FancyMenu addon.
+- JEI 19.x needs the separate MezzConfig library; AmbientSounds needs CreativeCore (found only on a real client); Waystones needs Balm; Towns & Towers needs Cristel Lib; KubeJS needs Rhino + Architectury; FTB Quests needs FTB Library + Teams + Architectury; YUNG's mods need YUNG's API.
 
