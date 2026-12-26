@@ -3,16 +3,16 @@ import json
 import unittest
 
 from packwright.integrations.mushoku_tensei import commands
+from packwright.integrations.mushoku_tensei.gates import SHORT_SCHOOL
 from packwright.integrations.mushoku_tensei.native_rules import MANALESS_ORIGIN, NATIVE_RANKS, MagicFacts
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.ladder import RANKS
-from tools.features.shops.gates import SHORT_SCHOOL
-from tools.features.shops.make_library import SCHOOLS, LibraryBuilder
+from tools.features.shops.make_library import SCHOOLS, library_builder
 
 SPELLS = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
 NAMES = json.loads((DATA / 'spell_names.json').read_text(encoding='utf-8'))
-SHOP = LibraryBuilder(SPELLS, NAMES).build()
+SHOP = library_builder(SPELLS, NAMES).build()
 SPELL_ROWS = {e['id']: e for e in SHOP['entries'] if not e['id'].startswith('study_')}
 STUDY_ROWS = {e['id']: e for e in SHOP['entries'] if e['id'].startswith('study_')}
 RANK = {s['id'].split(':')[1]: s['rank'] for s in SPELLS}
@@ -179,7 +179,7 @@ class BuilderMechanicsTests(unittest.TestCase):
         from tools.features.economy.ladder import Rank
 
         ranks = (Rank('low', 0, 10, 0, 1, 10), Rank('mid', 5, 20, 10, 2, 100))
-        return LibraryBuilder(spells, {}, ranks=ranks, schools=[('s', 'S', 'minecraft:stone')]).build()
+        return library_builder(spells, {}, ranks=ranks, schools=[('s', 'S', 'minecraft:stone')]).build()
 
     @staticmethod
     def spell(name, rank):

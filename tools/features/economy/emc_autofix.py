@@ -4,8 +4,8 @@ Writes data/emc_pattern_drop.json and cache/exploits_remaining.txt; prints how m
 
 import json
 import sys
-from collections.abc import Iterable
 
+from packwright.features.economy.autofix import PatternDropper
 from packwright.integrations.projecte.exploits import ExploitReport
 
 from tools.core.constants.paths import DATA, ROOT
@@ -13,25 +13,6 @@ from tools.core.constants.paths import DATA, ROOT
 SOURCES = ROOT / 'docs' / 'emc_sources.json'  # item -> [source, ...] written by emc_gen.py
 DROP_FILE = DATA / 'emc_pattern_drop.json'
 REMAINING = ROOT / 'cache' / 'exploits_remaining.txt'
-
-
-class PatternDropper:
-    """Drops heuristic ("pattern") values that cause exploits, so ProjectE derives those items from their recipes."""
-
-    def __init__(self, sources: dict, already_dropped: Iterable[str] = ()) -> None:
-        self.sources = sources
-        self.dropped = set(already_dropped)
-
-    def apply(self, report: 'ExploitReport') -> tuple:
-        """Returns (newly dropped item ids, exploit lines that no pattern value explains)."""
-        before = set(self.dropped)
-        unexplained = []
-        for line in report.lines:
-            patterned = [o for o in line.outputs if self.sources.get(o, [None])[0] == 'pattern']
-            self.dropped.update(patterned)
-            if not patterned:
-                unexplained.append(line)
-        return sorted(self.dropped - before), unexplained
 
 
 def main(argv: list[str]) -> int:

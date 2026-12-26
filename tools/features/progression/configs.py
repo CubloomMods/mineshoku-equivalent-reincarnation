@@ -12,6 +12,7 @@ from packwright.features.quests import model as M
 from packwright.integrations.equivalent_access import config_files
 from packwright.integrations.equivalent_access.conditions import fact_ids
 from packwright.integrations.ftbquests.commands import complete_quest
+from packwright.integrations.mushoku_tensei.drops import CODE_DROP_ITEMS
 from packwright.integrations.mushoku_tensei.native_rules import FactIds
 from packwright.shared.ids import hid, quest_id
 
@@ -28,7 +29,6 @@ from tools.features.economy.data import (
     SUMMON_NO_LOOT,
     SUMMONABLE,
 )
-from tools.features.economy.drops import CODE_DROP_ITEMS
 
 
 def _complete_quest_command(chapter_key: str, quest_key: str) -> str:

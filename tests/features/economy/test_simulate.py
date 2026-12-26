@@ -1,15 +1,18 @@
 import unittest
 
+from packwright.features.economy.model import GeneratorSpec
+
 from tools.features.economy.data import PLAYSTYLES
 from tools.features.economy.ladder import RANKS, path_cost
-from tools.features.economy.model import GeneratorSpec
 from tools.features.economy.simulate import (
     ActiveIncome,
     EfficientPlayer,
     Snapshot,
     Timeline,
+    active_income,
     default_timeline,
     path_rows,
+    player,
 )
 
 
@@ -50,7 +53,7 @@ class SimulationMechanicsTests(unittest.TestCase):
         self.assertAlmostEqual(timeline.hours_to_afford(1000) * 60, 60.0)  # keep investing: 10 + 1000/20 = 60 beats 100
 
     def test_snapshots_are_ordered_and_never_overdrawn(self):
-        snaps = EfficientPlayer(starting_emc=1950).run(horizon_hours=100).snapshots
+        snaps = player(starting_emc=1950).run(horizon_hours=100).snapshots
         self.assertTrue(
             all(
                 a.minute <= b.minute and a.income_per_minute < b.income_per_minute
@@ -63,7 +66,7 @@ class SimulationMechanicsTests(unittest.TestCase):
 class ActiveIncomeTests(unittest.TestCase):
     """Class ActiveIncome behaves correctly"""
 
-    from tools.features.economy.model import ActiveStage, Haul
+    from packwright.features.economy.model import ActiveStage, Haul
 
     STAGES = (
         ActiveStage('early', 0, (Haul('a:x', 60, 60),)),
@@ -103,8 +106,8 @@ class ActiveIncomeTests(unittest.TestCase):
         self.assertEqual(self.income().advance(7, 500, 0, 300), (7, 500))
 
     def test_active_income_makes_everything_sooner(self):
-        passive = EfficientPlayer(starting_emc=1950).run(horizon_hours=60)
-        active = EfficientPlayer(starting_emc=1950, active=ActiveIncome()).run(horizon_hours=60)
+        passive = player(starting_emc=1950).run(horizon_hours=60)
+        active = player(starting_emc=1950, active=active_income()).run(horizon_hours=60)
         for price in (100_000, 10_000_000):
             self.assertLess(active.hours_to_afford(price), passive.hours_to_afford(price))
 

@@ -5,11 +5,11 @@ from packwright.integrations.mushoku_tensei import commands
 
 from tools.core.constants.paths import DATA
 from tools.features.economy.ladder import RANKS
-from tools.features.shops.make_library import LibraryBuilder
+from tools.features.shops.make_library import library_builder
 
 SPELLS = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
 NAMES = json.loads((DATA / 'spell_names.json').read_text(encoding='utf-8'))
-SHOP = LibraryBuilder(SPELLS, NAMES).build()
+SHOP = library_builder(SPELLS, NAMES).build()
 STUDY_ROWS = {e['id']: e for e in SHOP['entries'] if e['id'].startswith('study_')}
 RANK_BY_NAME = {r.name: r for r in RANKS}
 

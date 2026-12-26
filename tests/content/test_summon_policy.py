@@ -1,6 +1,8 @@
 import json
 import unittest
 
+from packwright.integrations.mushoku_tensei.drops import CODE_DROP_ITEMS
+
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.data import (
     BOUNTY_VALUE_LIMIT,
@@ -9,8 +11,7 @@ from tools.features.economy.data import (
     TRAINING_FLOOR_EMC,
     TRAINING_MARGIN,
 )
-from tools.features.economy.drops import CODE_DROP_ITEMS
-from tools.features.economy.training import TrainingPrices
+from tools.features.economy.training import training_prices
 from tools.features.progression.chapters import ALL
 from tools.features.progression.rules import emc_values
 from tools.features.shops.make_training import build
@@ -36,7 +37,7 @@ class SummonPolicyTests(unittest.TestCase):
 
     def test_a_sigil_never_loses_emc_on_average(self):
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
-        prices = TrainingPrices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
+        prices = training_prices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
         for creature in SUMMONABLE:
             self.assertLessEqual(
                 ENTRIES[creature]['price'],
@@ -48,7 +49,7 @@ class SummonPolicyTests(unittest.TestCase):
 
     def test_every_sigil_costs_exactly_the_margin_of_what_it_is_expected_to_give(self):
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
-        prices = TrainingPrices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
+        prices = training_prices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
         for creature in SUMMONABLE:
             self.assertEqual(
                 ENTRIES[creature]['price'],
@@ -58,7 +59,7 @@ class SummonPolicyTests(unittest.TestCase):
 
     def test_no_kill_bounty_is_more_than_half_of_what_the_creature_is_worth(self):
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
-        prices = TrainingPrices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
+        prices = training_prices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
         for creature in SUMMONABLE:
             if prices.bounty(creature):
                 self.assertLessEqual(
