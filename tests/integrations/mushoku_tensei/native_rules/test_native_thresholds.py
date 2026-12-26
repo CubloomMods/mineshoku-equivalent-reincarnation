@@ -6,6 +6,7 @@ from packwright.integrations.mushoku_tensei.native_rules import NATIVE_RANKS
 
 from tests.integrations.mushoku_tensei.native_rules.fixtures import SPELLS
 from tools.core.constants.paths import ROOT
+from tools.features.shops.make_library import sold
 
 
 # The numbers read from Mineshoku's code; the spell dump proves the learning ones, the rest is pinned to the build they came from.
@@ -17,7 +18,7 @@ class NativeThresholdsTests(unittest.TestCase):
 
     def test_learning_knowledge_is_what_every_spell_of_the_rank_declares(self) -> None:
         for rank in NATIVE_RANKS:
-            declared = {s['knowledge'] for s in SPELLS if s['rank'] == rank.name}
+            declared = {s['knowledge'] for s in sold(SPELLS) if s['rank'] == rank.name}
             if declared:
                 self.assertEqual(declared, {float(rank.learn_knowledge)}, rank.name)
 

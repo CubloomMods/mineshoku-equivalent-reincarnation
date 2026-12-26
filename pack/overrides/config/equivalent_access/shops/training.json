@@ -359,7 +359,7 @@
    "name": "Red Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 1412454,
+   "price": 4352454,
    "unlock": {
     "stat": "killed:mushoku_tensei:red_dragon",
     "value": 1
@@ -383,7 +383,7 @@
    "name": "Blue Dragon",
    "note": "Sigil",
    "limit": 0,
-   "price": 1411379,
+   "price": 3861379,
    "unlock": {
     "stat": "killed:mushoku_tensei:blue_dragon",
     "value": 1
@@ -455,7 +455,7 @@
    "name": "Behemoth",
    "note": "Sigil",
    "limit": 0,
-   "price": 221939,
+   "price": 4421939,
    "unlock": {
     "stat": "killed:mushoku_tensei:behemoth",
     "value": 1
@@ -477,7 +477,7 @@
    "name": "Fenris Wolf",
    "note": "Sigil",
    "limit": 0,
-   "price": 221821,
+   "price": 5821821,
    "unlock": {
     "stat": "killed:mushoku_tensei:fenris_wolf",
     "value": 1
@@ -499,7 +499,7 @@
    "name": "Elder Treant",
    "note": "Sigil",
    "limit": 0,
-   "price": 221748,
+   "price": 3021748,
    "unlock": {
     "stat": "killed:mushoku_tensei:elder_treant",
     "value": 1

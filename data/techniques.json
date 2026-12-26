@@ -1,32 +1,38 @@
 [
  {
-  "id": "mushoku_tensei:swift_cut",
-  "style": "sword_god",
-  "proficiency": 15.0,
-  "touki_rank": "elementary"
- },
- {
   "id": "mushoku_tensei:crescent_cut",
   "style": "sword_god",
-  "proficiency": 60.0,
+  "proficiency": 60,
   "touki_rank": "intermediate"
+ },
+ {
+  "id": "mushoku_tensei:deprivation_sword_kingdom",
+  "style": "water_god",
+  "proficiency": 300,
+  "touki_rank": "saint"
  },
  {
   "id": "mushoku_tensei:flow",
   "style": "water_god",
-  "proficiency": 15.0,
-  "touki_rank": "elementary"
- },
- {
-  "id": "mushoku_tensei:teardrop_bullet",
-  "style": "north_god",
-  "proficiency": 15.0,
+  "proficiency": 15,
   "touki_rank": "elementary"
  },
  {
   "id": "mushoku_tensei:oboro_juumonji",
   "style": "north_god",
-  "proficiency": 60.0,
+  "proficiency": 60,
   "touki_rank": "intermediate"
+ },
+ {
+  "id": "mushoku_tensei:swift_cut",
+  "style": "sword_god",
+  "proficiency": 15,
+  "touki_rank": "elementary"
+ },
+ {
+  "id": "mushoku_tensei:teardrop_bullet",
+  "style": "north_god",
+  "proficiency": 15,
+  "touki_rank": "elementary"
  }
 ]

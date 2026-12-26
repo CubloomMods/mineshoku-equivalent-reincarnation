@@ -133,6 +133,8 @@ minecraft:zombified_piglin
 mushoku_tensei:acid_wolf
 mushoku_tensei:almond_anaconda
 mushoku_tensei:assault_dog
+mushoku_tensei:automaton
+mushoku_tensei:automaton_wreck
 mushoku_tensei:behemoth
 mushoku_tensei:blue_dragon
 mushoku_tensei:earth_dragon

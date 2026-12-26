@@ -47,3 +47,4 @@ Nothing here launches or closes the client, except the scripted run above.
 ## Mineshoku dumps
 
 After a Mineshoku update, `python -m packwright.integrations.mushoku_tensei.dump_loot` and `...dump_ranks` refresh `data/` from the jar in `cache/jars` (needs a JDK).
+With the test server synced, `python -m tools.testing.dump.dump_ids` refreshes the id, spell, technique and EMC baseline dumps.
