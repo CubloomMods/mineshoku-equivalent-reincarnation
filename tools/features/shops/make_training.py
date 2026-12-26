@@ -9,7 +9,8 @@ from collections.abc import Sequence
 
 from packwright.integrations.equivalent_access import shops
 from packwright.integrations.mushoku_tensei import training_shop
-from packwright.integrations.mushoku_tensei.training_shop import TrainingShopBuilder, item_name
+from packwright.integrations.mushoku_tensei.training_shop import item_name
+from packwright.integrations.mushoku_tensei.training_shop_builder import TrainingShopBuilder
 from packwright.shared.emc_values import EmcValues
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR

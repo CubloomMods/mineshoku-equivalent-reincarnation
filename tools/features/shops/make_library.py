@@ -15,7 +15,7 @@ import json
 from collections.abc import Sequence
 
 from packwright.integrations.equivalent_access import shops
-from packwright.integrations.mushoku_tensei.library import LibraryBuilder
+from packwright.integrations.mushoku_tensei.library_builder import LibraryBuilder
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.ladder import RANKS

@@ -3,14 +3,14 @@
 Policy (docs/EMC_TABLE.md): items you can only get from drops, bosses or dungeons are priced by rarity band,
 from hundreds of thousands (early) to tens of millions (end game). Anything CRAFTED from such an item is priced
 at the sum of its rare ingredients plus a labour overhead, so players can never buy a crafted item cheaper than
-the rare drops it needs.
-"""
+the rare drops it needs."""
 
 import glob
 import json
 import zipfile
 
 from tools.core.constants.economy import OVERHEAD
+from tools.features.economy.band import Band
 
 
 def _jar() -> str:
@@ -20,13 +20,6 @@ def _jar() -> str:
             'emc_rarity: the Mineshoku jar is not in cache/jars (recipes are read from it). Run `packwright fetch` first.'
         )
     return jars[0]
-
-
-class Band:
-    """Items that share one rarity, each with its price."""
-
-    def __init__(self, name: str, items: dict[str, int]) -> None:
-        self.name, self.items = name, items  # items: {item_id: emc}
 
 
 BANDS = [
@@ -72,6 +65,7 @@ BANDS = [
         },
     ),
 ]
+
 
 # Crafted from rare parts AND an ingredient that has no EMC (so ProjectE cannot derive it): manual price = sum of parts.
 # archmage_staff = greater_magic_stone 400,000 + diamond_block 73,728 + gold_block 18,432 + echo_shard/amethyst/mage_staff ~ 8,000

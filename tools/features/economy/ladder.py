@@ -3,7 +3,8 @@
 from collections.abc import Sequence
 
 from packwright.features.economy import ladder
-from packwright.features.economy.ladder import Rank, path_cost
+from packwright.features.economy.ladder import path_cost
+from packwright.features.economy.rank import Rank
 from packwright.integrations.mushoku_tensei.native_rules import NATIVE_RANKS
 
 from tools.features.economy.data import RANK_PRICES

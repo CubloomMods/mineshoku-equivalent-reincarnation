@@ -5,7 +5,7 @@ from pathlib import Path
 
 from packwright.features.quests.validate import Problems
 
-from tests.support import FakeChapter, small_registry
+from tests.fake_chapter import FakeChapter, small_registry
 from tools.core.constants.paths import EA_CONFIG_DIR
 from tools.features.progression import configs
 from tools.features.progression.chapters import ALL

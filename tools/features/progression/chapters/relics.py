@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
-from packwright.features.quests.dsl import Book
+from packwright.features.quests.book import Book
 from packwright.features.quests.model import Chapter, Deed, Item, Voucher
 
 

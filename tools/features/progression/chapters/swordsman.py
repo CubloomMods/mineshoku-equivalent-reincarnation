@@ -4,7 +4,7 @@ from tools.core.constants.progression import TOUKI
 
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
-from packwright.features.quests.dsl import Book
+from packwright.features.quests.book import Book
 from packwright.features.quests.model import (
     Chapter,
     Check,

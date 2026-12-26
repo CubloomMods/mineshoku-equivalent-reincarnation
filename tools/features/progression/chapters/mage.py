@@ -5,7 +5,7 @@ from tools.core.constants.progression import CHANTLESS
 
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
-from packwright.features.quests.dsl import Book
+from packwright.features.quests.book import Book
 from packwright.features.quests.model import Chapter, Custom, Deed, Detection, Give, Interact, Item, Kill, Voucher
 from packwright.integrations.mushoku_tensei import conditions as when
 from packwright.integrations.mushoku_tensei.native_rules import NORMAL_SCHOOLS
