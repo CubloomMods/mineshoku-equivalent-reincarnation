@@ -33,6 +33,10 @@ BANDS = [
             'mushoku_tensei:executioner_cuirass': 300_000,
             'mushoku_tensei:executioner_greaves': 300_000,
             'mushoku_tensei:executioner_boots': 300_000,
+            # salvaged from automaton wrecks, or found in artificer and labyrinth chests
+            'mushoku_tensei:ancient_fragment': 100_000,
+            'mushoku_tensei:automaton_schematic': 150_000,
+            **{'mushoku_tensei:ancient_automaton_' + p: 200_000 for p in ('arm', 'core', 'frame', 'head', 'leg')},
         },
     ),
     Band(

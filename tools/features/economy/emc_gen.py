@@ -15,7 +15,7 @@ from pathlib import Path
 
 from packwright.integrations.projecte.custom_emc import write_custom_emc
 
-from tools.features.economy import emc_rarity
+from tools.features.economy import emc_rarity, emc_workshop
 from tools.features.economy.data import CONJURED_ITEMS  # items a spell can create: never worth EMC
 
 
@@ -28,7 +28,7 @@ def main() -> None:
     base = {e['item']: e['emc'] for e in json.loads(Path(bfile).read_text(encoding='utf-8'))}
 
     EXCLUDE = re.compile(
-        r'(^mysticalagriculture:|^mekanism:pellet_|^mekanism:reprocessed_|_ore$|:raw_[a-z_]+$|:block_raw_|:raw_[a-z_]+_block$|^minecraft:(raw_iron|raw_gold|raw_copper)|spawn_egg$|^minecraft:(air|command_block|chain_command_block|repeating_command_block|command_block_minecart|barrier|bedrock|debug_stick|structure_block|structure_void|jigsaw|light|knowledge_book|player_head|vault|trial_spawner|spawner|reinforced_deepslate|end_portal_frame|infested_.*|petrified_oak_slab|ominous_trial_key|trial_key|ominous_bottle|bundle|frogspawn|bee_nest|dragon_head|wither_skeleton_skull|budding_amethyst|amethyst_cluster|.*_amethyst_bud)$|creative_|^create:(debug|creative)|^mekanism:(creative_|bounding_block|cardboard_box)|admin_configurator|debug_item_gen|debug_tool|inaccessible_slot|sleeping_bag_preview|^ftbquests:|^ftblibrary:|^guideme:|ae2:guide$|^moonlight:|^mushoku_tensei:(secret_|training_dummy|journal|bestiary|spell_tome|treatise|engineering_treatise|merchant_coin|guild_emblem|ranoa_badge|asura_knight_crest|millis_knight_crest)|^lootr:|^waystones:(bound_scroll)|^create:(schedule|schematic|shopping_list|track_station|display_board|linked_controller|rare_.*_package|cardboard_package.*|incomplete_.*)|^projectexpansion:.*creative|^sophisticatedcore:xp_bucket)'
+        r'(^mysticalagriculture:|^mekanism:pellet_|^mekanism:reprocessed_|_ore$|:raw_[a-z_]+$|:block_raw_|:raw_[a-z_]+_block$|^minecraft:(raw_iron|raw_gold|raw_copper)|spawn_egg$|^minecraft:(air|command_block|chain_command_block|repeating_command_block|command_block_minecart|barrier|bedrock|debug_stick|structure_block|structure_void|jigsaw|light|knowledge_book|player_head|vault|trial_spawner|spawner|reinforced_deepslate|end_portal_frame|infested_.*|petrified_oak_slab|ominous_trial_key|trial_key|ominous_bottle|bundle|frogspawn|bee_nest|dragon_head|wither_skeleton_skull|budding_amethyst|amethyst_cluster|.*_amethyst_bud)$|creative_|^create:(debug|creative)|^mekanism:(creative_|bounding_block|cardboard_box)|admin_configurator|debug_item_gen|debug_tool|inaccessible_slot|sleeping_bag_preview|^ftbquests:|^ftblibrary:|^guideme:|ae2:guide$|^moonlight:|^mushoku_tensei:(auto_|ash_block|rune_pillar|secret_|training_dummy|journal|bestiary|spell_tome|treatise|engineering_treatise|merchant_coin|guild_emblem|ranoa_badge|asura_knight_crest|millis_knight_crest)|^lootr:|^waystones:(bound_scroll)|^create:(schedule|schematic|shopping_list|track_station|display_board|linked_controller|rare_.*_package|cardboard_package.*|incomplete_.*)|^projectexpansion:.*creative|^sophisticatedcore:xp_bucket)'
     )
 
     EXPLICIT = {
@@ -109,6 +109,7 @@ def main() -> None:
     }
     # Rare drop-only items and anything crafted from them: see tools/features/economy/emc_rarity.py and docs/EMC_TABLE.md
     EXPLICIT.update(emc_rarity.all_prices())
+    EXPLICIT.update(emc_workshop.PRICES)
     RARE_DERIVED = emc_rarity.derived_items()  # crafted from rare parts: let ProjectE derive (never a heuristic value)
 
     # (regex, emc), first match wins; only for items no rule above has decided
@@ -322,7 +323,7 @@ def main() -> None:
             src[it] = ('rule', sp)
             report['rule'] += 1
             continue
-        if it in drop or it in RARE_DERIVED:
+        if it in drop or it in RARE_DERIVED or it in emc_workshop.DERIVED:
             report['dropped_to_recipe'] += 1
             continue
         if it in prev:
