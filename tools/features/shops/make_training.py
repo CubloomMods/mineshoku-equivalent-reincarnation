@@ -45,7 +45,7 @@ def build(
 
 
 def main() -> None:
-    """Writes that shop into the pack."""
+    """Writes the Training shop into the pack."""
     shop = build()
     shops.write_shop(EA_CONFIG_DIR, shop)
     print('%d sigils in %d tabs' % (len(shop['entries']), len(shop['categories'])))

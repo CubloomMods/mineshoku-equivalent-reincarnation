@@ -1,9 +1,9 @@
 """Generates config/ProjectE/custom_emc.json for Mineshoku.
-Inputs : data/all_items.json  (every registered item id, exported by kubejs/dev dump script)
+Inputs : data/all_items.json  (every registered item id, exported from a running game)
          data/emc_baseline.json (ProjectE pregenerated mapping with NO custom entries; used for reference values)
-Output : pack/overrides/config/ProjectE/custom_emc.json  + docs/emc_report.json (source of every value)
-Priority: EXCLUDE > EXPLICIT > REF-rules > PATTERN tiers > NAMESPACE default (heuristic).
-Items that ProjectE already derives from recipes (baseline) are left untouched unless in EXPLICIT/FORCE.
+Output : pack/overrides/config/ProjectE/custom_emc.json  + docs/emc_sources.json (source of every value)
+Priority: EXCLUDE > EXPLICIT > hand-written rules > PATTERNS (guesses, added in rounds). An item with no match gets no value.
+No guess is made for what ProjectE derives from recipes (baseline), is crafted from rare parts, or was flagged by an exploit.
 """
 
 import collections
@@ -20,7 +20,7 @@ from tools.features.economy.data import CONJURED_ITEMS  # items a spell can crea
 
 
 def main() -> None:
-    """Run the tool; the module doc string says what it does."""
+    """Gives items their EMC and writes custom_emc.json and docs/emc_sources.json."""
     items = json.loads(Path('data/all_items.json').read_text(encoding='utf-8'))['items']
     LEVEL = int(sys.argv[1]) if len(sys.argv) > 1 else 2  # -1 = explicit only
 
@@ -107,12 +107,11 @@ def main() -> None:
         'mushoku_tensei:mana_crystal': 4096,
         'mushoku_tensei:magic_stone_dust': 128,
     }
-    # (regex, emc) first match wins - applied only to items with no baseline value and not EXPLICIT
     # Rare drop-only items and anything crafted from them: see tools/features/economy/emc_rarity.py and docs/EMC_TABLE.md
-
     EXPLICIT.update(emc_rarity.all_prices())
     RARE_DERIVED = emc_rarity.derived_items()  # crafted from rare parts: let ProjectE derive (never a heuristic value)
 
+    # (regex, emc), first match wins; only for items no rule above has decided
     PATTERNS = [
         (
             r'^mushoku_tensei:.*_(spear|sword|dagger|axe|hoe|pickaxe|shovel|excavator|scythe|halberd|war_hammer|battleaxe|greatsword)$',

@@ -11,7 +11,7 @@ from tools.features.progression.rules import GROUP_TITLES
 
 
 def main() -> None:
-    """Run the tool; the module doc string says what it does."""
+    """Writes the quest book outline to docs/QUEST_BOOK.md."""
     KIND = {
         M.Check: 'tick',
         M.Custom: 'auto (stat)',

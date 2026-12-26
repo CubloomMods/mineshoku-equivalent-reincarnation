@@ -2,7 +2,7 @@
 
 Model: an online player earns the base income plus the generators they own (passive), plus what they bring home from mining, fighting
 and relic hunts (active, see ACTIVE_STAGES). They always buy the generator unit with the best payback. `hours_to_afford(price)` picks
-the best moment to stop investing and save. Every quest reward worth EMC is added as income inside its chapter's window (economy/rewards.py).
+the best moment to stop investing and save. Every quest reward worth EMC is added as income inside its chapter's window (Packwright's RewardSchedule).
 Three playstyles (economy/data.py PLAYSTYLES) pay for Study and spells differently. All hours are estimates from an assumed income, not measurements.
 """
 
@@ -72,7 +72,7 @@ def path_rows(timeline: Timeline, ranks: Sequence = RANKS, playstyles: Sequence 
 
 
 def main(argv: list[str]) -> int:
-    """Run the tool; the module doc string says what it does."""
+    """Prints the assumed income and how long each rank takes to afford."""
     schedule = reward_schedule()
     totals = schedule.totals()
     timeline = default_timeline()

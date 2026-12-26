@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 
 def main() -> None:
-    """Run the tool; the module doc string says what it does."""
+    """Paints the background picture of the title screen."""
     random.seed(2026)
     W, H = 2560, 1080
     OUT = 'pack/overrides/config/fancymenu/assets'

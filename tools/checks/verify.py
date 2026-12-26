@@ -28,7 +28,7 @@ DEFAULT_GENERATORS = (
 
 
 def main() -> int:
-    """Run the tool; the module doc string says what it does."""
+    """Regenerates the pack in a scratch copy and fails on any difference from the committed files."""
     report = Verifier(ROOT, DEFAULT_GENERATORS).run()
     for line in report.failed_generators:
         print('GENERATOR FAILED', line)

@@ -16,7 +16,7 @@ REMAINING = ROOT / 'cache' / 'exploits_remaining.txt'
 
 
 def main(argv: list[str]) -> int:
-    """Run the tool; the module doc string says what it does."""
+    """Drops the guessed values an exploit log blames, and says how many exploits remain."""
     if not argv:
         print(__doc__)
         return 2

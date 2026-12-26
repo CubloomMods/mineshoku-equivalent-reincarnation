@@ -1,7 +1,7 @@
 """Writes pack/overrides/config/equivalent_access/shops/library.json: Study rows and every Mineshoku spell, taught directly when bought.
 
 Inputs : data/spells.json (dumped from the game's spell registry), data/spell_names.json (Mineshoku's English lang)
-Numbers: tools/features/economy/ladder.py (ranks: proficiency, Knowledge, prices), built from packwright/integrations/mushoku_tensei/native_rules.py and tools/features/economy/data.py
+Numbers: tools/features/economy/ladder.py (ranks: proficiency, Knowledge, prices), built from packwright/integrations/mushoku_tensei/native_rules/ and tools/features/economy/data.py
 
 A spell of rank R can be bought when, in its school (and in its second school if it is melded),
   - proficiency has reached what Mineshoku demands to cast rank R (earned by casting),
@@ -41,7 +41,7 @@ def library_builder(
 
 
 def main() -> None:
-    """Run the tool; the module doc string says what it does."""
+    """Writes the Library shop and prints how many rows and spells it holds."""
     spells = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
     names = json.loads((DATA / 'spell_names.json').read_text(encoding='utf-8'))
     shop = library_builder(spells, names).build()

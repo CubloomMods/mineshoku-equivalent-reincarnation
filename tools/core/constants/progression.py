@@ -1,4 +1,4 @@
-"""Ids and numbers this pack names in more than one place or reads by name."""
+"""Ids of the Mineshoku skills the quests ask for."""
 
 CHANTLESS = 'mushoku_tensei:chantless_casting'
 

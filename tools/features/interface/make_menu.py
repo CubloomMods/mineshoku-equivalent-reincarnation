@@ -13,7 +13,7 @@ from tools.features.interface import menu_text
 
 
 def main() -> None:
-    """Run the tool; the module doc string says what it does."""
+    """Paints the title screen textures and writes the FancyMenu layouts."""
     A = 'pack/overrides/config/fancymenu/assets'
     C = 'pack/overrides/config/fancymenu/customization'
     os.makedirs(A, exist_ok=True)

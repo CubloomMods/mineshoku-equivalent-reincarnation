@@ -26,7 +26,7 @@ def build(chapters: Sequence = ALL) -> dict:
 
 
 def main() -> None:
-    """Writes that shop into the pack."""
+    """Writes the compass shop into the pack."""
     shop = build()
     shops.write_shop(EA_CONFIG_DIR, shop)
     print('%d compasses' % len(shop['entries']))

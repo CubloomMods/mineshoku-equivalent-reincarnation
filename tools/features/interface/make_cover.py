@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
 def main() -> None:
-    """Run the tool; the module doc string says what it does."""
+    """Paints the cover and the logo into assets/."""
     random.seed(7)
     W = H = 1024
     img = Image.new('RGB', (W, H))

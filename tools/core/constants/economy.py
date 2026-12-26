@@ -1,3 +1,3 @@
-"""Ids and numbers this pack names in more than one place or reads by name."""
+"""Numbers of the economy that code reads by name."""
 
-OVERHEAD = 4096  # only used by the report below to sanity-check derived values
+OVERHEAD = 4096  # EMC added to the sum of the rare parts when an item crafted from them is priced by hand

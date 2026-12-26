@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 
 
 def main() -> None:
-    """Run the tool; the module doc string says what it does."""
+    """Paints the wood and gold replacements of Minecraft's buttons and menus."""
     ROOT = 'pack/overrides/kubejs/assets/minecraft/textures/gui'
     SP = ROOT + '/sprites'
     random.seed(7)

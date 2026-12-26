@@ -183,7 +183,7 @@ TRAINING_CATEGORIES = (  # (id, shop tab name, icon, creatures)
 )
 
 # Library: Study buys the Knowledge a rank needs and each spell is bought separately, both gated by Mineshoku's own thresholds
-# (mineshoku/native_rules.py). Study charges `per_knowledge` for each point still missing; a spell costs `spell_price`. These are the first
+# (Packwright, integrations/mushoku_tensei/native_rules/). Study charges `per_knowledge` for each point still missing; a spell costs `spell_price`. These are the first
 # inputs of the price model, to be tuned by simulation, not solved to hit a target hour.
 RANK_PRICES = (
     RankPrice('elementary', 60, 1_200),
@@ -205,7 +205,7 @@ STONE_EMC = {LESSER: 100_000, GREATER: 400_000, HIGH: 1_500_000}
 
 
 def stone_hauls(vanilla_kills: float, mineshoku_kills: float = 0, rank_mix: dict[str, float] | None = None) -> tuple:
-    """The magic stones an hour of fighting brings home, by Mineshoku's drop rules (economy/drops.py): a vanilla hostile mob drops a lesser stone
+    """The magic stones an hour of fighting brings home, by Mineshoku's drop rules (Packwright, integrations/mushoku_tensei/drops.py): a vanilla hostile mob drops a lesser stone
     5% of the time, a Mineshoku creature one by the rank it rolls. `rank_mix` is the share of those kills at each rank, e.g. {'C': 1}.
     The kills per hour and the mix are assumptions about a decent player (nothing was timed)."""
     per_hour = {LESSER: vanilla_kills * VANILLA_LESSER_STONE_CHANCE, GREATER: 0.0, HIGH: 0.0}
@@ -290,7 +290,7 @@ ACTIVE_STAGES = (
 PLAYSTYLES = (Playstyle('specialist', 1), Playstyle('generalist', 9), Playstyle('explorer', 1, found_knowledge=420))
 
 # When each chapter's quests are done (ESTIMATES, nothing was timed): chapters overlap, the first takes an hour, later ones take longer. Quest
-# rewards are paid inside the window in the order the quests unlock. tests/test_rewards.py makes sure every chapter has one.
+# rewards are paid inside the window in the order the quests unlock. tests/features/economy/rewards/test_real_book.py makes sure every chapter has one.
 CHAPTER_WINDOWS = {
     'welcome_guide': ChapterWindow(0, 1),
     'tutorial': ChapterWindow(0, 1),

@@ -1,3 +1,3 @@
-"""Ids and numbers this pack names in more than one place or reads by name."""
+"""Ids of the places this pack names."""
 
 HALL = 'steadings:training_hall'

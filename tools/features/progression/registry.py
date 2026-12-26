@@ -19,7 +19,7 @@ OWN_ITEMS = frozenset(
     }
 )
 
-# Structures of the Steadings mod (see steadings/landmarks.py) are not in the structure dump but are real.
+# Structures of the Steadings mod (see tools/features/places/landmarks.py) are not in the structure dump but are real.
 OWN_STRUCTURES = frozenset({HALL})
 
 # Removed on purpose (adventure focus, no machine mods). Their ids must never appear in the dumps.

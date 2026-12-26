@@ -1,4 +1,4 @@
-"""The release rule (CLAUDE.md): a pack release takes every mod from CurseForge, so it bundles no jar of its own.
+"""The release rule (ai/project/rules.md): a pack release takes every mod from CurseForge, so it bundles no jar of its own.
 
   python -m tools.checks.check_release     exit 1 while packwright.json lists any jar in ownMods
 
@@ -17,7 +17,7 @@ def bundled_jars(config: dict) -> list:
 
 
 def main() -> int:
-    """Run the tool; the module doc string says what it does."""
+    """Fails, listing each jar, while the pack would bundle one in its ZIP."""
     jars = bundled_jars(json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8')))
     for jar in jars:
         print('NOT FROM CURSEFORGE', jar)
