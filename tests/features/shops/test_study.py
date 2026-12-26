@@ -14,14 +14,14 @@ STUDY_ROWS = {e['id']: e for e in SHOP['entries'] if e['id'].startswith('study_'
 RANK_BY_NAME = {r.name: r for r in RANKS}
 
 
-def minimum(entry, fact):
+def minimum(entry: dict, fact: str) -> object:
     return [r['min'] for r in entry['requires'] if r.get('fact') == fact and 'min' in r]
 
 
 class StudyTests(unittest.TestCase):
     """Class Study behaves correctly"""
 
-    def test_a_study_row_sets_the_schools_knowledge_to_the_rank_threshold(self):
+    def test_a_study_row_sets_the_schools_knowledge_to_the_rank_threshold(self) -> None:
         for entry in STUDY_ROWS.values():
             _, school, rank = entry['id'].split('_', 2)
             self.assertEqual(
@@ -30,7 +30,7 @@ class StudyTests(unittest.TestCase):
                 entry['id'],
             )
 
-    def test_it_charges_for_what_is_missing_up_to_that_threshold_at_that_ranks_rate(self):
+    def test_it_charges_for_what_is_missing_up_to_that_threshold_at_that_ranks_rate(self) -> None:
         for entry in STUDY_ROWS.values():
             _, school, rank = entry['id'].split('_', 2)
             self.assertEqual(
@@ -43,7 +43,7 @@ class StudyTests(unittest.TestCase):
                 entry['id'],
             )
 
-    def test_it_is_open_only_between_the_previous_threshold_and_this_one(self):
+    def test_it_is_open_only_between_the_previous_threshold_and_this_one(self) -> None:
         for entry in STUDY_ROWS.values():
             _, school, rank = entry['id'].split('_', 2)
             r = RANK_BY_NAME[rank]
@@ -57,7 +57,7 @@ class StudyTests(unittest.TestCase):
             ]
             self.assertEqual(below, r.knowledge)
 
-    def test_it_needs_the_proficiency_of_the_rank_it_opens(self):
+    def test_it_needs_the_proficiency_of_the_rank_it_opens(self) -> None:
         for entry in STUDY_ROWS.values():
             _, school, rank = entry['id'].split('_', 2)
             r = RANK_BY_NAME[rank]
@@ -65,7 +65,7 @@ class StudyTests(unittest.TestCase):
                 minimum(entry, school + '_proficiency'), [r.proficiency] if r.proficiency else [], entry['id']
             )
 
-    def test_it_never_sells_the_same_study_twice_and_checks_the_result(self):
+    def test_it_never_sells_the_same_study_twice_and_checks_the_result(self) -> None:
         for entry in STUDY_ROWS.values():
             self.assertEqual(entry['limit'], 0)
             _, school, rank = entry['id'].split('_', 2)
@@ -74,7 +74,7 @@ class StudyTests(unittest.TestCase):
                 [(school + '_knowledge', RANK_BY_NAME[rank].knowledge)],
             )
 
-    def test_a_study_row_never_hands_out_a_spell(self):
+    def test_a_study_row_never_hands_out_a_spell(self) -> None:
         for entry in STUDY_ROWS.values():
             self.assertNotIn('spell', ' '.join(entry['commands']))
 

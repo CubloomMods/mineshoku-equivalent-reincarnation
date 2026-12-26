@@ -1,5 +1,7 @@
 from typing import TYPE_CHECKING
 
+from tools.core.constants.progression import TOUKI
+
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
 from packwright.features.quests.dsl import Book
@@ -17,11 +19,10 @@ from packwright.features.quests.model import (
 )
 from packwright.integrations.mushoku_tensei import conditions as when
 
+from tools.core.constants.places import HALL
 from tools.features.economy.ladder import RANKS
-from tools.features.places.landmarks import HALL
 from tools.features.progression.registry import load_technique_ids
 
-TOUKI = 'mushoku_tensei:touki'
 STYLE_SKILLS = ('mushoku_tensei:sword_god_style', 'mushoku_tensei:water_god_style', 'mushoku_tensei:north_god_style')
 CONDITIONING, DISCIPLINE = 50, 100  # Mineshoku's own targets (ToukiManager)
 
@@ -36,7 +37,7 @@ class SwordsmanChapter(Chapter):
     accent = (190, 90, 80)
     group = 'mineshoku'
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         b = Book()
         # --- before the aura: three things you can start at once
         b.add(

@@ -16,7 +16,7 @@ def main() -> None:
     os.makedirs(A, exist_ok=True)
     os.makedirs(C, exist_ok=True)
 
-    def font(sz: int) -> 'ImageFont.ImageFont | ImageFont.FreeTypeFont':
+    def font(sz: int) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
         for p in ('C:/Windows/Fonts/georgiab.ttf', 'C:/Windows/Fonts/arialbd.ttf'):
             try:
                 return ImageFont.truetype(p, sz)
@@ -29,7 +29,7 @@ def main() -> None:
     L = Image.new('RGBA', (LW, LH), (0, 0, 0, 0))
     ld = ImageDraw.Draw(L)
 
-    def fit(text: str, max_w: int, start: int) -> 'ImageFont.ImageFont | ImageFont.FreeTypeFont':
+    def fit(text: str, max_w: int, start: int) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
         sz = start
         while sz > 10:
             f = font(sz)
@@ -38,7 +38,7 @@ def main() -> None:
             sz -= 4
         return font(10)
 
-    def centered(text: str, y: float, f: 'ImageFont.ImageFont | ImageFont.FreeTypeFont', fill: tuple) -> None:
+    def centered(text: str, y: float, f: ImageFont.ImageFont | ImageFont.FreeTypeFont, fill: tuple) -> None:
         w = ld.textlength(text, font=f)
         x = (LW - w) / 2
         ld.text((x + 7, y + 7), text, font=f, fill=(0, 0, 0, 200))

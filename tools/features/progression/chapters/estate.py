@@ -111,7 +111,7 @@ class EstateChapter(Chapter):
         'earned': 'Only EMC from your income counts, not vouchers or burning items.',
     }
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         out = []
         for stat, x, rows in self.TRACKS:
             prev = None

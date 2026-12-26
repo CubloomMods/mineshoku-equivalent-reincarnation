@@ -16,7 +16,7 @@ class AdventurerChapter(Chapter):
     accent = (150, 130, 80)
     group = 'world'
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         b = Book()
         b.add(
             'nether',

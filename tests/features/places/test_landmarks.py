@@ -13,21 +13,21 @@ COMMITTED = json.loads((OVERRIDES / 'config' / 'steadings' / 'residents.json').r
 class ResidentsTests(unittest.TestCase):
     """Class Residents behaves correctly"""
 
-    def test_the_trainer_is_the_sword_teacher_of_the_mod(self):
+    def test_the_trainer_is_the_sword_teacher_of_the_mod(self) -> None:
         self.assertEqual(RESIDENTS['trainer'], 'mushoku_tensei:ghislaine')
 
-    def test_every_resident_is_a_real_entity(self):
+    def test_every_resident_is_a_real_entity(self) -> None:
         for slot, entity in RESIDENTS.items():
             self.assertIn(entity, ENTITIES, slot)
 
-    def test_slot_names_are_what_steadings_accepts(self):
+    def test_slot_names_are_what_steadings_accepts(self) -> None:
         for slot in RESIDENTS:
             self.assertRegex(slot, r'^[a-z0-9_]+$')
 
-    def test_the_committed_file_is_what_the_generator_writes(self):
+    def test_the_committed_file_is_what_the_generator_writes(self) -> None:
         self.assertEqual(COMMITTED, residents_file(RESIDENTS))
 
-    def test_a_file_lists_only_entities(self):
+    def test_a_file_lists_only_entities(self) -> None:
         self.assertEqual(residents_file({'a': 'm:n'}), {'residents': {'a': {'entity': 'm:n'}}})
         self.assertEqual(residents_file({}), {'residents': {}})
 

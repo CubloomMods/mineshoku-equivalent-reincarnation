@@ -16,7 +16,7 @@ class HomeChapter(Chapter):
     accent = (120, 170, 90)
     group = 'world'
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         b = Book()
         b.add(
             'shelter',

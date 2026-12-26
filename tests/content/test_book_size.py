@@ -28,7 +28,7 @@ EXPECTED = {
 class BookSizeTests(unittest.TestCase):
     """Class BookSize behaves correctly"""
 
-    def test_every_chapter_has_the_size_and_rewards_it_was_cut_to(self):
+    def test_every_chapter_has_the_size_and_rewards_it_was_cut_to(self) -> None:
         got = {}
         for c in ALL:
             quests = c.quests()
@@ -39,16 +39,16 @@ class BookSizeTests(unittest.TestCase):
             )
         self.assertEqual(got, EXPECTED)
 
-    def test_the_book_has_172_quests(self):
+    def test_the_book_has_172_quests(self) -> None:
         self.assertEqual(sum(len(c.quests()) for c in ALL), 172)
 
-    def test_every_dependency_names_a_quest_of_its_chapter(self):
+    def test_every_dependency_names_a_quest_of_its_chapter(self) -> None:
         for c in ALL:
             keys = {q.key for q in c.quests()}
             for q in c.quests():
                 self.assertTrue(set(q.deps) <= keys, (c.key, q.key))
 
-    def test_no_chapter_starts_with_a_quest_that_depends_on_something(self):
+    def test_no_chapter_starts_with_a_quest_that_depends_on_something(self) -> None:
         for c in ALL:
             self.assertTrue(any(not q.deps for q in c.quests()), c.key)
 

@@ -16,7 +16,7 @@ class LabyrinthsChapter(Chapter):
     accent = (170, 90, 200)
     group = 'mineshoku'
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         b = Book()
         b.add(
             'guild',

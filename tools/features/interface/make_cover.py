@@ -95,7 +95,7 @@ def main() -> None:
     img.paste(fade, (0, 0), fade)
     d = ImageDraw.Draw(img, 'RGBA')
 
-    def font(sz: int, bold: bool = True) -> 'ImageFont.ImageFont | ImageFont.FreeTypeFont':
+    def font(sz: int, bold: bool = True) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
         for f in ('C:/Windows/Fonts/georgiab.ttf', 'C:/Windows/Fonts/segoeuib.ttf', 'C:/Windows/Fonts/arialbd.ttf'):
             try:
                 return ImageFont.truetype(f, sz)
@@ -104,7 +104,7 @@ def main() -> None:
         return ImageFont.load_default()
 
     def center(
-        text: str, y: float, f: 'ImageFont.ImageFont | ImageFont.FreeTypeFont', fill: tuple, shadow: bool = True
+        text: str, y: float, f: ImageFont.ImageFont | ImageFont.FreeTypeFont, fill: tuple, shadow: bool = True
     ) -> None:
         w = d.textlength(text, font=f)
         if shadow:

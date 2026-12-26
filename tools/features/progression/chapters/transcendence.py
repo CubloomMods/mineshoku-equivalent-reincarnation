@@ -16,7 +16,7 @@ class TranscendenceChapter(Chapter):
     accent = (240, 225, 170)
     group = 'world'
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         b = Book()
         b.add(
             'beacon',

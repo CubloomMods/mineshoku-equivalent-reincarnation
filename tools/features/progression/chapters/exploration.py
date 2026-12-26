@@ -110,7 +110,7 @@ class ExplorationChapter(Chapter):
         ),
     ]
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         b = Book()
         b.add(
             'compass',

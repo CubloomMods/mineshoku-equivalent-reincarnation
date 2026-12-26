@@ -36,7 +36,7 @@ def _complete_quest_command(chapter_key: str, quest_key: str) -> str:
 
 
 def task_code(
-    chapters: Sequence['Chapter'], chapter_key: str, quest_key: str, problems: 'Problems | None' = None
+    chapters: Sequence[Chapter], chapter_key: str, quest_key: str, problems: Problems | None = None
 ) -> str | None:
     """The code FTB Quests gives the custom task of this quest (the one a milestone completes), or None when the quest has no such task."""
     for chapter in chapters:
@@ -52,7 +52,7 @@ def task_code(
     return None
 
 
-def build_milestones(chapters: Sequence['Chapter'], problems: 'Problems') -> list[dict]:
+def build_milestones(chapters: Sequence[Chapter], problems: Problems) -> list[dict]:
     """Every milestone of the economy data and the chapters."""
     milestones = []
     for m in EMC_MILESTONES:
@@ -100,13 +100,13 @@ def milestone_facts(milestones: list[dict]) -> dict:
     return FactIds.declare(i for m in milestones for i in fact_ids(m.get('requires', ())))
 
 
-def milestones_file(chapters: Sequence['Chapter'], problems: 'Problems') -> dict:
+def milestones_file(chapters: Sequence[Chapter], problems: Problems) -> dict:
     """The milestones with the saved-data paths they read."""
     milestones = build_milestones(chapters, problems)
     return config_files.milestones(milestone_facts(milestones), milestones)
 
 
-def write_all(out_dir: Path, chapters: Sequence['Chapter'], registry: 'Registry', problems: 'Problems') -> None:
+def write_all(out_dir: Path, chapters: Sequence[Chapter], registry: Registry, problems: Problems) -> None:
     """Write the Equivalent Access configuration, adding a problem for each unknown id."""
     for name, items in KNOWLEDGE_SETS.items():
         for item in items:

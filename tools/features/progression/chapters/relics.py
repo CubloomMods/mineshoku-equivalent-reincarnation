@@ -84,7 +84,7 @@ class RelicsChapter(Chapter):
         ),
     ]
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         b = Book()
         prev = None
         for i, (key, title, item, count, desc, reward) in enumerate(self.TROPHIES):

@@ -4,6 +4,7 @@ Consumers: tools/features/progression/build.py (generators.json, milestones.json
            tools/features/shops/make_library.py (shops/library.json)
 """
 
+from packwright.core.constants.mushoku_tensei import VANILLA_LESSER_STONE_CHANCE
 from packwright.features.economy.model import (
     ActiveStage,
     ChapterWindow,
@@ -13,7 +14,7 @@ from packwright.features.economy.model import (
     Playstyle,
     RankPrice,
 )
-from packwright.integrations.mushoku_tensei.drops import GREATER, HIGH, LESSER, VANILLA_LESSER_STONE_CHANCE, stone_drop
+from packwright.integrations.mushoku_tensei.drops import GREATER, HIGH, LESSER, stone_drop
 
 BASE_EMC_PER_MINUTE = 10  # income every player has before owning any generator
 INCOME_INTERVAL_TICKS = 10  # income is paid this often (lossless carry), so the UI feels live

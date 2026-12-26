@@ -1,6 +1,8 @@
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
+from tools.core.constants.progression import CHANTLESS
+
 if TYPE_CHECKING:
     from packwright.features.quests.model import Quest
 from packwright.features.quests.dsl import Book
@@ -13,7 +15,6 @@ from tools.features.progression.registry import load_spell_ids
 
 # The first quest pays the Study for Elementary magic and one Elementary spell, whichever school the player picks.
 FIRST_SPELL_VOUCHER = first_spell_stipend()
-CHANTLESS = 'mushoku_tensei:chantless_casting'
 RANK = {r.name: r for r in RANKS}
 
 
@@ -32,7 +33,7 @@ class MageChapter(Chapter):
     accent = (138, 108, 216)
     group = 'mineshoku'
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         b = Book()
         # --- the first steps: Knowledge, a spell, a cast
         b.add(

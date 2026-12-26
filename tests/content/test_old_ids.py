@@ -6,7 +6,7 @@ from tools.core.constants.paths import ROOT
 class NoOldIdTests(unittest.TestCase):
     """Class NoOldId behaves correctly"""
 
-    def test_nothing_in_the_repository_still_uses_the_old_namespace(self):
+    def test_nothing_in_the_repository_still_uses_the_old_namespace(self) -> None:
         old = 'equivalent_' + 'reincarnation:'  # split so that this file does not match itself
         hits = []
         for folder in ('tools', 'tests', 'data', 'pack/overrides/config', 'docs'):

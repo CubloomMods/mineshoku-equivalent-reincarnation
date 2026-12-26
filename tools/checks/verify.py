@@ -125,7 +125,7 @@ class Verifier:
                     elif hit.exists():
                         hit.unlink()
 
-    def run(self) -> 'Report':
+    def run(self) -> Report:
         """Verify and report; generator failures are reported, not raised."""
         report = Report()
         with tempfile.TemporaryDirectory(prefix='verify_') as tmp:

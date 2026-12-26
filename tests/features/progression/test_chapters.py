@@ -6,6 +6,7 @@ import json
 import re
 import unittest
 import zipfile
+from collections.abc import Callable
 
 from tests.support import M
 from tools.core.constants.paths import ROOT
@@ -45,11 +46,11 @@ VANILLA_CRAFTABLE = {
 }  # recipes live in the game, not in mod jars
 
 
-def has_cycle(quests):
+def has_cycle(quests: list) -> object:
     deps = {q.key: q.deps for q in quests}
     state = {}
 
-    def visit(key):
+    def visit(key: str) -> bool:
         if state.get(key) == 'done':
             return False
         if state.get(key) == 'open':
@@ -66,17 +67,17 @@ def has_cycle(quests):
 class ChapterShapeTests(unittest.TestCase):
     """Class ChapterShape behaves correctly"""
 
-    def test_chapter_keys_are_unique(self):
+    def test_chapter_keys_are_unique(self) -> None:
         keys = [c.key for c in ALL]
         self.assertEqual(len(keys), len(set(keys)))
 
-    def test_dependencies_are_acyclic_and_every_chapter_has_a_starting_quest(self):
+    def test_dependencies_are_acyclic_and_every_chapter_has_a_starting_quest(self) -> None:
         for chapter in ALL:
             quests = chapter.quests()
             self.assertFalse(has_cycle(quests), chapter.key)
             self.assertTrue(any(not q.deps for q in quests), '%s has no quest to start from' % chapter.key)
 
-    def test_no_two_quests_share_a_position(self):
+    def test_no_two_quests_share_a_position(self) -> None:
         for chapter in ALL:
             seen = collections.defaultdict(list)
             for q in chapter.quests():
@@ -84,7 +85,7 @@ class ChapterShapeTests(unittest.TestCase):
             clashes = {pos: keys for pos, keys in seen.items() if len(keys) > 1}
             self.assertEqual(clashes, {}, chapter.key)
 
-    def test_every_quest_has_a_task_a_title_and_a_description(self):
+    def test_every_quest_has_a_task_a_title_and_a_description(self) -> None:
         for chapter in ALL:
             for q in chapter.quests():
                 where = '%s/%s' % (chapter.key, q.key)
@@ -92,7 +93,7 @@ class ChapterShapeTests(unittest.TestCase):
                 self.assertTrue(q.title.strip(), where)
                 self.assertTrue(q.desc, where)
 
-    def test_custom_tasks_have_a_milestone_that_completes_them(self):
+    def test_custom_tasks_have_a_milestone_that_completes_them(self) -> None:
         from packwright.features.quests.validate import Problems
         from packwright.shared.ids import quest_id
 
@@ -111,22 +112,22 @@ class ChapterShapeTests(unittest.TestCase):
 class FirstSpellTests(unittest.TestCase):
     """Class FirstSpell behaves correctly"""
 
-    def first_spell_rewards(self):
+    def first_spell_rewards(self) -> object:
         chapter = next(c for c in ALL if c.key == 'path_of_the_mage')
         return next(q for q in chapter.quests() if q.key == 'notes').rewards
 
-    def test_the_reward_is_a_voucher_for_the_first_rank_study_and_one_spell(self):
+    def test_the_reward_is_a_voucher_for_the_first_rank_study_and_one_spell(self) -> None:
         from tools.features.economy.ladder import first_spell_stipend
 
         self.assertEqual([type(r) for r in self.first_spell_rewards()], [M.Voucher])
         self.assertEqual(self.first_spell_rewards()[0].emc, first_spell_stipend())
 
-    def test_the_voucher_cannot_pay_for_the_next_rank(self):
+    def test_the_voucher_cannot_pay_for_the_next_rank(self) -> None:
         from tools.features.economy.ladder import RANKS
 
         self.assertLess(self.first_spell_rewards()[0].emc, RANKS[1].study_total + RANKS[1].spell_price)
 
-    def test_no_quest_forces_a_school_by_teaching_a_spell(self):
+    def test_no_quest_forces_a_school_by_teaching_a_spell(self) -> None:
         for chapter in ALL:
             for q in chapter.quests():
                 self.assertFalse([r for r in q.rewards if isinstance(r, M.Teach)], '%s/%s' % (chapter.key, q.key))
@@ -135,14 +136,14 @@ class FirstSpellTests(unittest.TestCase):
 class RatchetTests(unittest.TestCase):
     """Class Ratchet behaves correctly"""
 
-    def count(self, predicate):
+    def count(self, predicate: Callable) -> object:
         counts = collections.Counter()
         for chapter in ALL:
             for q in chapter.quests():
                 counts[chapter.key] += sum(1 for t in q.tasks if predicate(t))
         return counts
 
-    def test_possession_tasks_do_not_grow(self):
+    def test_possession_tasks_do_not_grow(self) -> None:
         counts = self.count(lambda t: isinstance(t, M.Item) and not t.crafted)
         for chapter, n in counts.items():
             if n:
@@ -152,7 +153,7 @@ class RatchetTests(unittest.TestCase):
                     '%s: new "have the item" task; prefer crafted=True or a detection task' % chapter,
                 )
 
-    def test_manual_checkboxes_do_not_grow_outside_the_guide(self):
+    def test_manual_checkboxes_do_not_grow_outside_the_guide(self) -> None:
         counts = collections.Counter()
         for chapter in ALL:
             counts[chapter.key] = sum(1 for q in chapter.quests() if any(isinstance(t, M.Check) for t in q.tasks))
@@ -163,7 +164,7 @@ class RatchetTests(unittest.TestCase):
                 '%s: new manual checkbox; prefer real gameplay detection' % chapter,
             )
 
-    def test_guide_chapters_are_the_only_all_checkbox_chapters(self):
+    def test_guide_chapters_are_the_only_all_checkbox_chapters(self) -> None:
         for chapter in ALL:
             quests = chapter.quests()
             if all(any(isinstance(t, M.Check) for t in q.tasks) for q in quests):
@@ -175,7 +176,7 @@ class AchievableInSurvivalTests(unittest.TestCase):
     """Class AchievableInSurvival behaves correctly"""
 
     @staticmethod
-    def crafting_results():
+    def crafting_results() -> object:
         found = set()
         for jar in glob.glob(str(ROOT / 'cache' / 'jars' / '*.jar')):
             z = zipfile.ZipFile(jar)
@@ -193,7 +194,7 @@ class AchievableInSurvivalTests(unittest.TestCase):
                             found.add(result.get('id') or result.get('item'))
         return found
 
-    def test_every_crafted_item_task_has_a_crafting_recipe(self):
+    def test_every_crafted_item_task_has_a_crafting_recipe(self) -> None:
         craftable = self.crafting_results() | VANILLA_CRAFTABLE
         for chapter in ALL:
             for q in chapter.quests():
@@ -228,28 +229,28 @@ class DetectionTests(unittest.TestCase):
         'infusion_altar',
     ]
 
-    def tasks(self, chapter_key, quest_key):
+    def tasks(self, chapter_key: str, quest_key: str) -> object:
         chapter = next(c for c in ALL if c.key == chapter_key)
         return next(q for q in chapter.quests() if q.key == quest_key).tasks
 
-    def interactions(self):
+    def interactions(self) -> object:
         return {t.target for c in ALL for q in c.quests() for t in q.tasks if isinstance(t, M.Interact)}
 
-    def test_every_craft_station_must_be_used_not_only_crafted(self):
+    def test_every_craft_station_must_be_used_not_only_crafted(self) -> None:
         self.assertTrue({'mushoku_tensei:' + s for s in self.STATIONS} <= self.interactions())
 
-    def test_station_quests_still_require_crafting_it_first(self):
+    def test_station_quests_still_require_crafting_it_first(self) -> None:
         crafted = {t.item for c in ALL for q in c.quests() for t in q.tasks if isinstance(t, M.Item) and t.crafted}
         for station in self.STATIONS:
             self.assertIn('mushoku_tensei:' + station, crafted)
 
-    def test_lootr_furnace_dragons_bosses_use_real_detection(self):
+    def test_lootr_furnace_dragons_bosses_use_real_detection(self) -> None:
         self.assertEqual([type(t) for t in self.tasks('comfortable_life', 'lootr')], [M.Interact])
         self.assertIn(M.Stat, [type(t) for t in self.tasks('comfortable_life', 'furnace')])
         self.assertEqual([type(t) for t in self.tasks('labyrinths', 'dragons')], [M.Structure])
         self.assertEqual([type(t) for t in self.tasks('labyrinths', 'bosses')], [M.Kill])
 
-    def test_the_nest_the_quest_asks_for_is_the_nest_the_compass_points_at(self):
+    def test_the_nest_the_quest_asks_for_is_the_nest_the_compass_points_at(self) -> None:
         nest = self.tasks('labyrinths', 'dragons')[0].structure
         chapter = next(c for c in ALL if c.key == 'labyrinths')
         compasses = [r.target for q in chapter.quests() for r in q.rewards if isinstance(r, M.Compass)]
@@ -277,18 +278,18 @@ class QuestTextKeyNamesTests(unittest.TestCase):
         )
     ]
 
-    def texts(self):
+    def texts(self) -> object:
         for chapter in ALL:
             for quest in chapter.quests():
                 for line in [quest.title, quest.subtitle or ''] + list(quest.desc):
                     yield '%s/%s' % (chapter.key, quest.key), line
 
-    def test_no_key_letter_or_key_name_is_written_into_the_text(self):
+    def test_no_key_letter_or_key_name_is_written_into_the_text(self) -> None:
         for where, line in self.texts():
             for pattern in self.HARDCODED:
                 self.assertIsNone(pattern.search(line), '%s: %r' % (where, line))
 
-    def test_every_key_substitute_is_a_known_binding(self):
+    def test_every_key_substitute_is_a_known_binding(self) -> None:
         found = 0
         for where, line in self.texts():
             for key in self.SUBSTITUTE.findall(line):
@@ -296,7 +297,7 @@ class QuestTextKeyNamesTests(unittest.TestCase):
                 self.assertIn(key, self.ALLOWED, where)
         self.assertGreater(found, 0)
 
-    def test_every_listed_binding_has_a_language_entry_in_its_mod(self):
+    def test_every_listed_binding_has_a_language_entry_in_its_mod(self) -> None:
         mods = {
             'key.mushoku_tensei.': 'cache/jars/10372391-mushoku_tensei-0.1.0-alpha-m195.jar',
             'key.ftbchunks.': 'cache/jars/10122163-ftb-chunks-neoforge-2101.1.25.jar',

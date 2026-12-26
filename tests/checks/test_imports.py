@@ -33,7 +33,7 @@ print(chr(10).join(opened))
 class ImportsTests(unittest.TestCase):
     """Class Imports behaves correctly"""
 
-    def test_importing_every_tool_opens_no_file(self):
+    def test_importing_every_tool_opens_no_file(self) -> None:
         done = subprocess.run([sys.executable, '-c', PROBE], cwd=ROOT, capture_output=True, text=True, check=False)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(done.stdout.strip(), '')

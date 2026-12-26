@@ -10,6 +10,8 @@ import glob
 import json
 import zipfile
 
+from tools.core.constants.economy import OVERHEAD
+
 
 def _jar() -> str:
     jars = glob.glob('cache/jars/*mushoku_tensei*.jar')
@@ -74,8 +76,6 @@ BANDS = [
 # Crafted from rare parts AND an ingredient that has no EMC (so ProjectE cannot derive it): manual price = sum of parts.
 # archmage_staff = greater_magic_stone 400,000 + diamond_block 73,728 + gold_block 18,432 + echo_shard/amethyst/mage_staff ~ 8,000
 MANUAL = {'mushoku_tensei:archmage_staff': 500_000}
-
-OVERHEAD = 4096  # only used by the report below to sanity-check derived values
 
 
 def rare_prices() -> dict[str, int]:

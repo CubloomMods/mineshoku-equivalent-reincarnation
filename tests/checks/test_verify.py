@@ -10,7 +10,7 @@ GENERATOR = "import pathlib; pathlib.Path('out').mkdir(exist_ok=True); pathlib.P
 class VerifierTests(unittest.TestCase):
     """Class Verifier behaves correctly"""
 
-    def setUp(self):
+    def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
         (self.root / 'gen.py').write_text(GENERATOR)
@@ -18,40 +18,40 @@ class VerifierTests(unittest.TestCase):
         self.generated = self.root / 'out' / 'a.txt'
         self.generated.write_bytes(b'one\n')
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         self._tmp.cleanup()
 
-    def run_verify(self, generators=(('gen.py', ('out',)),)):
+    def run_verify(self, generators: tuple = (('gen.py', ('out',)),)) -> object:
         return verify.Verifier(self.root, generators).run()
 
-    def test_clean_tree_passes(self):
+    def test_clean_tree_passes(self) -> None:
         self.assertTrue(self.run_verify().ok)
 
-    def test_tampered_file_is_named(self):
+    def test_tampered_file_is_named(self) -> None:
         self.generated.write_bytes(b'edited by hand\n')
         report = self.run_verify()
         self.assertFalse(report.ok)
         self.assertEqual(report.differences, ['out/a.txt: differs from generator output'])
 
-    def test_line_endings_are_ignored(self):
+    def test_line_endings_are_ignored(self) -> None:
         self.generated.write_bytes(b'one\r\n')
         self.assertTrue(self.run_verify().ok)
 
-    def test_missing_committed_file_is_reported(self):
+    def test_missing_committed_file_is_reported(self) -> None:
         self.generated.unlink()
         self.assertEqual(self.run_verify().differences, ['out/a.txt: generated but not committed'])
 
-    def test_stale_committed_file_is_reported(self):
+    def test_stale_committed_file_is_reported(self) -> None:
         (self.root / 'out' / 'old.txt').write_text('leftover')
         self.assertEqual(self.run_verify().differences, ['out/old.txt: committed but no longer generated'])
 
-    def test_failing_generator_is_reported_not_raised(self):
+    def test_failing_generator_is_reported_not_raised(self) -> None:
         (self.root / 'bad.py').write_text('raise SystemExit("boom")')
         report = self.run_verify((('bad.py', ('out',)),))
         self.assertFalse(report.ok)
         self.assertIn('bad.py', report.failed_generators[0])
 
-    def test_ignored_folders_are_not_copied_to_scratch(self):
+    def test_ignored_folders_are_not_copied_to_scratch(self) -> None:
         (self.root / 'cache').mkdir()
         (self.root / 'cache' / 'big.jar').write_text('x')
         (self.root / 'probe.py').write_text(
@@ -59,11 +59,11 @@ class VerifierTests(unittest.TestCase):
         )
         self.assertTrue(self.run_verify((('probe.py', ('out',)),)).ok)
 
-    def test_glob_ownership_ignores_unowned_files(self):
+    def test_glob_ownership_ignores_unowned_files(self) -> None:
         (self.root / 'out' / 'hand_made.txt').write_text('not generated')
         self.assertTrue(self.run_verify((('gen.py', ('out/a*.txt',)),)).ok)
 
-    def test_images_are_compared_by_their_pixels_not_their_compression(self):
+    def test_images_are_compared_by_their_pixels_not_their_compression(self) -> None:
         from PIL import Image
 
         for folder, colour, level in (('a', 'red', 0), ('b', 'red', 9), ('c', 'blue', 9)):
@@ -74,7 +74,7 @@ class VerifierTests(unittest.TestCase):
         self.assertEqual(verify.compare_paths(a, b, ('*.png',)), [])
         self.assertEqual(verify.compare_paths(a, c, ('*.png',)), ['art.png: differs from generator output'])
 
-    def test_single_file_ownership(self):
+    def test_single_file_ownership(self) -> None:
         report = self.run_verify((('gen.py', ('out/a.txt',)),))
         self.assertTrue(report.ok)
 

@@ -4,7 +4,7 @@ import unittest
 class ReloadCommandFileTests(unittest.TestCase):
     """Class ReloadCommandFile behaves correctly"""
 
-    def test_the_reload_script_only_contains_valid_commands(self):
+    def test_the_reload_script_only_contains_valid_commands(self) -> None:
         from packwright.features.testing.instance import parse_commands
 
         from tools.core.constants.paths import ROOT

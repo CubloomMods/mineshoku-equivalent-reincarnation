@@ -6,7 +6,7 @@ from pathlib import Path
 from packwright.shared.registry import Registry
 
 from tools.core.constants.paths import DATA
-from tools.features.places.landmarks import HALL
+from tools.core.constants.places import HALL
 
 # Items from our own add-on are not in the item dump but are real.
 OWN_ITEMS = frozenset(
@@ -39,7 +39,7 @@ REMOVED_MOD_NAMESPACES = (
 )
 
 
-def load_registry(data_dir: Path = DATA) -> 'Registry':
+def load_registry(data_dir: Path = DATA) -> Registry:
     """What exists in the game, including the pack's own additions."""
     return Registry.load(
         data_dir, extra_items=OWN_ITEMS, removed_namespaces=REMOVED_MOD_NAMESPACES, extra_structures=OWN_STRUCTURES

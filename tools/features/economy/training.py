@@ -16,10 +16,10 @@ __all__ = ['TrainingPrices', 'table_value', 'training_prices']
 
 
 def training_prices(
-    chapters: Sequence['Chapter'],
+    chapters: Sequence[Chapter],
     floor: int = TRAINING_FLOOR_EMC,
     loot: dict | None = None,
-    emc: 'EmcValues | None' = None,
+    emc: EmcValues | None = None,
     loot_margin: float = TRAINING_MARGIN,
     ranks: dict | None = None,
     code_keep: float = SUMMON_CODE_DROP_KEEP,

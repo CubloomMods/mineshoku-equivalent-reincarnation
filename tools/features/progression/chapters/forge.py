@@ -16,7 +16,7 @@ class ForgeChapter(Chapter):
     accent = (196, 120, 70)
     group = 'mineshoku'
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         b = Book()
         b.add(
             'hearth',

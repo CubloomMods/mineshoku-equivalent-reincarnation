@@ -22,7 +22,7 @@ class TutorialChapter(Chapter):
             )
         ]
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         return [
             Quest(
                 'welcome',

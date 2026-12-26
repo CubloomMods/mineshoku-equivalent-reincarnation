@@ -25,17 +25,17 @@ SUMMON = json.loads((EA_CONFIG_DIR / 'summon.json').read_text(encoding='utf-8'))
 class SummonPolicyTests(unittest.TestCase):
     """Class SummonPolicy behaves correctly"""
 
-    def test_what_the_shop_sells_may_be_summoned(self):
+    def test_what_the_shop_sells_may_be_summoned(self) -> None:
         self.assertEqual(sorted(SUMMON['allowed']), sorted('mushoku_tensei:' + c for c in SUMMONABLE))
 
-    def test_summons_keep_their_loot_but_what_the_mod_adds_in_code_drops_less_often(self):
+    def test_summons_keep_their_loot_but_what_the_mod_adds_in_code_drops_less_often(self) -> None:
         self.assertIs(SUMMON['noLoot'], False)
         (cut,) = SUMMON['lootCuts']
         self.assertEqual(sorted(cut['entities']), sorted('mushoku_tensei:' + c for c in SUMMONABLE))
         self.assertEqual(sorted(cut['items']), sorted(CODE_DROP_ITEMS))
         self.assertEqual(cut['keep'], SUMMON_CODE_DROP_KEEP)
 
-    def test_a_sigil_never_loses_emc_on_average(self):
+    def test_a_sigil_never_loses_emc_on_average(self) -> None:
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
         prices = training_prices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
         for creature in SUMMONABLE:
@@ -47,7 +47,7 @@ class SummonPolicyTests(unittest.TestCase):
             if ENTRIES[creature]['price'] > TRAINING_FLOOR_EMC:
                 self.assertLess(ENTRIES[creature]['price'], prices.expected_loot(creature), creature)
 
-    def test_every_sigil_costs_exactly_the_margin_of_what_it_is_expected_to_give(self):
+    def test_every_sigil_costs_exactly_the_margin_of_what_it_is_expected_to_give(self) -> None:
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
         prices = training_prices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
         for creature in SUMMONABLE:
@@ -57,7 +57,7 @@ class SummonPolicyTests(unittest.TestCase):
                 creature,
             )
 
-    def test_no_kill_bounty_is_more_than_half_of_what_the_creature_is_worth(self):
+    def test_no_kill_bounty_is_more_than_half_of_what_the_creature_is_worth(self) -> None:
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
         prices = training_prices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
         for creature in SUMMONABLE:

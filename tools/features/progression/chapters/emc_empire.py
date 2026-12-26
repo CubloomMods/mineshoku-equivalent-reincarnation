@@ -16,7 +16,7 @@ class EmcEmpireChapter(Chapter):
     accent = (92, 200, 232)
     group = 'emc'
 
-    def quests(self) -> list['Quest']:
+    def quests(self) -> list[Quest]:
         b = Book()
         b.add(
             'basic_collector',
