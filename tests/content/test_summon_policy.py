@@ -10,9 +10,9 @@ from tools.features.economy.data import (
     TRAINING_MARGIN,
 )
 from tools.features.economy.drops import CODE_DROP_ITEMS
-from tools.features.economy.emc_values import EmcValues
 from tools.features.economy.training import TrainingPrices
 from tools.features.progression.chapters import ALL
+from tools.features.progression.rules import emc_values
 from tools.features.shops.make_training import build
 
 RANKS = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8'))
@@ -36,7 +36,7 @@ class SummonPolicyTests(unittest.TestCase):
 
     def test_a_sigil_never_loses_emc_on_average(self):
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
-        prices = TrainingPrices(ALL, loot=loot, emc=EmcValues.load(), ranks=RANKS)
+        prices = TrainingPrices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
         for creature in SUMMONABLE:
             self.assertLessEqual(
                 ENTRIES[creature]['price'],
@@ -48,7 +48,7 @@ class SummonPolicyTests(unittest.TestCase):
 
     def test_every_sigil_costs_exactly_the_margin_of_what_it_is_expected_to_give(self):
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
-        prices = TrainingPrices(ALL, loot=loot, emc=EmcValues.load(), ranks=RANKS)
+        prices = TrainingPrices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
         for creature in SUMMONABLE:
             self.assertEqual(
                 ENTRIES[creature]['price'],
@@ -58,7 +58,7 @@ class SummonPolicyTests(unittest.TestCase):
 
     def test_no_kill_bounty_is_more_than_half_of_what_the_creature_is_worth(self):
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
-        prices = TrainingPrices(ALL, loot=loot, emc=EmcValues.load(), ranks=RANKS)
+        prices = TrainingPrices(ALL, loot=loot, emc=emc_values(), ranks=RANKS)
         for creature in SUMMONABLE:
             if prices.bounty(creature):
                 self.assertLessEqual(

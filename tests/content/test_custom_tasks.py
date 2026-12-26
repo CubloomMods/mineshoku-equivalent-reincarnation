@@ -1,8 +1,9 @@
 import unittest
 
+from packwright.integrations.ftbquests.snbt import task_snbt
+
 from tests.support import M
 from tools.features.progression.chapters import ALL
-from tools.integrations.ftbquests.snbt import task_snbt
 
 
 class CustomTaskTests(unittest.TestCase):

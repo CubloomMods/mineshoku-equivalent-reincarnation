@@ -1,7 +1,8 @@
 import unittest
 
+from packwright.features.quests import model as M
+
 from tests import support  # noqa: F401
-from tools.features.progression import model as M
 from tools.features.progression.chapters import ALL
 
 # (quests, total voucher EMC, deeds) per chapter. The quest book was cut from 202 to 172 quests by merging; every voucher and deed of

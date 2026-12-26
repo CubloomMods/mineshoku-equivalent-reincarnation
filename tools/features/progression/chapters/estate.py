@@ -1,4 +1,4 @@
-from ..model import Chapter, Custom, Deed, Quest, Voucher
+from packwright.features.quests.model import Chapter, Custom, Deed, Quest, Voucher
 
 
 class EstateChapter(Chapter):

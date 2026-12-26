@@ -1,11 +1,13 @@
 import unittest
 
+from packwright.shared.emc_values import EmcValues
+
 from tests.support import M
 from tools.features.economy.data import CHAPTER_WINDOWS, GENERATORS
-from tools.features.economy.emc_values import EmcValues
 from tools.features.economy.model import ChapterWindow
 from tools.features.economy.rewards import RewardSchedule
 from tools.features.progression.chapters import ALL
+from tools.features.progression.rules import emc_values
 
 EMC = EmcValues({'minecraft:bread': 100})
 
@@ -88,12 +90,12 @@ class RealBookTests(unittest.TestCase):
         self.assertGreater(CHAPTER_WINDOWS['transcendence'].start, CHAPTER_WINDOWS['labyrinths'].start)
 
     def test_no_reward_is_paid_before_play_starts(self):
-        real = RewardSchedule(ALL, EmcValues.load(), GENERATORS)
+        real = RewardSchedule(ALL, emc_values(), GENERATORS)
         self.assertGreater(min(e.hour for e in real.events()), 0)
         self.assertTrue(all(minute > 0 for minute, _ in real.lumps()))
 
     def test_every_deed_names_a_known_generator(self):
-        real = RewardSchedule(ALL, EmcValues.load(), GENERATORS)
+        real = RewardSchedule(ALL, emc_values(), GENERATORS)
         self.assertTrue(real.grants())
 
 

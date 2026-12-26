@@ -7,44 +7,27 @@ Exit code 1 if any reference does not exist in the game.
 """
 
 import sys
-from pathlib import Path
+
+from packwright.features.quests.builder import QuestBuilder
+from packwright.features.quests.reward_policy import read_ratchet
+from packwright.features.quests.validate import Problems
+from packwright.integrations.ftbquests.writer import FtbQuestsWriter
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR, QUEST_ART_DIR, QUEST_DIR
-from tools.features.economy.emc_values import EmcValues
-from tools.features.progression import art, configs
+from tools.features.progression import configs
 from tools.features.progression.chapters import ALL as CHAPTERS
 from tools.features.progression.registry import load_registry, load_spell_ids
-from tools.features.progression.reward_policy import RewardPolicy, read_ratchet
-from tools.features.progression.validate import Problems, QuestValidator
-from tools.integrations.ftbquests import snbt
-
-
-def write_text(path: Path, text: str) -> None:
-    """Write a generated file with fixed line endings."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding='utf-8', newline='\n')
+from tools.features.progression.rules import GROUP_TITLES, reward_policy, validator
 
 
 def main() -> int:
+    """Validate and write the book and its configuration."""
     registry, problems = load_registry(), Problems()
-    validator = QuestValidator(registry, problems, spells=load_spell_ids())
-
-    art.clear_stale(QUEST_ART_DIR)
     configs.write_all(EA_CONFIG_DIR, CHAPTERS, registry, problems)
+    writer = FtbQuestsWriter(QUEST_DIR, QUEST_ART_DIR, GROUP_TITLES)
+    QuestBuilder(validator(registry, problems, spells=load_spell_ids()), writer).build(CHAPTERS)
 
-    chapter_dir = QUEST_DIR / 'chapters'
-    for stale in chapter_dir.glob('*') if chapter_dir.is_dir() else []:
-        stale.unlink()
-    for index, chapter in enumerate(CHAPTERS):
-        quests = chapter.quests()
-        validator.check_chapter(chapter, quests)
-        bounds = snbt.MapBounds.around(quests)
-        art.paint(chapter.key, bounds.width, bounds.height, chapter.accent, QUEST_ART_DIR)
-        write_text(chapter_dir / (chapter.key + '.snbt'), snbt.chapter_snbt(index, chapter, quests))
-    write_text(QUEST_DIR / 'data.snbt', snbt.data_snbt())
-    write_text(QUEST_DIR / 'chapter_groups.snbt', snbt.chapter_groups_snbt({c.group for c in CHAPTERS}))
-
-    report = RewardPolicy(EmcValues.load()).check(CHAPTERS)
+    report = reward_policy().check(CHAPTERS)
     ratchet = read_ratchet(DATA / 'reward_ratchet.txt')
     for finding in report.unexpected(ratchet):
         problems.add('reward policy: ' + finding.text)

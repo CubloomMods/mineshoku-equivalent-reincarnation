@@ -5,12 +5,12 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from tools.features.progression.model import Chapter
+    from packwright.features.quests.model import Chapter
+from packwright.features.quests import model as M
 from packwright.integrations.equivalent_access import items, shops
 
 from tools.core.constants.paths import EA_CONFIG_DIR
 from tools.features.economy.data import COMPASS_PLACES
-from tools.features.progression import model as M
 from tools.features.progression.chapters import ALL
 
 

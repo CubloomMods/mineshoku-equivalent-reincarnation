@@ -1,9 +1,9 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from tools.features.progression.model import Quest
-from ..dsl import Book
-from ..model import Chapter, Deed, Item, Voucher
+    from packwright.features.quests.model import Quest
+from packwright.features.quests.dsl import Book
+from packwright.features.quests.model import Chapter, Deed, Item, Voucher
 
 
 class TranscendenceChapter(Chapter):

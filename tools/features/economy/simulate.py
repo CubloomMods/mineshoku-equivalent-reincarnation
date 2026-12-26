@@ -10,13 +10,14 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from tools.features.economy.rewards import RewardSchedule
+    pass
 import sys
 from bisect import bisect_right
 from dataclasses import dataclass
 
 from tools.features.economy.data import ACTIVE_STAGES, BASE_EMC_PER_MINUTE, GENERATORS, HAUL_EFFICIENCY, PLAYSTYLES
 from tools.features.economy.ladder import RANKS, path_cost
+from tools.features.economy.rewards import RewardSchedule
 
 NEVER = float('inf')
 
@@ -148,11 +149,11 @@ class EfficientPlayer:
 
 def reward_schedule() -> 'RewardSchedule':
     """The pack's real reward schedule."""
-    from tools.features.economy.emc_values import EmcValues
     from tools.features.economy.rewards import RewardSchedule
     from tools.features.progression.chapters import ALL
+    from tools.features.progression.rules import emc_values
 
-    return RewardSchedule(ALL, EmcValues.load(), GENERATORS)
+    return RewardSchedule(ALL, emc_values(), GENERATORS)
 
 
 def default_timeline(rewards: bool = True) -> 'Timeline':

@@ -1,4 +1,4 @@
-from ..model import Advancement, Chapter, Compass, Custom, Give, Kill, Quest, Voucher
+from packwright.features.quests.model import Advancement, Chapter, Compass, Custom, Give, Kill, Quest, Voucher
 
 
 class TutorialChapter(Chapter):

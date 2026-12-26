@@ -8,12 +8,13 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from tools.features.economy.emc_values import EmcValues
-    from tools.features.progression.model import Chapter, Quest, Reward
+    from packwright.features.quests.model import Chapter, Quest, Reward
+    from packwright.shared.emc_values import EmcValues
 from dataclasses import dataclass
 
+from packwright.features.quests import model as M
+
 from tools.features.economy.data import CHAPTER_WINDOWS
-from tools.features.progression import model as M
 
 
 @dataclass(frozen=True)

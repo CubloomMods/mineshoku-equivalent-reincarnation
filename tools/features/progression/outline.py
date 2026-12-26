@@ -3,9 +3,10 @@
 import collections
 from pathlib import Path
 
-from tools.features.progression import model as M
+from packwright.features.quests import model as M
+
 from tools.features.progression.chapters import ALL
-from tools.integrations.ftbquests.snbt import GROUP_TITLES
+from tools.features.progression.rules import GROUP_TITLES
 
 
 def main() -> None:

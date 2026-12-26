@@ -1,15 +1,25 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from tools.features.progression.model import Quest
+    from packwright.features.quests.model import Quest
+from packwright.features.quests.dsl import Book
+from packwright.features.quests.model import (
+    Chapter,
+    Check,
+    Compass,
+    Custom,
+    Detection,
+    Give,
+    Item,
+    Kill,
+    Structure,
+    Voucher,
+)
 from packwright.integrations.mushoku_tensei import conditions as when
 
 from tools.features.economy.ladder import RANKS
 from tools.features.places.landmarks import HALL
 from tools.features.progression.registry import load_technique_ids
-
-from ..dsl import Book
-from ..model import Chapter, Check, Compass, Custom, Detection, Give, Item, Kill, Structure, Voucher
 
 TOUKI = 'mushoku_tensei:touki'
 STYLE_SKILLS = ('mushoku_tensei:sword_god_style', 'mushoku_tensei:water_god_style', 'mushoku_tensei:north_god_style')

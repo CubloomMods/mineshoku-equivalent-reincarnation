@@ -1,5 +1,7 @@
 import unittest
 
+from packwright.shared.emc_values import EmcValues
+
 from tests import support  # noqa: F401
 from tools.features.economy.drops import (
     DRAGON_BONE,
@@ -13,7 +15,6 @@ from tools.features.economy.drops import (
     ranks_between,
     stone_drop,
 )
-from tools.features.economy.emc_values import EmcValues
 
 EMC = EmcValues(
     {

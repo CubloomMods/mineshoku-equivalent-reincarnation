@@ -3,12 +3,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from packwright.features.quests.validate import Problems
+
 from tests.support import FakeChapter, small_registry
 from tools.core.constants.paths import EA_CONFIG_DIR
 from tools.features.progression import configs
 from tools.features.progression.chapters import ALL
 from tools.features.progression.registry import load_registry
-from tools.features.progression.validate import Problems
 
 
 class ConfigsTests(unittest.TestCase):

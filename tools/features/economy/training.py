@@ -6,11 +6,12 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from tools.features.economy.emc_values import EmcValues
-    from tools.features.progression.model import Chapter
+    from packwright.features.quests.model import Chapter
+    from packwright.shared.emc_values import EmcValues
+from packwright.features.quests import model as M
+
 from tools.features.economy.data import SUMMON_CODE_DROP_KEEP, TRAINING_FLOOR_EMC, TRAINING_MARGIN
 from tools.features.economy.drops import expected_code_drops
-from tools.features.progression import model as M
 
 
 def table_value(pools: list, emc: 'EmcValues') -> float:

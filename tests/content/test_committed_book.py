@@ -1,9 +1,10 @@
 import re
 import unittest
 
+from packwright.integrations.ftbquests import snbt
+
 from tools.core.constants.paths import QUEST_DIR
 from tools.features.progression.chapters import ALL
-from tools.integrations.ftbquests import snbt
 
 
 # The committed quest files must be exactly what the writer produces (verify.py checks the same from outside).

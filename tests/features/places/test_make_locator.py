@@ -1,6 +1,8 @@
 import json
 import unittest
 
+from packwright.features.quests import model as M
+
 from tools.core.constants.paths import EA_CONFIG_DIR
 from tools.features.economy.data import (
     COMPASS_DANGEROUS_EMC,
@@ -10,7 +12,6 @@ from tools.features.economy.data import (
     COMPASS_PLACES,
 )
 from tools.features.places.make_locator import build, place, targets
-from tools.features.progression import model as M
 from tools.features.progression.chapters import ALL
 
 SHOP = build()

@@ -1,15 +1,17 @@
 import json
 import unittest
 
+from packwright.shared.emc_values import EmcValues
+
 from tests.support import M
 from tools.core.constants.paths import DATA
 from tools.features.economy.data import SUMMONABLE, TRAINING_MARGIN
 from tools.features.economy.drops import GREATER as STONE_GREATER
 from tools.features.economy.drops import HIGH as STONE_HIGH
 from tools.features.economy.drops import LESSER as STONE_LESSER
-from tools.features.economy.emc_values import EmcValues
 from tools.features.economy.training import TrainingPrices, table_value
 from tools.features.progression.chapters import ALL
+from tools.features.progression.rules import emc_values
 from tools.features.shops.make_training import build
 
 RANKS = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8'))
@@ -122,7 +124,7 @@ class LootPriceTests(unittest.TestCase):
 
     def test_a_sigil_never_costs_less_than_the_creature_is_expected_to_drop(self):
         loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8'))
-        emc = EmcValues.load()
+        emc = emc_values()
         prices = TrainingPrices(ALL, loot=loot, emc=emc, ranks=RANKS)
         for creature in SUMMONABLE:
             self.assertGreaterEqual(

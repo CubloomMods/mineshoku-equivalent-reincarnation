@@ -22,6 +22,7 @@ ignore = ["E501", "UP031", "E402"]
 quote-style = "single"
 
 [tool.mypy]
+mypy_path = "../Packwright"
 files = ["tools"]
 disallow_untyped_defs = true
 disallow_incomplete_defs = true

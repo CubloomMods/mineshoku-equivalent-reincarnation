@@ -8,17 +8,18 @@ from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from tools.features.progression.model import Chapter
+    from packwright.features.quests.model import Chapter
 import json
 
 from packwright.integrations.equivalent_access import items, shops
+from packwright.shared.emc_values import EmcValues
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.data import SUMMON_CODE_DROP_KEEP, SUMMONABLE, TRAINING_CATEGORIES, TRAINING_UNLOCK_KILLS
 from tools.features.economy.drops import code_drop_chances
-from tools.features.economy.emc_values import EmcValues
 from tools.features.economy.training import TrainingPrices
 from tools.features.progression.chapters import ALL
+from tools.features.progression.rules import emc_values
 
 
 def display_name(creature: str) -> str:
@@ -54,7 +55,7 @@ def build(
 ) -> dict:
     """The Training shop."""
     loot = json.loads((DATA / 'mob_loot.json').read_text(encoding='utf-8')) if loot is None else loot
-    emc = EmcValues.load() if emc is None else emc
+    emc = emc_values() if emc is None else emc
     ranks = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8')) if ranks is None else ranks
     prices = TrainingPrices(chapters, loot=loot, emc=emc, ranks=ranks)
     entries = []

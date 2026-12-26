@@ -3,7 +3,7 @@ import unittest
 
 from tools.core.constants.paths import DATA
 from tools.features.economy.data import SUMMONABLE, TRAINING_CATEGORIES, TRAINING_FLOOR_EMC, TRAINING_UNLOCK_KILLS
-from tools.features.economy.emc_values import EmcValues
+from tools.features.progression.rules import emc_values
 from tools.features.shops.make_training import build, drop_lines, item_name
 
 RANKS = json.loads((DATA / 'mob_ranks.json').read_text(encoding='utf-8'))
@@ -45,7 +45,7 @@ class ShopTests(unittest.TestCase):
 class TooltipTests(unittest.TestCase):
     """Class Tooltip behaves correctly"""
 
-    EMC = EmcValues.load()
+    EMC = emc_values()
 
     def test_a_goblin_says_how_often_it_may_drop_a_stone(self):
         lines = drop_lines('goblin', RANKS['mushoku_tensei:goblin'], self.EMC)

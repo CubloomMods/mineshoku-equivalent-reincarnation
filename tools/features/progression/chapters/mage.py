@@ -2,15 +2,14 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from tools.features.progression.model import Quest
+    from packwright.features.quests.model import Quest
+from packwright.features.quests.dsl import Book
+from packwright.features.quests.model import Chapter, Custom, Deed, Detection, Give, Interact, Item, Kill, Voucher
 from packwright.integrations.mushoku_tensei import conditions as when
 from packwright.integrations.mushoku_tensei.native_rules import NORMAL_SCHOOLS
 
 from tools.features.economy.ladder import RANKS, first_spell_stipend
 from tools.features.progression.registry import load_spell_ids
-
-from ..dsl import Book
-from ..model import Chapter, Custom, Deed, Detection, Give, Interact, Item, Kill, Voucher
 
 # The first quest pays the Study for Elementary magic and one Elementary spell, whichever school the player picks.
 FIRST_SPELL_VOUCHER = first_spell_stipend()

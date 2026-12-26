@@ -1,4 +1,4 @@
-from ..model import Chapter, Quest
+from packwright.features.quests.model import Chapter, Quest
 
 
 class WelcomeChapter(Chapter):

@@ -12,7 +12,7 @@ read here: SCALES_PER_KILL is an input, marked assumed, to be replaced by a meas
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from tools.features.economy.emc_values import EmcValues
+    from packwright.shared.emc_values import EmcValues
 
 RANK_ORDER = ('F', 'E', 'D', 'C', 'B', 'A', 'S')
 
