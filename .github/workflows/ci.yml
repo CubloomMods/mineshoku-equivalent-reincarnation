@@ -62,3 +62,14 @@ jobs:
       - name: Release rule (every mod comes from CurseForge)
         if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.head_ref, 'release/')
         run: python -m tools.checks.check_release
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: pack
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ github.ref_name }}
+      run_id: ${{ github.run_id }}
