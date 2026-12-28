@@ -1,0 +1,273 @@
+{
+ "name": "Doldia village",
+ "template": "doldia.nbt",
+ "residents": {
+  "gustav": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Chief Gustav\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:jungle\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     33,
+     12,
+     19
+    ]
+   ]
+  },
+  "gyes": {
+   "entity": "minecraft:iron_golem",
+   "nbt": "{CustomName:'\"Gyes\"'}",
+   "respawnSeconds": 1200,
+   "homeRadius": 16,
+   "dropLoot": false,
+   "at": [
+    [
+     31,
+     12,
+     29
+    ]
+   ]
+  },
+  "beastfolk": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Doldia Villager\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:jungle\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     13,
+     9,
+     28
+    ],
+    [
+     55,
+     8,
+     27
+    ],
+    [
+     14,
+     7,
+     46
+    ],
+    [
+     31,
+     10,
+     42
+    ],
+    [
+     29,
+     1,
+     36
+    ],
+    [
+     47,
+     1,
+     36
+    ],
+    [
+     25,
+     1,
+     31
+    ]
+   ]
+  },
+  "holy_beast": {
+   "entity": "minecraft:wolf",
+   "nbt": "{CustomName:'\"Holy Beast\"'}",
+   "respawnSeconds": 1200,
+   "homeRadius": 12,
+   "dropLoot": false,
+   "at": [
+    [
+     32,
+     12,
+     29
+    ]
+   ]
+  },
+  "hound": {
+   "entity": "minecraft:wolf",
+   "nbt": "{CustomName:'\"Village Wolf\"'}",
+   "respawnSeconds": 1200,
+   "homeRadius": 8,
+   "dropLoot": false,
+   "at": [
+    [
+     23,
+     1,
+     37
+    ],
+    [
+     41,
+     1,
+     48
+    ]
+   ]
+  }
+ },
+ "loot": {
+  "food": {
+   "table": "steadings:doldia/food",
+   "at": [
+    [
+     12,
+     9,
+     28
+    ],
+    [
+     56,
+     8,
+     29
+    ],
+    [
+     23,
+     1,
+     57
+    ]
+   ]
+  },
+  "hunt": {
+   "table": "steadings:doldia/hunt",
+   "at": [
+    [
+     17,
+     7,
+     46
+    ],
+    [
+     34,
+     10,
+     45
+    ],
+    [
+     56,
+     8,
+     33
+    ]
+   ]
+  },
+  "supplies": {
+   "table": "steadings:doldia/supplies",
+   "at": [
+    [
+     29,
+     12,
+     18
+    ]
+   ]
+  },
+  "treasure": {
+   "table": "steadings:doldia/treasure",
+   "at": [
+    [
+     56,
+     18,
+     50
+    ]
+   ]
+  }
+ },
+ "anchor": {
+  "at": [
+   36,
+   14,
+   26
+  ],
+  "block": "keep",
+  "hardness": 20
+ },
+ "biomes": [
+  "mushoku_tensei:great_forest",
+  "mushoku_tensei:great_forest_grove"
+ ],
+ "spacing": 24,
+ "reactions": {
+  "attacked": [
+   {
+    "cooldownSeconds": 30,
+    "then": [
+     {
+      "do": "say",
+      "text": "An intruder!",
+      "speaker": "gustav"
+     },
+     {
+      "do": "favor",
+      "amount": -10
+     },
+     {
+      "do": "attack",
+      "who": [
+       "gyes",
+       "holy_beast",
+       "hound"
+      ],
+      "seconds": 60
+     },
+     {
+      "do": "flee",
+      "who": [
+       "beastfolk"
+      ],
+      "seconds": 60
+     }
+    ]
+   }
+  ],
+  "died": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -30
+     },
+     {
+      "do": "say",
+      "text": "{player} has spilled blood here.",
+      "speaker": "gustav"
+     }
+    ]
+   }
+  ],
+  "destroyed": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -100
+     },
+     {
+      "do": "say",
+      "text": "{player} has brought ruin on {landmark}!",
+      "to": "all"
+     },
+     {
+      "do": "attack",
+      "who": [
+       "gyes",
+       "holy_beast",
+       "hound"
+      ],
+      "seconds": 300
+     },
+     {
+      "do": "flee",
+      "who": [
+       "beastfolk"
+      ],
+      "seconds": 300
+     }
+    ]
+   }
+  ]
+ }
+}

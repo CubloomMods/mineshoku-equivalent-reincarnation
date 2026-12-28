@@ -1,0 +1,118 @@
+{
+ "name": "Dragon God's monument",
+ "template": "dragon_monument.nbt",
+ "residents": {
+  "orsted": {
+   "entity": "mushoku_tensei:orsted",
+   "homeRadius": 12,
+   "respawnSeconds": 3600,
+   "protectFrom": [
+    "environment"
+   ],
+   "at": [
+    [
+     20,
+     4,
+     24
+    ]
+   ]
+  }
+ },
+ "loot": {
+  "treasure": {
+   "table": "steadings:dragon_monument/treasure",
+   "at": [
+    [
+     20,
+     4,
+     16
+    ]
+   ]
+  },
+  "supplies": {
+   "table": "steadings:dragon_monument/supplies",
+   "at": [
+    [
+     20,
+     1,
+     34
+    ]
+   ]
+  }
+ },
+ "anchor": {
+  "at": [
+   20,
+   7,
+   22
+  ],
+  "block": "keep",
+  "hardness": 20
+ },
+ "biomes": [
+  "mushoku_tensei:red_wyrm_jaw"
+ ],
+ "spacing": 24,
+ "reactions": {
+  "attacked": [
+   {
+    "cooldownSeconds": 30,
+    "then": [
+     {
+      "do": "say",
+      "text": "You would raise a hand to me?",
+      "speaker": "orsted"
+     },
+     {
+      "do": "favor",
+      "amount": -10
+     },
+     {
+      "do": "attack",
+      "who": [
+       "orsted"
+      ],
+      "seconds": 60
+     }
+    ]
+   }
+  ],
+  "died": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -30
+     },
+     {
+      "do": "say",
+      "text": "{player} has spilled blood here.",
+      "speaker": "orsted"
+     }
+    ]
+   }
+  ],
+  "destroyed": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -100
+     },
+     {
+      "do": "say",
+      "text": "{player} has brought ruin on {landmark}!",
+      "to": "all"
+     },
+     {
+      "do": "attack",
+      "who": [
+       "orsted"
+      ],
+      "seconds": 600
+     }
+    ]
+   }
+  ]
+ }
+}

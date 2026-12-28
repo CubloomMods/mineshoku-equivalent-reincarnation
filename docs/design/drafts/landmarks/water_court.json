@@ -1,0 +1,203 @@
+{
+ "name": "Water God court",
+ "template": "water_court.nbt",
+ "residents": {
+  "master": {
+   "entity": "minecraft:vindicator",
+   "nbt": "{CustomName:'\"Water God Disciple Master\"'}",
+   "respawnSeconds": 1200,
+   "homeRadius": 8,
+   "dropLoot": false,
+   "combat": "defensive",
+   "at": [
+    [
+     19,
+     2,
+     15
+    ]
+   ]
+  },
+  "disciple": {
+   "entity": "minecraft:vindicator",
+   "nbt": "{CustomName:'\"Water God Disciple\"'}",
+   "respawnSeconds": 1200,
+   "homeRadius": 8,
+   "dropLoot": false,
+   "combat": "defensive",
+   "at": [
+    [
+     14,
+     2,
+     20
+    ],
+    [
+     24,
+     2,
+     20
+    ],
+    [
+     19,
+     2,
+     25
+    ]
+   ]
+  },
+  "watcher": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Spectator\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     6,
+     2,
+     20
+    ],
+    [
+     32,
+     2,
+     20
+    ],
+    [
+     19,
+     2,
+     35
+    ]
+   ]
+  }
+ },
+ "loot": {
+  "training": {
+   "table": "steadings:water_court/training",
+   "at": [
+    [
+     7,
+     2,
+     11
+    ],
+    [
+     31,
+     2,
+     29
+    ]
+   ]
+  },
+  "food": {
+   "table": "steadings:water_court/food",
+   "at": [
+    [
+     10,
+     2,
+     32
+    ]
+   ]
+  },
+  "treasure": {
+   "table": "steadings:water_court/treasure",
+   "at": [
+    [
+     29,
+     2,
+     9
+    ]
+   ]
+  }
+ },
+ "anchor": {
+  "at": [
+   19,
+   5,
+   1
+  ],
+  "block": "keep",
+  "hardness": 20
+ },
+ "biomes": [
+  "mushoku_tensei:millis_lakeland",
+  "mushoku_tensei:asura_farmlands"
+ ],
+ "spacing": 24,
+ "yOffset": -1,
+ "reactions": {
+  "attacked": [
+   {
+    "cooldownSeconds": 30,
+    "then": [
+     {
+      "do": "say",
+      "text": "Then answer with your blade.",
+      "speaker": "master"
+     },
+     {
+      "do": "favor",
+      "amount": -10
+     },
+     {
+      "do": "attack",
+      "who": [
+       "master",
+       "disciple"
+      ],
+      "seconds": 60
+     },
+     {
+      "do": "flee",
+      "who": [
+       "watcher"
+      ],
+      "seconds": 60
+     }
+    ]
+   }
+  ],
+  "died": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -30
+     },
+     {
+      "do": "say",
+      "text": "{player} has spilled blood here.",
+      "speaker": "master"
+     }
+    ]
+   }
+  ],
+  "destroyed": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -100
+     },
+     {
+      "do": "say",
+      "text": "{player} has brought ruin on {landmark}!",
+      "to": "all"
+     },
+     {
+      "do": "attack",
+      "who": [
+       "master",
+       "disciple"
+      ],
+      "seconds": 300
+     },
+     {
+      "do": "flee",
+      "who": [
+       "watcher"
+      ],
+      "seconds": 300
+     }
+    ]
+   }
+  ]
+ }
+}

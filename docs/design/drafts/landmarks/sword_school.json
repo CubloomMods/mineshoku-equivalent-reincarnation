@@ -1,0 +1,236 @@
+{
+ "name": "Sword school",
+ "template": "sword_school.nbt",
+ "residents": {
+  "ghislaine": {
+   "entity": "mushoku_tensei:ghislaine",
+   "homeRadius": 10,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     28,
+     1,
+     31
+    ]
+   ]
+  },
+  "student": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Sword Student\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     24,
+     1,
+     29
+    ],
+    [
+     32,
+     1,
+     34
+    ],
+    [
+     29,
+     1,
+     9
+    ],
+    [
+     27,
+     1,
+     15
+    ]
+   ]
+  },
+  "steward": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Steward\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     13,
+     1,
+     19
+    ]
+   ]
+  },
+  "cook": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Cook\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     9,
+     1,
+     13
+    ]
+   ]
+  }
+ },
+ "loot": {
+  "food": {
+   "table": "steadings:sword_school/food",
+   "at": [
+    [
+     9,
+     1,
+     9
+    ],
+    [
+     17,
+     1,
+     9
+    ]
+   ]
+  },
+  "training": {
+   "table": "steadings:sword_school/training",
+   "at": [
+    [
+     6,
+     1,
+     31
+    ],
+    [
+     35,
+     1,
+     17
+    ]
+   ]
+  },
+  "supplies": {
+   "table": "steadings:sword_school/supplies",
+   "at": [
+    [
+     34,
+     1,
+     6
+    ]
+   ]
+  },
+  "treasure": {
+   "table": "steadings:sword_school/treasure",
+   "at": [
+    [
+     11,
+     5,
+     9
+    ]
+   ]
+  }
+ },
+ "anchor": {
+  "at": [
+   13,
+   5,
+   41
+  ],
+  "block": "keep",
+  "hardness": 20
+ },
+ "biomes": [
+  "mushoku_tensei:fittoa_meadow",
+  "mushoku_tensei:fittoa_woods",
+  "mushoku_tensei:asura_farmlands",
+  "mushoku_tensei:asura_woodland"
+ ],
+ "spacing": 24,
+ "reactions": {
+  "attacked": [
+   {
+    "cooldownSeconds": 30,
+    "then": [
+     {
+      "do": "say",
+      "text": "Lower that hand.",
+      "speaker": "ghislaine"
+     },
+     {
+      "do": "favor",
+      "amount": -10
+     },
+     {
+      "do": "attack",
+      "who": [
+       "ghislaine"
+      ],
+      "seconds": 60
+     },
+     {
+      "do": "flee",
+      "who": [
+       "student",
+       "steward",
+       "cook"
+      ],
+      "seconds": 60
+     }
+    ]
+   }
+  ],
+  "died": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -30
+     },
+     {
+      "do": "say",
+      "text": "{player} has spilled blood here.",
+      "speaker": "ghislaine"
+     }
+    ]
+   }
+  ],
+  "destroyed": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -100
+     },
+     {
+      "do": "say",
+      "text": "{player} has brought ruin on {landmark}!",
+      "to": "all"
+     },
+     {
+      "do": "attack",
+      "who": [
+       "ghislaine"
+      ],
+      "seconds": 300
+     },
+     {
+      "do": "flee",
+      "who": [
+       "student",
+       "steward",
+       "cook"
+      ],
+      "seconds": 300
+     }
+    ]
+   }
+  ]
+ }
+}
