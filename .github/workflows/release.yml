@@ -1,0 +1,60 @@
+name: release
+
+# Publishes the ZIP that CI built and tested for a tag as a GitHub release. Nothing is rebuilt, so the release holds exactly what was tested.
+# CI calls it when a `v*` tag is pushed. Run it by hand to release a tag that has none.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: The version tag, such as v0.1.0
+        required: true
+        type: string
+      run_id:
+        description: The CI run holding the ZIP
+        required: false
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The version tag, such as v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      RUN_ID: ${{ inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+
+      - name: Download the tested ZIP
+        run: |
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh run list --workflow ci.yml --branch "$TAG" --event push --status success --commit "$(git rev-parse HEAD)" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          fi
+          test -n "$RUN_ID" || { echo "no successful CI run for $TAG"; exit 1; }
+          gh run download "$RUN_ID" --name modpack --dir release
+          cd release
+          sha256sum ./*.zip | tee SHA256SUMS
+
+      - name: Release notes from the changelog
+        run: |
+          awk -v version="${TAG#v}" '/^## /{found = ($2 == version); next} found' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has no section for ${TAG#v}"; exit 1; }
+
+      - name: Publish release
+        run: |
+          gh release create "$TAG" release/*.zip release/SHA256SUMS --verify-tag \
+            --title "Mineshoku - Equivalent Reincarnation ${TAG#v}" --notes-file notes.md

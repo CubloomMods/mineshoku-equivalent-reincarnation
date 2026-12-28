@@ -62,5 +62,7 @@ assets/              cover art (original)
 | docs/history/ | reports of the earlier 52-mod beta, kept for the record (not current) |
 | CHANGELOG.md | release notes |
 
+Pushing a `v*` tag publishes a GitHub release with the ZIP. For a tag without one, run the `release` workflow with the tag. Uploading to CurseForge is manual.
+
 ## License
 The pack's own files (configs, scripts, generators, art, documentation) are MIT, see [LICENSE](LICENSE). The mods it installs have their own licenses and are never included in this repository or in the ZIP.
