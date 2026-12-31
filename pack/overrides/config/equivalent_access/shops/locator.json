@@ -44,7 +44,7 @@
    }
   },
   {
-   "id": "steadings__sword_school",
+   "id": "steadings__sword_god_dojo",
    "category": "places",
    "name": "Sword God Dojo",
    "note": "Compass",
@@ -55,7 +55,7 @@
     "id": "equivalent_access:surveyor_compass",
     "count": 1,
     "components": {
-     "equivalent_access:locate": "steadings:sword_school"
+     "equivalent_access:locate": "steadings:sword_god_dojo"
     }
    }
   },

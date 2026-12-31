@@ -1,6 +1,6 @@
 {
  "name": "Sword God dojo",
- "template": "sword_school.nbt",
+ "template": "sword_god_dojo.nbt",
  "residents": {
   "ghislaine": {
    "entity": "mushoku_tensei:ghislaine",
@@ -138,7 +138,7 @@
  },
  "loot": {
   "food": {
-   "table": "steadings:sword_school/food",
+   "table": "steadings:sword_god_dojo/food",
    "at": [
     [
      11,
@@ -153,7 +153,7 @@
    ]
   },
   "training": {
-   "table": "steadings:sword_school/training",
+   "table": "steadings:sword_god_dojo/training",
    "at": [
     [
      13,
@@ -168,7 +168,7 @@
    ]
   },
   "supplies": {
-   "table": "steadings:sword_school/supplies",
+   "table": "steadings:sword_god_dojo/supplies",
    "at": [
     [
      15,
@@ -178,7 +178,7 @@
    ]
   },
   "treasure": {
-   "table": "steadings:sword_school/treasure",
+   "table": "steadings:sword_god_dojo/treasure",
    "at": [
     [
      9,
@@ -188,7 +188,7 @@
    ]
   },
   "forge": {
-   "table": "steadings:sword_school/forge",
+   "table": "steadings:sword_god_dojo/forge",
    "at": [
     [
      30,
@@ -203,7 +203,7 @@
    ]
   },
   "weapons": {
-   "table": "steadings:sword_school/weapons",
+   "table": "steadings:sword_god_dojo/weapons",
    "at": [
     [
      34,
@@ -213,7 +213,7 @@
    ]
   },
   "bedroom": {
-   "table": "steadings:sword_school/bedroom",
+   "table": "steadings:sword_god_dojo/bedroom",
    "at": [
     [
      14,

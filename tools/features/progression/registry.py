@@ -6,7 +6,7 @@ from pathlib import Path
 from packwright.shared.registry import Registry
 
 from tools.core.constants.paths import DATA
-from tools.core.constants.places import SWORD_SCHOOL
+from tools.core.constants.places import SWORD_GOD_DOJO
 
 # Items from our own add-on are not in the item dump but are real.
 OWN_ITEMS = frozenset(
@@ -20,7 +20,7 @@ OWN_ITEMS = frozenset(
 )
 
 # Landmarks this pack gives Steadings (config/steadings/landmarks) are not in the structure dump but are real.
-OWN_STRUCTURES = frozenset({SWORD_SCHOOL})
+OWN_STRUCTURES = frozenset({SWORD_GOD_DOJO})
 
 # Removed on purpose (adventure focus, no machine mods). Their ids must never appear in the dumps.
 REMOVED_MOD_NAMESPACES = (

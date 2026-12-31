@@ -22,7 +22,7 @@
 				{id: "2ACA98226BD53E5F", type: "item", item: {id: "minecraft:stone_sword"}, only_from_crafting: true}
 			]
 			rewards: [
-				{id: "0CC1618E999D94AD", type: "item", item: {id: "equivalent_access:surveyor_compass", count: 1, components: {"equivalent_access:locate": "steadings:sword_school"}}}
+				{id: "0CC1618E999D94AD", type: "item", item: {id: "equivalent_access:surveyor_compass", count: 1, components: {"equivalent_access:locate": "steadings:sword_god_dojo"}}}
 			]
 		}
 		{
@@ -61,7 +61,7 @@
 			id: "6078492C518D0BA2"
 			dependencies: ["363BA25759A25756"]
 			tasks: [
-				{id: "580A801DE9BFA4D1", type: "structure", structure: "steadings:sword_school"}
+				{id: "580A801DE9BFA4D1", type: "structure", structure: "steadings:sword_god_dojo"}
 			]
 			rewards: [
 			]

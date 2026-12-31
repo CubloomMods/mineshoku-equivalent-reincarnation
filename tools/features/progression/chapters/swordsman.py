@@ -9,7 +9,7 @@ from packwright.features.quests.model import Chapter, Check, Custom, Detection, 
 from packwright.integrations.equivalent_access.rewards import Compass, Voucher
 from packwright.integrations.mushoku_tensei import conditions as when
 
-from tools.core.constants.places import SWORD_SCHOOL
+from tools.core.constants.places import SWORD_GOD_DOJO
 from tools.features.economy.ladder import RANKS
 from tools.features.progression.registry import load_technique_ids
 
@@ -43,7 +43,7 @@ class SwordsmanChapter(Chapter):
                 'Craft a sword. You do not need a forged one yet: the Forge chapter shows how to make a better blade.',
                 'The compass you get for it points to a Sword God dojo, where swordsmen practise. Right-click it to see which way to go.',
             ],
-            rewards=[Compass(SWORD_SCHOOL)],
+            rewards=[Compass(SWORD_GOD_DOJO)],
             subtitle='Begin',
         )
         b.add(
@@ -78,7 +78,7 @@ class SwordsmanChapter(Chapter):
             0,
             1,
             ['blade'],
-            tasks=[Structure(SWORD_SCHOOL)],
+            tasks=[Structure(SWORD_GOD_DOJO)],
             desc=[
                 'A Sword God dojo stands here and there in the meadows and woods of Fittoa and Asura, and in the Shirone hills. Follow the compass from "Take Up a Blade"; if you lose it, the Codex sells another.',
                 'Ghislaine, the Sword King, teaches there. Once your Battle Aura is awake, hold a sword and right-click her: she teaches the Sword God Style up to 100 proficiency for iron or gold ingots, and wants a minute of rest between lessons. Higher forms need an Intermediate aura.',

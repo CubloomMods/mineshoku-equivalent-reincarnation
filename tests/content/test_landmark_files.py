@@ -30,8 +30,8 @@ class LandmarkFilesTests(unittest.TestCase):
         for name, landmark in LANDMARKS.items():
             self.assertGreater(landmark['noMonsterSpawns'], 0, name)
 
-    def test_the_sword_teacher_lives_at_the_sword_school(self) -> None:
-        self.assertEqual(LANDMARKS['sword_school']['residents']['ghislaine']['entity'], 'mushoku_tensei:ghislaine')
+    def test_the_sword_teacher_lives_at_the_sword_god_dojo(self) -> None:
+        self.assertEqual(LANDMARKS['sword_god_dojo']['residents']['ghislaine']['entity'], 'mushoku_tensei:ghislaine')
 
 
 if __name__ == '__main__':
