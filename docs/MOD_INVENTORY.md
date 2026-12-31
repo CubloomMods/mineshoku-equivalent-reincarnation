@@ -34,7 +34,7 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 | Mod | File | projectID | fileID | Side |
 |---|---|---|---|---|
 | Equivalent Access | equivalent_access-0.1.0.jar | 1895762 | 10536970 | both |
-| Steadings | steadings-0.1.0.jar | 1895675 | 10536345 | both |
+| Steadings | steadings-neoforge-1.21.1-0.4.2.jar | 1895675 | 10754065 | both |
 
 ## perf - Rendering/memory: Sodium, Iris, ImmediatelyFast, Entity Culling, FerriteCore, ModernFix
 

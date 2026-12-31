@@ -4,7 +4,7 @@
  "residents": {
   "ghislaine": {
    "entity": "mushoku_tensei:ghislaine",
-   "homeRadius": 10,
+   "homeRadius": 12,
    "respawnSeconds": 1200,
    "protectFrom": [
     "hostile_mobs",
@@ -12,9 +12,9 @@
    ],
    "at": [
     [
-     28,
+     30,
      1,
-     31
+     23
     ]
    ]
   },
@@ -29,24 +29,19 @@
    ],
    "at": [
     [
-     24,
+     26,
      1,
-     29
+     23
     ],
     [
-     32,
+     34,
      1,
-     34
+     23
     ],
     [
-     29,
+     35,
      1,
-     9
-    ],
-    [
-     27,
-     1,
-     15
+     12
     ]
    ]
   },
@@ -83,6 +78,62 @@
      13
     ]
    ]
+  },
+  "blacksmith": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Blacksmith\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     31,
+     1,
+     34
+    ]
+   ]
+  },
+  "eris": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Eris\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     28,
+     1,
+     23
+    ]
+   ]
+  },
+  "gatekeeper": {
+   "entity": "minecraft:iron_golem",
+   "nbt": "{CustomName:'\"Gate Golem\"'}",
+   "homeRadius": 12,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs"
+   ],
+   "dropLoot": false,
+   "at": [
+    [
+     11,
+     1,
+     39
+    ],
+    [
+     15,
+     1,
+     39
+    ]
+   ]
   }
  },
  "loot": {
@@ -92,10 +143,10 @@
     [
      9,
      1,
-     9
+     8
     ],
     [
-     17,
+     8,
      1,
      9
     ]
@@ -105,14 +156,14 @@
    "table": "steadings:sword_school/training",
    "at": [
     [
-     6,
-     1,
-     31
+     11,
+     9,
+     10
     ],
     [
-     35,
+     8,
      1,
-     17
+     15
     ]
    ]
   },
@@ -120,9 +171,9 @@
    "table": "steadings:sword_school/supplies",
    "at": [
     [
-     34,
-     1,
-     6
+     13,
+     9,
+     10
     ]
    ]
   },
@@ -130,8 +181,48 @@
    "table": "steadings:sword_school/treasure",
    "at": [
     [
-     11,
-     5,
+     7,
+     9,
+     15
+    ]
+   ]
+  },
+  "forge": {
+   "table": "steadings:sword_school/forge",
+   "at": [
+    [
+     28,
+     1,
+     37
+    ],
+    [
+     34,
+     1,
+     36
+    ]
+   ]
+  },
+  "weapons": {
+   "table": "steadings:sword_school/weapons",
+   "at": [
+    [
+     32,
+     1,
+     37
+    ]
+   ]
+  },
+  "bedroom": {
+   "table": "steadings:sword_school/bedroom",
+   "at": [
+    [
+     12,
+     9,
+     9
+    ],
+    [
+     16,
+     9,
      9
     ]
    ]
@@ -140,8 +231,8 @@
  "anchor": {
   "at": [
    13,
-   5,
-   41
+   1,
+   30
   ],
   "block": "keep",
   "hardness": 20
@@ -150,8 +241,14 @@
   "mushoku_tensei:fittoa_meadow",
   "mushoku_tensei:fittoa_woods",
   "mushoku_tensei:asura_farmlands",
-  "mushoku_tensei:asura_woodland"
+  "mushoku_tensei:asura_woodland",
+  "mushoku_tensei:shirone_hills"
  ],
+ "step": "strongholds",
+ "clear": {
+  "above": 10,
+  "sides": 4
+ },
  "spacing": 24,
  "reactions": {
   "attacked": [
@@ -170,7 +267,8 @@
      {
       "do": "attack",
       "who": [
-       "ghislaine"
+       "ghislaine",
+       "gatekeeper"
       ],
       "seconds": 60
      },
@@ -179,7 +277,9 @@
       "who": [
        "student",
        "steward",
-       "cook"
+       "cook",
+       "blacksmith",
+       "eris"
       ],
       "seconds": 60
      }
@@ -216,7 +316,8 @@
      {
       "do": "attack",
       "who": [
-       "ghislaine"
+       "ghislaine",
+       "gatekeeper"
       ],
       "seconds": 300
      },
@@ -225,12 +326,15 @@
       "who": [
        "student",
        "steward",
-       "cook"
+       "cook",
+       "blacksmith",
+       "eris"
       ],
       "seconds": 300
      }
     ]
    }
   ]
- }
+ },
+ "noMonsterSpawns": 48
 }

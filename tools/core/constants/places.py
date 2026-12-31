@@ -1,3 +1,3 @@
 """Ids of the places this pack names."""
 
-HALL = 'steadings:training_hall'
+SWORD_SCHOOL = 'steadings:sword_school'

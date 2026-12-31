@@ -26,7 +26,7 @@ This pack is one of three repositories. Building the pack needs only this one pl
 |---|---|
 | **mineshoku-equivalent-reincarnation** (this one) | The pack: mod list, configs, KubeJS, generated quests and economy, and the tools that generate them. |
 | [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our reusable ProjectE add-on (Codex, Estate, shops, vouchers, milestones). A separate mod with its own releases: the pack locks one CurseForge file in `pack/mods.lock.json`. |
-| [Steadings](https://github.com/CubloomMods/Steadings) | Our resident-home mod, used for the Training Hall. Released and locked the same way. |
+| [Steadings](https://github.com/CubloomMods/Steadings) | Our resident-home mod, used for the sword school. Released and locked the same way. |
 | [Packwright](https://github.com/CubloomMods/Packwright) | The generic tool that resolves the mod list, writes the lock file and builds the CurseForge ZIP. |
 
 ## Build from source

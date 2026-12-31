@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:crimson_katana",
+     "weight": 65
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:wyrmfang",
+     "weight": 25
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:mirror_blade",
+     "weight": 10
+    }
+   ]
+  }
+ ]
+}

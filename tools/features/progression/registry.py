@@ -6,7 +6,7 @@ from pathlib import Path
 from packwright.shared.registry import Registry
 
 from tools.core.constants.paths import DATA
-from tools.core.constants.places import HALL
+from tools.core.constants.places import SWORD_SCHOOL
 
 # Items from our own add-on are not in the item dump but are real.
 OWN_ITEMS = frozenset(
@@ -19,8 +19,8 @@ OWN_ITEMS = frozenset(
     }
 )
 
-# Structures of the Steadings mod (see tools/features/places/landmarks.py) are not in the structure dump but are real.
-OWN_STRUCTURES = frozenset({HALL})
+# Landmarks this pack gives Steadings (config/steadings/landmarks) are not in the structure dump but are real.
+OWN_STRUCTURES = frozenset({SWORD_SCHOOL})
 
 # Removed on purpose (adventure focus, no machine mods). Their ids must never appear in the dumps.
 REMOVED_MOD_NAMESPACES = (

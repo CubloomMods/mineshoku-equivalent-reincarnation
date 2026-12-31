@@ -33,16 +33,16 @@
   "slug": "1895675",
   "title": "Steadings",
   "projectID": 1895675,
-  "fileID": 10536345,
-  "file": "steadings-0.1.0.jar",
-  "size": 22939,
-  "type": "beta",
+  "fileID": 10754065,
+  "file": "steadings-neoforge-1.21.1-0.4.2.jar",
+  "size": 512692,
+  "type": "release",
   "cat": "own",
   "sides": [
    "Client",
    "Server"
   ],
-  "pin": 10536345
+  "pin": 10754065
  },
  {
   "slug": "geckolib",
