@@ -1,6 +1,6 @@
 {
- "name": "Caravan camp",
- "template": "caravan.nbt",
+ "name": "Rapan",
+ "template": "rapan.nbt",
  "residents": {
   "stone_merchant": {
    "entity": "minecraft:villager",
@@ -13,9 +13,9 @@
    ],
    "at": [
     [
-     20,
+     21,
      2,
-     35
+     36
     ]
    ],
    "facing": "east"
@@ -31,9 +31,9 @@
    ],
    "at": [
     [
-     9,
+     10,
      2,
-     14
+     15
     ]
    ],
    "facing": "east"
@@ -49,9 +49,9 @@
    ],
    "at": [
     [
-     9,
+     10,
      2,
-     24
+     25
     ]
    ],
    "facing": "east"
@@ -64,14 +64,14 @@
    "dropLoot": false,
    "at": [
     [
-     41,
+     42,
      2,
-     35
+     36
     ],
     [
-     41,
+     42,
      2,
-     38
+     39
     ]
    ],
    "facing": "west",
@@ -82,70 +82,106 @@
   },
   "guard": {
    "entity": "minecraft:iron_golem",
-   "nbt": "{CustomName:'\"Caravan Guard\"'}",
+   "nbt": "{CustomName:'\"Rapan Guard\"'}",
    "respawnSeconds": 1200,
    "homeRadius": 16,
    "dropLoot": false,
    "at": [
     [
-     24,
+     25,
      2,
-     3
+     4
     ]
    ],
    "facing": "north",
    "protectFrom": [
     "hostile_mobs"
    ]
-  }
- },
- "loot": {
-  "travel": {
-   "table": "steadings:caravan/travel",
+  },
+  "paul": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Paul Greyrat\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:desert\"}}",
+   "homeRadius": 6,
+   "respawnSeconds": 2400,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
    "at": [
     [
      44,
      2,
-     24
+     17
+    ]
+   ],
+   "facing": "east"
+  },
+  "geese": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Geese\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:desert\"}}",
+   "homeRadius": 6,
+   "respawnSeconds": 2400,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     22,
+     2,
+     16
+    ]
+   ],
+   "facing": "east"
+  }
+ },
+ "loot": {
+  "travel": {
+   "table": "steadings:rapan/travel",
+   "at": [
+    [
+     45,
+     2,
+     25
     ]
    ]
   },
   "food": {
-   "table": "steadings:caravan/food",
+   "table": "steadings:rapan/food",
    "at": [
     [
-     37,
+     38,
      2,
-     13
+     14
     ]
    ]
   },
   "supplies": {
-   "table": "steadings:caravan/supplies",
+   "table": "steadings:rapan/supplies",
    "at": [
     [
-     45,
+     46,
      2,
-     21
+     22
     ]
    ]
   },
   "treasure": {
-   "table": "steadings:caravan/treasure",
+   "table": "steadings:rapan/treasure",
    "at": [
     [
-     45,
+     46,
      2,
-     17
+     18
     ]
    ]
   }
  },
  "anchor": {
   "at": [
-   21,
+   22,
    3,
-   18
+   19
   ],
   "block": "keep",
   "hardness": 20

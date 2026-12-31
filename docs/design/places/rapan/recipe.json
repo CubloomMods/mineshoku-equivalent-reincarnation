@@ -1,0 +1,10 @@
+{
+  "steps": [
+    {"part": "parts/camp.nbt", "at": [0, 0, 0]},
+    {"margin": {"width": 1, "block": "minecraft:sandstone"}},
+    {"fill": {"from": [0, 1, 0], "to": [0, 1, 46], "block": "minecraft:sand"}},
+    {"fill": {"from": [53, 1, 0], "to": [53, 1, 46], "block": "minecraft:sand"}},
+    {"fill": {"from": [1, 1, 0], "to": [52, 1, 0], "block": "minecraft:sand"}},
+    {"fill": {"from": [1, 1, 46], "to": [52, 1, 46], "block": "minecraft:sand"}}
+  ]
+}
