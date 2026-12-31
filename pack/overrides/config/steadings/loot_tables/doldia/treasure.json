@@ -2,30 +2,40 @@
  "type": "minecraft:chest",
  "pools": [
   {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:vigor_ring",
+     "weight": 1
+    }
+   ]
+  },
+  {
    "rolls": {
     "type": "minecraft:uniform",
-    "min": 2,
-    "max": 4
+    "min": 3,
+    "max": 3
    },
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "minecraft:torch",
-     "weight": 5,
+     "name": "mushoku_tensei:lesser_magic_stone",
+     "weight": 1,
      "functions": [
       {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
-        "min": 2,
-        "max": 6
+        "min": 1,
+        "max": 1
        }
       }
      ]
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:string",
+     "name": "minecraft:emerald",
      "weight": 3,
      "functions": [
       {
@@ -33,14 +43,44 @@
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
-        "max": 3
+        "max": 2
        }
       }
      ]
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:leather",
+     "name": "minecraft:golden_apple",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:name_tag",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond",
      "weight": 2,
      "functions": [
       {
@@ -55,45 +95,30 @@
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:paper",
+     "name": "minecraft:gold_ingot",
      "weight": 3,
      "functions": [
       {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
-        "min": 1,
-        "max": 4
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:stick",
-     "weight": 4,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
         "min": 2,
-        "max": 6
+        "max": 5
        }
       }
      ]
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:glass_bottle",
-     "weight": 2,
+     "name": "minecraft:experience_bottle",
+     "weight": 3,
      "functions": [
       {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
-        "min": 1,
-        "max": 2
+        "min": 3,
+        "max": 8
        }
       }
      ]

@@ -5,78 +5,60 @@
   "gustav": {
    "entity": "minecraft:villager",
    "nbt": "{CustomName:'\"Chief Gustav\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:jungle\"}}",
-   "homeRadius": 8,
    "respawnSeconds": 1200,
+   "homeRadius": 4,
    "protectFrom": [
     "hostile_mobs",
     "environment"
    ],
    "at": [
     [
-     33,
-     12,
-     19
+     39,
+     27,
+     25
     ]
    ]
   },
   "gyes": {
-   "entity": "minecraft:iron_golem",
-   "nbt": "{CustomName:'\"Gyes\"'}",
+   "entity": "minecraft:vindicator",
+   "nbt": "{CustomName:'\"Gyes\"',HandItems:[{id:\"minecraft:iron_sword\",count:1},{}]}",
    "respawnSeconds": 1200,
-   "homeRadius": 16,
-   "dropLoot": false,
-   "at": [
-    [
-     31,
-     12,
-     29
-    ]
-   ]
-  },
-  "beastfolk": {
-   "entity": "minecraft:villager",
-   "nbt": "{CustomName:'\"Doldia Villager\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:jungle\"}}",
-   "homeRadius": 8,
-   "respawnSeconds": 1200,
+   "homeRadius": 6,
    "protectFrom": [
     "hostile_mobs",
     "environment"
    ],
+   "dropLoot": false,
+   "combat": "defensive",
    "at": [
     [
-     13,
-     9,
-     28
+     62,
+     24,
+     8
+    ]
+   ]
+  },
+  "warrior": {
+   "entity": "minecraft:vindicator",
+   "nbt": "{CustomName:'\"Doldia Warrior\"',HandItems:[{id:\"minecraft:iron_sword\",count:1},{}]}",
+   "respawnSeconds": 1200,
+   "homeRadius": 6,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "dropLoot": false,
+   "combat": "defensive",
+   "at": [
+    [
+     54,
+     2,
+     84
     ],
     [
-     55,
-     8,
-     27
-    ],
-    [
-     14,
-     7,
-     46
-    ],
-    [
-     31,
-     10,
-     42
-    ],
-    [
-     29,
-     1,
-     36
-    ],
-    [
-     47,
-     1,
-     36
-    ],
-    [
-     25,
-     1,
-     31
+     60,
+     2,
+     84
     ]
    ]
   },
@@ -84,13 +66,18 @@
    "entity": "minecraft:wolf",
    "nbt": "{CustomName:'\"Holy Beast\"'}",
    "respawnSeconds": 1200,
-   "homeRadius": 12,
+   "homeRadius": 4,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
    "dropLoot": false,
+   "combat": "defensive",
    "at": [
     [
-     32,
-     12,
-     29
+     52,
+     27,
+     33
     ]
    ]
   },
@@ -99,17 +86,59 @@
    "nbt": "{CustomName:'\"Village Wolf\"'}",
    "respawnSeconds": 1200,
    "homeRadius": 8,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
    "dropLoot": false,
+   "combat": "defensive",
    "at": [
     [
-     23,
-     1,
-     37
+     64,
+     2,
+     45
+    ]
+   ]
+  },
+  "villager": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Doldia Villager\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:jungle\"}}",
+   "respawnSeconds": 1200,
+   "homeRadius": 6,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     46,
+     24,
+     71
     ],
     [
-     41,
-     1,
-     48
+     9,
+     26,
+     31
+    ],
+    [
+     86,
+     26,
+     26
+    ],
+    [
+     8,
+     22,
+     75
+    ],
+    [
+     61,
+     2,
+     52
+    ],
+    [
+     14,
+     2,
+     80
     ]
    ]
   }
@@ -119,39 +148,34 @@
    "table": "steadings:doldia/food",
    "at": [
     [
-     12,
-     9,
-     28
+     61,
+     24,
+     13
     ],
     [
-     56,
-     8,
-     29
+     46,
+     27,
+     19
     ],
     [
-     23,
-     1,
-     57
-    ]
-   ]
-  },
-  "hunt": {
-   "table": "steadings:doldia/hunt",
-   "at": [
-    [
-     17,
-     7,
-     46
+     4,
+     26,
+     31
     ],
     [
-     34,
-     10,
-     45
+     89,
+     26,
+     26
     ],
     [
-     56,
-     8,
-     33
+     73,
+     2,
+     79
+    ],
+    [
+     38,
+     24,
+     64
     ]
    ]
   },
@@ -159,9 +183,49 @@
    "table": "steadings:doldia/supplies",
    "at": [
     [
-     29,
-     12,
-     18
+     61,
+     24,
+     3
+    ],
+    [
+     9,
+     26,
+     26
+    ],
+    [
+     89,
+     26,
+     31
+    ],
+    [
+     73,
+     28,
+     71
+    ],
+    [
+     73,
+     2,
+     83
+    ]
+   ]
+  },
+  "hunt": {
+   "table": "steadings:doldia/hunt",
+   "at": [
+    [
+     10,
+     22,
+     78
+    ],
+    [
+     8,
+     22,
+     78
+    ],
+    [
+     73,
+     34,
+     60
     ]
    ]
   },
@@ -169,18 +233,18 @@
    "table": "steadings:doldia/treasure",
    "at": [
     [
-     56,
-     18,
-     50
+     53,
+     27,
+     22
     ]
    ]
   }
  },
  "anchor": {
   "at": [
-   36,
-   14,
-   26
+   46,
+   31,
+   31
   ],
   "block": "keep",
   "hardness": 20
@@ -189,7 +253,13 @@
   "mushoku_tensei:great_forest",
   "mushoku_tensei:great_forest_grove"
  ],
- "spacing": 24,
+ "step": "strongholds",
+ "clear": {
+  "above": 10,
+  "sides": 4
+ },
+ "spacing": 16,
+ "yOffset": -1,
  "reactions": {
   "attacked": [
    {
@@ -208,6 +278,7 @@
       "do": "attack",
       "who": [
        "gyes",
+       "warrior",
        "holy_beast",
        "hound"
       ],
@@ -216,7 +287,8 @@
      {
       "do": "flee",
       "who": [
-       "beastfolk"
+       "gustav",
+       "villager"
       ],
       "seconds": 60
      }
@@ -254,6 +326,7 @@
       "do": "attack",
       "who": [
        "gyes",
+       "warrior",
        "holy_beast",
        "hound"
       ],
@@ -262,12 +335,14 @@
      {
       "do": "flee",
       "who": [
-       "beastfolk"
+       "gustav",
+       "villager"
       ],
       "seconds": 300
      }
     ]
    }
   ]
- }
+ },
+ "noMonsterSpawns": 48
 }

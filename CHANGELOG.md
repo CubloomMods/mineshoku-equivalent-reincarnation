@@ -11,6 +11,7 @@ What players get in each release.
 - A caravan camp in the Begaritt desert: traders under the bones of a Behemoth, with its core on an islet in the oasis. Monsters cannot spawn in or around it.
 - A Seven Great Powers monument on the Holy Millis plains, watched over by Orsted. Monsters cannot spawn in or around it.
 - A Water God dojo in Asura, where Reida Reia and Isolte train their disciples. Monsters cannot spawn in or around it.
+- A Doldia village high in the Great Forest's trees, guarding the Great Tree's seed. Monsters cannot spawn in or around it.
 - A quest chapter, The Artificer, covering workshops, research, automatons and Magic Armor.
 - EMC values for the new Mineshoku items.
 
