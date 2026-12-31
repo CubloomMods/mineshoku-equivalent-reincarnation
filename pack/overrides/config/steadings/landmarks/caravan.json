@@ -1,0 +1,248 @@
+{
+ "name": "Caravan camp",
+ "template": "caravan.nbt",
+ "residents": {
+  "stone_merchant": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Rashid, the Stone Trader\"',VillagerData:{profession:\"minecraft:cartographer\",level:5,type:\"minecraft:desert\"},Xp:250,Offers:{Recipes:[{buy:{id:\"minecraft:emerald\",count:1},sell:{id:\"mushoku_tensei:magic_stone_dust\",count:4},maxUses:8,uses:0,rewardExp:0b,priceMultiplier:0.0f,demand:0,specialPrice:0,xp:0},{buy:{id:\"minecraft:emerald\",count:12},sell:{id:\"mushoku_tensei:lesser_magic_stone\",count:1},maxUses:2,uses:0,rewardExp:0b,priceMultiplier:0.0f,demand:0,specialPrice:0,xp:0},{buy:{id:\"minecraft:emerald\",count:32},sell:{id:\"mushoku_tensei:greater_magic_stone\",count:1},maxUses:1,uses:0,rewardExp:0b,priceMultiplier:0.0f,demand:0,specialPrice:0,xp:0}]}}",
+   "homeRadius": 6,
+   "respawnSeconds": 2400,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     20,
+     2,
+     35
+    ]
+   ],
+   "facing": "east"
+  },
+  "provisioner": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Provisioner\"',VillagerData:{profession:\"minecraft:cartographer\",level:5,type:\"minecraft:desert\"},Xp:250,Offers:{Recipes:[{buy:{id:\"minecraft:emerald\",count:1},sell:{id:\"minecraft:bread\",count:6},maxUses:8,uses:0,rewardExp:0b,priceMultiplier:0.0f,demand:0,specialPrice:0,xp:0},{buy:{id:\"minecraft:emerald\",count:2},sell:{id:\"minecraft:leather\",count:4},maxUses:6,uses:0,rewardExp:0b,priceMultiplier:0.0f,demand:0,specialPrice:0,xp:0},{buy:{id:\"minecraft:emerald\",count:1},sell:{id:\"minecraft:lead\",count:2},maxUses:4,uses:0,rewardExp:0b,priceMultiplier:0.0f,demand:0,specialPrice:0,xp:0}]}}",
+   "homeRadius": 6,
+   "respawnSeconds": 2400,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     9,
+     2,
+     14
+    ]
+   ],
+   "facing": "east"
+  },
+  "outfitter": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Outfitter\"',VillagerData:{profession:\"minecraft:cartographer\",level:5,type:\"minecraft:desert\"},Xp:250,Offers:{Recipes:[{buy:{id:\"minecraft:emerald\",count:6},sell:{id:\"minecraft:saddle\",count:1},maxUses:2,uses:0,rewardExp:0b,priceMultiplier:0.0f,demand:0,specialPrice:0,xp:0},{buy:{id:\"minecraft:emerald\",count:5},sell:{id:\"minecraft:name_tag\",count:1},maxUses:2,uses:0,rewardExp:0b,priceMultiplier:0.0f,demand:0,specialPrice:0,xp:0}]}}",
+   "homeRadius": 6,
+   "respawnSeconds": 2400,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     9,
+     2,
+     24
+    ]
+   ],
+   "facing": "east"
+  },
+  "camel": {
+   "entity": "minecraft:camel",
+   "nbt": "{CustomName:'\"Pack Camel\"'}",
+   "respawnSeconds": 1200,
+   "homeRadius": 8,
+   "dropLoot": false,
+   "at": [
+    [
+     41,
+     2,
+     35
+    ],
+    [
+     41,
+     2,
+     38
+    ]
+   ],
+   "facing": "west",
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ]
+  },
+  "guard": {
+   "entity": "minecraft:iron_golem",
+   "nbt": "{CustomName:'\"Caravan Guard\"'}",
+   "respawnSeconds": 1200,
+   "homeRadius": 16,
+   "dropLoot": false,
+   "at": [
+    [
+     24,
+     2,
+     3
+    ]
+   ],
+   "facing": "north",
+   "protectFrom": [
+    "hostile_mobs"
+   ]
+  }
+ },
+ "loot": {
+  "travel": {
+   "table": "steadings:caravan/travel",
+   "at": [
+    [
+     44,
+     2,
+     24
+    ]
+   ]
+  },
+  "food": {
+   "table": "steadings:caravan/food",
+   "at": [
+    [
+     37,
+     2,
+     13
+    ]
+   ]
+  },
+  "supplies": {
+   "table": "steadings:caravan/supplies",
+   "at": [
+    [
+     45,
+     2,
+     21
+    ]
+   ]
+  },
+  "treasure": {
+   "table": "steadings:caravan/treasure",
+   "at": [
+    [
+     45,
+     2,
+     17
+    ]
+   ]
+  }
+ },
+ "anchor": {
+  "at": [
+   21,
+   3,
+   18
+  ],
+  "block": "keep",
+  "hardness": 20
+ },
+ "biomes": [
+  "mushoku_tensei:begaritt_dunes",
+  "mushoku_tensei:begaritt_oasis",
+  "mushoku_tensei:begaritt_rocklands"
+ ],
+ "step": "strongholds",
+ "clear": {
+  "above": 10,
+  "sides": 4
+ },
+ "spacing": 24,
+ "reactions": {
+  "attacked": [
+   {
+    "cooldownSeconds": 30,
+    "then": [
+     {
+      "do": "say",
+      "text": "Guards! Thief!",
+      "speaker": "stone_merchant"
+     },
+     {
+      "do": "favor",
+      "amount": -10
+     },
+     {
+      "do": "attack",
+      "who": [
+       "guard"
+      ],
+      "seconds": 60
+     },
+     {
+      "do": "flee",
+      "who": [
+       "stone_merchant",
+       "provisioner",
+       "outfitter",
+       "camel"
+      ],
+      "seconds": 60
+     }
+    ]
+   }
+  ],
+  "died": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -30
+     },
+     {
+      "do": "say",
+      "text": "{player} has spilled blood here.",
+      "speaker": "stone_merchant"
+     }
+    ]
+   }
+  ],
+  "destroyed": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -100
+     },
+     {
+      "do": "say",
+      "text": "{player} has brought ruin on {landmark}!",
+      "to": "all"
+     },
+     {
+      "do": "attack",
+      "who": [
+       "guard"
+      ],
+      "seconds": 300
+     },
+     {
+      "do": "flee",
+      "who": [
+       "stone_merchant",
+       "provisioner",
+       "outfitter",
+       "camel"
+      ],
+      "seconds": 300
+     }
+    ]
+   }
+  ]
+ },
+ "noMonsterSpawns": 48,
+ "yOffset": -1
+}

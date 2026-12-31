@@ -164,7 +164,7 @@ The University's `v2/check.py` has these gaps:
 - Use the building's own chests, or remove them; no empty chest beside a loot one.
 - A chest stands against something, and has air above it so it opens.
 - The anchor is one of a kind and can be any block: pick one that says what the place is.
-- The anchor is easy to notice and near the resident who guards it.
+- The anchor is something important to the place and can be reached on foot. It needs no guard.
 - Residents stand on free floor they can walk from.
 
 ## How much loot and how many residents
