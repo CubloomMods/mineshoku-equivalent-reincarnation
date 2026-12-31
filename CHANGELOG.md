@@ -9,6 +9,7 @@ What players get in each release.
 - A sword school in Fittoa and Asura, where Ghislaine teaches and Eris trains. Monsters cannot spawn in or around it.
 - Ranoa University appears in Ranoa's plains, forests and northern taiga. Monsters cannot spawn in or around the school.
 - A caravan camp in the Begaritt desert: traders under the bones of a Behemoth, with its core on an islet in the oasis. Monsters cannot spawn in or around it.
+- A Seven Great Powers monument on the Holy Millis plains, watched over by Orsted. Monsters cannot spawn in or around it.
 - A quest chapter, The Artificer, covering workshops, research, automatons and Magic Armor.
 - EMC values for the new Mineshoku items.
 
