@@ -11,3 +11,4 @@ Every task of the pack, its status and its pull requests. An ID is never reused.
 | [0005](tasks/0005.md) | Publish releases from CI | In review | [10](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/10) |
 | [0006](tasks/0006.md) | Move the pack to the Equivalent Access coin economy | Planned | |
 | [0007](tasks/0007.md) | Add quests and compasses for six landmarks | Planned | |
+| [0008](tasks/0008.md) | Respect Git ignore rules in the Python hook | In progress | |
