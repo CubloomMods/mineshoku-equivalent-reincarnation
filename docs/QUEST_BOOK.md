@@ -121,7 +121,7 @@ Tasks: auto (stat) 7, item 5, kill 4, structure 2, tick 1
 | Take Up a Blade | item stone_sword | Compass |
 | Conditioning | auto (stat) | Give |
 | The Training Dummy | item training_dummy | - |
-| The Sword School | structure sword_school | - |
+| The Sword God Dojo | structure sword_school | - |
 | Dodge, Guard, Parry | tick | - |
 | Discipline | auto (stat) | Give |
 | The Trial | auto (stat) | Give |

@@ -6,7 +6,7 @@ What players get in each release.
 
 ### Added
 
-- A sword school in Fittoa and Asura, where Ghislaine teaches and Eris trains. Monsters cannot spawn in or around it.
+- A Sword God dojo in Fittoa and Asura, where Ghislaine teaches Eris. Monsters cannot spawn in or around it.
 - Ranoa University appears in Ranoa's plains, forests and northern taiga. Monsters cannot spawn in or around the school.
 - A Begaritt desert caravan camp beside a Behemoth's core and bones. Monsters cannot spawn in or around it.
 - A Seven Great Powers monument on the Millis plains, guarded by Orsted. Monsters cannot spawn in or around it.
@@ -20,7 +20,7 @@ What players get in each release.
 
 - Mineshoku 0.2.0. Start a new world; worlds from 0.1.0 are not supported.
 - Steadings 0.4.2. Worlds and servers with very large buildings load much faster.
-- The sword school replaces the Training Hall.
+- The Sword God dojo replaces the Training Hall.
 - An install kept from 0.1.0 must delete `config/cristellib/mushoku_tensei/` to find artificer workshops.
 - Mineshoku's own title screen, loading screen and menu music replace the pack's.
 - Summoning Sigils for five bosses cost much more, since they now drop rare parts.

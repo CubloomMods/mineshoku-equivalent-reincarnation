@@ -27,7 +27,7 @@ what surprised you. Run `python -m tools.features.economy.simulate` for the paci
 - [ ] Detected quest tasks show a bar ("12 / 50"): Conditioning while you fight, Discipline on the dummy, Knowledge and Proficiency while you study and cast, EMC held, generators, income. A goal that is not a count (win the Trial, turn the aura on) shows 0 / 1. Does the bar move within about 5 seconds, and does the quest still complete by itself at the end?
 - [ ] The rank quests (Advanced and up) show only the proficiency bar; check that this is not confusing.
 - [ ] Create a NEW world: no "experimental settings" warning, and its `level.dat` has `confirmedExperimentalSettings` = 0 (Steadings builds the landmarks from the pack's config files, not from a data pack).
-- [ ] The sword school generates in Fittoa and Asura meadows and woods, `The Sword School` quest completes inside it, its compass leads there, and Ghislaine stands in it (right-click her with a sword in hand once your aura is awake; she wants iron or gold ingots).
+- [ ] The Sword God dojo generates in Fittoa and Asura meadows and woods, `The Sword God Dojo` quest completes inside it, its compass leads there, and Ghislaine stands in it (right-click her with a sword in hand once your aura is awake; she wants iron or gold ingots).
 - [ ] No quest hands out a Summoning Sigil, and the first spell comes with a basic mage staff.
 - [ ] Every detected quest shows its own goal and icon instead of "Custom".
 

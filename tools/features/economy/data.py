@@ -139,7 +139,7 @@ COMPASS_PLACES = {  # structure id or #tag: (name, price)
     'mushoku_tensei:labyrinth_e': ('E Labyrinth', COMPASS_MIDDLE_EMC),
     'mushoku_tensei:labyrinth_d': ('D Labyrinth', COMPASS_MIDDLE_EMC),
     'mushoku_tensei:labyrinth_c': ('C Labyrinth', COMPASS_MIDDLE_EMC),
-    'steadings:sword_school': ('Sword School', COMPASS_MIDDLE_EMC),
+    'steadings:sword_school': ('Sword God Dojo', COMPASS_MIDDLE_EMC),
     'mushoku_tensei:goblin_village': ('Goblin Village', COMPASS_MIDDLE_EMC),
     'mushoku_tensei:artificer_workshop': ('Workshop', COMPASS_MIDDLE_EMC),
     'minecraft:mansion': ('Mansion', COMPASS_MIDDLE_EMC),

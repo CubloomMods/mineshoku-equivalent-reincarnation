@@ -41,7 +41,7 @@ class SwordsmanChapter(Chapter):
             desc=[
                 "Battle Aura (Touki) is a swordsman's magic, and it works with any sword: a stone one is enough to begin, and the sword of a forge only makes it stronger.",
                 'Craft a sword. You do not need a forged one yet: the Forge chapter shows how to make a better blade.',
-                'The compass you get for it points to a sword school, where swordsmen practise. Right-click it to see which way to go.',
+                'The compass you get for it points to a Sword God dojo, where swordsmen practise. Right-click it to see which way to go.',
             ],
             rewards=[Compass(SWORD_SCHOOL)],
             subtitle='Begin',
@@ -73,14 +73,14 @@ class SwordsmanChapter(Chapter):
         )
         b.add(
             'hall',
-            'The Sword School',
+            'The Sword God Dojo',
             'minecraft:hay_block',
             0,
             1,
             ['blade'],
             tasks=[Structure(SWORD_SCHOOL)],
             desc=[
-                'A sword school stands here and there in the meadows and woods of Fittoa and Asura, and in the Shirone hills. Follow the compass from "Take Up a Blade"; if you lose it, the Codex sells another.',
+                'A Sword God dojo stands here and there in the meadows and woods of Fittoa and Asura, and in the Shirone hills. Follow the compass from "Take Up a Blade"; if you lose it, the Codex sells another.',
                 'Ghislaine, the Sword King, teaches there. Once your Battle Aura is awake, hold a sword and right-click her: she teaches the Sword God Style up to 100 proficiency for iron or gold ingots, and wants a minute of rest between lessons. Higher forms need an Intermediate aura.',
                 'The Training shop in the Codex sells Summoning Sigils of the creatures you have defeated.',
             ],
@@ -161,7 +161,7 @@ class SwordsmanChapter(Chapter):
             tasks=[Custom('Grow a sword style')],
             desc=[
                 'Fight with a sword and the aura on and a style grows from how you fight: strike whoever just struck you and it is the Water God style; fight while falling or below half health and it is the North God style; otherwise it is the Sword God style.',
-                'At 15 proficiency in a style you learn it. Ghislaine at the sword school can speed up the Sword God style.',
+                'At 15 proficiency in a style you learn it. Ghislaine at the Sword God dojo can speed up the Sword God style.',
             ],
         )
         b.add(
