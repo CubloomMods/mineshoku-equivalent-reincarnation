@@ -1,6 +1,7 @@
 {
  "type": "minecraft:chest",
  "pools": [
+  {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "mushoku_tensei:dragon_king_sword", "weight": 1}]},
   {
    "rolls": {
     "type": "minecraft:uniform",

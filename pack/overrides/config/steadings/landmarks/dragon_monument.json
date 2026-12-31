@@ -12,9 +12,9 @@
    ],
    "at": [
     [
-     20,
+     22,
      1,
-     21
+     23
     ]
    ]
   },
@@ -29,9 +29,9 @@
    ],
    "at": [
     [
-     10,
+     12,
      1,
-     25
+     27
     ]
    ]
   }
@@ -41,9 +41,9 @@
    "table": "steadings:dragon_monument/treasure",
    "at": [
     [
-     23,
+     25,
      2,
-     13
+     15
     ]
    ]
   },
@@ -51,9 +51,9 @@
    "table": "steadings:dragon_monument/supplies",
    "at": [
     [
-     11,
+     13,
      2,
-     13
+     15
     ]
    ]
   },
@@ -61,18 +61,18 @@
    "table": "steadings:dragon_monument/food",
    "at": [
     [
-     6,
+     8,
      1,
-     26
+     28
     ]
    ]
   }
  },
  "anchor": {
   "at": [
-   17,
+   19,
    3,
-   12
+   14
   ],
   "block": "keep",
   "hardness": 20
