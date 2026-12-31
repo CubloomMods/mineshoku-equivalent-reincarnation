@@ -25,6 +25,7 @@ Check the code with `ruff format tools tests`, `ruff check tools tests`, `mypy` 
 | `features/shops/` | The Library and Training shops. | `python -m tools.features.shops.make_library`, `...shops.make_training` |
 | `features/interface/` | Widgets and cover art. | `make_widget_pack`, `make_cover` |
 | `core/constants/` | Paths and ids this pack names in several places. | |
+| (Packwright) | Store, check, build and ship the places; see [Landmark files and tools](../docs/design/landmark-tools.md). | `python -m packwright landmarks ...` |
 | `checks/` | Generated files are current; a release takes every mod from CurseForge. | `python -m tools.checks.verify`, `python -m tools.checks.check_release` |
 | `testing/` | Scripted client run and its auto-stop script. | `bash tools/testing/run_client.sh <log> <seconds>` |
 

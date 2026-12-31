@@ -9,7 +9,24 @@ Where this pack keeps its landmarks and what works on them. The rules are in [Bu
 | Still being designed | `docs/design/drafts/` |
 | Approved by the owner | `docs/design/places/<name>/`: template (`.nbt`), `landmark.json`, `loot/` |
 
-## Tools
+## Commands
+
+Run from the pack folder. They come from [Packwright](https://github.com/CubloomMods/Packwright), and their settings are
+`landmarks` in `packwright.json`.
+
+| Command | Does |
+| --- | --- |
+| `python -m packwright landmarks new <id> "<name>"` | Starts an empty place on flat ground |
+| `python -m packwright landmarks build [--check]` | Builds the places that have a `recipe.json` |
+| `python -m packwright landmarks check` | Anchor, flat edge, monster radius, chests, residents, replaceable blocks |
+| `python -m packwright landmarks rename <old> <new>` | Changes an id and ships; lists text still naming the old one |
+| `python -m packwright landmarks ship` | Copies every approved place into the pack; `tools.checks.verify` runs it |
+
+`rename` does not update `tools/core/constants/places.py` or the quest text: change what it lists, then regenerate.
+
+The Sword God dojo is the only place built from parts so far: `parts/school.nbt`, then a margin and the gate path.
+
+## Local design tools
 
 Scripts are in `docs/design/build-tools/`; the University's are in its `v2/` folder. They are kept on the
 owner's computer only and are not in the repository: they do not meet the coding standards yet.
@@ -23,9 +40,7 @@ owner's computer only and are not in the repository: they do not meet the coding
 | `v2/check.py` | The checks on the University draft |
 | `v2/game/compare.py` | The world against the draft, block by block; its test world is set inside the file |
 | `v2/proposals/` | Designs drawn in memory, before anything is kept |
-| `v2/proposals/swordschool_build.py` | Saves the whole sword school from a backup; safe to run again |
-| `v2/proposals/swordschool_check.py` | The checks on the approved sword school |
-| `v2/proposals/swordschool_compare.py` | A test world against the approved sword school |
+| `v2/proposals/swordschool_*.py` | Out of date: old id and positions. Do not run them |
 
 The picture renderer comes from [minecraft-structure-mcp](https://github.com/WebitroHQ/minecraft-structure-mcp)
 (MIT licence). Only its loader and renderer are used, with no model calls.
@@ -46,6 +61,6 @@ A script covers only part of the checks in LAND-017. `v2/check.py` has these gap
 
 | Wanted | Why |
 | --- | --- |
-| One build script per place | The sword school has one, over a chain of zone scripts; the University does not |
-| One check script for any place | The sword school has its own; it should work on every place and the game world |
+| Recipes for the other six places | Only the Sword God dojo is built from parts |
+| Walking, holes, light, water and floating blocks in `check` | Only the local scripts cover them |
 | Landmarks protected from mob damage, and guards that survive | Mobs break walls and kill the Gate Golems |
