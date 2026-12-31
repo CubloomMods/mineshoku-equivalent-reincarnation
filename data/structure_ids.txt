@@ -68,7 +68,7 @@ mushoku_tensei:snow_dragon_lair
 mushoku_tensei:snow_dragon_nest
 mushoku_tensei:snow_drake_lair
 mushoku_tensei:snow_drake_nest
-steadings:training_hall
+steadings:sword_god_dojo
 towns_and_towers:exclusives/pillager_outpost_classic
 towns_and_towers:exclusives/pillager_outpost_iberian
 towns_and_towers:exclusives/pillager_outpost_mediterranean

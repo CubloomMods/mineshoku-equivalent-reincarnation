@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {"part": "parts/village.nbt", "at": [0, 0, 0]},
+    {"margin": {"width": 2, "block": "minecraft:cobblestone"}},
+    {"fill": {"from": [0, 1, 0], "to": [1, 1, 91], "block": "minecraft:packed_mud"}},
+    {"fill": {"from": [94, 1, 0], "to": [95, 1, 91], "block": "minecraft:packed_mud"}},
+    {"fill": {"from": [2, 1, 0], "to": [93, 1, 1], "block": "minecraft:packed_mud"}},
+    {"fill": {"from": [2, 1, 90], "to": [93, 1, 91], "block": "minecraft:packed_mud"}},
+    {"fill": {"from": [58, 1, 90], "to": [58, 1, 91], "block": "minecraft:stripped_spruce_wood"}},
+    {"fill": {"from": [59, 1, 90], "to": [59, 1, 91], "block": "minecraft:spruce_planks"}},
+    {"fill": {"from": [60, 1, 90], "to": [60, 1, 91], "block": "minecraft:stripped_spruce_wood"}}
+  ]
+}

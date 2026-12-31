@@ -22,8 +22,15 @@ DEFAULT_GENERATORS = (
     ('tools.features.shops.make_library', ('pack/overrides/config/equivalent_access/shops/library.json',)),
     ('tools.features.places.make_locator', ('pack/overrides/config/equivalent_access/shops/locator.json',)),
     ('tools.features.shops.make_training', ('pack/overrides/config/equivalent_access/shops/training.json',)),
-    ('tools.features.places.make_residents', ('pack/overrides/config/steadings/residents.json',)),
     ('tools.features.progression.outline', ('docs/QUEST_BOOK.md',)),
+    (
+        'packwright landmarks ship',
+        (
+            'pack/overrides/config/steadings/landmarks',
+            'pack/overrides/config/steadings/templates',
+            'pack/overrides/config/steadings/loot_tables',
+        ),
+    ),
 )
 
 

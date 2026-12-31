@@ -1,0 +1,6 @@
+{
+  "steps": [
+    {"part": "parts/stone.nbt", "at": [0, 0, 0]},
+    {"margin": {"width": 2, "block": "minecraft:grass_block", "properties": {"snowy": "false"}}}
+  ]
+}

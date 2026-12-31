@@ -16,3 +16,8 @@ Thumbs.db
 .venv/
 .ruff_cache/
 .mypy_cache/
+# local scripts, pictures and backups for designing places; they do not meet the coding standards yet
+docs/design/build-tools/
+docs/design/scripts/
+# the unpadded source of the approved University, rebuilt by those scripts
+docs/design/drafts/templates/university.nbt

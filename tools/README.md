@@ -21,10 +21,11 @@ Check the code with `ruff format tools tests`, `ruff check tools tests`, `mypy` 
 |---|---|---|
 | `features/progression/` | The chapters, this pack's quest rules and the quest book build. | `python -m tools.features.progression.build`, `...progression.outline`, `...progression.quest_theme` |
 | `features/economy/` | Every number (`data.py`), this pack's ladder and simulator, EMC generation. | `python -m tools.features.economy.simulate`, `bash tools/features/economy/emc_run.sh <name>`, `emc_iterate.sh`, `emc_converge.sh` |
-| `features/places/` | Residents of the places and the Places shop. | `python -m tools.features.places.make_residents`, `...places.make_locator` |
+| `features/places/` | The Places shop. | `python -m tools.features.places.make_locator` |
 | `features/shops/` | The Library and Training shops. | `python -m tools.features.shops.make_library`, `...shops.make_training` |
 | `features/interface/` | Widgets and cover art. | `make_widget_pack`, `make_cover` |
 | `core/constants/` | Paths and ids this pack names in several places. | |
+| (Packwright) | Store, check, build and ship the places; see [Landmark files and tools](../docs/design/landmark-tools.md). | `python -m packwright landmarks ...` |
 | `checks/` | Generated files are current; a release takes every mod from CurseForge. | `python -m tools.checks.verify`, `python -m tools.checks.check_release` |
 | `testing/` | Scripted client run and its auto-stop script. | `bash tools/testing/run_client.sh <log> <seconds>` |
 

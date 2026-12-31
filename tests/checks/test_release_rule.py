@@ -18,7 +18,7 @@ class ReleaseRuleTests(unittest.TestCase):
     def test_our_own_mods_are_locked_to_curseforge_files(self) -> None:
         lock = json.loads((ROOT / 'pack' / 'mods.lock.json').read_text(encoding='utf-8'))
         own = {row['projectID']: row['file'] for row in lock if row['cat'] == 'own'}
-        self.assertEqual(own, {1895762: 'equivalent_access-0.1.0.jar', 1895675: 'steadings-0.1.0.jar'})
+        self.assertEqual(own, {1895762: 'equivalent_access-0.1.0.jar', 1895675: 'steadings-neoforge-1.21.1-0.4.2.jar'})
 
 
 if __name__ == '__main__':

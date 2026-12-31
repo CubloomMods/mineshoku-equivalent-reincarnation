@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"part": "parts/campus.nbt", "at": [0, 0, 0]},
+    {"margin": {"width": 1, "block": "minecraft:grass_block", "properties": {"snowy": "false"}}},
+    {"fill": {"from": [55, 0, 104], "to": [63, 0, 104], "block": "minecraft:polished_andesite"}},
+    {"fill": {"from": [57, 0, 104], "to": [61, 0, 104], "block": "minecraft:polished_diorite"}}
+  ]
+}

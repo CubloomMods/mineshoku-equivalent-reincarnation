@@ -1,6 +1,6 @@
 # Beta-testing checklist
 
-Scenarios for the native magic and sword progression, Study, the Training shop and the Training Hall are in docs/PLAYTEST.md.
+Scenarios for the native magic and sword progression, Study, the Training shop and the sword school are in docs/PLAYTEST.md.
 
 Tick in a fresh world with a name you have never used. Items marked (new) were changed after the last play session.
 

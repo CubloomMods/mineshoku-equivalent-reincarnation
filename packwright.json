@@ -13,6 +13,14 @@
   "dist": "dist",
   "ownMods": [],
   "inventoryFile": "docs/MOD_INVENTORY.md",
+  "landmarks": {
+    "places": "docs/design/places",
+    "monsterRadius": 16,
+    "margin": 2,
+    "replaceable": ["minecraft:stone", "minecraft:granite", "minecraft:diorite", "minecraft:andesite", "minecraft:tuff", "minecraft:deepslate"],
+    "released": [],
+    "mentions": ["tools", "tests", "data", "docs/tasks"]
+  },
   "categories": {
     "core": "Mineshoku and its two required dependencies",
     "own": "Our own mods: Equivalent Access and Steadings",

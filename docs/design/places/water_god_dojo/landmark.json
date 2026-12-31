@@ -1,0 +1,312 @@
+{
+ "name": "Water God dojo",
+ "template": "water_god_dojo.nbt",
+ "residents": {
+  "reida": {
+   "entity": "minecraft:vindicator",
+   "nbt": "{CustomName:'\"Water God Reida Reia\"',HandItems:[{id:\"minecraft:iron_sword\",count:1},{}]}",
+   "respawnSeconds": 1200,
+   "homeRadius": 4,
+   "dropLoot": false,
+   "combat": "defensive",
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     32,
+     2,
+     39
+    ]
+   ]
+  },
+  "isolte": {
+   "entity": "minecraft:vindicator",
+   "nbt": "{CustomName:'\"Isolte Cruel\"',HandItems:[{id:\"minecraft:iron_sword\",count:1},{}]}",
+   "respawnSeconds": 1200,
+   "homeRadius": 6,
+   "dropLoot": false,
+   "combat": "defensive",
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     32,
+     2,
+     28
+    ]
+   ]
+  },
+  "disciple": {
+   "entity": "minecraft:vindicator",
+   "nbt": "{CustomName:'\"Water God Disciple\"',HandItems:[{id:\"minecraft:iron_sword\",count:1},{}]}",
+   "respawnSeconds": 1200,
+   "homeRadius": 5,
+   "dropLoot": false,
+   "combat": "defensive",
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     29,
+     2,
+     11
+    ],
+    [
+     34,
+     2,
+     11
+    ],
+    [
+     32,
+     2,
+     25
+    ]
+   ]
+  },
+  "steward": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Steward\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     15,
+     2,
+     21
+    ]
+   ]
+  },
+  "cook": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Cook\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     11,
+     2,
+     15
+    ]
+   ]
+  },
+  "gatekeeper": {
+   "entity": "minecraft:iron_golem",
+   "nbt": "{CustomName:'\"Gate Golem\"'}",
+   "homeRadius": 12,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs"
+   ],
+   "dropLoot": false,
+   "at": [
+    [
+     13,
+     2,
+     41
+    ],
+    [
+     17,
+     2,
+     41
+    ]
+   ],
+   "combat": "defensive"
+  }
+ },
+ "loot": {
+  "food": {
+   "table": "steadings:water_god_dojo/food",
+   "at": [
+    [
+     11,
+     2,
+     10
+    ],
+    [
+     10,
+     2,
+     11
+    ]
+   ]
+  },
+  "training": {
+   "table": "steadings:water_god_dojo/training",
+   "at": [
+    [
+     10,
+     2,
+     17
+    ],
+    [
+     13,
+     10,
+     12
+    ],
+    [
+     28,
+     2,
+     40
+    ],
+    [
+     36,
+     2,
+     40
+    ]
+   ]
+  },
+  "supplies": {
+   "table": "steadings:water_god_dojo/supplies",
+   "at": [
+    [
+     15,
+     10,
+     12
+    ]
+   ]
+  },
+  "bedroom": {
+   "table": "steadings:water_god_dojo/bedroom",
+   "at": [
+    [
+     14,
+     10,
+     11
+    ],
+    [
+     18,
+     10,
+     11
+    ]
+   ]
+  },
+  "treasure": {
+   "table": "steadings:water_god_dojo/treasure",
+   "at": [
+    [
+     9,
+     10,
+     17
+    ]
+   ]
+  }
+ },
+ "anchor": {
+  "at": [
+   15,
+   3,
+   32
+  ],
+  "block": "keep",
+  "hardness": 20
+ },
+ "biomes": [
+  "mushoku_tensei:asura_farmlands",
+  "mushoku_tensei:asura_woodland"
+ ],
+ "step": "strongholds",
+ "clear": {
+  "above": 10,
+  "sides": 4
+ },
+ "spacing": 24,
+ "yOffset": -1,
+ "reactions": {
+  "attacked": [
+   {
+    "cooldownSeconds": 30,
+    "then": [
+     {
+      "do": "say",
+      "text": "Then come. I will wait.",
+      "speaker": "reida"
+     },
+     {
+      "do": "favor",
+      "amount": -10
+     },
+     {
+      "do": "attack",
+      "who": [
+       "reida",
+       "isolte",
+       "disciple",
+       "gatekeeper"
+      ],
+      "seconds": 60
+     },
+     {
+      "do": "flee",
+      "who": [
+       "steward",
+       "cook"
+      ],
+      "seconds": 60
+     }
+    ]
+   }
+  ],
+  "died": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -30
+     },
+     {
+      "do": "say",
+      "text": "{player} has spilled blood here.",
+      "speaker": "reida"
+     }
+    ]
+   }
+  ],
+  "destroyed": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -100
+     },
+     {
+      "do": "say",
+      "text": "{player} has brought ruin on {landmark}!",
+      "to": "all"
+     },
+     {
+      "do": "attack",
+      "who": [
+       "reida",
+       "isolte",
+       "disciple",
+       "gatekeeper"
+      ],
+      "seconds": 300
+     },
+     {
+      "do": "flee",
+      "who": [
+       "steward",
+       "cook"
+      ],
+      "seconds": 300
+     }
+    ]
+   }
+  ]
+ },
+ "noMonsterSpawns": 16
+}
