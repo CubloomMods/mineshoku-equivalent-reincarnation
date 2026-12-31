@@ -26,6 +26,10 @@ class LandmarkFilesTests(unittest.TestCase):
             for resident, entry in landmark['residents'].items():
                 self.assertIn(entry['entity'], ENTITIES, f'{name}: {resident}')
 
+    def test_no_monsters_spawn_around_any_landmark(self) -> None:
+        for name, landmark in LANDMARKS.items():
+            self.assertGreater(landmark['noMonsterSpawns'], 0, name)
+
     def test_the_sword_teacher_lives_at_the_sword_school(self) -> None:
         self.assertEqual(LANDMARKS['sword_school']['residents']['ghislaine']['entity'], 'mushoku_tensei:ghislaine')
 

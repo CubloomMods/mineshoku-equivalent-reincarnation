@@ -1,0 +1,154 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:emberheart_staff",
+     "weight": 11
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:tidecaller_staff",
+     "weight": 11
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:frostspire_staff",
+     "weight": 11
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:galewhisper_staff",
+     "weight": 11
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:stonewarden_staff",
+     "weight": 11
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:sage_staff",
+     "weight": 20
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:archmage_staff",
+     "weight": 15
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:aqua_heartia",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:magic_stone_ring",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:warding_ring",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:vigor_ring",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 3,
+    "max": 4
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:greater_magic_stone",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:lesser_magic_stone",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:emerald",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:gold_ingot",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:golden_apple",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:name_tag",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

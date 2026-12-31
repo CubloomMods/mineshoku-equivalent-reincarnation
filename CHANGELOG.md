@@ -7,6 +7,7 @@ What players get in each release.
 ### Added
 
 - A sword school, where Ghislaine teaches and Eris trains, in the meadows and woods of Fittoa and Asura. Monsters do not spawn in or around it.
+- Ranoa University, a walled school of magic with its teachers and students, in Ranoa's plains and forests and the northern taiga. Monsters do not spawn in or around it.
 - A quest chapter, The Artificer, covering workshops, research, automatons and Magic Armor.
 - EMC values for the new Mineshoku items.
 

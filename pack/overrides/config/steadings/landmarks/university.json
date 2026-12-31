@@ -1,0 +1,588 @@
+{
+ "name": "Ranoa University",
+ "template": "university.nbt",
+ "residents": {
+  "jenius": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Vice-Principal Jenius\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:snow\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "environment",
+    "hostile_mobs"
+   ],
+   "at": [
+    [
+     53,
+     11,
+     27
+    ]
+   ]
+  },
+  "scholar": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Student\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:snow\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "environment",
+    "hostile_mobs"
+   ],
+   "at": [
+    [
+     44,
+     1,
+     27
+    ],
+    [
+     43,
+     11,
+     26
+    ],
+    [
+     55,
+     20,
+     26
+    ],
+    [
+     26,
+     1,
+     82
+    ],
+    [
+     88,
+     1,
+     64
+    ],
+    [
+     19,
+     11,
+     28
+    ],
+    [
+     46,
+     1,
+     14
+    ],
+    [
+     18,
+     1,
+     33
+    ],
+    [
+     90,
+     1,
+     26
+    ],
+    [
+     97,
+     1,
+     24
+    ],
+    [
+     93,
+     1,
+     42
+    ],
+    [
+     97,
+     19,
+     46
+    ],
+    [
+     14,
+     1,
+     65
+    ],
+    [
+     97,
+     1,
+     71
+    ],
+    [
+     23,
+     1,
+     83
+    ],
+    [
+     82,
+     1,
+     85
+    ],
+    [
+     98,
+     1,
+     85
+    ]
+   ]
+  },
+  "gatekeeper": {
+   "entity": "minecraft:iron_golem",
+   "nbt": "{CustomName:'\"Gate Golem\"'}",
+   "respawnSeconds": 1200,
+   "homeRadius": 16,
+   "dropLoot": false,
+   "at": [
+    [
+     54,
+     1,
+     84
+    ],
+    [
+     62,
+     1,
+     84
+    ],
+    [
+     52,
+     1,
+     42
+    ],
+    [
+     63,
+     1,
+     42
+    ]
+   ],
+   "protectFrom": [
+    "hostile_mobs"
+   ]
+  },
+  "librarian": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Librarian\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:snow\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "environment",
+    "hostile_mobs"
+   ],
+   "at": [
+    [
+     26,
+     1,
+     59
+    ]
+   ]
+  },
+  "nanahoshi": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Nanahoshi\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:snow\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "environment",
+    "hostile_mobs"
+   ],
+   "at": [
+    [
+     95,
+     20,
+     22
+    ]
+   ]
+  },
+  "zanoba": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Zanoba\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:snow\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "environment",
+    "hostile_mobs"
+   ],
+   "at": [
+    [
+     33,
+     11,
+     27
+    ]
+   ]
+  }
+ },
+ "loot": {
+  "library": {
+   "table": "steadings:university/library",
+   "at": [
+    [
+     23,
+     8,
+     54
+    ],
+    [
+     27,
+     1,
+     70
+    ]
+   ]
+  },
+  "library_gallery": {
+   "table": "steadings:university/library_gallery",
+   "at": [
+    [
+     14,
+     8,
+     59
+    ]
+   ]
+  },
+  "treasury": {
+   "table": "steadings:university/treasury",
+   "at": [
+    [
+     87,
+     29,
+     29
+    ]
+   ]
+  },
+  "dining": {
+   "table": "steadings:university/dining",
+   "at": [
+    [
+     36,
+     1,
+     22
+    ]
+   ]
+  },
+  "dormitory": {
+   "table": "steadings:university/dormitory",
+   "at": [
+    [
+     15,
+     1,
+     86
+    ],
+    [
+     29,
+     1,
+     82
+    ],
+    [
+     24,
+     1,
+     87
+    ],
+    [
+     89,
+     1,
+     81
+    ],
+    [
+     102,
+     1,
+     82
+    ],
+    [
+     94,
+     1,
+     87
+    ]
+   ]
+  },
+  "alchemy": {
+   "table": "steadings:university/alchemy",
+   "at": [
+    [
+     94,
+     1,
+     29
+    ]
+   ]
+  },
+  "tool_storage": {
+   "table": "steadings:university/tool_storage",
+   "at": [
+    [
+     98,
+     11,
+     21
+    ]
+   ]
+  },
+  "guardroom": {
+   "table": "steadings:university/guardroom",
+   "at": [
+    [
+     64,
+     10,
+     90
+    ]
+   ]
+  },
+  "kitchen_stores": {
+   "table": "steadings:university/kitchen_stores",
+   "at": [
+    [
+     21,
+     1,
+     25
+    ],
+    [
+     21,
+     1,
+     29
+    ],
+    [
+     23,
+     1,
+     32
+    ]
+   ]
+  },
+  "alchemy_stores": {
+   "table": "steadings:university/alchemy_stores",
+   "at": [
+    [
+     95,
+     2,
+     33
+    ],
+    [
+     103,
+     1,
+     22
+    ],
+    [
+     103,
+     1,
+     31
+    ]
+   ]
+  },
+  "guard_stores": {
+   "table": "steadings:university/guard_stores",
+   "at": [
+    [
+     51,
+     1,
+     90
+    ],
+    [
+     52,
+     1,
+     92
+    ]
+   ]
+  },
+  "classroom": {
+   "table": "steadings:university/classroom",
+   "at": [
+    [
+     80,
+     11,
+     32
+    ],
+    [
+     45,
+     20,
+     19
+    ],
+    [
+     76,
+     1,
+     19
+    ],
+    [
+     53,
+     1,
+     32
+    ]
+   ]
+  },
+  "herbarium": {
+   "table": "steadings:university/herbarium",
+   "at": [
+    [
+     30,
+     1,
+     23
+    ],
+    [
+     28,
+     2,
+     29
+    ],
+    [
+     28,
+     1,
+     26
+    ]
+   ]
+  },
+  "study": {
+   "table": "steadings:university/study",
+   "at": [
+    [
+     86,
+     1,
+     23
+    ],
+    [
+     88,
+     2,
+     29
+    ]
+   ]
+  },
+  "tower_stores": {
+   "table": "steadings:university/tower_stores",
+   "at": [
+    [
+     99,
+     1,
+     39
+    ],
+    [
+     100,
+     19,
+     39
+    ],
+    [
+     98,
+     27,
+     47
+    ]
+   ]
+  },
+  "tower_top": {
+   "table": "steadings:university/tower_top",
+   "at": [
+    [
+     103,
+     36,
+     42
+    ]
+   ]
+  },
+  "armory": {
+   "table": "steadings:university/armory",
+   "at": [
+    [
+     79,
+     1,
+     71
+    ]
+   ]
+  },
+  "training": {
+   "table": "steadings:university/training",
+   "at": [
+    [
+     100,
+     1,
+     54
+    ],
+    [
+     79,
+     1,
+     57
+    ]
+   ]
+  }
+ },
+ "anchor": {
+  "at": [
+   58,
+   6,
+   20
+  ],
+  "block": "keep",
+  "hardness": 20
+ },
+ "biomes": [
+  "mushoku_tensei:ranoa_plains",
+  "mushoku_tensei:ranoa_forest",
+  "mushoku_tensei:northern_taiga"
+ ],
+ "step": "strongholds",
+ "clear": {
+  "above": 24,
+  "sides": 12
+ },
+ "spacing": 24,
+ "reactions": {
+  "attacked": [
+   {
+    "cooldownSeconds": 30,
+    "then": [
+     {
+      "do": "say",
+      "text": "Violence is forbidden on these grounds!",
+      "speaker": "jenius"
+     },
+     {
+      "do": "favor",
+      "amount": -10
+     },
+     {
+      "do": "attack",
+      "who": [
+       "gatekeeper"
+      ],
+      "seconds": 60
+     },
+     {
+      "do": "flee",
+      "who": [
+       "scholar",
+       "librarian",
+       "nanahoshi",
+       "zanoba"
+      ],
+      "seconds": 60
+     }
+    ]
+   }
+  ],
+  "died": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -30
+     },
+     {
+      "do": "say",
+      "text": "{player} has spilled blood here.",
+      "speaker": "jenius"
+     }
+    ]
+   }
+  ],
+  "destroyed": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -100
+     },
+     {
+      "do": "say",
+      "text": "{player} has brought ruin on {landmark}!",
+      "to": "all"
+     },
+     {
+      "do": "attack",
+      "who": [
+       "gatekeeper"
+      ],
+      "seconds": 300
+     },
+     {
+      "do": "flee",
+      "who": [
+       "scholar",
+       "librarian",
+       "nanahoshi",
+       "zanoba"
+      ],
+      "seconds": 300
+     }
+    ]
+   }
+  ]
+ },
+ "noMonsterSpawns": 48
+}

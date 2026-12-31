@@ -4,59 +4,59 @@
   {
    "rolls": {
     "type": "minecraft:uniform",
-    "min": 2,
+    "min": 3,
     "max": 4
    },
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "minecraft:bread",
-     "weight": 5,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 3
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:apple",
+     "name": "minecraft:wheat_seeds",
      "weight": 4,
      "functions": [
       {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
-        "min": 1,
-        "max": 3
+        "min": 2,
+        "max": 6
        }
       }
      ]
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:cooked_beef",
+     "name": "minecraft:bone_meal",
      "weight": 3,
      "functions": [
       {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
-        "min": 1,
-        "max": 2
+        "min": 2,
+        "max": 6
        }
       }
      ]
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:carrot",
+     "name": "minecraft:sweet_berries",
      "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:glow_berries",
+     "weight": 2,
      "functions": [
       {
        "function": "minecraft:set_count",
@@ -70,18 +70,22 @@
     },
     {
      "type": "minecraft:item",
-     "name": "minecraft:sweet_berries",
-     "weight": 2,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 2,
-        "max": 5
-       }
-      }
-     ]
+     "name": "minecraft:flowering_azalea",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mushoku_tensei:healing_circle_scroll",
+     "weight": 25
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 75
     }
    ]
   }

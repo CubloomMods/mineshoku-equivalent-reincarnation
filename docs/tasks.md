@@ -6,6 +6,8 @@ Every task of the pack, its status and its pull requests. An ID is never reused.
 | --- | --- | --- | --- |
 | [0001](tasks/0001.md) | Adopt the modpack standards and refactor | Done | [4](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/4) |
 | [0002](tasks/0002.md) | Move to Mineshoku 0.2.0 | In review | [9](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/9) |
-| [0003](tasks/0003.md) | Places with Steadings 0.4.2 | In progress | |
+| [0003](tasks/0003.md) | Seven landmarks with Steadings 0.4.2 | In progress | |
 | [0004](tasks/0004.md) | Load the answer rules on their own | Done | [8](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/8) |
 | [0005](tasks/0005.md) | Publish releases from CI | In review | [10](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/10) |
+| [0006](tasks/0006.md) | Move the pack to the Equivalent Access coin economy | Planned | |
+| [0007](tasks/0007.md) | Add quests and compasses for six landmarks | Planned | |
