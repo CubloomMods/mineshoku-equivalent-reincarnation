@@ -1,6 +1,6 @@
 {
  "name": "Migurd village",
- "template": "migurd.nbt",
+ "template": "migurd_village.nbt",
  "residents": {
   "rokkus": {
    "entity": "minecraft:villager",
@@ -127,7 +127,7 @@
  },
  "loot": {
   "food": {
-   "table": "steadings:migurd/food",
+   "table": "steadings:migurd_village/food",
    "at": [
     [
      36,
@@ -157,7 +157,7 @@
    ]
   },
   "supplies": {
-   "table": "steadings:migurd/supplies",
+   "table": "steadings:migurd_village/supplies",
    "at": [
     [
      28,
@@ -192,7 +192,7 @@
    ]
   },
   "study": {
-   "table": "steadings:migurd/study",
+   "table": "steadings:migurd_village/study",
    "at": [
     [
      27,
@@ -202,7 +202,7 @@
    ]
   },
   "treasure": {
-   "table": "steadings:migurd/treasure",
+   "table": "steadings:migurd_village/treasure",
    "at": [
     [
      32,
