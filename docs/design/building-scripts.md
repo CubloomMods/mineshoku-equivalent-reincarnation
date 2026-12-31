@@ -19,7 +19,7 @@ How places are stored, named, built and shipped. The other rule files are listed
 
 **BUILD-003 — One implementation per operation (MUST).**
 - Reading, writing, checking, renaming and shipping exist once, in Packwright (ENG-002, PACK-016, PACK-017).
-- This pack holds the places and the commands that call Packwright.
+- This pack holds the places, their recipes and the `landmarks` settings in `packwright.json`.
 - Do not copy a shared operation into a script for one place.
 
 **BUILD-004 — A moved place equals its recipe (MUST).**
@@ -35,7 +35,7 @@ How places are stored, named, built and shipped. The other rule files are listed
 - A fix made in a world is saved into its part or template before it counts as done.
 
 **BUILD-007 — Checks never write (MUST).**
-- Only the ship, rename and build commands change files.
+- Only the `new`, `build`, `rename` and `ship` commands change files.
 - A command that fails changes nothing.
 
 **BUILD-008 — One check command (MUST).**

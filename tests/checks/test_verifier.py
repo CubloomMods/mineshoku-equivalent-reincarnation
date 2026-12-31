@@ -76,6 +76,12 @@ class VerifierTests(unittest.TestCase):
         self.assertEqual(compare_paths(a, b, ('*.png',)), [])
         self.assertEqual(compare_paths(a, c, ('*.png',)), ['art.png: differs from generator output'])
 
+    def test_words_after_the_script_are_its_arguments(self) -> None:
+        (self.root / 'args.py').write_text(
+            "import sys\nif sys.argv[1:] != ['a', 'b']: sys.exit('no arguments')\n" + GENERATOR
+        )
+        self.assertTrue(self.run_verify((('args.py a b', ('out',)),)).ok)
+
     def test_single_file_ownership(self) -> None:
         report = self.run_verify((('gen.py', ('out/a.txt',)),))
         self.assertTrue(report.ok)

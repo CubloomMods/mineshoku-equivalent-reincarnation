@@ -46,5 +46,6 @@ def compare_paths(committed_root: Path, fresh_root: Path, owned: Iterable[str]) 
 
 
 def launch(script: str) -> list[str]:
-    """A file runs by path, a module of this repository with -m."""
-    return [script] if script.endswith('.py') else ['-m', script]
+    """A file runs by path, a module with -m; words after the first are its arguments."""
+    name, *arguments = script.split()
+    return [name, *arguments] if name.endswith('.py') else ['-m', name, *arguments]
