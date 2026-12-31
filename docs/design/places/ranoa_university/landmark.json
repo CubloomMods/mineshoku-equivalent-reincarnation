@@ -492,9 +492,7 @@
   "hardness": 20
  },
  "biomes": [
-  "mushoku_tensei:ranoa_plains",
-  "mushoku_tensei:ranoa_forest",
-  "mushoku_tensei:northern_taiga"
+  "mushoku_tensei:ranoa_plains"
  ],
  "step": "strongholds",
  "clear": {
@@ -584,5 +582,5 @@
    }
   ]
  },
- "noMonsterSpawns": 48
+ "noMonsterSpawns": 16
 }

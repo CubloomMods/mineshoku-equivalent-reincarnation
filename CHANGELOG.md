@@ -7,7 +7,7 @@ What players get in each release.
 ### Added
 
 - A Sword God dojo in Fittoa and Asura, where Ghislaine teaches Eris. Monsters cannot spawn in or around it.
-- Ranoa University appears in Ranoa's plains, forests and northern taiga. Monsters cannot spawn in or around the school.
+- Ranoa University appears in Ranoa's plains. Monsters cannot spawn in or around the school.
 - Rapan, the Begaritt labyrinth city, under a Behemoth's bones. Monsters cannot spawn in or around it.
 - A Seven Great Powers monument on the Millis plains, guarded by Orsted. Monsters cannot spawn in or around it.
 - A Water God dojo in Asura, led by Reida Reia and Isolte. Monsters cannot spawn in or around it.

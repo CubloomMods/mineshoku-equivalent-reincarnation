@@ -64,7 +64,7 @@ What makes a good place. The other rule files are listed in [Building standards]
 | Large | University | 30 to 40 | 3 to 4, counting the treasure | 18 to 25 | 2 to 3 | 4 |
 
 **LAND-024 — No monsters at a place (MUST).**
-- Every place sets `noMonsterSpawns` to 48, so monsters cannot spawn in or around it.
+- Every place sets `noMonsterSpawns` to 16, so monsters cannot spawn in or around it.
 - A place that should have monsters says why in its task file.
 
 ## Shapes
