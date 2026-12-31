@@ -1,6 +1,6 @@
 {
  "name": "Ranoa University",
- "template": "university.nbt",
+ "template": "ranoa_university.nbt",
  "residents": {
   "jenius": {
    "entity": "minecraft:villager",
@@ -202,7 +202,7 @@
  },
  "loot": {
   "library": {
-   "table": "steadings:university/library",
+   "table": "steadings:ranoa_university/library",
    "at": [
     [
      24,
@@ -217,7 +217,7 @@
    ]
   },
   "library_gallery": {
-   "table": "steadings:university/library_gallery",
+   "table": "steadings:ranoa_university/library_gallery",
    "at": [
     [
      15,
@@ -227,7 +227,7 @@
    ]
   },
   "treasury": {
-   "table": "steadings:university/treasury",
+   "table": "steadings:ranoa_university/treasury",
    "at": [
     [
      88,
@@ -237,7 +237,7 @@
    ]
   },
   "dining": {
-   "table": "steadings:university/dining",
+   "table": "steadings:ranoa_university/dining",
    "at": [
     [
      37,
@@ -247,7 +247,7 @@
    ]
   },
   "dormitory": {
-   "table": "steadings:university/dormitory",
+   "table": "steadings:ranoa_university/dormitory",
    "at": [
     [
      16,
@@ -282,7 +282,7 @@
    ]
   },
   "alchemy": {
-   "table": "steadings:university/alchemy",
+   "table": "steadings:ranoa_university/alchemy",
    "at": [
     [
      95,
@@ -292,7 +292,7 @@
    ]
   },
   "tool_storage": {
-   "table": "steadings:university/tool_storage",
+   "table": "steadings:ranoa_university/tool_storage",
    "at": [
     [
      99,
@@ -302,7 +302,7 @@
    ]
   },
   "guardroom": {
-   "table": "steadings:university/guardroom",
+   "table": "steadings:ranoa_university/guardroom",
    "at": [
     [
      65,
@@ -312,7 +312,7 @@
    ]
   },
   "kitchen_stores": {
-   "table": "steadings:university/kitchen_stores",
+   "table": "steadings:ranoa_university/kitchen_stores",
    "at": [
     [
      22,
@@ -332,7 +332,7 @@
    ]
   },
   "alchemy_stores": {
-   "table": "steadings:university/alchemy_stores",
+   "table": "steadings:ranoa_university/alchemy_stores",
    "at": [
     [
      96,
@@ -352,7 +352,7 @@
    ]
   },
   "guard_stores": {
-   "table": "steadings:university/guard_stores",
+   "table": "steadings:ranoa_university/guard_stores",
    "at": [
     [
      52,
@@ -367,7 +367,7 @@
    ]
   },
   "classroom": {
-   "table": "steadings:university/classroom",
+   "table": "steadings:ranoa_university/classroom",
    "at": [
     [
      81,
@@ -392,7 +392,7 @@
    ]
   },
   "herbarium": {
-   "table": "steadings:university/herbarium",
+   "table": "steadings:ranoa_university/herbarium",
    "at": [
     [
      31,
@@ -412,7 +412,7 @@
    ]
   },
   "study": {
-   "table": "steadings:university/study",
+   "table": "steadings:ranoa_university/study",
    "at": [
     [
      87,
@@ -427,7 +427,7 @@
    ]
   },
   "tower_stores": {
-   "table": "steadings:university/tower_stores",
+   "table": "steadings:ranoa_university/tower_stores",
    "at": [
     [
      100,
@@ -447,7 +447,7 @@
    ]
   },
   "tower_top": {
-   "table": "steadings:university/tower_top",
+   "table": "steadings:ranoa_university/tower_top",
    "at": [
     [
      104,
@@ -457,7 +457,7 @@
    ]
   },
   "armory": {
-   "table": "steadings:university/armory",
+   "table": "steadings:ranoa_university/armory",
    "at": [
     [
      80,
@@ -467,7 +467,7 @@
    ]
   },
   "training": {
-   "table": "steadings:university/training",
+   "table": "steadings:ranoa_university/training",
    "at": [
     [
      101,
