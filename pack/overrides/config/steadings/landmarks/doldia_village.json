@@ -258,7 +258,7 @@
   "above": 10,
   "sides": 4
  },
- "spacing": 16,
+ "spacing": 24,
  "yOffset": -1,
  "reactions": {
   "attacked": [

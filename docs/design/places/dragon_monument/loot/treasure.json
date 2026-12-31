@@ -1,7 +1,7 @@
 {
  "type": "minecraft:chest",
  "pools": [
-  {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "mushoku_tensei:dragon_king_sword", "weight": 1}]},
+  {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "mushoku_tensei:dragon_bone", "weight": 40}, {"type": "minecraft:item", "name": "mushoku_tensei:dragon_scale_red", "weight": 15}, {"type": "minecraft:item", "name": "mushoku_tensei:dragon_scale_blue", "weight": 15}, {"type": "minecraft:item", "name": "mushoku_tensei:dragon_scale_earth", "weight": 15}, {"type": "minecraft:item", "name": "mushoku_tensei:red_dragon_heartstone", "weight": 8}, {"type": "minecraft:item", "name": "mushoku_tensei:blue_dragon_pearl", "weight": 7}]},
   {
    "rolls": {
     "type": "minecraft:uniform",

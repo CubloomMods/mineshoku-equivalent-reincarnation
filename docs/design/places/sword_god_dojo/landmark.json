@@ -249,7 +249,7 @@
   "above": 10,
   "sides": 4
  },
- "spacing": 24,
+ "spacing": 16,
  "reactions": {
   "attacked": [
    {

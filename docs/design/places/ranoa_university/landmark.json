@@ -501,7 +501,7 @@
   "above": 24,
   "sides": 12
  },
- "spacing": 24,
+ "spacing": 32,
  "reactions": {
   "attacked": [
    {

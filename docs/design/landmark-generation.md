@@ -28,7 +28,7 @@ How Minecraft and Steadings treat a saved building. The other rule files are lis
 | Ore and other terrain features can replace stone in a built place | Read back and restore |
 | Mushoku Tensei refuses a `surface_structures` place near a rarer structure | Set `"step": "strongholds"` |
 | `/steadings check` cannot see that rule | Confirm with `/locate` |
-| Spacing above 24 can push a place thousands of blocks farther | Use 16 or 24 |
+| Spacing above 24 can push a place thousands of blocks farther | Use 16 for early places, 24 for most, 32 only for late, rare ones; measure distances |
 | `clear.sides` leaves a slope that climbs 2 blocks for each block out | Put a margin of ground and air in the template |
 
 **LAND-025 — Blocks that generation leaves alone (MUST).**
