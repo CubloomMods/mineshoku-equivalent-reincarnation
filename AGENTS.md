@@ -24,5 +24,5 @@ The full list for this pack is the [Minecraft modpack profile](ai/standards/prof
 ## This project
 
 - [Project rules](ai/project/rules.md) and [exceptions](ai/project/exceptions.md).
-- Before analysing, designing or changing a place or building, read [Building standards](docs/design/building-standards.md).
+- Before analysing, designing or changing a place or building, read [Building standards](docs/design/building-standards.md) and [Landmark files and tools](docs/design/landmark-tools.md).
 - [Architecture](docs/ARCHITECTURE.md), [Tools](tools/README.md), [Tasks](docs/tasks.md).
