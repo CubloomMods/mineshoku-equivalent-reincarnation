@@ -12,3 +12,4 @@ Every task of the pack, its status and its pull requests. An ID is never reused.
 | [0006](tasks/0006.md) | Move the pack to the Equivalent Access coin economy | Planned | |
 | [0007](tasks/0007.md) | Add quests and compasses for six landmarks | Planned | |
 | [0008](tasks/0008.md) | Respect Git ignore rules in the Python hook | In progress | |
+| [0009](tasks/0009.md) | Build the landmark package and its rules | In progress | |
