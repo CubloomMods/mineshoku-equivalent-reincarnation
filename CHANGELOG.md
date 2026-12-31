@@ -11,6 +11,7 @@ What players get in each release.
 - Rapan, the Begaritt labyrinth city, under a Behemoth's bones. Monsters cannot spawn in or around it.
 - A Seven Great Powers monument on the Millis plains, guarded by Orsted. Monsters cannot spawn in or around it.
 - A Water God dojo in Asura, led by Reida Reia and Isolte. Monsters cannot spawn in or around it.
+- A North God dojo in the Strife Zone, with Kishirika and Auber. Monsters cannot spawn nearby.
 - A Doldia treetop village in the Great Forest, guarding its seed. Monsters cannot spawn in or around it.
 - A Migurd village of tortoise-shell houses on the Demon Continent. Monsters cannot spawn in or around it.
 - A quest chapter, The Artificer, covering workshops, research, automatons and Magic Armor.

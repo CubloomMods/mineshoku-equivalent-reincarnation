@@ -1,0 +1,338 @@
+{
+ "name": "North God dojo",
+ "template": "north_god_dojo.nbt",
+ "residents": {
+  "kishirika": {
+   "entity": "mushoku_tensei:kishirika",
+   "nbt": "{StayAge:-2000000000}",
+   "homeRadius": 4,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     32,
+     1,
+     22
+    ]
+   ]
+  },
+  "auber": {
+   "entity": "minecraft:vindicator",
+   "homeRadius": 5,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     32,
+     1,
+     27
+    ]
+   ],
+   "nbt": "{CustomName:'\"Auber Corvette, the Peacock Sword\"',HandItems:[{id:\"minecraft:iron_axe\",count:1},{}]}"
+  },
+  "student": {
+   "entity": "minecraft:vindicator",
+   "homeRadius": 5,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     28,
+     1,
+     25
+    ],
+    [
+     36,
+     1,
+     25
+    ],
+    [
+     37,
+     1,
+     14
+    ]
+   ],
+   "nbt": "{CustomName:'\"North God Student\"',HandItems:[{id:\"minecraft:iron_axe\",count:1},{}]}"
+  },
+  "steward": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Steward\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     15,
+     1,
+     21
+    ]
+   ]
+  },
+  "cook": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Cook\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     11,
+     1,
+     15
+    ]
+   ]
+  },
+  "blacksmith": {
+   "entity": "minecraft:villager",
+   "nbt": "{CustomName:'\"Blacksmith\"',VillagerData:{profession:\"minecraft:nitwit\",level:1,type:\"minecraft:plains\"}}",
+   "homeRadius": 8,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs",
+    "environment"
+   ],
+   "at": [
+    [
+     33,
+     1,
+     36
+    ]
+   ]
+  },
+  "gatekeeper": {
+   "entity": "minecraft:iron_golem",
+   "nbt": "{CustomName:'\"Gate Golem\"'}",
+   "homeRadius": 12,
+   "respawnSeconds": 1200,
+   "protectFrom": [
+    "hostile_mobs"
+   ],
+   "dropLoot": false,
+   "at": [
+    [
+     13,
+     1,
+     41
+    ],
+    [
+     17,
+     1,
+     41
+    ]
+   ]
+  }
+ },
+ "loot": {
+  "food": {
+   "table": "steadings:north_god_dojo/food",
+   "at": [
+    [
+     11,
+     1,
+     10
+    ],
+    [
+     10,
+     1,
+     11
+    ]
+   ]
+  },
+  "training": {
+   "table": "steadings:north_god_dojo/training",
+   "at": [
+    [
+     13,
+     9,
+     12
+    ],
+    [
+     10,
+     1,
+     17
+    ]
+   ]
+  },
+  "supplies": {
+   "table": "steadings:north_god_dojo/supplies",
+   "at": [
+    [
+     15,
+     9,
+     12
+    ]
+   ]
+  },
+  "treasure": {
+   "table": "steadings:north_god_dojo/treasure",
+   "at": [
+    [
+     9,
+     9,
+     17
+    ]
+   ]
+  },
+  "forge": {
+   "table": "steadings:north_god_dojo/forge",
+   "at": [
+    [
+     30,
+     1,
+     39
+    ],
+    [
+     36,
+     1,
+     38
+    ]
+   ]
+  },
+  "weapons": {
+   "table": "steadings:north_god_dojo/weapons",
+   "at": [
+    [
+     34,
+     1,
+     39
+    ]
+   ]
+  },
+  "bedroom": {
+   "table": "steadings:north_god_dojo/bedroom",
+   "at": [
+    [
+     14,
+     9,
+     11
+    ],
+    [
+     18,
+     9,
+     11
+    ]
+   ]
+  }
+ },
+ "anchor": {
+  "at": [
+   15,
+   3,
+   32
+  ],
+  "block": "keep",
+  "hardness": 20
+ },
+ "biomes": [
+  "mushoku_tensei:strife_scrubland",
+  "mushoku_tensei:strife_savanna"
+ ],
+ "step": "strongholds",
+ "clear": {
+  "above": 10,
+  "sides": 4
+ },
+ "spacing": 24,
+ "reactions": {
+  "attacked": [
+   {
+    "cooldownSeconds": 30,
+    "then": [
+     {
+      "do": "say",
+      "text": "Oh? Come on, then. Anything goes.",
+      "speaker": "auber"
+     },
+     {
+      "do": "favor",
+      "amount": -10
+     },
+     {
+      "do": "attack",
+      "who": [
+       "auber",
+       "student",
+       "gatekeeper"
+      ],
+      "seconds": 60
+     },
+     {
+      "do": "flee",
+      "who": [
+       "kishirika",
+       "steward",
+       "cook",
+       "blacksmith"
+      ],
+      "seconds": 60
+     }
+    ]
+   }
+  ],
+  "died": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -30
+     },
+     {
+      "do": "say",
+      "text": "{player} has spilled blood here.",
+      "speaker": "auber"
+     }
+    ]
+   }
+  ],
+  "destroyed": [
+   {
+    "then": [
+     {
+      "do": "favor",
+      "amount": -100
+     },
+     {
+      "do": "say",
+      "text": "{player} has brought ruin on {landmark}!",
+      "to": "all"
+     },
+     {
+      "do": "attack",
+      "who": [
+       "auber",
+       "student",
+       "gatekeeper"
+      ],
+      "seconds": 300
+     },
+     {
+      "do": "flee",
+      "who": [
+       "kishirika",
+       "steward",
+       "cook",
+       "blacksmith"
+      ],
+      "seconds": 300
+     }
+    ]
+   }
+  ]
+ },
+ "noMonsterSpawns": 48
+}
