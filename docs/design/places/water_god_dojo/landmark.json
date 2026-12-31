@@ -1,6 +1,6 @@
 {
  "name": "Water God dojo",
- "template": "water_court.nbt",
+ "template": "water_god_dojo.nbt",
  "residents": {
   "reida": {
    "entity": "minecraft:vindicator",
@@ -15,9 +15,9 @@
    ],
    "at": [
     [
-     30,
+     32,
      2,
-     37
+     39
     ]
    ]
   },
@@ -34,9 +34,9 @@
    ],
    "at": [
     [
-     30,
+     32,
      2,
-     26
+     28
     ]
    ]
   },
@@ -53,19 +53,19 @@
    ],
    "at": [
     [
-     27,
+     29,
      2,
-     9
+     11
+    ],
+    [
+     34,
+     2,
+     11
     ],
     [
      32,
      2,
-     9
-    ],
-    [
-     30,
-     2,
-     23
+     25
     ]
    ]
   },
@@ -80,9 +80,9 @@
    ],
    "at": [
     [
-     13,
+     15,
      2,
-     19
+     21
     ]
    ]
   },
@@ -97,9 +97,9 @@
    ],
    "at": [
     [
-     9,
+     11,
      2,
-     13
+     15
     ]
    ]
   },
@@ -114,14 +114,14 @@
    "dropLoot": false,
    "at": [
     [
-     11,
+     13,
      2,
-     39
+     41
     ],
     [
-     15,
+     17,
      2,
-     39
+     41
     ]
    ],
    "combat": "defensive"
@@ -129,86 +129,86 @@
  },
  "loot": {
   "food": {
-   "table": "steadings:water_court/food",
+   "table": "steadings:water_god_dojo/food",
    "at": [
     [
-     9,
+     11,
      2,
-     8
+     10
     ],
     [
-     8,
+     10,
      2,
-     9
+     11
     ]
    ]
   },
   "training": {
-   "table": "steadings:water_court/training",
+   "table": "steadings:water_god_dojo/training",
    "at": [
     [
-     8,
-     2,
-     15
-    ],
-    [
-     11,
      10,
-     10
+     2,
+     17
     ],
     [
-     26,
-     2,
-     38
+     13,
+     10,
+     12
     ],
     [
-     34,
+     28,
      2,
-     38
+     40
+    ],
+    [
+     36,
+     2,
+     40
     ]
    ]
   },
   "supplies": {
-   "table": "steadings:water_court/supplies",
+   "table": "steadings:water_god_dojo/supplies",
    "at": [
     [
-     13,
+     15,
      10,
-     10
+     12
     ]
    ]
   },
   "bedroom": {
-   "table": "steadings:water_court/bedroom",
+   "table": "steadings:water_god_dojo/bedroom",
    "at": [
     [
-     12,
+     14,
      10,
-     9
+     11
     ],
     [
-     16,
+     18,
      10,
-     9
+     11
     ]
    ]
   },
   "treasure": {
-   "table": "steadings:water_court/treasure",
+   "table": "steadings:water_god_dojo/treasure",
    "at": [
     [
-     7,
+     9,
      10,
-     15
+     17
     ]
    ]
   }
  },
  "anchor": {
   "at": [
-   30,
+   15,
    3,
-   38
+   32
   ],
   "block": "keep",
   "hardness": 20
