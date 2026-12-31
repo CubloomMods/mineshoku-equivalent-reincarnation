@@ -11,6 +11,8 @@ from packwright.integrations.mushoku_tensei.drops import GREATER, HIGH, LESSER, 
 from packwright.integrations.mushoku_tensei.playstyle import Playstyle
 from packwright.integrations.mushoku_tensei.rank_price import RankPrice
 
+from tools.core.constants.places import SWORD_GOD_DOJO
+
 BASE_EMC_PER_MINUTE = 10  # income every player has before owning any generator
 INCOME_INTERVAL_TICKS = 10  # income is paid this often (lossless carry), so the UI feels live
 LOCATOR_EMC_COST = (
@@ -139,7 +141,7 @@ COMPASS_PLACES = {  # structure id or #tag: (name, price)
     'mushoku_tensei:labyrinth_e': ('E Labyrinth', COMPASS_MIDDLE_EMC),
     'mushoku_tensei:labyrinth_d': ('D Labyrinth', COMPASS_MIDDLE_EMC),
     'mushoku_tensei:labyrinth_c': ('C Labyrinth', COMPASS_MIDDLE_EMC),
-    'steadings:sword_god_dojo': ('Sword God Dojo', COMPASS_MIDDLE_EMC),
+    SWORD_GOD_DOJO: ('Sword God Dojo', COMPASS_MIDDLE_EMC),
     'mushoku_tensei:goblin_village': ('Goblin Village', COMPASS_MIDDLE_EMC),
     'mushoku_tensei:artificer_workshop': ('Workshop', COMPASS_MIDDLE_EMC),
     'minecraft:mansion': ('Mansion', COMPASS_MIDDLE_EMC),
