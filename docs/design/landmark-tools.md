@@ -24,7 +24,7 @@ Run from the pack folder. They come from [Packwright](https://github.com/Cubloom
 
 `rename` does not update `tools/core/constants/places.py` or the quest text: change what it lists, then regenerate.
 
-The Sword God and Water God dojos are built from parts: a saved building, then a margin and the gate path.
+The Sword God dojo, Water God dojo and University are built from parts: a saved building, then a margin and the gate path.
 
 ## Local design tools
 
@@ -61,6 +61,6 @@ A script covers only part of the checks in LAND-017. `v2/check.py` has these gap
 
 | Wanted | Why |
 | --- | --- |
-| Recipes for the other five places | Only the Sword God and Water God dojos are built from parts |
+| Recipes for the other four places | Only the two sword dojos and the University are built from parts |
 | Walking, holes, light, water and floating blocks in `check` | Only the local scripts cover them |
 | Landmarks protected from mob damage, and guards that survive | Mobs break walls and kill the Gate Golems |
