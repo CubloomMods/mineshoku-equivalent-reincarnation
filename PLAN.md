@@ -51,4 +51,4 @@ hunger). **No machine mods**: they were removed on purpose, and cozy mods were r
 
 ## Where to look
 README.md (install, build), docs/ARCHITECTURE.md (how it is organised), docs/EMC_BALANCING.md (economy), docs/TEST_REPORT.md (what was run),
-docs/KNOWN_ISSUES.md, docs/BETA_CHECKLIST.md, CHANGELOG.md, tools/README.md. Earlier-stage documents: docs/history/.
+docs/KNOWN_ISSUES.md, docs/BETA_CHECKLIST.md, CHANGELOG.md, tools/README.md.
