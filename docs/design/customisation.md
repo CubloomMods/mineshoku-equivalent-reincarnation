@@ -19,20 +19,17 @@ One list of what a player sees or hears, so a new look does not need a new task.
 | Codex sounds: click, page, coins, stamp, unlock | Vanilla sounds | Pack: `sounds.json` and our `.ogg` files |
 | Vouchers, Knowledge Scroll, Sigil, Keepsake, Codex Tablet | The mod's, drafts for four | Pack: `textures/item` |
 | Codex Table | The mod's, draft | Pack: textures, or the block model for a new shape |
-| Keepsake picture for each story | One for all, drafts for six | **Mod** |
-| Sigil picture for each creature | One for all | **Mod** |
-| Scroll picture for each knowledge set | One for all | **Mod** |
-| Sounds of using a Sigil, a voucher and a scroll | Vanilla sounds named in code | **Mod** |
+| Keepsake picture for each story | One for all, drafts for six | Pack: `models/item/...` and a picture |
+| Sigil picture for each creature | One for all | Pack: `models/item/...` and a picture |
+| Scroll picture for each knowledge set | One for all | Pack: `models/item/...` and a picture |
+| Sounds of using a Sigil, a voucher and a scroll | Vanilla sounds | Pack: `sounds.json` |
 | Where things sit in a window | Fixed in code | **Mod** |
 
-## One mod change that ends the "Mod" rows
+## What a pack cannot change
 
-Do these in one release of Equivalent Access, the way compasses already work: the item or sound is looked up by id, and the shared one is used when a pack has none.
+Where things sit inside a window is fixed in code. Making it data is far more work than any look we have asked for.
 
-1. Keepsake, Sigil and scroll pictures by story, creature and knowledge set.
-2. Sigil, voucher and scroll sounds as events in `sounds.json`.
-
-Window layouts stay fixed. Making them data is far more work than any look we have asked for.
+The pictures and sounds by id need the mod build that has them; it is not released yet.
 
 ## The rest of the pack
 
@@ -58,8 +55,7 @@ The [style guide](../UI_STYLE_GUIDE.md) leaves the title screen, loading screen,
 
 ## Order
 
-1. The mod change above, so nothing later waits for a release.
-2. Items and the Codex Table, from the drafts.
-3. Quest book frame and backgrounds.
-4. Vanilla screens, splash texts and names.
-5. Cover, logo and the CurseForge page.
+1. Items and the Codex Table, from the drafts.
+2. Quest book frame and backgrounds.
+3. Vanilla screens, splash texts and names.
+4. Cover, logo and the CurseForge page.
