@@ -2,6 +2,8 @@
 
 from collections.abc import Callable
 
+from tools.features.interface.dead_end_parts import FRAMES as DEAD_END_FRAMES
+from tools.features.interface.dead_end_scene import dead_end_story
 from tools.features.interface.eris_parts import FRAMES as ERIS_FRAMES
 from tools.features.interface.eris_scene import eris_story
 from tools.features.interface.holding_canvas import GROUND, HEIGHT, WIDTH, HoldingCanvas
@@ -16,55 +18,6 @@ from tools.features.interface.water_ball_scene import water_ball
 def still(paint: Callable[[HoldingCanvas, int], None]) -> HoldingScene:
     """A scene that does not move."""
     return HoldingScene(lambda art, stage, frame: paint(art, stage))
-
-
-def guild(art: HoldingCanvas, stage: int) -> None:
-    """A guild hall that grows with its town."""
-    art.sky('#8ecaf0', '#bae0f7')
-    art.hills([(0, 30), (40, 27), (90, 31), (152, 26)], '#7f9a6a')
-    art.box(0, GROUND, WIDTH, HEIGHT - GROUND, '#9a968c')
-    for y in range(GROUND + 2, HEIGHT, 4):
-        for x in range((y % 8), WIDTH, 10):
-            art.box(x, y, 6, 2, '#87837a')
-    x, w = 52, 46
-    floors = [1, 2, 2, 3][stage]
-    h = 8 + floors * 7
-    y = GROUND - h
-    art.box(x, y, w, h, '#e6d3a8')
-    for i in range(floors + 1):
-        art.box(x, y + i * 7, w, 1, '#5a3822')
-    for bx in (x, x + 14, x + w - 15, x + w - 1):
-        art.box(bx, y, 1, h, '#5a3822')
-    for i in range(floors):
-        for wx in (x + 5, x + w - 9):
-            art.box(wx, y + 3 + i * 7, 4, 3, '#ffd24f')
-    art.roof(x, y - 7, w, 7, '#3f6a8a', '#31566f')
-    art.box(x + 18, GROUND - 10, 10, 10, '#4a2f1a')
-    art.box(x + 22, GROUND - 10, 1, 10, '#2c1a0e')
-    # Crossed swords over the door.
-    for i in range(6):
-        art.dot(x + 20 + i, GROUND - 17 + i, '#6a6f74')
-        art.dot(x + 25 - i, GROUND - 17 + i, '#6a6f74')
-    art.box(38, 27, 10, 9, '#8a5a30')
-    for px, py in ((40, 29), (44, 30), (41, 33)):
-        art.box(px, py, 2, 2, '#f4efe0')
-    art.box(42, 36, 2, 4, '#5a3822')
-    art.person(30, '#3266a8', '#5a3a22')
-    if stage >= 1:
-        art.person(104, '#6a7a2c')
-        art.box(108, 28, 1, 12, '#c9ced2')
-        art.house(8, 16, 12, '#d8c4a0', '#7a5a3a', '#8a4a2c', '#6e3820')
-    if stage >= 2:
-        for fx in (x - 3, x + w + 2):
-            art.box(fx, y - 4, 1, h + 4, '#5a3822')
-        art.box(x - 10, y - 4, 7, 10, '#a83a2a')
-        art.box(x + w + 3, y - 4, 7, 10, '#a83a2a')
-        art.person(116, '#7a2f27', '#d8d0a0')
-    if stage >= 3:
-        art.house(122, 22, 14, '#d8c4a0', '#7a5a3a', '#6a4436', '#563428')
-        art.box(x + w // 2, y - 15, 1, 8, '#5a3822')
-        art.box(x + w // 2 + 1, y - 15, 8, 5, '#ffd24f')
-        art.person(22, '#6a3a8a', '#c9c9c9')
 
 
 def zanoba(art: HoldingCanvas, stage: int) -> None:
@@ -124,6 +77,6 @@ SCENES: dict[str, HoldingScene] = {
     'roxy_lessons': HoldingScene(roxy_lessons, FRAMES, 3),
     'sylphie_tree': HoldingScene(sylphie_story, SYLPHIE_FRAMES, 3),
     'tutoring_eris': HoldingScene(eris_story, ERIS_FRAMES, 3),
-    'adventurer_guild': still(guild),
+    'dead_end': HoldingScene(dead_end_story, DEAD_END_FRAMES, 3),
     'zanoba_workshop': still(zanoba),
 }

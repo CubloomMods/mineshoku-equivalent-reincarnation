@@ -109,14 +109,14 @@
       ]
     },
     {
-      "id": "adventurer_guild",
-      "name": "Adventurer Guild",
-      "icon": "minecraft:emerald",
+      "id": "dead_end",
+      "name": "Dead End",
+      "icon": "minecraft:trident",
       "baseCost": 20000,
       "incomePerMinute": 40,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "mineshoku:adventurer_guild",
+      "scene": "mineshoku:dead_end",
       "tiers": [
         {
           "at": 10,

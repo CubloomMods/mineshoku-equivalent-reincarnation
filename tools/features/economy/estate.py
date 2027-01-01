@@ -19,7 +19,7 @@ HOLDINGS = tuple(
         ('roxy_lessons', "Roxy's Lessons", 'minecraft:book', 480, 8),
         ('sylphie_tree', "Sylphie's Tree", 'minecraft:oak_sapling', 3000, 13),
         ('tutoring_eris', 'Tutoring Eris', 'minecraft:candle', 8000, 23),
-        ('adventurer_guild', 'Adventurer Guild', 'minecraft:emerald', 20000, 40),
+        ('dead_end', 'Dead End', 'minecraft:trident', 20000, 40),
         ('zanoba_workshop', 'Zanoba Figurines', 'minecraft:armor_stand', 50000, 70),
     )
 )

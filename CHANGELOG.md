@@ -25,7 +25,7 @@ What players get in each release.
 - Summoning Sigils for 22 Mineshoku monsters. People of the story cannot be summoned.
 - Six Estate holdings from the story, from a first water ball to Zanoba's figurine workshop.
 - A drawn picture for each holding that grows as you buy more.
-- The first water ball, Roxy, Sylphie and Eris are moving stories told in four parts.
+- The first water ball, Roxy, Sylphie, Eris and Dead End are moving stories told in four parts.
 - Rewards for learning spells and saving coins.
 - Steadings 0.4.2. Worlds and servers with very large buildings load much faster.
 - The Sword God dojo replaces the Training Hall.
