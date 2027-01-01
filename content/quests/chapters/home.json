@@ -1,0 +1,153 @@
+{
+  "title": "Home, and the last fight",
+  "icon": "mushoku_tensei:magic_armor_helm",
+  "quests": [
+    {
+      "key": "home_again",
+      "title": "Home again",
+      "icon": "minecraft:oak_door",
+      "check": {
+        "biome": "mushoku_tensei:ranoa_plains"
+      },
+      "why": "Back in Ranoa, and Roxy joins the family.",
+      "how": "Travel to the Ranoa plains.",
+      "boosts": [
+        [
+          "dexterity",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "illness",
+      "title": "Nanahoshi's illness",
+      "icon": "mushoku_tensei:sokas_tea",
+      "check": {
+        "item": "mushoku_tensei:sokas_tea"
+      },
+      "why": "Silent Sevenstar collapses.",
+      "how": "Gather Sokas grass and brew the tea.",
+      "boosts": [
+        [
+          "knowledge.summoning",
+          20
+        ]
+      ]
+    },
+    {
+      "key": "perugius",
+      "title": "Lord Perugius",
+      "icon": "minecraft:ender_eye",
+      "check": {
+        "spells": [
+          "mushoku_tensei:dragon_gate",
+          "mushoku_tensei:monster_summon",
+          "mushoku_tensei:otherworld_summon",
+          "mushoku_tensei:spirit_summon",
+          "mushoku_tensei:summon_light_spirits"
+        ]
+      },
+      "why": "Only a great summoner can help.",
+      "how": "Buy a summoning spell in Spellbooks.",
+      "boosts": [
+        [
+          "practice.summoning",
+          20
+        ]
+      ]
+    },
+    {
+      "key": "sanctum",
+      "title": "The Sword Sanctum",
+      "icon": "mushoku_tensei:crimson_katana",
+      "check": {
+        "technique": "mushoku_tensei:crescent_cut"
+      },
+      "why": "Eris's road runs through the Sword Sanctum.",
+      "how": "With Intermediate Battle Aura, reach 60 Sword God practice to learn Crescent Cut.",
+      "boosts": [
+        [
+          "dexterity",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "king",
+      "title": "King",
+      "icon": "mushoku_tensei:sage_staff",
+      "check": {
+        "spells": [
+          "mushoku_tensei:confinement_barrier",
+          "mushoku_tensei:detoxification_5",
+          "mushoku_tensei:lightning",
+          "mushoku_tensei:otherworld_summon"
+        ]
+      },
+      "why": "A veteran's magic, and children waiting at home.",
+      "how": "Learn any King spell (500 practice, about 78 gold).",
+      "boosts": [
+        [
+          "regen",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "armor_helm",
+      "title": "The Magic Armor: helm",
+      "icon": "mushoku_tensei:magic_armor_helm",
+      "check": {
+        "item": "mushoku_tensei:magic_armor_helm"
+      },
+      "why": "To stand against the Dragon God, build armor.",
+      "how": "Build the Magic Armor helm."
+    },
+    {
+      "key": "armor_cuirass",
+      "title": "The Magic Armor: cuirass",
+      "icon": "mushoku_tensei:magic_armor_cuirass",
+      "check": {
+        "item": "mushoku_tensei:magic_armor_cuirass"
+      },
+      "why": "A body to carry the strength.",
+      "how": "Build the Magic Armor cuirass."
+    },
+    {
+      "key": "armor_greaves",
+      "title": "The Magic Armor: greaves",
+      "icon": "mushoku_tensei:magic_armor_greaves",
+      "check": {
+        "item": "mushoku_tensei:magic_armor_greaves"
+      },
+      "why": "Legs that can keep up.",
+      "how": "Build the Magic Armor greaves."
+    },
+    {
+      "key": "armor_boots",
+      "title": "The Magic Armor: sabatons",
+      "icon": "mushoku_tensei:magic_armor_sabatons",
+      "check": {
+        "item": "mushoku_tensei:magic_armor_sabatons"
+      },
+      "why": "Feet to stand your ground.",
+      "how": "Build the Magic Armor sabatons.",
+      "boosts": [
+        [
+          "regen",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "offer",
+      "title": "The Dragon God's offer",
+      "icon": "minecraft:nether_star",
+      "check": {
+        "place": "steadings:dragon_monument"
+      },
+      "why": "The fight ends with an offer.",
+      "how": "Take your armor back to the monument."
+    }
+  ]
+}

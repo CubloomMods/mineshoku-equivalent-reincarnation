@@ -10,11 +10,11 @@ from packwright.integrations.equivalent_access import conditions
 from packwright.integrations.equivalent_access.reward import Reward
 from packwright.integrations.equivalent_access.rewards_file import rewards_file
 from packwright.integrations.mushoku_tensei.native_rules import FactIds
+from packwright.integrations.mushoku_tensei.quest_content.story_book import StoryBook
 
-from tools.core.constants.paths import DATA
+from tools.core.constants.paths import DATA, ROOT
 from tools.features.economy.magic import UNSOLD
 from tools.features.economy.values import MOD
-from tools.features.quests.detections import quest_facts, quest_rewards, quest_tasks
 
 KNOWLEDGE_SETS = {
     'tier_gold': ['minecraft:gold_ingot', 'minecraft:redstone', 'minecraft:lapis_lazuli', 'minecraft:quartz'],
@@ -53,10 +53,11 @@ def rewards(data: Path = DATA) -> dict[str, object]:
         ),
         Reward('noble', 'A fortune: the Codex now knows gems.', coins=5000000, knowledge='tier_gems'),
     )
-    facts = FactIds.declare([FactIds.SPELLS]) | quest_facts()
-    content = rewards_file(gifts + saved + quest_rewards(), facts)
+    book = StoryBook.load(ROOT / 'content' / 'quests')
+    facts = FactIds.declare([FactIds.SPELLS]) | book.watched_facts()
+    content = rewards_file(gifts + saved + book.watched_rewards(), facts)
     # Packwright's writer has no `task` yet, the key that ties a reward to a quest's task.
-    tasks = quest_tasks()
+    tasks = book.watched_tasks()
     entries = content['rewards']
     assert isinstance(entries, list)
     for entry in entries:

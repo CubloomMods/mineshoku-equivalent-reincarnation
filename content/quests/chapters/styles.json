@@ -1,0 +1,58 @@
+{
+  "title": "Sword styles",
+  "icon": "mushoku_tensei:water_god_bracer",
+  "quests": [
+    {
+      "key": "water_dojo",
+      "title": "The Water God dojo",
+      "icon": "mushoku_tensei:water_god_bracer",
+      "check": {
+        "place": "steadings:water_god_dojo"
+      },
+      "why": "Another school of the sword.",
+      "how": "Buy the Water God dojo compass and walk there.",
+      "boosts": [
+        [
+          "style.water_god",
+          10
+        ]
+      ]
+    },
+    {
+      "key": "flow",
+      "title": "Flow",
+      "icon": "minecraft:shield",
+      "check": {
+        "technique": "mushoku_tensei:flow"
+      },
+      "why": "The Water God's answer to any blade.",
+      "how": "With your aura awake, reach 15 Water God practice.",
+      "boosts": [
+        [
+          "magic_resistance",
+          0.02
+        ]
+      ]
+    },
+    {
+      "key": "teardrop",
+      "title": "Teardrop Bullet",
+      "icon": "minecraft:arrow",
+      "check": {
+        "technique": "mushoku_tensei:teardrop_bullet"
+      },
+      "why": "A North God trick.",
+      "how": "With your aura awake, reach 15 North God practice."
+    },
+    {
+      "key": "oboro",
+      "title": "Oboro Juumonji",
+      "icon": "minecraft:netherite_sword",
+      "check": {
+        "technique": "mushoku_tensei:oboro_juumonji"
+      },
+      "why": "A deeper North God trick.",
+      "how": "With Intermediate Battle Aura, reach 60 North God practice."
+    }
+  ]
+}

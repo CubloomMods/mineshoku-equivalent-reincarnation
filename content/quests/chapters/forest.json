@@ -1,0 +1,83 @@
+{
+  "title": "The Great Forest and Millis",
+  "icon": "mushoku_tensei:treant_heartwood",
+  "quests": [
+    {
+      "key": "beast_folk",
+      "title": "Beast folk",
+      "icon": "minecraft:iron_bars",
+      "check": {
+        "place": "steadings:doldia_village"
+      },
+      "why": "A misunderstanding lands him in a Doldia cell.",
+      "how": "Buy the Doldia village compass (5 gold) and walk there.",
+      "boosts": [
+        [
+          "dexterity",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "rain",
+      "title": "Rainy season",
+      "icon": "minecraft:cauldron",
+      "check": {
+        "kill": "mushoku_tensei:acid_wolf",
+        "count": 10
+      },
+      "why": "The rain brings monsters to the village.",
+      "how": "Kill 10 acid wolves.",
+      "boosts": [
+        [
+          "knowledge.wind",
+          15
+        ]
+      ]
+    },
+    {
+      "key": "tree",
+      "title": "The old tree",
+      "icon": "mushoku_tensei:treant_heartwood",
+      "check": {
+        "kill": "mushoku_tensei:elder_treant"
+      },
+      "why": "The forest fears one tree above all.",
+      "how": "Kill an elder treant, deep in the forest.",
+      "gifts": [
+        "mushoku_tensei:treant_heartwood"
+      ]
+    },
+    {
+      "key": "healing",
+      "title": "Healing hands",
+      "icon": "minecraft:golden_apple",
+      "check": {
+        "spells": [
+          "mushoku_tensei:x_healing"
+        ]
+      },
+      "why": "The road hurts.",
+      "how": "Learn an Intermediate healing spell (25 practice).",
+      "boosts": [
+        [
+          "practice.healing",
+          20
+        ]
+      ]
+    },
+    {
+      "key": "holy_land",
+      "title": "The holy land",
+      "icon": "minecraft:bell",
+      "check": {
+        "biome": "mushoku_tensei:holy_millis_plains"
+      },
+      "why": "Millis: a father, a son and a bitter quarrel.",
+      "how": "Travel to the holy country of Millis.",
+      "gifts": [
+        "minecraft:iron_sword"
+      ]
+    }
+  ]
+}

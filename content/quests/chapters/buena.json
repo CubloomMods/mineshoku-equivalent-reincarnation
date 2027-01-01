@@ -1,0 +1,146 @@
+{
+  "title": "Buena Village",
+  "icon": "mushoku_tensei:journal",
+  "quests": [
+    {
+      "key": "second_chance",
+      "title": "A second chance",
+      "icon": "mushoku_tensei:merchant_coin",
+      "check": {
+        "coins": 1
+      },
+      "why": "Reborn. This time, Rudeus means to live properly.",
+      "how": "Press ' to open the Codex, then sell something you gathered.",
+      "boosts": [
+        [
+          "mana",
+          20
+        ]
+      ]
+    },
+    {
+      "key": "first_book",
+      "title": "The first book",
+      "icon": "mushoku_tensei:spell_tome",
+      "check": {
+        "spells": [
+          "mushoku_tensei:water_ball"
+        ]
+      },
+      "why": "The family keeps one book of magic.",
+      "how": "In Spellbooks, open Elementary Water and buy Water Ball (about 20 silver).",
+      "boosts": [
+        [
+          "mana",
+          30
+        ]
+      ]
+    },
+    {
+      "key": "faint",
+      "title": "Until you faint",
+      "icon": "mushoku_tensei:mana_crystal",
+      "check": {
+        "practice": "water",
+        "points": 10
+      },
+      "why": "A child can grow his mana by emptying it.",
+      "how": "Cast water magic until you run dry. Rest. Again. Reach 10 water practice.",
+      "boosts": [
+        [
+          "mana",
+          40
+        ]
+      ]
+    },
+    {
+      "key": "no_word",
+      "title": "Without a word",
+      "icon": "mushoku_tensei:mage_staff",
+      "check": {
+        "skills": [
+          "mushoku_tensei:chantless_casting"
+        ]
+      },
+      "why": "He casts, and forgets to chant.",
+      "how": "Reach 40 practice in one school to earn the Chantless Casting title. Each spell loses its chant as you master it.",
+      "boosts": [
+        [
+          "cast_speed",
+          0.05
+        ]
+      ]
+    },
+    {
+      "key": "teacher",
+      "title": "A teacher arrives",
+      "icon": "mushoku_tensei:treatise",
+      "check": {
+        "story": "roxy_lessons"
+      },
+      "why": "A blue-haired tutor arrives at the door.",
+      "how": "Open Chronicle and buy Roxy's Lessons (4 silver 80).",
+      "boosts": [
+        [
+          "knowledge.water",
+          15
+        ]
+      ]
+    },
+    {
+      "key": "sword",
+      "title": "Father's sword",
+      "icon": "minecraft:iron_sword",
+      "check": {
+        "kill": "minecraft:zombie",
+        "count": 10
+      },
+      "why": "Paul wants a son who can stand his ground.",
+      "how": "Kill 10 zombies.",
+      "boosts": [
+        [
+          "strength",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "sylphie",
+      "title": "The girl under the tree",
+      "icon": "mushoku_tensei:red_ribbon",
+      "check": {
+        "story": "sylphie_tree"
+      },
+      "why": "A girl is bullied under the big tree.",
+      "how": "Open Chronicle and buy Sylphie's Tree (30 silver).",
+      "gifts": [
+        "mushoku_tensei:red_ribbon"
+      ],
+      "boosts": [
+        [
+          "knowledge.wind",
+          10
+        ]
+      ]
+    },
+    {
+      "key": "graduation",
+      "title": "Graduation",
+      "icon": "mushoku_tensei:migurd_pendant",
+      "check": {
+        "spells": [
+          "mushoku_tensei:blizzard_storm",
+          "mushoku_tensei:electric",
+          "mushoku_tensei:frost_nova",
+          "mushoku_tensei:ice_fortress",
+          "mushoku_tensei:squall"
+        ]
+      },
+      "why": "Roxy's last exam is a storm.",
+      "how": "Learn an Advanced water spell (100 water practice, about 9 gold).",
+      "gifts": [
+        "mushoku_tensei:migurd_pendant"
+      ]
+    }
+  ]
+}

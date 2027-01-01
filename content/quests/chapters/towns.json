@@ -1,0 +1,39 @@
+{
+  "title": "Towns",
+  "icon": "minecraft:bell",
+  "quests": [
+    {
+      "key": "classic",
+      "title": "A village",
+      "icon": "minecraft:oak_door",
+      "check": {
+        "place": "towns_and_towers:exclusives/village_classic"
+      },
+      "why": "People live along the road.",
+      "how": "Find a classic village."
+    },
+    {
+      "key": "nilotic",
+      "title": "A river town",
+      "icon": "minecraft:sugar_cane",
+      "check": {
+        "place": "towns_and_towers:exclusives/village_nilotic"
+      },
+      "why": "A town built another way.",
+      "how": "Find a Nilotic village."
+    },
+    {
+      "key": "traders",
+      "title": "The trader camp",
+      "icon": "minecraft:lead",
+      "check": {
+        "place": "towns_and_towers:exclusives/village_wandering_trader_camp"
+      },
+      "why": "Goods from far away.",
+      "how": "Find a wandering trader camp.",
+      "gifts": [
+        "minecraft:lead"
+      ]
+    }
+  ]
+}

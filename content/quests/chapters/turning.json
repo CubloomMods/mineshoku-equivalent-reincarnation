@@ -1,0 +1,41 @@
+{
+  "title": "Turning point",
+  "icon": "mushoku_tensei:orsted_spawn_egg",
+  "quests": [
+    {
+      "key": "dragon_god",
+      "title": "The Dragon God",
+      "icon": "mushoku_tensei:orsted_spawn_egg",
+      "check": {
+        "place": "steadings:dragon_monument"
+      },
+      "why": "Orsted comes, and Rudeus nearly dies.",
+      "how": "Buy the monument compass (10 gold) and stand before the Seven Great Powers.",
+      "boosts": [
+        [
+          "mana",
+          80
+        ]
+      ]
+    },
+    {
+      "key": "home_gone",
+      "title": "Home is gone",
+      "icon": "minecraft:dead_bush",
+      "check": {
+        "biome": "mushoku_tensei:fittoa_meadow"
+      },
+      "why": "Home is a meadow now. Eris leaves in the night.",
+      "how": "Travel to the Fittoa meadows.",
+      "gifts": [
+        "minecraft:paper"
+      ],
+      "boosts": [
+        [
+          "strength",
+          0.5
+        ]
+      ]
+    }
+  ]
+}

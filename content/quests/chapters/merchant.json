@@ -1,0 +1,36 @@
+{
+  "title": "The merchant",
+  "icon": "mushoku_tensei:merchant_coin",
+  "quests": [
+    {
+      "key": "first_gold",
+      "title": "Five gold",
+      "icon": "minecraft:gold_nugget",
+      "check": {
+        "coins": 50000
+      },
+      "why": "Every merchant starts somewhere.",
+      "how": "Hold 5 gold at once. Sell in the Merchant page."
+    },
+    {
+      "key": "hundred_gold",
+      "title": "A hundred gold",
+      "icon": "minecraft:gold_block",
+      "check": {
+        "coins": 1000000
+      },
+      "why": "A name in every market.",
+      "how": "Hold 100 gold at once."
+    },
+    {
+      "key": "three_stories",
+      "title": "Three stories",
+      "icon": "mushoku_tensei:journal",
+      "check": {
+        "stories": 3
+      },
+      "why": "Money that works while you walk.",
+      "how": "Own 3 stories from the Chronicle page."
+    }
+  ]
+}

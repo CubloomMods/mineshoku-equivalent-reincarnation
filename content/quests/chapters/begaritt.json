@@ -1,0 +1,124 @@
+{
+  "title": "Begaritt: the labyrinth",
+  "icon": "mushoku_tensei:labyrinth_core",
+  "quests": [
+    {
+      "key": "letter",
+      "title": "Geese's letter",
+      "icon": "minecraft:paper",
+      "check": {
+        "place": "steadings:rapan"
+      },
+      "why": "Geese writes: Paul needs help to save Zenith.",
+      "how": "Buy the Rapan compass (5 gold) and walk there.",
+      "boosts": [
+        [
+          "regen",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "desert",
+      "title": "The desert",
+      "icon": "minecraft:cactus",
+      "check": {
+        "kill": "mushoku_tensei:twin_death_scorpion",
+        "count": 5
+      },
+      "why": "Begaritt is sand and stingers.",
+      "how": "Kill 5 twin death scorpions in the desert."
+    },
+    {
+      "key": "floors",
+      "title": "First floors",
+      "icon": "minecraft:mossy_cobblestone",
+      "check": {
+        "place": "mushoku_tensei:labyrinth_c"
+      },
+      "why": "The teleport labyrinth takes its first step.",
+      "how": "Buy the C labyrinth compass (5 gold) and go inside.",
+      "boosts": [
+        [
+          "knowledge.barrier",
+          20
+        ]
+      ]
+    },
+    {
+      "key": "deeper",
+      "title": "Deeper",
+      "icon": "minecraft:deepslate",
+      "check": {
+        "place": "mushoku_tensei:labyrinth_b"
+      },
+      "why": "Roxy is found, far below.",
+      "how": "Buy the B labyrinth compass (10 gold) and go inside.",
+      "boosts": [
+        [
+          "knowledge.water",
+          20
+        ]
+      ]
+    },
+    {
+      "key": "saint",
+      "title": "A Saint's strength",
+      "icon": "mushoku_tensei:high_magic_stone",
+      "check": {
+        "spells": [
+          "mushoku_tensei:cumulonimbus",
+          "mushoku_tensei:detoxification_4",
+          "mushoku_tensei:dragon_gate",
+          "mushoku_tensei:flash_over",
+          "mushoku_tensei:gravity_magic",
+          "mushoku_tensei:sandstorm",
+          "mushoku_tensei:spirit_sealing_barrier",
+          "mushoku_tensei:teleportation",
+          "mushoku_tensei:tornado",
+          "mushoku_tensei:violent_storm"
+        ]
+      },
+      "why": "Steel alone will not stop the guardian.",
+      "how": "Learn any Saint spell (250 practice, about 30 gold).",
+      "boosts": [
+        [
+          "mana",
+          100
+        ]
+      ]
+    },
+    {
+      "key": "guardian",
+      "title": "The guardian",
+      "icon": "mushoku_tensei:red_dragon_heartstone",
+      "check": {
+        "kill": "mushoku_tensei:red_dragon"
+      },
+      "why": "The Hydra falls. Paul does not get up.",
+      "how": "Kill a red dragon in its lair (compass 20 gold).",
+      "boosts": [
+        [
+          "mana",
+          100
+        ]
+      ]
+    },
+    {
+      "key": "zenith",
+      "title": "Zenith",
+      "icon": "mushoku_tensei:labyrinth_core",
+      "check": {
+        "item": "mushoku_tensei:labyrinth_core"
+      },
+      "why": "Zenith is found, and not herself.",
+      "how": "Take the core from the heart of an A labyrinth.",
+      "boosts": [
+        [
+          "strength",
+          0.5
+        ]
+      ]
+    }
+  ]
+}

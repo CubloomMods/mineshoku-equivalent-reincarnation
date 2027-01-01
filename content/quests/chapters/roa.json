@@ -1,0 +1,104 @@
+{
+  "title": "Roa: the young lady",
+  "icon": "minecraft:golden_sword",
+  "quests": [
+    {
+      "key": "job",
+      "title": "A job",
+      "icon": "minecraft:writable_book",
+      "check": {
+        "story": "tutoring_eris"
+      },
+      "why": "Magic school costs money. A noble needs a tutor.",
+      "how": "Open Chronicle and buy Tutoring Eris (80 silver).",
+      "boosts": [
+        [
+          "dexterity",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "kidnapping",
+      "title": "The kidnapping",
+      "icon": "minecraft:crossbow",
+      "check": {
+        "kill": "minecraft:pillager",
+        "count": 10
+      },
+      "why": "Only a kidnapping makes Eris listen.",
+      "how": "Find a pillager outpost and kill 10 pillagers.",
+      "boosts": [
+        [
+          "strength",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "ghislaine",
+      "title": "Ghislaine",
+      "icon": "mushoku_tensei:sword_god_bracer",
+      "check": {
+        "place": "steadings:sword_god_dojo"
+      },
+      "why": "A Sword King teaches them both.",
+      "how": "Buy the Sword God dojo compass in Compasses, then walk there.",
+      "boosts": [
+        [
+          "style.sword_god",
+          10
+        ]
+      ]
+    },
+    {
+      "key": "aura",
+      "title": "Battle Aura",
+      "icon": "minecraft:blaze_powder",
+      "check": {
+        "touki": "active",
+        "min": 1,
+        "label": "Battle Aura"
+      },
+      "why": "Eris learns it. Rudeus never could, but you may.",
+      "how": "Fight up close, train on a Training Dummy, then win a fight near death.",
+      "boosts": [
+        [
+          "strength",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "swift_cut",
+      "title": "Swift Cut",
+      "icon": "minecraft:iron_sword",
+      "check": {
+        "technique": "mushoku_tensei:swift_cut"
+      },
+      "why": "Ghislaine's first real lesson.",
+      "how": "With your aura awake, reach 15 Sword God practice.",
+      "boosts": [
+        [
+          "dexterity",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "stone_cannon",
+      "title": "Stone Cannon",
+      "icon": "mushoku_tensei:aqua_heartia",
+      "check": {
+        "spells": [
+          "mushoku_tensei:stone_cannon"
+        ]
+      },
+      "why": "His tenth birthday: a staff, and a favourite spell.",
+      "how": "Learn Stone Cannon (Intermediate earth, 25 practice).",
+      "gifts": [
+        "mushoku_tensei:aqua_heartia"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Dragons and the deep",
+  "icon": "mushoku_tensei:dragon_bone",
+  "quests": [
+    {
+      "key": "earth_dragon",
+      "title": "Earth dragon",
+      "icon": "mushoku_tensei:dragon_scale_earth",
+      "check": {
+        "kill": "mushoku_tensei:earth_dragon"
+      },
+      "why": "The dragons of the valleys.",
+      "how": "Kill an earth dragon."
+    },
+    {
+      "key": "blue_dragon",
+      "title": "Blue dragon",
+      "icon": "mushoku_tensei:dragon_scale_blue",
+      "check": {
+        "kill": "mushoku_tensei:blue_dragon"
+      },
+      "why": "The dragons of the peaks.",
+      "how": "Kill a blue dragon."
+    },
+    {
+      "key": "snow_dragon",
+      "title": "Snow dragon",
+      "icon": "mushoku_tensei:dragon_scale_snow_dragon",
+      "check": {
+        "kill": "mushoku_tensei:snow_dragon"
+      },
+      "why": "The dragons of the snow.",
+      "how": "Kill a snow dragon."
+    },
+    {
+      "key": "s_labyrinth",
+      "title": "The deepest labyrinth",
+      "icon": "mushoku_tensei:labyrinth_core",
+      "check": {
+        "place": "mushoku_tensei:labyrinth_s"
+      },
+      "why": "Few come back from this deep.",
+      "how": "Stand inside an S labyrinth."
+    }
+  ]
+}

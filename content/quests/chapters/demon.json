@@ -1,0 +1,152 @@
+{
+  "title": "The Demon Continent",
+  "icon": "mushoku_tensei:travel_cloak",
+  "quests": [
+    {
+      "key": "light",
+      "title": "The light in the sky",
+      "icon": "minecraft:end_crystal",
+      "check": {
+        "biome": "mushoku_tensei:demon_badlands"
+      },
+      "why": "A light fills the sky, and Fittoa is gone.",
+      "how": "Travel to the Demon Badlands. Waystones help on the way back.",
+      "gifts": [
+        "mushoku_tensei:travel_cloak"
+      ]
+    },
+    {
+      "key": "spear",
+      "title": "The man with the spear",
+      "icon": "minecraft:trident",
+      "check": {
+        "kill": "mushoku_tensei:pax_coyote",
+        "count": 8
+      },
+      "why": "A man with a spear. A Superd.",
+      "how": "Hunt with Ruijerd: kill 8 Pax coyotes in the badlands.",
+      "boosts": [
+        [
+          "style.north_god",
+          10
+        ]
+      ]
+    },
+    {
+      "key": "blue_hair",
+      "title": "Blue hair",
+      "icon": "mushoku_tensei:migurd_pendant",
+      "check": {
+        "place": "steadings:migurd_village"
+      },
+      "why": "Roxy grew up here, and her family still waits.",
+      "how": "Buy the Migurd village compass in Compasses, then walk there.",
+      "boosts": [
+        [
+          "magic_resistance",
+          0.02
+        ]
+      ]
+    },
+    {
+      "key": "adventurers",
+      "title": "Adventurers",
+      "icon": "mushoku_tensei:guild_emblem",
+      "check": {
+        "guild": "registered",
+        "min": 1,
+        "label": "Guild member"
+      },
+      "why": "The road home costs money.",
+      "how": "Talk to a guild receptionist and register.",
+      "gifts": [
+        "mushoku_tensei:guild_emblem"
+      ]
+    },
+    {
+      "key": "dead_end",
+      "title": "Dead End",
+      "icon": "mushoku_tensei:adventurer_backpack",
+      "check": {
+        "story": "dead_end"
+      },
+      "why": "Three travellers, one party name.",
+      "how": "Open Chronicle and buy Dead End (2 gold).",
+      "gifts": [
+        "mushoku_tensei:adventurer_backpack"
+      ]
+    },
+    {
+      "key": "name",
+      "title": "A name to trust",
+      "icon": "mushoku_tensei:merchant_coin",
+      "check": {
+        "guild": "points",
+        "min": 80,
+        "label": "Guild rank D"
+      },
+      "why": "Make the Superd's name a welcome one.",
+      "how": "Finish guild requests until you reach rank D.",
+      "gifts": [
+        "mushoku_tensei:merchant_coin"
+      ]
+    },
+    {
+      "key": "march",
+      "title": "The long march",
+      "icon": "minecraft:turtle_helmet",
+      "check": {
+        "kill": "mushoku_tensei:giant_tortoise"
+      },
+      "why": "Big things walk this land.",
+      "how": "Kill a giant tortoise.",
+      "boosts": [
+        [
+          "mana",
+          50
+        ]
+      ]
+    },
+    {
+      "key": "wind_port",
+      "title": "Wind Port",
+      "icon": "minecraft:oak_boat",
+      "check": {
+        "biome": "minecraft:beach"
+      },
+      "why": "The only way off the continent is by sea.",
+      "how": "Walk to the coast.",
+      "gifts": [
+        "minecraft:oak_boat"
+      ]
+    },
+    {
+      "key": "empress",
+      "title": "The Demon Emperor",
+      "icon": "minecraft:bread",
+      "check": {
+        "skills": [
+          "mushoku_tensei:eye_of_foresight",
+          "mushoku_tensei:eye_of_clairvoyance",
+          "mushoku_tensei:eye_of_magic_power",
+          "mushoku_tensei:eye_of_identification",
+          "mushoku_tensei:eye_of_xray",
+          "mushoku_tensei:eye_of_absorption",
+          "mushoku_tensei:eye_of_all_seeing",
+          "mushoku_tensei:eye_of_absolute_void",
+          "mushoku_tensei:eye_of_night",
+          "mushoku_tensei:eye_of_binding",
+          "mushoku_tensei:eye_of_weak_points"
+        ]
+      },
+      "why": "A starving little girl turns out to be an emperor.",
+      "how": "Feed Kishirika what she asks for. She wanders, and visits the North God dojo.",
+      "boosts": [
+        [
+          "dodge_chance",
+          0.01
+        ]
+      ]
+    }
+  ]
+}

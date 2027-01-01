@@ -1,0 +1,71 @@
+{
+  "title": "Quagmire",
+  "icon": "minecraft:mud",
+  "quests": [
+    {
+      "key": "alone",
+      "title": "Alone",
+      "icon": "minecraft:compass",
+      "check": {
+        "biome": "mushoku_tensei:northern_taiga"
+      },
+      "why": "Alone, he goes north to find his mother.",
+      "how": "Travel to the northern taiga.",
+      "gifts": [
+        "minecraft:leather_boots"
+      ]
+    },
+    {
+      "key": "counter",
+      "title": "Counter Arrow",
+      "icon": "minecraft:bow",
+      "check": {
+        "kill": "mushoku_tensei:snow_drake",
+        "count": 3
+      },
+      "why": "Working beside Sara's party.",
+      "how": "Kill 3 snow drakes in the cold lands.",
+      "boosts": [
+        [
+          "strength",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "mud",
+      "title": "Mud",
+      "icon": "minecraft:mud",
+      "check": {
+        "spells": [
+          "mushoku_tensei:dust_storm",
+          "mushoku_tensei:earth_fortress",
+          "mushoku_tensei:earth_hedgehog"
+        ]
+      },
+      "why": "The spell that earns him a name.",
+      "how": "Learn an Advanced earth spell (100 practice).",
+      "boosts": [
+        [
+          "practice.earth",
+          25
+        ]
+      ]
+    },
+    {
+      "key": "named",
+      "title": "Quagmire",
+      "icon": "mushoku_tensei:surveyors_chart",
+      "check": {
+        "guild": "points",
+        "min": 300,
+        "label": "Guild rank B"
+      },
+      "why": "People start to call him Quagmire.",
+      "how": "Finish guild requests until you reach rank B.",
+      "gifts": [
+        "mushoku_tensei:surveyors_chart"
+      ]
+    }
+  ]
+}
