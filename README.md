@@ -71,7 +71,7 @@ The pack's own files (configs, scripts, generators, art, documentation) are MIT,
 Flavours in `devpack/` start a client with a chosen set of mods, through [Packwright](https://github.com/CubloomMods/Packwright).
 
 ```
-python -m packwright play mineshoku-dev
+packwright play mineshoku-dev
 ```
 
-They need Python 3.15 with Packwright installed. See Packwright's `docs/devpack.md`.
+They need Python 3.15 with Packwright installed. The [Packwright repository](https://github.com/CubloomMods/Packwright) has the devpack guide.
