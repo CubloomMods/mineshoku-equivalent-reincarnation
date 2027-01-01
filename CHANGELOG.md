@@ -26,7 +26,9 @@ What players get in each release.
 - Six Estate holdings from the story, from a first water ball to Zanoba's figurine workshop.
 - A drawn picture for each holding that grows as you buy more.
 - All six holding pictures are moving stories told in four parts.
-- Rewards for learning spells and saving coins.
+- A staff or pendant for your first spell and first Saint, King and God spell.
+- Rewards for saving coins, and for hunting each monster with a Sigil.
+- Dragons, Behemoths, Fenris wolves and Elder Treants count as bosses.
 - Steadings 0.4.2. Worlds and servers with very large buildings load much faster.
 - The Sword God dojo replaces the Training Hall.
 - An install kept from 0.1.0 must delete `config/cristellib/mushoku_tensei/` to find artificer workshops.

@@ -44,4 +44,4 @@ Nothing here launches or closes the client, except the scripted run above.
 
 ## Mineshoku dumps
 
-After a Mineshoku update, With the test server synced, `python -m tools.testing.dump.dump_ids` refreshes the id, spell and technique dumps.
+After a Mineshoku update, with the test server synced, `python -m tools.testing.dump.dump_ids` refreshes the id, spell and technique dumps.

@@ -2,7 +2,6 @@ import json
 import unittest
 
 from tools.core.constants.paths import DATA
-from tools.features.economy.estate import HOLDINGS
 from tools.features.economy.rewards import KNOWLEDGE_SETS, rewards
 
 
@@ -21,9 +20,14 @@ class RewardsTests(unittest.TestCase):
         named = {reward['knowledge'] for reward in self.REWARDS if 'knowledge' in reward}
         self.assertEqual(sorted(named - set(KNOWLEDGE_SETS)), [])
 
-    def test_a_deed_is_for_a_holding_of_the_estate(self) -> None:
-        commands = ' '.join(c for reward in self.REWARDS for c in reward.get('commands', []))
-        self.assertIn('holding="%s"' % HOLDINGS[0].id, commands)
+    def test_each_gift_needs_a_spell_of_its_rank(self) -> None:
+        spells = json.loads((DATA / 'spells.json').read_text(encoding='utf-8'))
+        ranks = {spell['id']: spell['rank'] for spell in spells}
+        needed = {reward['id']: reward['requires'][0] for reward in self.REWARDS if 'requires' in reward}
+        self.assertEqual(sorted(needed), ['first_spell', 'god_spell', 'king_spell', 'saint_spell'])
+        for rank in ('saint', 'king', 'god'):
+            self.assertEqual({ranks[spell] for spell in needed[rank + '_spell']['of']}, {rank})
+        self.assertEqual({condition['count'] for condition in needed.values()}, {1})
 
 
 if __name__ == '__main__':

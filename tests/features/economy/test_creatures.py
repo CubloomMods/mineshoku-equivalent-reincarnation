@@ -1,7 +1,7 @@
 import unittest
 
 from tools.core.constants.paths import DATA
-from tools.features.economy.creatures import SUMMONABLE
+from tools.features.economy.creatures import CREATURES, GREAT, SUMMONABLE
 
 
 class CreaturesTests(unittest.TestCase):
@@ -14,6 +14,12 @@ class CreaturesTests(unittest.TestCase):
     def test_no_person_of_the_story_can_be_summoned(self) -> None:
         for name in ('orsted', 'ghislaine', 'kishirika'):
             self.assertNotIn('mushoku_tensei:' + name, SUMMONABLE)
+
+    def test_only_the_great_are_bosses_and_every_creature_pays_for_hunting(self) -> None:
+        bosses = {creature.id for creature in CREATURES if creature.boss}
+        self.assertEqual(bosses, {'mushoku_tensei:' + name for name in GREAT})
+        self.assertTrue(all(len(creature.milestones) == 2 for creature in CREATURES))
+        self.assertEqual(len(CREATURES), 22)
 
 
 if __name__ == '__main__':

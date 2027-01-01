@@ -1,3 +1,15 @@
 {
-  "sigil": true
+  "sigil": true,
+  "milestones": [
+    {
+      "name": "Veteran Hunter",
+      "kills": 20,
+      "coins": 30000
+    },
+    {
+      "name": "Veteran Slayer",
+      "kills": 50,
+      "coins": 80000
+    }
+  ]
 }

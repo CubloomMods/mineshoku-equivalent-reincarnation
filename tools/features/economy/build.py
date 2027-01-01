@@ -13,7 +13,7 @@ from packwright.integrations.equivalent_access.values_file import VariantPrices,
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.compasses import compasses
-from tools.features.economy.creatures import SUMMONABLE
+from tools.features.economy.creatures import CREATURES
 from tools.features.economy.estate import HOLDINGS, REPLACED
 from tools.features.economy.rewards import KNOWLEDGE_SETS, rewards
 from tools.features.economy.schools import schools
@@ -46,7 +46,7 @@ def main() -> None:
     config_files.write(EA_CONFIG_DIR / 'economy' / 'values', {'mineshoku.json': content})
     config_files.write(EA_CONFIG_DIR / 'compasses', {'places.json': compasses()})
     config_files.write(EA_CONFIG_DIR / 'skills', schools())
-    for folder, files in bestiary_files(MOD, SUMMONABLE).items():
+    for folder, files in bestiary_files(MOD, CREATURES).items():
         config_files.write(EA_CONFIG_DIR / 'bestiary' / folder, files)
     config_files.write(EA_CONFIG_DIR / 'estate', {'holdings.json': holdings_file(HOLDINGS, REPLACED)})
     config_files.write(EA_CONFIG_DIR / 'rewards', {'rewards.json': rewards(), 'knowledge_sets.json': KNOWLEDGE_SETS})
