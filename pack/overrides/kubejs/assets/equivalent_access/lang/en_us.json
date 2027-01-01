@@ -2,5 +2,17 @@
   "container.equivalent_access.codex": "The Merchant",
   "tab.equivalent_access.collection": "Merchant",
   "tab.equivalent_access.skills": "Spellbooks",
-  "skills.equivalent_access.title": "Spellbooks"
+  "skills.equivalent_access.title": "Spellbooks",
+  "item.equivalent_access.keepsake": "Keepsake",
+  "item.equivalent_access.keepsake.named": "Keepsake: %s",
+  "tooltip.equivalent_access.keepsake": "Right-click to gain one more of this story, free of charge.",
+  "message.equivalent_access.keepsake_unknown": "This keepsake is for an unknown story ('%s').",
+  "message.equivalent_access.story_bought": "Story purchased",
+  "tab.equivalent_access.chronicle": "Chronicle",
+  "screen.equivalent_access.chronicle.title": "Chronicle",
+  "screen.equivalent_access.chronicle.notice_many": "%s stories are full",
+  "narration.equivalent_access.chronicle.previous": "Previous story",
+  "narration.equivalent_access.chronicle.next": "Next story",
+  "screen.equivalent_access.chronicle.loading": "Opening your chronicle...",
+  "skills.equivalent_access.need.stories": "Stories"
 }
