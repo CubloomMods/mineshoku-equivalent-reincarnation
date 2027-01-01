@@ -65,14 +65,14 @@
       ]
     },
     {
-      "id": "wind_port_boats",
-      "name": "Wind Port Boats",
-      "icon": "minecraft:fishing_rod",
+      "id": "sylphie_tree",
+      "name": "Sylphie's Tree",
+      "icon": "minecraft:oak_sapling",
       "baseCost": 3000,
       "incomePerMinute": 13,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "mineshoku:wind_port_boats",
+      "scene": "mineshoku:sylphie_tree",
       "tiers": [
         {
           "at": 10,

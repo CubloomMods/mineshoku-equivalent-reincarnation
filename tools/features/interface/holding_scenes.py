@@ -5,6 +5,8 @@ from collections.abc import Callable
 from tools.features.interface.holding_canvas import GROUND, HEIGHT, WIDTH, HoldingCanvas
 from tools.features.interface.holding_scene import HoldingScene
 from tools.features.interface.roxy_lessons_scene import roxy_lessons
+from tools.features.interface.sylphie_parts import FRAMES as SYLPHIE_FRAMES
+from tools.features.interface.sylphie_scene import sylphie_story
 from tools.features.interface.water_ball_parts import FRAMES
 from tools.features.interface.water_ball_scene import water_ball
 
@@ -12,52 +14,6 @@ from tools.features.interface.water_ball_scene import water_ball
 def still(paint: Callable[[HoldingCanvas, int], None]) -> HoldingScene:
     """A scene that does not move."""
     return HoldingScene(lambda art, stage, frame: paint(art, stage))
-
-
-def windport(art: HoldingCanvas, stage: int) -> None:
-    """Boats leaving Wind Port."""
-    art.sky('#e8a36a', '#f2c48a')
-    art.hills([(0, 16), (12, 14), (20, 24), (34, 22), (44, 40)], '#8c4a36')
-    art.box(44, 30, WIDTH - 44, HEIGHT - 30, '#2f7fae')
-    for y in range(33, HEIGHT, 5):
-        for x in range(50 + (y % 10), WIDTH, 22):
-            art.box(x, y, 8, 1, '#5fb0d4')
-    art.box(0, GROUND - 8, 46, HEIGHT, '#a8603f')
-    art.house(4, 14, 11, '#d8c4a0', '#7a5a3a', '#6a4436', '#563428')
-    art.box(40, 32, [20, 30, 42, 54][stage], 2, '#8a5a30')
-    for x in range(42, 40 + [20, 30, 42, 54][stage], 9):
-        art.box(x, 34, 2, 6, '#6a4226')
-
-    def boat(x: int, y: int, sail: bool = True) -> None:
-        """A small boat, with or without its sail."""
-        art.box(x, y, 16, 3, '#6a4226')
-        art.box(x + 2, y + 3, 12, 1, '#4a2f1a')
-        if sail:
-            art.box(x + 7, y - 10, 1, 10, '#4a2f1a')
-            art.pen.polygon([(x + 8, y - 10), (x + 15, y - 3), (x + 8, y - 3)], fill='#f4efe0')
-
-    art.person(36, '#3266a8', '#3f9a6a', y=32)
-    boat(52, 39)
-    if stage >= 1:
-        boat(98, 36)
-        art.house(22, 14, 10, '#d8c4a0', '#7a5a3a', '#4f5f6a', '#3f4d57')
-    if stage >= 2:
-        boat(78, 44, sail=False)
-        for x in (60, 66):
-            art.box(x, 27, 5, 5, '#9a6a36')
-            art.box(x, 29, 5, 1, '#5a3a22')
-        art.person(72, '#7a2f27', y=32)
-    if stage >= 3:
-        art.box(120, 31, 30, 7, '#5a3822')
-        art.box(124, 38, 24, 2, '#3f2616')
-        for mx in (128, 140):
-            art.box(mx, 10, 1, 21, '#3f2616')
-            art.box(mx - 5, 13, 11, 12, '#f4efe0')
-            art.box(mx - 5, 18, 11, 1, '#cfc6ae')
-        art.box(129, 8, 6, 3, '#a83a2a')
-        art.box(90, 14, 6, 18, '#d8d2c2')
-        art.box(89, 11, 8, 3, '#6a4436')
-        art.box(91, 12, 4, 2, '#ffd24f')
 
 
 def rapan(art: HoldingCanvas, stage: int) -> None:
@@ -221,7 +177,7 @@ SCENES: dict[str, HoldingScene] = {
     # Three ticks a picture: a loop of a bit over five seconds.
     'first_water_ball': HoldingScene(water_ball, FRAMES, 3),
     'roxy_lessons': HoldingScene(roxy_lessons, FRAMES, 3),
-    'wind_port_boats': still(windport),
+    'sylphie_tree': HoldingScene(sylphie_story, SYLPHIE_FRAMES, 3),
     'rapan_dig': still(rapan),
     'adventurer_guild': still(guild),
     'zanoba_workshop': still(zanoba),
