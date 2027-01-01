@@ -27,7 +27,7 @@ This pack is one of three repositories. Building the pack needs only this one pl
 | Repo | What it is |
 |---|---|
 | **mineshoku-equivalent-reincarnation** (this one) | The pack: mod list, configs, landmarks and the tools that generate them. |
-| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our economy mod (Codex, Estate, Bestiary, skills, compasses). A separate mod with its own releases: the pack locks one CurseForge file in `pack/mods.lock.json`. |
+| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our economy mod (Codex, Chronicle, Bestiary, skills, compasses). A separate mod with its own releases: the pack locks one CurseForge file in `pack/mods.lock.json`. |
 | [Steadings](https://github.com/CubloomMods/Steadings) | Our resident-home mod, used for the Sword God dojo. Released and locked the same way. |
 | [Packwright](https://github.com/CubloomMods/Packwright) | The generic tool that resolves the mod list, writes the lock file and builds the CurseForge ZIP. |
 

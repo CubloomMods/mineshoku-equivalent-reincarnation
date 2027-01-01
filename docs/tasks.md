@@ -13,3 +13,4 @@ Every task of the pack, its status and its pull requests. An ID is never reused.
 | [0007](tasks/0007.md) | Write the quests again | Planned | |
 | [0008](tasks/0008.md) | Respect Git ignore rules in the Python hook | In progress | |
 | [0009](tasks/0009.md) | Build the landmark package and its rules | In progress | |
+| [0010](tasks/0010.md) | Give the Codex the pack's look | In progress | |

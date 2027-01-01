@@ -17,13 +17,13 @@ What Equivalent Access 0.2.1 can do and how the pack uses each part, for [task 0
 | Selling | Sells for a percentage, 75 by default; selling an item teaches it | Keep 75 | ProjectE learning |
 | Codex | One window, opened by a table, a tablet or a key | Keep all three | The old Codex over ProjectE |
 | Skills | Schools with up to 7 ranks of 13 skills; a rank seal can cost per missing level; a skill runs commands and is refunded if they fail; requirements on kills, blocks mined, distance or saved data | One school per magic type, the Study entries as rank seals | The Library shop (149 entries) |
-| Estate | Holdings that earn over time, with tiers, caps and pictures; five built in | Six places of the story on the default numbers | Our seven generators |
+| Chronicle | Stories that earn over time, with tiers, caps and pictures; five built in | Six places of the story on the default numbers | Our seven generators |
 | Bestiary | A sigil for every creature, unlocked by 10 kills and priced from its drops; kill milestones; `shown`, `sigil` and `price` per mod or creature | Show the Mineshoku creatures we allow, with milestones by how dangerous they are | `summon.json` and the Training shop (22 entries) |
 | Compasses | Bought once and returned for free; a page per place with danger, residents, loot and a description; finds Steadings landmarks by command | All eight landmarks, the Mineshoku places, and the mod's own vanilla places | The Locator shop (24 entries) and the Surveyor's Compass |
 | Rewards | Once a player, on coins, income or saved data; can teach items, run commands and complete an FTB Quests task | A teacher's gifts for spells learned and two rewards for coins saved; the 103 milestones went with the quests | `milestones.json` |
 | Knowledge sets | Items taught by a reward or a scroll | The mod's starter, plus woods, gold and gems | `knowledge_sets.json` |
 | Shops | Extra tabs that sell items or run commands | None needed at first | Three shop files |
-| Vouchers, deeds, scrolls, sigils | Items a quest can give | Given by rewards | EMC vouchers and generator deeds |
+| Vouchers, keepsakes, scrolls, sigils | Items a quest can give | Given by rewards | EMC vouchers and generator keepsakes |
 | Look | Resource packs replace textures, colours, wording and sounds; three extra looks ship | Keep the default first; decide with screenshots | Our Codex styling |
 | Commands | `check` lists every broken entry; `value get`, `set` and `report`; balance and pay | `check` in the server test | Our own EMC checks |
 
