@@ -3,6 +3,7 @@
 import json
 import unittest
 
+from packwright.integrations.mushoku_tensei.economy_content.story_list import stories
 from PIL import Image
 
 from tools.core.constants.paths import OVERRIDES, ROOT
@@ -34,6 +35,12 @@ class PicturesContentTests(unittest.TestCase):
                     # Only a moving scene has animation settings.
                     moving = picture.height > SCENE[1]
                     self.assertEqual(file.with_name(file.name + '.mcmeta').exists(), moving)
+
+    def test_every_scene_can_be_reached(self) -> None:
+        """The mod draws the next scene at each tier, so a scene needs a tier that can be owned."""
+        for story in stories(content('chronicle.json')):
+            reachable = [at for at, _, _ in story.tiers if at <= story.max_owned]
+            self.assertEqual(len(reachable), STAGES - 1, story.id)
 
     def test_every_compass_has_a_face_of_its_own(self) -> None:
         places = content('compasses.json')

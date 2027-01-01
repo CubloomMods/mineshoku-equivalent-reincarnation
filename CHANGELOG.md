@@ -17,6 +17,7 @@ What players get in each release.
 
 ### Changed
 
+- A story's picture now grows at 5, 10 and 20 owned, so its last scene can be reached.
 - The Codex, coins and Codex Tablet now look like Mineshoku's scrolls.
 - The Codex tabs are now Merchant, Bestiary, Chronicle, Compasses and Spellbooks, with new icons.
 - The Spellbooks page shows Mineshoku's own pictures for each school and spell.
