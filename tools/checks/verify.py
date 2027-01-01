@@ -11,6 +11,7 @@ from tools.core.constants.paths import ROOT
 # Every generator and the paths (globs, relative to the repo root) it owns.
 # NOT covered: tools/features/interface/* (it needs the cached mod jar or art tooling); rerun it by hand.
 DEFAULT_GENERATORS = (
+    ('tools.features.economy.build', ('pack/overrides/config/equivalent_access/economy',)),
     (
         'packwright landmarks ship',
         (
