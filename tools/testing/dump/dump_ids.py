@@ -1,7 +1,7 @@
-"""Refreshes the dumps in data/ that only a running game knows: ids, spells, techniques and ProjectE's own EMC values.
+"""Refreshes the dumps in data/ that only a running game knows: ids, spells and techniques.
 
 Run from the repository root, with the test server synced:  python -m tools.testing.dump.dump_ids
-It starts the headless test server once, with the pack's own EMC file taken out, so data/emc_baseline.json holds no custom value.
+It starts the headless test server once.
 """
 
 import json
@@ -46,11 +46,6 @@ def write_dumps(found: dict[str, list], data: Path) -> None:
         write(data / name, json.dumps(sorted(found[kind], key=lambda e: e['id']), indent=1) + '\n')
 
 
-def ordered(entries: list) -> list:
-    """The EMC entries in a fixed order, an item's plain entry after its variants: a reader that keeps one value takes it."""
-    return sorted(entries, key=lambda e: (e['item'], 'data' not in e, json.dumps(e, sort_keys=True)))
-
-
 def spell_names(jar: Path) -> dict[str, str]:
     """Every spell's English name, from the mod's language file."""
     with zipfile.ZipFile(jar) as z:
@@ -63,18 +58,14 @@ def main() -> None:
     script = SERVER / 'kubejs' / 'server_scripts' / 'zz_print_ids.js'
     cli = [sys.executable, '-m', 'packwright.features.testing.cli']
     subprocess.run([*cli, 'sync-overrides'], cwd=ROOT, check=True)
-    (SERVER / 'config' / 'ProjectE' / 'custom_emc.json').unlink()
-    (SERVER / 'config' / 'ProjectE' / 'pregenerated_emc.json').unlink(missing_ok=True)
     shutil.copy(Path(__file__).with_name('print_ids.js'), script)
     try:
-        subprocess.run([*cli, 'run-server', 'dump_ids', 'tools/features/economy/cmds_reload.txt'], cwd=ROOT, check=True)
+        subprocess.run([*cli, 'run-server', 'dump_ids', 'tools/testing/dump/cmds_reload.txt'], cwd=ROOT, check=True)
     finally:
         script.unlink()
         subprocess.run([*cli, 'sync-overrides'], cwd=ROOT, check=True)
     found = parse((SERVER / 'dump_ids.log').read_text(encoding='utf-8', errors='replace'))
     write_dumps(found, DATA)
-    emc = json.loads((SERVER / 'config' / 'ProjectE' / 'pregenerated_emc.json').read_text(encoding='utf-8'))
-    write(DATA / 'emc_baseline.json', json.dumps(ordered(emc), separators=(',', ':')))
     names = spell_names(next((ROOT / 'cache' / 'jars').glob('*mineshoku*.jar')))
     write(DATA / 'spell_names.json', json.dumps(names, indent=1) + '\n')
     print({kind: len(values) for kind, values in found.items() if kind != 'done'}, 'spell names', len(names))

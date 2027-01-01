@@ -2,30 +2,32 @@
 
 *Reborn into a world of magic. Build an empire through equivalent exchange.*
 
-A NeoForge 1.21.1 modpack that combines **Mineshoku** (a Mushoku Tensei RPG: races, 86 spells, Battle Aura, forging, labyrinths) with **ProjectE** and an EMC-driven economy: your own estate of virtual generators, adventuring loot and quests. No machine mods: this is an adventure pack.
+A NeoForge 1.21.1 modpack that combines **Mineshoku** (a Mushoku Tensei RPG: races, 86 spells, Battle Aura, forging, labyrinths) with **Equivalent Access**, a coin economy. No machine mods: this is an adventure pack.
 
-Philosophy: *eliminate tedious work, not meaningful work.* The pack uses vanilla rules (no custom gamerules, difficulty or hunger changes); the challenge is adventure, mastering magic and the sword, and growing your EMC economy.
+Philosophy: *eliminate tedious work, not meaningful work.* The pack uses vanilla rules (no custom gamerules, difficulty or hunger changes).
+
+The pack is being rebuilt on the new economy: see [task 0006](docs/tasks/0006.md).
 
 ## Install (CurseForge)
 1. Download the ZIP (`dist/` after building, or a release).
 2. CurseForge app -> *Create Custom Profile* -> *Import* -> pick the ZIP.
 3. Give the profile **8-10 GB RAM**.
-4. Play. On first login choose your soul origin and race (Mineshoku screen), then open the **Quest Book**.
+4. Play. On first login choose your soul origin and race (Mineshoku screen).
 
-The ZIP contains only `manifest.json` (44 pinned mods by projectID/fileID), `modlist.html` and `overrides/` (configs, KubeJS scripts, quests). No third-party jars are redistributed; CurseForge downloads them.
+The ZIP contains only `manifest.json` (42 pinned mods by projectID/fileID), `modlist.html` and `overrides/` (configs and resources). No third-party jars are redistributed; CurseForge downloads them.
 
 ## How you play
-- **First join:** you get the Quest Book only. The first quest rewards a backpack; the tutorial vouchers buy your first generator.
-- **The Codex** (key: apostrophe, rebindable in Options > Controls > Equivalent Access): ProjectE's Transmutation in one window, plus an **Estate** tab (virtual generators that earn EMC every few ticks) and a **Library** tab (Study for the Knowledge each magic rank needs, and every Mineshoku spell, gated by Mineshoku's own proficiency and Knowledge).
-- **Quest book:** 15 chapters, 183 quests. Outline in [docs/QUEST_BOOK.md](docs/QUEST_BOOK.md).
+- **The Codex** (key: apostrophe): Equivalent Access, with its default settings until the pack's own content is built.
+- **Places:** eight landmarks from the story appear in the world.
+- **Quests:** none for now; they are rewritten in [task 0007](docs/tasks/0007.md).
 
 ## Repositories
 This pack is one of three repositories. Building the pack needs only this one plus Packwright's code: our mods are downloaded from CurseForge like every other mod.
 
 | Repo | What it is |
 |---|---|
-| **mineshoku-equivalent-reincarnation** (this one) | The pack: mod list, configs, KubeJS, generated quests and economy, and the tools that generate them. |
-| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our reusable ProjectE add-on (Codex, Estate, shops, vouchers, milestones). A separate mod with its own releases: the pack locks one CurseForge file in `pack/mods.lock.json`. |
+| **mineshoku-equivalent-reincarnation** (this one) | The pack: mod list, configs, landmarks and the tools that generate them. |
+| [equivalent-access](https://github.com/CubloomMods/equivalent-access) | Our economy mod (Codex, Estate, Bestiary, skills, compasses). A separate mod with its own releases: the pack locks one CurseForge file in `pack/mods.lock.json`. |
 | [Steadings](https://github.com/CubloomMods/Steadings) | Our resident-home mod, used for the Sword God dojo. Released and locked the same way. |
 | [Packwright](https://github.com/CubloomMods/Packwright) | The generic tool that resolves the mod list, writes the lock file and builds the CurseForge ZIP. |
 
@@ -45,20 +47,17 @@ To change the mod list: edit `pack/mods.txt`, then `packwright lock` (needs netw
 ```
 packwright.json      pack metadata for Packwright (name, version, loader)
 pack/mods.txt        the mod list (human-edited)           pack/mods.lock.json   exact pinned files (generated)
-pack/overrides/      configs, KubeJS scripts, quests, ProjectE values, Equivalent Access config and shops
+pack/overrides/      configs and resources
 tools/               this pack's content and build scripts (see tools/README.md)
-docs/                design notes, EMC tables, mod inventory, test reports, quest outline
+docs/                design notes, mod inventory and tasks
 assets/              cover art (original)
 ```
 
 ## Documentation
 | File | Purpose |
 |---|---|
-| PLAN.md | progress, decisions, outstanding issues |
 | docs/ARCHITECTURE.md | how the pack and its tools are organised |
-| docs/EMC_TABLE.md, docs/EMC_BALANCING.md | valuation system, rare-item prices, exploit handling |
 | docs/MOD_INVENTORY.md | every mod and why (generated by `packwright inventory`) |
-| docs/TEST_REPORT.md, docs/KNOWN_ISSUES.md, docs/BETA_CHECKLIST.md, docs/PLAYTEST.md | what was actually executed, defects, what to play-test |
 | docs/history/ | reports of the earlier 52-mod beta, kept for the record (not current) |
 | CHANGELOG.md | release notes |
 

@@ -14,20 +14,20 @@ What players get in each release.
 - A North God dojo in the Strife Zone, with Kishirika and Auber. Monsters cannot spawn nearby.
 - A Doldia treetop village in the Great Forest, guarding its seed. Monsters cannot spawn in or around it.
 - A Migurd village of tortoise-shell houses on the Demon Continent. Monsters cannot spawn in or around it.
-- A quest chapter, The Artificer, covering workshops, research, automatons and Magic Armor.
-- EMC values for the new Mineshoku items.
 
 ### Changed
 
 - Mineshoku 0.2.0. Start a new world; worlds from 0.1.0 are not supported.
+- Equivalent Access 0.2.1, with coins. Start a new world.
 - Steadings 0.4.2. Worlds and servers with very large buildings load much faster.
 - The Sword God dojo replaces the Training Hall.
 - An install kept from 0.1.0 must delete `config/cristellib/mushoku_tensei/` to find artificer workshops.
 - Mineshoku's own title screen, loading screen and menu music replace the pack's.
-- Summoning Sigils for five bosses cost much more, since they now drop rare parts.
 
 ### Removed
 
+- ProjectE, Project Expansion and the EMC economy.
+- The quest book, until quests are rewritten.
 - FancyMenu, Drippy Loading Screen, Konkrete and Melody.
 
 ## 0.1.0 - 2026-12-24

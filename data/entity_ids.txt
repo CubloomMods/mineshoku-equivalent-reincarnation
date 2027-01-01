@@ -164,13 +164,4 @@ mushoku_tensei:water_ball
 mushoku_tensei:wind_cutter
 mushoku_tensei:wing_goat
 mushoku_tensei:wyvern
-projecte:fire_projectile
-projecte:homing_arrow
-projecte:lava_projectile
-projecte:lens_projectile
-projecte:mob_randomizer
-projecte:nova_cataclysm_primed
-projecte:nova_catalyst_primed
-projecte:swrg_projectile
-projecte:water_projectile
 sophisticatedbackpacks:everlasting_backpack_item

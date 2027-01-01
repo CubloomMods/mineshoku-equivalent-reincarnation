@@ -68,7 +68,14 @@ mushoku_tensei:snow_dragon_lair
 mushoku_tensei:snow_dragon_nest
 mushoku_tensei:snow_drake_lair
 mushoku_tensei:snow_drake_nest
+steadings:doldia_village
+steadings:dragon_monument
+steadings:migurd_village
+steadings:north_god_dojo
+steadings:ranoa_university
+steadings:rapan
 steadings:sword_god_dojo
+steadings:water_god_dojo
 towns_and_towers:exclusives/pillager_outpost_classic
 towns_and_towers:exclusives/pillager_outpost_iberian
 towns_and_towers:exclusives/pillager_outpost_mediterranean

@@ -18,11 +18,10 @@
 | Gold | `#B88830` | trims, dividers, selected state |
 | Gold bright | `#E8C060` | titles, highlights (derived) |
 | Night | `#1C1410` | dark backgrounds behind parchment (derived) |
-| EMC accent | `#5CC8E8` | everything EMC / ProjectE |
 | Magic accent | `#8A6CD8` | everything Mineshoku magic |
 | Danger | `#B83A2A` | warnings only |
 
-Rule: **warm browns/golds for chrome, cool accents only for meaning** (cyan = EMC, violet = magic). No blue/purple chrome.
+Rule: **warm browns/golds for chrome, cool accents only for meaning** (violet = magic). No blue/purple chrome.
 
 ## Typography
 - In-game: Minecraft's own font (matches Mineshoku). Never replace it.
