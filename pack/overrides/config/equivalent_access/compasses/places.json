@@ -1,0 +1,435 @@
+{
+  "places": [
+    {
+      "id": "mushoku_tensei:sword_god_dojo",
+      "command": "steadings locate steadings:sword_god_dojo",
+      "result": "steadings:locate",
+      "price": 25000,
+      "name": "Sword God dojo",
+      "category": "landmarks",
+      "description": "The Sword God style school in Fittoa, where Ghislaine teaches.",
+      "danger": 1,
+      "residents": [
+        "mushoku_tensei:ghislaine",
+        "minecraft:iron_golem",
+        "minecraft:villager"
+      ],
+      "loot": [
+        "mushoku_tensei:crimson_katana",
+        "mushoku_tensei:wyrmfang",
+        "mushoku_tensei:mirror_blade",
+        "mushoku_tensei:lesser_magic_stone",
+        "mushoku_tensei:sword_sheath",
+        "minecraft:emerald"
+      ],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:migurd_village",
+      "command": "steadings locate steadings:migurd_village",
+      "result": "steadings:locate",
+      "price": 25000,
+      "name": "Migurd village",
+      "category": "landmarks",
+      "description": "Tortoise-shell houses of the Migurd on the Demon Continent.",
+      "danger": 0,
+      "residents": [
+        "minecraft:iron_golem",
+        "minecraft:villager"
+      ],
+      "loot": [
+        "mushoku_tensei:migurd_pendant",
+        "mushoku_tensei:tidecaller_staff",
+        "mushoku_tensei:lesser_magic_stone",
+        "minecraft:emerald",
+        "minecraft:golden_apple",
+        "minecraft:name_tag"
+      ],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:water_god_dojo",
+      "command": "steadings locate steadings:water_god_dojo",
+      "result": "steadings:locate",
+      "price": 50000,
+      "name": "Water God dojo",
+      "category": "landmarks",
+      "description": "The Water God style school in Asura.",
+      "danger": 1,
+      "residents": [
+        "minecraft:vindicator",
+        "minecraft:iron_golem",
+        "minecraft:villager"
+      ],
+      "loot": [
+        "mushoku_tensei:water_god_bracer",
+        "mushoku_tensei:mirror_blade",
+        "mushoku_tensei:lesser_magic_stone",
+        "minecraft:emerald",
+        "minecraft:golden_apple",
+        "minecraft:name_tag"
+      ],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:north_god_dojo",
+      "command": "steadings locate steadings:north_god_dojo",
+      "result": "steadings:locate",
+      "price": 50000,
+      "name": "North God dojo",
+      "category": "landmarks",
+      "description": "A North God school in the lawless Strife Zone.",
+      "danger": 2,
+      "residents": [
+        "mushoku_tensei:kishirika",
+        "minecraft:vindicator",
+        "minecraft:iron_golem",
+        "minecraft:villager"
+      ],
+      "loot": [
+        "mushoku_tensei:north_god_bracer",
+        "mushoku_tensei:demon_lord_axe",
+        "mushoku_tensei:lesser_magic_stone",
+        "minecraft:emerald",
+        "minecraft:golden_apple",
+        "minecraft:name_tag"
+      ],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:doldia_village",
+      "command": "steadings locate steadings:doldia_village",
+      "result": "steadings:locate",
+      "price": 50000,
+      "name": "Doldia village",
+      "category": "landmarks",
+      "description": "The beast folk village high in the trees of the Great Forest.",
+      "danger": 1,
+      "residents": [
+        "minecraft:vindicator",
+        "minecraft:wolf",
+        "minecraft:villager"
+      ],
+      "loot": [
+        "mushoku_tensei:vigor_ring",
+        "mushoku_tensei:lesser_magic_stone",
+        "minecraft:emerald",
+        "minecraft:golden_apple",
+        "minecraft:name_tag",
+        "minecraft:diamond"
+      ],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:rapan",
+      "command": "steadings locate steadings:rapan",
+      "result": "steadings:locate",
+      "price": 50000,
+      "name": "Rapan",
+      "category": "landmarks",
+      "description": "The Begaritt labyrinth city under the bones of a Behemoth.",
+      "danger": 2,
+      "residents": [
+        "minecraft:camel",
+        "minecraft:iron_golem",
+        "minecraft:villager"
+      ],
+      "loot": [
+        "mushoku_tensei:travel_cloak",
+        "mushoku_tensei:lodestone_ring",
+        "mushoku_tensei:lesser_magic_stone",
+        "minecraft:emerald",
+        "minecraft:golden_apple",
+        "minecraft:name_tag"
+      ],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:ranoa_university",
+      "command": "steadings locate steadings:ranoa_university",
+      "result": "steadings:locate",
+      "price": 100000,
+      "name": "Ranoa University",
+      "category": "landmarks",
+      "description": "The University of Magic in the northern lands.",
+      "danger": 1,
+      "residents": [
+        "minecraft:iron_golem",
+        "minecraft:villager"
+      ],
+      "loot": [
+        "mushoku_tensei:magic_stone_dust",
+        "mushoku_tensei:mana_crystal",
+        "mushoku_tensei:vigor_ring",
+        "mushoku_tensei:might_ring",
+        "mushoku_tensei:knights_amulet",
+        "mushoku_tensei:circle_ink"
+      ],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:dragon_monument",
+      "command": "steadings locate steadings:dragon_monument",
+      "result": "steadings:locate",
+      "price": 100000,
+      "name": "Seven Great Powers monument",
+      "category": "landmarks",
+      "description": "The monument of the Seven Great Powers, watched by Orsted.",
+      "danger": 3,
+      "residents": [
+        "mushoku_tensei:orsted",
+        "minecraft:villager"
+      ],
+      "loot": [
+        "mushoku_tensei:dragon_bone",
+        "mushoku_tensei:dragon_scale_red",
+        "mushoku_tensei:dragon_scale_blue",
+        "mushoku_tensei:dragon_scale_earth",
+        "mushoku_tensei:red_dragon_heartstone",
+        "mushoku_tensei:blue_dragon_pearl"
+      ],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:goblin_village",
+      "structures": [
+        "mushoku_tensei:goblin_village"
+      ],
+      "price": 25000,
+      "name": "Goblin village",
+      "category": "villages",
+      "description": "A camp of goblins and their hoard.",
+      "danger": 2,
+      "residents": [
+        "mushoku_tensei:goblin"
+      ],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:artificer_workshop",
+      "structures": [
+        "mushoku_tensei:artificer_workshop"
+      ],
+      "price": 50000,
+      "name": "Artificer workshop",
+      "category": "ruins",
+      "description": "An old workshop with the schematics of automata.",
+      "danger": 2,
+      "residents": [],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:labyrinth_e",
+      "structures": [
+        "mushoku_tensei:labyrinth_e"
+      ],
+      "price": 25000,
+      "name": "E-rank labyrinth",
+      "category": "dungeons",
+      "description": "A shallow labyrinth for new adventurers.",
+      "danger": 2,
+      "residents": [],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:labyrinth_d",
+      "structures": [
+        "mushoku_tensei:labyrinth_d"
+      ],
+      "price": 50000,
+      "name": "D-rank labyrinth",
+      "category": "dungeons",
+      "description": "A labyrinth for adventurers with some experience.",
+      "danger": 2,
+      "residents": [],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:labyrinth_c",
+      "structures": [
+        "mushoku_tensei:labyrinth_c"
+      ],
+      "price": 50000,
+      "name": "C-rank labyrinth",
+      "category": "dungeons",
+      "description": "A labyrinth that asks for a full party.",
+      "danger": 3,
+      "residents": [],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:labyrinth_b",
+      "structures": [
+        "mushoku_tensei:labyrinth_b"
+      ],
+      "price": 100000,
+      "name": "B-rank labyrinth",
+      "category": "dungeons",
+      "description": "A deep labyrinth with rich floors.",
+      "danger": 3,
+      "residents": [],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:labyrinth_a",
+      "structures": [
+        "mushoku_tensei:labyrinth_a"
+      ],
+      "price": 100000,
+      "name": "A-rank labyrinth",
+      "category": "dungeons",
+      "description": "A labyrinth that few parties finish.",
+      "danger": 4,
+      "residents": [],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:labyrinth_s",
+      "structures": [
+        "mushoku_tensei:labyrinth_s"
+      ],
+      "price": 200000,
+      "name": "S-rank labyrinth",
+      "category": "dungeons",
+      "description": "The deepest labyrinth of all.",
+      "danger": 5,
+      "residents": [],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:red_dragon",
+      "structures": [
+        "mushoku_tensei:red_dragon_lair",
+        "mushoku_tensei:red_dragon_nest"
+      ],
+      "price": 200000,
+      "name": "Red dragon grounds",
+      "category": "lairs",
+      "description": "Where red dragons nest.",
+      "danger": 5,
+      "residents": [
+        "mushoku_tensei:red_dragon"
+      ],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:blue_dragon",
+      "structures": [
+        "mushoku_tensei:blue_dragon_lair",
+        "mushoku_tensei:blue_dragon_nest"
+      ],
+      "price": 200000,
+      "name": "Blue dragon grounds",
+      "category": "lairs",
+      "description": "Where blue dragons nest.",
+      "danger": 5,
+      "residents": [
+        "mushoku_tensei:blue_dragon"
+      ],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:earth_dragon",
+      "structures": [
+        "mushoku_tensei:earth_dragon_lair",
+        "mushoku_tensei:earth_dragon_nest"
+      ],
+      "price": 200000,
+      "name": "Earth dragon grounds",
+      "category": "lairs",
+      "description": "Where earth dragons nest.",
+      "danger": 5,
+      "residents": [
+        "mushoku_tensei:earth_dragon"
+      ],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:snow_dragon",
+      "structures": [
+        "mushoku_tensei:snow_dragon_lair",
+        "mushoku_tensei:snow_dragon_nest"
+      ],
+      "price": 200000,
+      "name": "Snow dragon grounds",
+      "category": "lairs",
+      "description": "Where snow dragons nest.",
+      "danger": 5,
+      "residents": [
+        "mushoku_tensei:snow_dragon"
+      ],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "id": "mushoku_tensei:snow_drake",
+      "structures": [
+        "mushoku_tensei:snow_drake_lair",
+        "mushoku_tensei:snow_drake_nest"
+      ],
+      "price": 100000,
+      "name": "Snow drake grounds",
+      "category": "lairs",
+      "description": "Where snow drakes nest.",
+      "danger": 4,
+      "residents": [
+        "mushoku_tensei:snow_drake"
+      ],
+      "loot": [],
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    }
+  ]
+}
