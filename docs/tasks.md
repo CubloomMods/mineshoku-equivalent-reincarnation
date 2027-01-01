@@ -16,6 +16,6 @@ Every task of the pack, its status and its pull requests. An ID is never reused.
 | [0010](tasks/0010.md) | Give the Codex the pack's look | In progress | |
 | [0011](tasks/0011.md) | Make everything our own | Planned | |
 | [0012](tasks/0012.md) | Content as files, logic in Packwright | In progress | |
-| [0015](tasks/0015.md) | Start the pack from flavour files | In progress | |
+| [0015](tasks/0015.md) | Start the pack from flavour files | Done | |
 | [0016](tasks/0016.md) | Quick-to-read spell panel | In progress | |
 | [0017](tasks/0017.md) | Fair prices for forged gear | Done | |
