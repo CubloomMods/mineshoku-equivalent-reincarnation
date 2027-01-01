@@ -1,82 +1,25 @@
 """The scene of every holding. `stage` 0 to 3 is how far the place has grown."""
 
-from collections.abc import Callable
-
 from tools.features.interface.dead_end_parts import FRAMES as DEAD_END_FRAMES
 from tools.features.interface.dead_end_scene import dead_end_story
 from tools.features.interface.eris_parts import FRAMES as ERIS_FRAMES
 from tools.features.interface.eris_scene import eris_story
-from tools.features.interface.holding_canvas import GROUND, HEIGHT, WIDTH, HoldingCanvas
 from tools.features.interface.holding_scene import HoldingScene
 from tools.features.interface.roxy_lessons_scene import roxy_lessons
 from tools.features.interface.sylphie_parts import FRAMES as SYLPHIE_FRAMES
 from tools.features.interface.sylphie_scene import sylphie_story
 from tools.features.interface.water_ball_parts import FRAMES
 from tools.features.interface.water_ball_scene import water_ball
-
-
-def still(paint: Callable[[HoldingCanvas, int], None]) -> HoldingScene:
-    """A scene that does not move."""
-    return HoldingScene(lambda art, stage, frame: paint(art, stage))
-
-
-def zanoba(art: HoldingCanvas, stage: int) -> None:
-    """A workshop filling with figurines."""
-    art.box(0, 0, WIDTH, HEIGHT, '#6f6a78')
-    for y in range(0, GROUND, 6):
-        for x in range((y // 6 % 2) * 7, WIDTH, 14):
-            art.box(x, y, 13, 5, '#7b7684')
-    art.box(0, GROUND, WIDTH, HEIGHT - GROUND, '#8a5f3a')
-    for x in range(0, WIDTH, 12):
-        art.box(x, GROUND, 1, HEIGHT - GROUND, '#73492a')
-    art.box(126, 5, 18, 14, '#3a2418')
-    art.box(128, 7, 14, 10, '#ffd98a')
-    art.box(134, 7, 1, 10, '#3a2418')
-
-    def figure(x: int, y: int, robe: str, hat: str) -> None:
-        """A figurine of a mage."""
-        art.box(x + 1, y - 7, 3, 1, hat)
-        art.box(x, y - 6, 5, 1, hat)
-        art.box(x + 1, y - 5, 3, 2, '#f2c79c')
-        art.box(x + 1, y - 3, 3, 2, robe)
-        art.box(x, y - 1, 5, 1, '#d8d2c2')
-
-    looks = [('#3c78c8', '#2c4c88'), ('#c8503c', '#8a2f22'), ('#4f9a4a', '#33702f'), ('#c8a03c', '#8a6a22')]
-    shelves = [(8, 16), (8, 28), (42, 16), (42, 28)][: stage + 1]
-    for i, (sx, sy) in enumerate(shelves):
-        art.box(sx, sy, 30, 2, '#5a3822')
-        for n in range(3 + (1 if stage >= 2 else 0)):
-            figure(sx + 2 + n * 7, sy, *looks[(i + n) % 4])
-    art.box(80, 30, 30, 3, '#a9773f')
-    for x in (82, 106):
-        art.box(x, 33, 3, 9, '#6a4226')
-    figure(91, 30, '#c9a27a', '#b8906a')
-    art.box(101, 27, 5, 3, '#c9ced2')
-    art.person(73, '#3f5a8a', '#b8a060', y=43)
-    if stage >= 1:
-        art.box(112, 35, 10, 7, '#9a6a36')
-        art.box(112, 37, 10, 1, '#5a3822')
-        art.box(70, 6, 2, 3, '#ffd24f')
-    if stage >= 2:
-        art.person(113, '#c9c0b0', '#c8503c', y=46)
-    if stage >= 3:
-        # A statue taller than a person, on a plinth: an original mage.
-        art.box(128, 40, 16, 3, '#d8d2c2')
-        art.box(131, 24, 10, 16, '#b87a4a')
-        art.box(133, 21, 6, 5, '#d8a070')
-        art.box(129, 20, 14, 2, '#8a5a34')
-        art.box(132, 16, 8, 4, '#8a5a34')
-        art.box(142, 22, 2, 18, '#a8a29a')
-        art.box(141, 20, 4, 3, '#ffd24f')
-
+from tools.features.interface.zanoba_parts import FRAMES as ZANOBA_FRAMES
+from tools.features.interface.zanoba_scene import zanoba_story
 
 # Each holding's scene, by the holding's id.
 SCENES: dict[str, HoldingScene] = {
-    # Three ticks a picture: a loop of a bit over five seconds.
+    # Three ticks a picture: loops of roughly five to seven seconds.
     'first_water_ball': HoldingScene(water_ball, FRAMES, 3),
     'roxy_lessons': HoldingScene(roxy_lessons, FRAMES, 3),
     'sylphie_tree': HoldingScene(sylphie_story, SYLPHIE_FRAMES, 3),
     'tutoring_eris': HoldingScene(eris_story, ERIS_FRAMES, 3),
     'dead_end': HoldingScene(dead_end_story, DEAD_END_FRAMES, 3),
-    'zanoba_workshop': still(zanoba),
+    'zanoba_workshop': HoldingScene(zanoba_story, ZANOBA_FRAMES, 3),
 }
