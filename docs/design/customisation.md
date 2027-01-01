@@ -46,7 +46,7 @@ The pictures and sounds by id need the mod build that has them; it is not releas
 | Structure loot, residents and names | Partly ours | Pack: Steadings files and data packs |
 | Default key binds and video settings | Each game's own | Pack: a defaults file, not chosen |
 | Server list icon and message | None | Server files |
-| Cover and logo (`assets/`) | Generic night scene | `tools/features/interface/make_cover.py` |
+| Cover and logo (`assets/`) | Generic night scene | `assets/cover.png` and `assets/logo.png` |
 | CurseForge page text and screenshots | None | Written by hand |
 
 ## Left to Mineshoku

@@ -19,7 +19,6 @@ Check the code with `ruff format tools tests`, `ruff check tools tests`, `mypy` 
 
 | Folder | Holds | Main commands |
 |---|---|---|
-| `features/interface/` | Widgets and cover art. | `make_widget_pack`, `make_cover`, `make_story_scenes`, `make_codex_look`, `make_compasses` |
 | `core/constants/` | Paths and check settings. | |
 | (Packwright) | Store, check, build and ship the places; see [Landmark files and tools](../docs/design/landmark-tools.md). | `python -m packwright landmarks ...` |
 | `checks/` | Generated files are current; a release takes every mod from CurseForge. | `python -m tools.checks.verify`, `python -m tools.checks.check_release` |

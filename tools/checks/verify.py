@@ -9,7 +9,7 @@ from tools.checks.verifier import Verifier
 from tools.core.constants.paths import ROOT
 
 # Every generator and the paths (globs, relative to the repo root) it owns.
-# NOT covered: tools/features/interface/* (it needs the cached mod jar or art tooling); rerun it by hand.
+# Pictures are not generated: the PNG files in the pack are the source.
 DEFAULT_GENERATORS = (
     (
         'packwright build',
