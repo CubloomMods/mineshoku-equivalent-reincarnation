@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from packwright.integrations.mushoku_tensei.economy_content.gear_values import prices
+from packwright.integrations.mushoku_tensei.economy_content.gear_values import part_rules
 from packwright.integrations.mushoku_tensei.economy_content.item_values import item_values
 from packwright.integrations.mushoku_tensei.economy_content.magic_schools import school_files, taught
 
@@ -44,13 +44,21 @@ class EconomyContentTests(unittest.TestCase):
         for name in ('mana_crystal', 'magic_stone_dust', 'steel_ingot', 'black_iron_ingot', 'magic_steel_ingot'):
             self.assertNotIn('mushoku_tensei:' + name, VALUES['items'])
 
-    def test_no_forged_item_sells_for_more_than_its_materials(self) -> None:
-        """The worst case: the best quality with every part of the same priced material."""
-        best = max(GEAR['qualityTimes'].values())
-        for item, parts in GEAR['parts'].items():
-            for material, price in prices(GEAR['materialPrices'], parts).items():
-                with self.subTest(item=item, material=material):
-                    self.assertLessEqual(price * len(parts) * best, sum(parts) * UNIT_COSTS[material])
+    def test_a_common_forged_item_sells_for_its_materials(self) -> None:
+        """Common is the normal item; a unit never counts for more than it costs."""
+        self.assertEqual(GEAR['qualityTimes']['1'], 1)
+        for material, price in GEAR['materialPrices'].items():
+            with self.subTest(material=material):
+                self.assertLessEqual(price, UNIT_COSTS[material])
+
+    def test_better_quality_pays_more_and_never_over_twice(self) -> None:
+        times = [GEAR['qualityTimes'][str(quality)] for quality in range(7)]
+        self.assertEqual(times, sorted(set(times)))
+        self.assertLessEqual(times[-1], 2)
+
+    def test_each_part_is_paid_by_the_units_it_took(self) -> None:
+        head, handle = part_rules(GEAR['component'], {'iron': 400}, GEAR['parts']['axe'])
+        self.assertEqual((head['prices'], handle['prices']), ({'iron': 1200}, {'iron': 400}))
 
     def test_every_material_has_a_cost_to_compare_with(self) -> None:
         self.assertEqual(set(GEAR['materialPrices']), set(UNIT_COSTS))

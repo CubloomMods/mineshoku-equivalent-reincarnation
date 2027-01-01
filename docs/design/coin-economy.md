@@ -43,3 +43,20 @@ What Equivalent Access 0.2.1 can do and how the pack uses each part, for [task 0
 - [x] Steadings 0.4.2 answers the compass command for a landmark.
 - [ ] A bought skill teaches its spell to a real player.
 - [ ] Prices feel right in play.
+
+## Forged gear
+
+| Quality | Sells for, times its materials |
+| --- | --- |
+| Crude | 0.5 |
+| Common | 1 |
+| Fine | 1.1 |
+| Masterwork | 1.25 |
+| Legendary | 1.4 |
+| Mythic | 1.6 |
+| Divine | 2 |
+
+- Common is the normal item, so it pays its materials in full (owner, 2027-01-01).
+- Above Common, buying materials, forging and selling makes a profit. The owner accepted this.
+- Forged gear that mobs drop sells by the same prices.
+- It cannot be bought back, and selling it asks first.

@@ -17,6 +17,7 @@ What players get in each release.
 
 ### Changed
 
+- Forged gear sells for its materials when Common, and for up to twice that when better.
 - A story's picture now grows at 5, 10 and 20 owned, so its last scene can be reached.
 - The Codex, coins and Codex Tablet now look like Mineshoku's scrolls.
 - The Codex tabs are now Merchant, Bestiary, Chronicle, Compasses and Spellbooks, with new icons.

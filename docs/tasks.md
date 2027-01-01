@@ -17,3 +17,4 @@ Every task of the pack, its status and its pull requests. An ID is never reused.
 | [0011](tasks/0011.md) | Make everything our own | Planned | |
 | [0012](tasks/0012.md) | Content as files, logic in Packwright | In progress | |
 | [0013](tasks/0013.md) | Quick-to-read spell panel | In progress | |
+| [0014](tasks/0014.md) | Fair prices for forged gear | In progress | |
