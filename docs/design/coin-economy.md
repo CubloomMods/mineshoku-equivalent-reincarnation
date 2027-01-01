@@ -1,7 +1,7 @@
 # Coin economy plan
 
 What Equivalent Access 0.2.1 can do and how the pack uses each part, for [task 0006](../tasks/0006.md). Built by
-`tools/features/economy/`, except the holding pictures. The mod's own guide is in its repository under `docs/guide`.
+`tools/features/economy/`. The mod's own guide is in its repository under `docs/guide`.
 
 ## Decisions
 
