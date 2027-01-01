@@ -1,0 +1,118 @@
+{
+	id: "023116B445AAE837"
+	group: "04E2B210C37C7B48"
+	order_index: 7
+	filename: "begaritt"
+	title: "Begaritt: the labyrinth"
+	icon: {id: "mushoku_tensei:labyrinth_core"}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	images: [{x: 5.0d, y: 1.2d, width: 17.0d, height: 9.5d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_begaritt.png", order: -1}]
+	quests: [
+		{
+			title: "Geese's letter"
+			icon: {id: "minecraft:paper"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["Geese writes: Paul needs help to save Zenith.", "Buy the Rapan compass (5 gold) and walk there."]
+			id: "1E7DE2846A7D00A6"
+			tasks: [
+				{id: "0711A0D87C5C8909", type: "structure", structure: "steadings:rapan"}
+			]
+			rewards: [
+				{id: "5B08CDBFAA45E88C", type: "custom", title: "Mana a second +0.5", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/regen.png"}}, tags: ["mineshoku_boost:regen:0.5"]}
+			]
+		}
+		{
+			title: "The desert"
+			icon: {id: "minecraft:cactus"}
+			x: 2.5d
+			y: 0.0d
+			description: ["Begaritt is sand and stingers.", "Kill 5 twin death scorpions in the desert."]
+			id: "2AA8223834ACF6AE"
+			dependencies: ["1E7DE2846A7D00A6"]
+			tasks: [
+				{id: "2DFD1A58E0B2067E", type: "kill", entity: "mushoku_tensei:twin_death_scorpion", value: 5L}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "First floors"
+			icon: {id: "minecraft:mossy_cobblestone"}
+			x: 5.0d
+			y: 0.0d
+			description: ["The teleport labyrinth takes its first step.", "Buy the C labyrinth compass (5 gold) and go inside."]
+			id: "2B582DC4D5F17CE6"
+			dependencies: ["2AA8223834ACF6AE"]
+			tasks: [
+				{id: "4478A7E76617138F", type: "structure", structure: "mushoku_tensei:labyrinth_c"}
+			]
+			rewards: [
+				{id: "1F8E297CF11EFEAD", type: "custom", title: "Barrier Knowledge +20", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/knowledge_barrier.png"}}, tags: ["mineshoku_boost:knowledge.barrier:20"]}
+			]
+		}
+		{
+			title: "Deeper"
+			icon: {id: "minecraft:deepslate"}
+			x: 7.5d
+			y: 0.0d
+			description: ["Roxy is found, far below.", "Buy the B labyrinth compass (10 gold) and go inside."]
+			id: "393E91B9CFAB3D06"
+			dependencies: ["2B582DC4D5F17CE6"]
+			tasks: [
+				{id: "6508573B6494AA71", type: "structure", structure: "mushoku_tensei:labyrinth_b"}
+			]
+			rewards: [
+				{id: "52A71F4297C541BF", type: "custom", title: "Water Knowledge +20", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/knowledge_water.png"}}, tags: ["mineshoku_boost:knowledge.water:20"]}
+			]
+		}
+		{
+			title: "A Saint's strength"
+			icon: {id: "mushoku_tensei:high_magic_stone"}
+			x: 10.0d
+			y: 0.0d
+			description: ["Steel alone will not stop the guardian.", "Learn any Saint spell (250 practice, about 30 gold)."]
+			id: "22B770CE98A17DB6"
+			dependencies: ["393E91B9CFAB3D06"]
+			tasks: [
+				{id: "3F1D1E4A3100BA03", type: "custom", title: "A Saint's strength", icon: {id: "mushoku_tensei:high_magic_stone"}}
+			]
+			rewards: [
+				{id: "6AF983C5B20BE573", type: "custom", title: "Maximum mana +100", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/mana.png"}}, tags: ["mineshoku_boost:mana:100"]}
+			]
+		}
+		{
+			title: "The guardian"
+			icon: {id: "mushoku_tensei:red_dragon_heartstone"}
+			x: 10.0d
+			y: 2.5d
+			description: ["The Hydra falls. Paul does not get up.", "Kill a red dragon in its lair (compass 20 gold)."]
+			id: "68EBBF0A6BAEF968"
+			dependencies: ["22B770CE98A17DB6"]
+			tasks: [
+				{id: "5B2357B660F811EF", type: "kill", entity: "mushoku_tensei:red_dragon", value: 1L}
+			]
+			rewards: [
+				{id: "099411B90F4DDBE5", type: "custom", title: "Maximum mana +100", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/mana.png"}}, tags: ["mineshoku_boost:mana:100"]}
+			]
+		}
+		{
+			title: "Zenith"
+			icon: {id: "mushoku_tensei:labyrinth_core"}
+			x: 7.5d
+			y: 2.5d
+			size: 1.4d
+			description: ["Zenith is found, and not herself.", "Take the core from the heart of an A labyrinth."]
+			id: "011E314FC30FD5B1"
+			dependencies: ["68EBBF0A6BAEF968"]
+			tasks: [
+				{id: "7272E13FF8543691", type: "item", item: {id: "mushoku_tensei:labyrinth_core"}}
+			]
+			rewards: [
+				{id: "59DC34A0C9E66CFF", type: "custom", title: "Strength +0.5", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/strength.png"}}, tags: ["mineshoku_boost:strength:0.5"]}
+			]
+		}
+	]
+}

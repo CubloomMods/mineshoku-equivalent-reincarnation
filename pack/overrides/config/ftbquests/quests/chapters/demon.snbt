@@ -1,0 +1,149 @@
+{
+	id: "31C778E316D385AA"
+	group: "04E2B210C37C7B48"
+	order_index: 2
+	filename: "demon"
+	title: "The Demon Continent"
+	icon: {id: "mushoku_tensei:travel_cloak"}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	images: [{x: 5.0d, y: 1.2d, width: 17.0d, height: 9.5d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_demon.png", order: -1}]
+	quests: [
+		{
+			title: "The light in the sky"
+			icon: {id: "minecraft:end_crystal"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["A light fills the sky, and Fittoa is gone.", "Travel to the Demon Badlands. Waystones help on the way back."]
+			id: "79636B562372F204"
+			tasks: [
+				{id: "6C678E5AE1ACC4AD", type: "biome", biome: "mushoku_tensei:demon_badlands"}
+			]
+			rewards: [
+				{id: "4600CAF7693E1D5A", type: "item", item: {id: "mushoku_tensei:travel_cloak"}}
+			]
+		}
+		{
+			title: "The man with the spear"
+			icon: {id: "minecraft:trident"}
+			x: 2.5d
+			y: 0.0d
+			description: ["A man with a spear. A Superd.", "Hunt with Ruijerd: kill 8 Pax coyotes in the badlands."]
+			id: "1302167F89F4F65F"
+			dependencies: ["79636B562372F204"]
+			tasks: [
+				{id: "7589F13FBF9F2C19", type: "kill", entity: "mushoku_tensei:pax_coyote", value: 8L}
+			]
+			rewards: [
+				{id: "66BA7D98FF064086", type: "custom", title: "North God sword practice +10", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/style_north_god.png"}}, tags: ["mineshoku_boost:style.north_god:10"]}
+			]
+		}
+		{
+			title: "Blue hair"
+			icon: {id: "mushoku_tensei:migurd_pendant"}
+			x: 5.0d
+			y: 0.0d
+			description: ["Roxy grew up here, and her family still waits.", "Buy the Migurd village compass in Compasses, then walk there."]
+			id: "5347D8000C023DDE"
+			dependencies: ["1302167F89F4F65F"]
+			tasks: [
+				{id: "13A977F7A916F938", type: "structure", structure: "steadings:migurd_village"}
+			]
+			rewards: [
+				{id: "317CA3848EA02E14", type: "custom", title: "Magic resistance +2%", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/magic_resistance.png"}}, tags: ["mineshoku_boost:magic_resistance:0.02"]}
+			]
+		}
+		{
+			title: "Adventurers"
+			icon: {id: "mushoku_tensei:guild_emblem"}
+			x: 7.5d
+			y: 0.0d
+			description: ["The road home costs money.", "Talk to a guild receptionist and register."]
+			id: "1E821589534D7237"
+			dependencies: ["5347D8000C023DDE"]
+			tasks: [
+				{id: "6C975654A25B37B3", type: "custom", title: "Adventurers", icon: {id: "mushoku_tensei:guild_emblem"}}
+			]
+			rewards: [
+				{id: "11E8BBEC4F81B1E0", type: "item", item: {id: "mushoku_tensei:guild_emblem"}}
+			]
+		}
+		{
+			title: "Dead End"
+			icon: {id: "mushoku_tensei:adventurer_backpack"}
+			x: 10.0d
+			y: 0.0d
+			description: ["Three travellers, one party name.", "Open Chronicle and buy Dead End (2 gold)."]
+			id: "2F0304B92505F734"
+			dependencies: ["1E821589534D7237"]
+			tasks: [
+				{id: "7BAB4B7EED443918", type: "custom", title: "Dead End", icon: {id: "mushoku_tensei:adventurer_backpack"}}
+			]
+			rewards: [
+				{id: "7C1F653788BDCFA4", type: "item", item: {id: "mushoku_tensei:adventurer_backpack"}}
+			]
+		}
+		{
+			title: "A name to trust"
+			icon: {id: "mushoku_tensei:merchant_coin"}
+			x: 10.0d
+			y: 2.5d
+			description: ["Make the Superd's name a welcome one.", "Finish guild requests until you reach rank D."]
+			id: "72412D54E50C87DD"
+			dependencies: ["2F0304B92505F734"]
+			tasks: [
+				{id: "14AB05A319E9B883", type: "custom", title: "A name to trust", icon: {id: "mushoku_tensei:merchant_coin"}}
+			]
+			rewards: [
+				{id: "6A5489900D673104", type: "item", item: {id: "mushoku_tensei:merchant_coin"}}
+			]
+		}
+		{
+			title: "The long march"
+			icon: {id: "minecraft:turtle_helmet"}
+			x: 7.5d
+			y: 2.5d
+			description: ["Big things walk this land.", "Kill a giant tortoise."]
+			id: "1C640EA6B5F1B854"
+			dependencies: ["72412D54E50C87DD"]
+			tasks: [
+				{id: "6136306A5522896C", type: "kill", entity: "mushoku_tensei:giant_tortoise", value: 1L}
+			]
+			rewards: [
+				{id: "56F876C6C985EA6A", type: "custom", title: "Maximum mana +50", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/mana.png"}}, tags: ["mineshoku_boost:mana:50"]}
+			]
+		}
+		{
+			title: "Wind Port"
+			icon: {id: "minecraft:oak_boat"}
+			x: 5.0d
+			y: 2.5d
+			description: ["The only way off the continent is by sea.", "Walk to the coast."]
+			id: "42DB92D3B3A6CA52"
+			dependencies: ["1C640EA6B5F1B854"]
+			tasks: [
+				{id: "71E6C7C9545B0E40", type: "biome", biome: "minecraft:beach"}
+			]
+			rewards: [
+				{id: "174058B2481C8517", type: "item", item: {id: "minecraft:oak_boat"}}
+			]
+		}
+		{
+			title: "The Demon Emperor"
+			icon: {id: "minecraft:bread"}
+			x: 2.5d
+			y: 2.5d
+			size: 1.4d
+			description: ["A starving little girl turns out to be an emperor.", "Feed Kishirika what she asks for. She wanders, and visits the North God dojo."]
+			id: "0BE9F9A9EA4F07F8"
+			dependencies: ["42DB92D3B3A6CA52"]
+			tasks: [
+				{id: "56A09DD2535875F2", type: "custom", title: "The Demon Emperor", icon: {id: "minecraft:bread"}}
+			]
+			rewards: [
+				{id: "7A1156FF29324174", type: "custom", title: "Dodge chance +1%", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/dodge_chance.png"}}, tags: ["mineshoku_boost:dodge_chance:0.01"]}
+			]
+		}
+	]
+}

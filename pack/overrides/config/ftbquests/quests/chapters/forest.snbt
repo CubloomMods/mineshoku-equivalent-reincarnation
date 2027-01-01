@@ -1,0 +1,89 @@
+{
+	id: "4F720201719FEF61"
+	group: "04E2B210C37C7B48"
+	order_index: 3
+	filename: "forest"
+	title: "The Great Forest and Millis"
+	icon: {id: "mushoku_tensei:treant_heartwood"}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	images: [{x: 5.0d, y: 0.0d, width: 17.0d, height: 7.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_forest.png", order: -1}]
+	quests: [
+		{
+			title: "Beast folk"
+			icon: {id: "minecraft:iron_bars"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["A misunderstanding lands him in a Doldia cell.", "Buy the Doldia village compass (5 gold) and walk there."]
+			id: "1B4B90051553D95F"
+			tasks: [
+				{id: "0A9AA078D45F1785", type: "structure", structure: "steadings:doldia_village"}
+			]
+			rewards: [
+				{id: "2DFFA072F4E18293", type: "custom", title: "Dexterity +0.5", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/dexterity.png"}}, tags: ["mineshoku_boost:dexterity:0.5"]}
+			]
+		}
+		{
+			title: "Rainy season"
+			icon: {id: "minecraft:cauldron"}
+			x: 2.5d
+			y: 0.0d
+			description: ["The rain brings monsters to the village.", "Kill 10 acid wolves."]
+			id: "4AA8E26D6C89382E"
+			dependencies: ["1B4B90051553D95F"]
+			tasks: [
+				{id: "3F0ABBF0DD314DA8", type: "kill", entity: "mushoku_tensei:acid_wolf", value: 10L}
+			]
+			rewards: [
+				{id: "0A7A64E501C063EB", type: "custom", title: "Wind Knowledge +15", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/knowledge_wind.png"}}, tags: ["mineshoku_boost:knowledge.wind:15"]}
+			]
+		}
+		{
+			title: "The old tree"
+			icon: {id: "mushoku_tensei:treant_heartwood"}
+			x: 5.0d
+			y: 0.0d
+			description: ["The forest fears one tree above all.", "Kill an elder treant, deep in the forest."]
+			id: "5333D1DCC1EF45C1"
+			dependencies: ["4AA8E26D6C89382E"]
+			tasks: [
+				{id: "52D2710CDB5D32B6", type: "kill", entity: "mushoku_tensei:elder_treant", value: 1L}
+			]
+			rewards: [
+				{id: "1EB5821E76D7F1CB", type: "item", item: {id: "mushoku_tensei:treant_heartwood"}}
+			]
+		}
+		{
+			title: "Healing hands"
+			icon: {id: "minecraft:golden_apple"}
+			x: 7.5d
+			y: 0.0d
+			description: ["The road hurts.", "Learn an Intermediate healing spell (25 practice)."]
+			id: "10EED989E8188063"
+			dependencies: ["5333D1DCC1EF45C1"]
+			tasks: [
+				{id: "0ACBEA8CE9C839FD", type: "custom", title: "Healing hands", icon: {id: "minecraft:golden_apple"}}
+			]
+			rewards: [
+				{id: "7A0E9C7A488CB1BA", type: "custom", title: "Healing practice +20", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/practice_healing.png"}}, tags: ["mineshoku_boost:practice.healing:20"]}
+			]
+		}
+		{
+			title: "The holy land"
+			icon: {id: "minecraft:bell"}
+			x: 10.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["Millis: a father, a son and a bitter quarrel.", "Travel to the holy country of Millis."]
+			id: "46DF013F19FCAD4B"
+			dependencies: ["10EED989E8188063"]
+			tasks: [
+				{id: "13F6296B37F5412C", type: "biome", biome: "mushoku_tensei:holy_millis_plains"}
+			]
+			rewards: [
+				{id: "654A87965EED9854", type: "item", item: {id: "minecraft:iron_sword"}}
+			]
+		}
+	]
+}

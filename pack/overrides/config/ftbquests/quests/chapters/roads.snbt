@@ -1,0 +1,43 @@
+{
+	id: "28A41C0F4AC8A004"
+	group: "468FD7DF3081FD27"
+	order_index: 11
+	filename: "roads"
+	title: "Roads"
+	icon: {id: "waystones:waystone"}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	images: [{x: 1.2d, y: 0.0d, width: 9.5d, height: 7.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_roads.png", order: -1}]
+	quests: [
+		{
+			title: "A waystone"
+			icon: {id: "waystones:waystone"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["Never walk the same road twice.", "Activate a waystone."]
+			id: "2CDE1295C97DEEFF"
+			tasks: [
+				{id: "08D2AD9C4E43958F", type: "stat", stat: "waystones:waystone_activated", value: 1}
+			]
+			rewards: [
+				{id: "27AA9BD9F4F588FF", type: "item", item: {id: "waystones:warp_scroll"}}
+			]
+		}
+		{
+			title: "Ten waystones"
+			icon: {id: "waystones:warp_stone"}
+			x: 2.5d
+			y: 0.0d
+			size: 1.4d
+			description: ["A network of your own roads.", "Activate 10 waystones."]
+			id: "2EF7A032BD4BC144"
+			tasks: [
+				{id: "53DF05620A892903", type: "stat", stat: "waystones:waystone_activated", value: 10}
+			]
+			rewards: [
+				{id: "02A0DF0FDCF06E53", type: "item", item: {id: "waystones:warp_stone"}}
+			]
+		}
+	]
+}

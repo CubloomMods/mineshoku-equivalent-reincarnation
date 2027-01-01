@@ -1,0 +1,55 @@
+{
+	id: "3B63522C9A2DEC6F"
+	group: "468FD7DF3081FD27"
+	order_index: 13
+	filename: "towns"
+	title: "Towns"
+	icon: {id: "minecraft:bell"}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	images: [{x: 2.5d, y: 0.0d, width: 12.0d, height: 7.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_towns.png", order: -1}]
+	quests: [
+		{
+			title: "A village"
+			icon: {id: "minecraft:oak_door"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["People live along the road.", "Find a classic village."]
+			id: "6F12E5AE7AD1FD2D"
+			tasks: [
+				{id: "720787D30322BE3B", type: "structure", structure: "towns_and_towers:exclusives/village_classic"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "A river town"
+			icon: {id: "minecraft:sugar_cane"}
+			x: 2.5d
+			y: 0.0d
+			description: ["A town built another way.", "Find a Nilotic village."]
+			id: "4B5825251D0F7352"
+			tasks: [
+				{id: "663707FB714FA698", type: "structure", structure: "towns_and_towers:exclusives/village_nilotic"}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "The trader camp"
+			icon: {id: "minecraft:lead"}
+			x: 5.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["Goods from far away.", "Find a wandering trader camp."]
+			id: "7DA3A69A56AB4357"
+			tasks: [
+				{id: "1C87CA8EDA9CBA3C", type: "structure", structure: "towns_and_towers:exclusives/village_wandering_trader_camp"}
+			]
+			rewards: [
+				{id: "4375FF6EB7DDA0B6", type: "item", item: {id: "minecraft:lead"}}
+			]
+		}
+	]
+}

@@ -1,0 +1,54 @@
+{
+	id: "5B08E251988EFDE9"
+	group: "468FD7DF3081FD27"
+	order_index: 9
+	filename: "merchant"
+	title: "The merchant"
+	icon: {id: "mushoku_tensei:merchant_coin"}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	images: [{x: 2.5d, y: 0.0d, width: 12.0d, height: 7.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_merchant.png", order: -1}]
+	quests: [
+		{
+			title: "Five gold"
+			icon: {id: "minecraft:gold_nugget"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["Every merchant starts somewhere.", "Hold 5 gold at once. Sell in the Merchant page."]
+			id: "2E0CFEF4E6026502"
+			tasks: [
+				{id: "6B7F860B80F583E7", type: "custom", title: "Five gold", icon: {id: "minecraft:gold_nugget"}}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "A hundred gold"
+			icon: {id: "minecraft:gold_block"}
+			x: 2.5d
+			y: 0.0d
+			description: ["A name in every market.", "Hold 100 gold at once."]
+			id: "01A760E184358F5F"
+			tasks: [
+				{id: "6151E83406BD4BD0", type: "custom", title: "A hundred gold", icon: {id: "minecraft:gold_block"}}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Three stories"
+			icon: {id: "mushoku_tensei:journal"}
+			x: 5.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["Money that works while you walk.", "Own 3 stories from the Chronicle page."]
+			id: "4F0788783775C7CF"
+			tasks: [
+				{id: "499BFA5D79B42EB3", type: "custom", title: "Three stories", icon: {id: "mushoku_tensei:journal"}}
+			]
+			rewards: [
+			]
+		}
+	]
+}

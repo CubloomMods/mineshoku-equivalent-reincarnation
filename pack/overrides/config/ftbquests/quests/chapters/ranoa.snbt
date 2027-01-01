@@ -1,0 +1,105 @@
+{
+	id: "78BFD8B3D4D381BF"
+	group: "04E2B210C37C7B48"
+	order_index: 6
+	filename: "ranoa"
+	title: "Ranoa University"
+	icon: {id: "mushoku_tensei:ranoa_badge"}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	images: [{x: 5.0d, y: 1.2d, width: 17.0d, height: 9.5d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_ranoa.png", order: -1}]
+	quests: [
+		{
+			title: "Enrolment"
+			icon: {id: "mushoku_tensei:ranoa_badge"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["Elinalise brings an invitation.", "Buy the Ranoa University compass (10 gold) and walk there."]
+			id: "7504CDA9D51E11FF"
+			tasks: [
+				{id: "52C3A30BB28CE8EC", type: "structure", structure: "steadings:ranoa_university"}
+			]
+			rewards: [
+				{id: "0ADCE42EF84CCAC4", type: "item", item: {id: "mushoku_tensei:ranoa_badge"}}
+			]
+		}
+		{
+			title: "Classes"
+			icon: {id: "minecraft:bookshelf"}
+			x: 2.5d
+			y: 0.0d
+			description: ["A proper education in magic.", "Know 5 Intermediate spells, from any schools."]
+			id: "1B634FF1DFE1B0D9"
+			dependencies: ["7504CDA9D51E11FF"]
+			tasks: [
+				{id: "609A78919892AB19", type: "custom", title: "Classes", icon: {id: "minecraft:bookshelf"}}
+			]
+			rewards: [
+				{id: "1D7BA7B10B27F8A8", type: "custom", title: "Mana a second +0.5", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/regen.png"}}, tags: ["mineshoku_boost:regen:0.5"]}
+			]
+		}
+		{
+			title: "Silent Fitz"
+			icon: {id: "mushoku_tensei:red_ribbon"}
+			x: 5.0d
+			y: 0.0d
+			description: ["Who hides behind those glasses?", "Reach 150 water practice."]
+			id: "2DECC46E54B384FF"
+			dependencies: ["1B634FF1DFE1B0D9"]
+			tasks: [
+				{id: "65C62DC70BEE5407", type: "custom", title: "Silent Fitz", icon: {id: "mushoku_tensei:red_ribbon"}}
+			]
+			rewards: [
+				{id: "23CA6464881490D7", type: "item", item: {id: "minecraft:chest"}}
+				{id: "66BF42C83D617350", type: "custom", title: "Cast speed +5%", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/cast_speed.png"}}, tags: ["mineshoku_boost:cast_speed:0.05"]}
+			]
+		}
+		{
+			title: "The apprentice"
+			icon: {id: "mushoku_tensei:carved_figurine"}
+			x: 7.5d
+			y: 0.0d
+			description: ["Zanoba wants a master, for the sake of figurines.", "Open Chronicle and buy Zanoba's workshop (5 gold)."]
+			id: "37E13B3956CC29F9"
+			dependencies: ["2DECC46E54B384FF"]
+			tasks: [
+				{id: "7FF111B3E414EB91", type: "custom", title: "The apprentice", icon: {id: "mushoku_tensei:carved_figurine"}}
+			]
+			rewards: [
+				{id: "398921FB82411551", type: "custom", title: "Earth Knowledge +20", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/knowledge_earth.png"}}, tags: ["mineshoku_boost:knowledge.earth:20"]}
+			]
+		}
+		{
+			title: "Doll research"
+			icon: {id: "mushoku_tensei:automaton_core"}
+			x: 10.0d
+			y: 0.0d
+			description: ["An old doll that should not move.", "Build an automaton core at the artificer's benches."]
+			id: "71899466AF585E39"
+			dependencies: ["37E13B3956CC29F9"]
+			tasks: [
+				{id: "3BA77A7B501B94EF", type: "item", item: {id: "mushoku_tensei:automaton_core"}}
+			]
+			rewards: [
+				{id: "68DCE3D2290F93F2", type: "item", item: {id: "mushoku_tensei:mana_conduit"}}
+			]
+		}
+		{
+			title: "The Demon King"
+			icon: {id: "mushoku_tensei:demon_lord_axe"}
+			x: 10.0d
+			y: 2.5d
+			size: 1.4d
+			description: ["Badigadi asks for one shot. One is enough.", "Kill an executioner in a labyrinth. It stands in for him."]
+			id: "1E575EA65E4D092E"
+			dependencies: ["71899466AF585E39"]
+			tasks: [
+				{id: "1EF81EFFE8D32A36", type: "kill", entity: "mushoku_tensei:executioner", value: 1L}
+			]
+			rewards: [
+				{id: "0F54AA44CA48A312", type: "custom", title: "Magic resistance +2%", icon: {id: "ftbquests:custom_icon", components: {"ftbquests:icon": "kubejs:textures/gui/quests/boost/magic_resistance.png"}}, tags: ["mineshoku_boost:magic_resistance:0.02"]}
+			]
+		}
+	]
+}

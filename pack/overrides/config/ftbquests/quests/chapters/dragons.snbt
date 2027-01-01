@@ -1,0 +1,67 @@
+{
+	id: "13488FEAB0B1C2AC"
+	group: "468FD7DF3081FD27"
+	order_index: 15
+	filename: "dragons"
+	title: "Dragons and the deep"
+	icon: {id: "mushoku_tensei:dragon_bone"}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	images: [{x: 3.8d, y: 0.0d, width: 14.5d, height: 7.0d, rotation: 0.0d, image: "kubejs:textures/gui/quests/bg_dragons.png", order: -1}]
+	quests: [
+		{
+			title: "Earth dragon"
+			icon: {id: "mushoku_tensei:dragon_scale_earth"}
+			x: 0.0d
+			y: 0.0d
+			size: 1.4d
+			description: ["The dragons of the valleys.", "Kill an earth dragon."]
+			id: "273B2ADE7F2617EB"
+			tasks: [
+				{id: "715C7FC5A0D9E302", type: "kill", entity: "mushoku_tensei:earth_dragon", value: 1L}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Blue dragon"
+			icon: {id: "mushoku_tensei:dragon_scale_blue"}
+			x: 2.5d
+			y: 0.0d
+			description: ["The dragons of the peaks.", "Kill a blue dragon."]
+			id: "4E87F93CAE1B5429"
+			tasks: [
+				{id: "0AF77CD5F1DB2B09", type: "kill", entity: "mushoku_tensei:blue_dragon", value: 1L}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "Snow dragon"
+			icon: {id: "mushoku_tensei:dragon_scale_snow_dragon"}
+			x: 5.0d
+			y: 0.0d
+			description: ["The dragons of the snow.", "Kill a snow dragon."]
+			id: "10608864C5BB1686"
+			tasks: [
+				{id: "75EA949C877053A3", type: "kill", entity: "mushoku_tensei:snow_dragon", value: 1L}
+			]
+			rewards: [
+			]
+		}
+		{
+			title: "The deepest labyrinth"
+			icon: {id: "mushoku_tensei:labyrinth_core"}
+			x: 7.5d
+			y: 0.0d
+			size: 1.4d
+			description: ["Few come back from this deep.", "Stand inside an S labyrinth."]
+			id: "2D4EF294C61DE26F"
+			tasks: [
+				{id: "446692606927B469", type: "structure", structure: "mushoku_tensei:labyrinth_s"}
+			]
+			rewards: [
+			]
+		}
+	]
+}

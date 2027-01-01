@@ -11,7 +11,16 @@ from tools.core.constants.paths import ROOT
 # Every generator and the paths (globs, relative to the repo root) it owns.
 # NOT covered: tools/features/interface/* (it needs the cached mod jar or art tooling); rerun it by hand.
 DEFAULT_GENERATORS = (
-    ('tools.features.economy.build', ('pack/overrides/config/equivalent_access',)),
+    ('tools.features.quests.build', ('pack/overrides/config/ftbquests', 'pack/overrides/kubejs/assets/kubejs')),
+    (
+        'tools.features.economy.build',
+        (
+            'pack/overrides/config/equivalent_access',
+            'pack/overrides/kubejs/assets/skill_icons',
+            'pack/overrides/kubejs/assets/minecraft/models',
+            'pack/overrides/kubejs/assets/minecraft/atlases',
+        ),
+    ),
     (
         'packwright landmarks ship',
         (
