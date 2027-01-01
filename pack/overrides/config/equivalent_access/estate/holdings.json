@@ -87,14 +87,14 @@
       ]
     },
     {
-      "id": "rapan_dig",
-      "name": "Rapan Dig",
-      "icon": "minecraft:iron_pickaxe",
+      "id": "tutoring_eris",
+      "name": "Tutoring Eris",
+      "icon": "minecraft:candle",
       "baseCost": 8000,
       "incomePerMinute": 23,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "mineshoku:rapan_dig",
+      "scene": "mineshoku:tutoring_eris",
       "tiers": [
         {
           "at": 10,

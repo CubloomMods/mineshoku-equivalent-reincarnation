@@ -2,6 +2,8 @@
 
 from collections.abc import Callable
 
+from tools.features.interface.eris_parts import FRAMES as ERIS_FRAMES
+from tools.features.interface.eris_scene import eris_story
 from tools.features.interface.holding_canvas import GROUND, HEIGHT, WIDTH, HoldingCanvas
 from tools.features.interface.holding_scene import HoldingScene
 from tools.features.interface.roxy_lessons_scene import roxy_lessons
@@ -14,63 +16,6 @@ from tools.features.interface.water_ball_scene import water_ball
 def still(paint: Callable[[HoldingCanvas, int], None]) -> HoldingScene:
     """A scene that does not move."""
     return HoldingScene(lambda art, stage, frame: paint(art, stage))
-
-
-def rapan(art: HoldingCanvas, stage: int) -> None:
-    """A dig under the Behemoth's ribs at Rapan."""
-    art.sky('#9fd0ea', '#d8e8e0')
-    art.hills([(0, 30), (34, 24), (70, 32), (108, 22), (152, 30)], '#d3a95c')
-    art.box(0, GROUND - 5, WIDTH, HEIGHT, '#e4c074')
-    # The Behemoth's ribs: curved, on a spine.
-    bone, shade = '#efe9d6', '#d3ccb2'
-    for x, top, reach in ((46, 11, 9), (59, 7, 12), (74, 5, 13)):
-        for side, c in ((-1, shade), (1, bone)):
-            mid = 74 + side * (74 - x)
-            art.pen.line(
-                [
-                    (74, top),
-                    (mid + side * 2, top + 4),
-                    (mid + side * reach // 2, top + 11),
-                    (mid + side * reach // 2, top + 18),
-                    (mid + side, GROUND - 6),
-                ],
-                fill=c,
-                width=2,
-            )
-    for x in range(68, 82, 4):
-        art.box(x, 3, 3, 4, bone)
-    art.box(58, GROUND - 13, 20, 13, '#8a6a44')
-    art.box(62, GROUND - 10, 12, 10, '#241a14')
-    art.box(58, GROUND - 14, 20, 2, '#a8865a')
-
-    def tent(x: int, c: str, shade: str) -> None:
-        """A striped tent."""
-        for i in range(9):
-            art.box(x + 8 - i, GROUND - 9 + i, 2 * i + 2, 1, c if i % 3 else shade)
-        art.box(x + 7, GROUND - 4, 4, 4, '#3a2a1c')
-
-    tent(8, '#c8503c', '#a83a2a')
-    art.person(30, '#a88a52', '#5a3a22')
-    art.box(34, 32, 4, 2, '#c9ced2')
-    if stage >= 1:
-        tent(108, '#3c78a8', '#2c5c88')
-        art.person(81, '#6a7a2c')
-        art.box(59, GROUND - 16, 2, 3, '#ffd24f')
-        art.box(75, GROUND - 16, 2, 3, '#ffd24f')
-    if stage >= 2:
-        art.house(126, 18, 13, '#e0c596', '#9a7a4c', '#b88c58', '#9a7040')
-        for x in (86, 92):
-            art.box(x, 36, 5, 4, '#9a6a36')
-            art.box(x + 2, 37, 1, 2, '#ffd24f')
-        art.person(100, '#7a2f27', '#c9c9c9')
-    if stage >= 3:
-        art.house(40, 10, 9, '#e0c596', '#9a7a4c', '#b88c58', '#9a7040', lit=False)
-        art.box(132, 36, 10, 4, '#ffd24f')
-        art.box(134, 34, 6, 2, '#ffe680')
-        art.dot(136, 33, '#ffffff')
-        for x in (2, 146):
-            art.box(x, 24, 2, 16, '#6a8a3a')
-            art.box(x - 4, 21, 10, 3, '#4f7a30')
 
 
 def guild(art: HoldingCanvas, stage: int) -> None:
@@ -178,7 +123,7 @@ SCENES: dict[str, HoldingScene] = {
     'first_water_ball': HoldingScene(water_ball, FRAMES, 3),
     'roxy_lessons': HoldingScene(roxy_lessons, FRAMES, 3),
     'sylphie_tree': HoldingScene(sylphie_story, SYLPHIE_FRAMES, 3),
-    'rapan_dig': still(rapan),
+    'tutoring_eris': HoldingScene(eris_story, ERIS_FRAMES, 3),
     'adventurer_guild': still(guild),
     'zanoba_workshop': still(zanoba),
 }

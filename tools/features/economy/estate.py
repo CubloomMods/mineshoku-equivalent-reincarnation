@@ -18,7 +18,7 @@ HOLDINGS = tuple(
         ('first_water_ball', 'First Water Ball', 'minecraft:water_bucket', 130, 4),
         ('roxy_lessons', "Roxy's Lessons", 'minecraft:book', 480, 8),
         ('sylphie_tree', "Sylphie's Tree", 'minecraft:oak_sapling', 3000, 13),
-        ('rapan_dig', 'Rapan Dig', 'minecraft:iron_pickaxe', 8000, 23),
+        ('tutoring_eris', 'Tutoring Eris', 'minecraft:candle', 8000, 23),
         ('adventurer_guild', 'Adventurer Guild', 'minecraft:emerald', 20000, 40),
         ('zanoba_workshop', 'Zanoba Figurines', 'minecraft:armor_stand', 50000, 70),
     )
