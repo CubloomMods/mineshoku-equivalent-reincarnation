@@ -25,11 +25,6 @@ DEFAULT_GENERATORS = (
             'pack/overrides/kubejs/assets/skill_icons',
             'pack/overrides/kubejs/assets/minecraft/models',
             'pack/overrides/kubejs/assets/minecraft/atlases',
-        ),
-    ),
-    (
-        'packwright landmarks ship',
-        (
             'pack/overrides/config/steadings/landmarks',
             'pack/overrides/config/steadings/templates',
             'pack/overrides/config/steadings/loot_tables',

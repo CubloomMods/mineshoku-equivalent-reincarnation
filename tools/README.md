@@ -26,6 +26,15 @@ Check the code with `ruff format tools tests`, `ruff check tools tests`, `mypy` 
 
 `tests/` mirrors `tools/`. Checks that read the whole pack, not one module, are in `tests/content/`.
 
+## Build and play
+
+```
+python -m packwright build    write every generated file from content/ and the places
+python -m packwright play     build, copy into test/client and open the game (refuses while it runs)
+```
+
+`play` needs the mods fetched (`python -m packwright fetch`) and portablemc installed.
+
 ## Test instances
 
 The pack is tested in isolated folders under `test/` (ignored by Git), never in your own installs. Run from the repository root:
@@ -38,7 +47,7 @@ python -m packwright.features.testing.cli sync-client
 python -m packwright.features.testing.cli run-server LOG CMDFILE
 ```
 
-Nothing here launches or closes the client, except the scripted run above.
+Of these, only the scripted run above launches or closes the client; `packwright play` opens it.
 
 ## Mineshoku dumps
 
