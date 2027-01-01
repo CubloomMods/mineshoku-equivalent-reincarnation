@@ -1,6 +1,12 @@
 {
   "name": "Earth",
-  "icon": "minecraft:dirt",
+  "icon": {
+    "id": "minecraft:knowledge_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 89
+    }
+  },
   "color": "#8C6438",
   "order": 3,
   "facts": {
@@ -20,18 +26,10 @@
       "color": "#5C9C4C",
       "seal": {
         "price": {
-          "perMissing": 500,
+          "perMissing": 100,
           "fact": "earth_knowledge",
           "target": 10
         },
-        "requires": [
-          {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          }
-        ],
         "commands": [
           "mineshoku magic knowledge earth set 10"
         ],
@@ -41,6 +39,14 @@
             "min": 10,
             "label": "Earth Knowledge"
           }
+        ],
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Can use magic",
+            "short": "No mana"
+          }
         ]
       },
       "skills": [
@@ -48,22 +54,14 @@
           "id": "rock_bullet",
           "name": "Rock Bullet",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:rock_bullet"
+              "minecraft:custom_model_data": 60
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:rock_bullet"
           ],
@@ -89,13 +87,17 @@
           "fact": "earth_knowledge",
           "target": 40
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge earth set 40"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "earth_knowledge",
+            "min": 40,
+            "label": "Earth Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "earth_proficiency",
             "min": 25,
@@ -108,16 +110,6 @@
             "label": "Earth Knowledge (open the rank below)",
             "short": "Earth know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge earth set 40"
-        ],
-        "verify": [
-          {
-            "fact": "earth_knowledge",
-            "min": 40,
-            "label": "Earth Knowledge"
-          }
         ]
       },
       "skills": [
@@ -125,28 +117,14 @@
           "id": "earth_lance",
           "name": "Earth Lance",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:earth_lance"
+              "minecraft:custom_model_data": 22
             }
           },
           "note": "Mana 20",
           "price": 15000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "earth_proficiency",
-              "min": 25,
-              "label": "Earth proficiency",
-              "short": "Earth prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:earth_lance"
           ],
@@ -158,34 +136,28 @@
                 "mushoku_tensei:earth_lance"
               ]
             }
-          ]
-        },
-        {
-          "id": "earth_pillar",
-          "name": "Earth Pillar",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:earth_pillar"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "earth_proficiency",
               "min": 25,
               "label": "Earth proficiency",
               "short": "Earth prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "earth_pillar",
+          "name": "Earth Pillar",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 23
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:earth_pillar"
           ],
@@ -197,34 +169,28 @@
                 "mushoku_tensei:earth_pillar"
               ]
             }
-          ]
-        },
-        {
-          "id": "earth_wall",
-          "name": "Earth Wall",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:earth_wall"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "earth_proficiency",
               "min": 25,
               "label": "Earth proficiency",
               "short": "Earth prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "earth_wall",
+          "name": "Earth Wall",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 24
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:earth_wall"
           ],
@@ -236,46 +202,28 @@
                 "mushoku_tensei:earth_wall"
               ]
             }
+          ],
+          "requires": [
+            {
+              "fact": "earth_proficiency",
+              "min": 25,
+              "label": "Earth proficiency",
+              "short": "Earth prof"
+            }
           ]
         },
         {
           "id": "mud_rain",
           "name": "Mud Rain",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:mud_rain"
+              "minecraft:custom_model_data": 55
             }
           },
           "note": "Mana 22",
           "price": 15000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "earth_proficiency",
-              "min": 25,
-              "label": "Earth proficiency",
-              "short": "Earth prof"
-            },
-            {
-              "fact": "water_proficiency",
-              "min": 25,
-              "label": "Water proficiency",
-              "short": "Water prof"
-            },
-            {
-              "fact": "water_knowledge",
-              "min": 40,
-              "label": "Water Knowledge (use Study)",
-              "short": "Water know"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:mud_rain"
           ],
@@ -287,27 +235,8 @@
                 "mushoku_tensei:mud_rain"
               ]
             }
-          ]
-        },
-        {
-          "id": "quagmire",
-          "name": "Quagmire",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:quagmire"
-            }
-          },
-          "note": "Mana 25",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "earth_proficiency",
               "min": 25,
@@ -326,7 +255,20 @@
               "label": "Water Knowledge (use Study)",
               "short": "Water know"
             }
-          ],
+          ]
+        },
+        {
+          "id": "quagmire",
+          "name": "Quagmire",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 59
+            }
+          },
+          "note": "Mana 25",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:quagmire"
           ],
@@ -338,34 +280,40 @@
                 "mushoku_tensei:quagmire"
               ]
             }
+          ],
+          "requires": [
+            {
+              "fact": "earth_proficiency",
+              "min": 25,
+              "label": "Earth proficiency",
+              "short": "Earth prof"
+            },
+            {
+              "fact": "water_proficiency",
+              "min": 25,
+              "label": "Water proficiency",
+              "short": "Water prof"
+            },
+            {
+              "fact": "water_knowledge",
+              "min": 40,
+              "label": "Water Knowledge (use Study)",
+              "short": "Water know"
+            }
           ]
         },
         {
           "id": "sand_cloud",
           "name": "Sand Cloud",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:sand_cloud"
+              "minecraft:custom_model_data": 61
             }
           },
           "note": "Mana 20",
           "price": 15000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "earth_proficiency",
-              "min": 25,
-              "label": "Earth proficiency",
-              "short": "Earth prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:sand_cloud"
           ],
@@ -377,34 +325,28 @@
                 "mushoku_tensei:sand_cloud"
               ]
             }
-          ]
-        },
-        {
-          "id": "stone_cannon",
-          "name": "Stone Cannon",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:stone_cannon"
-            }
-          },
-          "note": "Mana 20",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "earth_proficiency",
               "min": 25,
               "label": "Earth proficiency",
               "short": "Earth prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "stone_cannon",
+          "name": "Stone Cannon",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 69
+            }
+          },
+          "note": "Mana 20",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:stone_cannon"
           ],
@@ -415,6 +357,14 @@
               "of": [
                 "mushoku_tensei:stone_cannon"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "earth_proficiency",
+              "min": 25,
+              "label": "Earth proficiency",
+              "short": "Earth prof"
             }
           ]
         }
@@ -430,13 +380,17 @@
           "fact": "earth_knowledge",
           "target": 120
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge earth set 120"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "earth_knowledge",
+            "min": 120,
+            "label": "Earth Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "earth_proficiency",
             "min": 100,
@@ -449,16 +403,6 @@
             "label": "Earth Knowledge (open the rank below)",
             "short": "Earth know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge earth set 120"
-        ],
-        "verify": [
-          {
-            "fact": "earth_knowledge",
-            "min": 120,
-            "label": "Earth Knowledge"
-          }
         ]
       },
       "skills": [
@@ -466,21 +410,27 @@
           "id": "dust_storm",
           "name": "Dust Storm",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:dust_storm"
+              "minecraft:custom_model_data": 19
             }
           },
           "note": "Mana 50",
           "price": 40000,
-          "requires": [
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:dust_storm"
+          ],
+          "verify": [
             {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:dust_storm"
+              ]
+            }
+          ],
+          "requires": [
             {
               "fact": "earth_proficiency",
               "min": 100,
@@ -499,46 +449,20 @@
               "label": "Wind Knowledge (use Study)",
               "short": "Wind know"
             }
-          ],
-          "commands": [
-            "execute as %player% run mineshoku magic spell give mushoku_tensei:dust_storm"
-          ],
-          "verify": [
-            {
-              "known": "spells",
-              "count": 1,
-              "of": [
-                "mushoku_tensei:dust_storm"
-              ]
-            }
           ]
         },
         {
           "id": "earth_fortress",
           "name": "Earth Fortress",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:earth_fortress"
+              "minecraft:custom_model_data": 20
             }
           },
           "note": "Mana 50",
           "price": 40000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "earth_proficiency",
-              "min": 100,
-              "label": "Earth proficiency",
-              "short": "Earth prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:earth_fortress"
           ],
@@ -550,34 +474,28 @@
                 "mushoku_tensei:earth_fortress"
               ]
             }
-          ]
-        },
-        {
-          "id": "earth_hedgehog",
-          "name": "Earth Hedgehog",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:earth_hedgehog"
-            }
-          },
-          "note": "Mana 55",
-          "price": 40000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "earth_proficiency",
               "min": 100,
               "label": "Earth proficiency",
               "short": "Earth prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "earth_hedgehog",
+          "name": "Earth Hedgehog",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 21
+            }
+          },
+          "note": "Mana 55",
+          "price": 40000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:earth_hedgehog"
           ],
@@ -588,6 +506,14 @@
               "of": [
                 "mushoku_tensei:earth_hedgehog"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "earth_proficiency",
+              "min": 100,
+              "label": "Earth proficiency",
+              "short": "Earth prof"
             }
           ]
         }
@@ -603,13 +529,17 @@
           "fact": "earth_knowledge",
           "target": 300
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge earth set 300"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "earth_knowledge",
+            "min": 300,
+            "label": "Earth Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "earth_proficiency",
             "min": 250,
@@ -622,16 +552,6 @@
             "label": "Earth Knowledge (open the rank below)",
             "short": "Earth know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge earth set 300"
-        ],
-        "verify": [
-          {
-            "fact": "earth_knowledge",
-            "min": 300,
-            "label": "Earth Knowledge"
-          }
         ]
       },
       "skills": [
@@ -639,21 +559,27 @@
           "id": "sandstorm",
           "name": "Sandstorm",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:sandstorm"
+              "minecraft:custom_model_data": 62
             }
           },
           "note": "Mana 120",
           "price": 120000,
-          "requires": [
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:sandstorm"
+          ],
+          "verify": [
             {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:sandstorm"
+              ]
+            }
+          ],
+          "requires": [
             {
               "fact": "earth_proficiency",
               "min": 250,
@@ -672,18 +598,6 @@
               "label": "Wind Knowledge (use Study)",
               "short": "Wind know"
             }
-          ],
-          "commands": [
-            "execute as %player% run mineshoku magic spell give mushoku_tensei:sandstorm"
-          ],
-          "verify": [
-            {
-              "known": "spells",
-              "count": 1,
-              "of": [
-                "mushoku_tensei:sandstorm"
-              ]
-            }
           ]
         }
       ]
@@ -698,13 +612,17 @@
           "fact": "earth_knowledge",
           "target": 600
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge earth set 600"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "earth_knowledge",
+            "min": 600,
+            "label": "Earth Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "earth_proficiency",
             "min": 500,
@@ -716,16 +634,6 @@
             "min": 300,
             "label": "Earth Knowledge (open the rank below)",
             "short": "Earth know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge earth set 600"
-        ],
-        "verify": [
-          {
-            "fact": "earth_knowledge",
-            "min": 600,
-            "label": "Earth Knowledge"
           }
         ]
       },
@@ -741,13 +649,17 @@
           "fact": "earth_knowledge",
           "target": 1200
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge earth set 1200"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "earth_knowledge",
+            "min": 1200,
+            "label": "Earth Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "earth_proficiency",
             "min": 1000,
@@ -759,16 +671,6 @@
             "min": 600,
             "label": "Earth Knowledge (open the rank below)",
             "short": "Earth know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge earth set 1200"
-        ],
-        "verify": [
-          {
-            "fact": "earth_knowledge",
-            "min": 1200,
-            "label": "Earth Knowledge"
           }
         ]
       },
@@ -784,13 +686,17 @@
           "fact": "earth_knowledge",
           "target": 2500
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge earth set 2500"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "earth_knowledge",
+            "min": 2500,
+            "label": "Earth Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "earth_proficiency",
             "min": 2000,
@@ -802,16 +708,6 @@
             "min": 1200,
             "label": "Earth Knowledge (open the rank below)",
             "short": "Earth know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge earth set 2500"
-        ],
-        "verify": [
-          {
-            "fact": "earth_knowledge",
-            "min": 2500,
-            "label": "Earth Knowledge"
           }
         ]
       },

@@ -14,6 +14,7 @@ from packwright.integrations.mushoku_tensei.native_rules import FactIds
 from tools.core.constants.paths import DATA
 from tools.features.economy.magic import UNSOLD
 from tools.features.economy.values import MOD
+from tools.features.quests.detections import quest_facts, quest_rewards, quest_tasks
 
 KNOWLEDGE_SETS = {
     'tier_gold': ['minecraft:gold_ingot', 'minecraft:redstone', 'minecraft:lapis_lazuli', 'minecraft:quartz'],
@@ -23,7 +24,7 @@ KNOWLEDGE_SETS = {
 # The first spell, then the first of a rank: the reward, its rank ('' is any), the item given and the words shown.
 GIFTS = (
     ('first_spell', '', 'mage_staff', "Your first spell. A teacher's first gift: a staff."),
-    ('saint_spell', 'saint', 'migurd_pendant', 'A Saint spell. Roxy would give you her pendant.'),
+    ('saint_spell', 'saint', 'high_magic_stone', 'A Saint spell. A mana stone to match it.'),
     ('king_spell', 'king', 'sage_staff', 'A King spell. A staff worthy of it.'),
     ('god_spell', 'god', 'archmage_staff', 'A God spell. The staff of an archmage.'),
 )
@@ -52,4 +53,13 @@ def rewards(data: Path = DATA) -> dict[str, object]:
         ),
         Reward('noble', 'A fortune: the Codex now knows gems.', coins=5000000, knowledge='tier_gems'),
     )
-    return rewards_file(gifts + saved, FactIds.declare([FactIds.SPELLS]))
+    facts = FactIds.declare([FactIds.SPELLS]) | quest_facts()
+    content = rewards_file(gifts + saved + quest_rewards(), facts)
+    # Packwright's writer has no `task` yet, the key that ties a reward to a quest's task.
+    tasks = quest_tasks()
+    entries = content['rewards']
+    assert isinstance(entries, list)
+    for entry in entries:
+        if entry['id'] in tasks:
+            entry['task'] = tasks[entry['id']]
+    return content

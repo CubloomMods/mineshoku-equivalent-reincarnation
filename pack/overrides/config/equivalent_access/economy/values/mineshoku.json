@@ -63,7 +63,7 @@
     "mushoku_tensei:spell_tome": {
       "by": "mushoku_tensei:spell",
       "prices": {
-        "5000": [
+        "1000": [
           "mushoku_tensei:blast",
           "mushoku_tensei:detoxification",
           "mushoku_tensei:exorcistrate",
@@ -178,6 +178,584 @@
         ]
       },
       "learns": "minecraft:book"
+    },
+    "mushoku_tensei:forged_sword": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 37,
+            "bone": 50,
+            "iron": 100,
+            "steel": 100,
+            "black_iron": 100,
+            "magic_steel": 100,
+            "gold": 400,
+            "mithril": 750,
+            "netherite": 5000,
+            "dragon_bone": 5000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_greatsword": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 75,
+            "bone": 100,
+            "iron": 200,
+            "steel": 200,
+            "black_iron": 200,
+            "magic_steel": 200,
+            "gold": 800,
+            "mithril": 1500,
+            "netherite": 10000,
+            "dragon_bone": 10000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_dagger": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 37,
+            "bone": 50,
+            "iron": 100,
+            "steel": 100,
+            "black_iron": 100,
+            "magic_steel": 100,
+            "gold": 400,
+            "mithril": 750,
+            "netherite": 5000,
+            "dragon_bone": 5000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_spear": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 37,
+            "bone": 50,
+            "iron": 100,
+            "steel": 100,
+            "black_iron": 100,
+            "magic_steel": 100,
+            "gold": 400,
+            "mithril": 750,
+            "netherite": 5000,
+            "dragon_bone": 5000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_axe": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 75,
+            "bone": 100,
+            "iron": 200,
+            "steel": 200,
+            "black_iron": 200,
+            "magic_steel": 200,
+            "gold": 800,
+            "mithril": 1500,
+            "netherite": 10000,
+            "dragon_bone": 10000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_pickaxe": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 37,
+            "bone": 50,
+            "iron": 100,
+            "steel": 100,
+            "black_iron": 100,
+            "magic_steel": 100,
+            "gold": 400,
+            "mithril": 750,
+            "netherite": 5000,
+            "dragon_bone": 5000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_shovel": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 37,
+            "bone": 50,
+            "iron": 100,
+            "steel": 100,
+            "black_iron": 100,
+            "magic_steel": 100,
+            "gold": 400,
+            "mithril": 750,
+            "netherite": 5000,
+            "dragon_bone": 5000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_hoe": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 37,
+            "bone": 50,
+            "iron": 100,
+            "steel": 100,
+            "black_iron": 100,
+            "magic_steel": 100,
+            "gold": 400,
+            "mithril": 750,
+            "netherite": 5000,
+            "dragon_bone": 5000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_halberd": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 75,
+            "bone": 100,
+            "iron": 200,
+            "steel": 200,
+            "black_iron": 200,
+            "magic_steel": 200,
+            "gold": 800,
+            "mithril": 1500,
+            "netherite": 10000,
+            "dragon_bone": 10000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_scythe": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 37,
+            "bone": 50,
+            "iron": 100,
+            "steel": 100,
+            "black_iron": 100,
+            "magic_steel": 100,
+            "gold": 400,
+            "mithril": 750,
+            "netherite": 5000,
+            "dragon_bone": 5000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_war_hammer": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 75,
+            "bone": 100,
+            "iron": 200,
+            "steel": 200,
+            "black_iron": 200,
+            "magic_steel": 200,
+            "gold": 800,
+            "mithril": 1500,
+            "netherite": 10000,
+            "dragon_bone": 10000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_battleaxe": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 75,
+            "bone": 100,
+            "iron": 200,
+            "steel": 200,
+            "black_iron": 200,
+            "magic_steel": 200,
+            "gold": 800,
+            "mithril": 1500,
+            "netherite": 10000,
+            "dragon_bone": 10000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_excavator": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 75,
+            "bone": 100,
+            "iron": 200,
+            "steel": 200,
+            "black_iron": 200,
+            "magic_steel": 200,
+            "gold": 800,
+            "mithril": 1500,
+            "netherite": 10000,
+            "dragon_bone": 10000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_helmet": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 75,
+            "bone": 100,
+            "iron": 200,
+            "steel": 200,
+            "black_iron": 200,
+            "magic_steel": 200,
+            "gold": 800,
+            "mithril": 1500,
+            "netherite": 10000,
+            "dragon_bone": 10000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_chestplate": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 75,
+            "bone": 100,
+            "iron": 200,
+            "steel": 200,
+            "black_iron": 200,
+            "magic_steel": 200,
+            "gold": 800,
+            "mithril": 1500,
+            "netherite": 10000,
+            "dragon_bone": 10000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_leggings": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 75,
+            "bone": 100,
+            "iron": 200,
+            "steel": 200,
+            "black_iron": 200,
+            "magic_steel": 200,
+            "gold": 800,
+            "mithril": 1500,
+            "netherite": 10000,
+            "dragon_bone": 10000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
+    },
+    "mushoku_tensei:forged_boots": {
+      "learns": false,
+      "rules": [
+        {
+          "each": "mushoku_tensei:gear",
+          "field": "materials",
+          "prices": {
+            "copper": 75,
+            "bone": 100,
+            "iron": 200,
+            "steel": 200,
+            "black_iron": 200,
+            "magic_steel": 200,
+            "gold": 800,
+            "mithril": 1500,
+            "netherite": 10000,
+            "dragon_bone": 10000
+          }
+        },
+        {
+          "by": "mushoku_tensei:gear",
+          "field": "quality",
+          "times": {
+            "0": 0.5,
+            "1": 1,
+            "2": 1.25,
+            "3": 1.5,
+            "4": 2,
+            "5": 3,
+            "6": 4
+          }
+        }
+      ]
     }
   }
 }

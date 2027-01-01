@@ -1,6 +1,12 @@
 {
   "name": "Detox",
-  "icon": "minecraft:milk_bucket",
+  "icon": {
+    "id": "minecraft:knowledge_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 88
+    }
+  },
   "color": "#78A838",
   "order": 6,
   "facts": {
@@ -16,18 +22,10 @@
       "color": "#5C9C4C",
       "seal": {
         "price": {
-          "perMissing": 500,
+          "perMissing": 100,
           "fact": "detoxification_knowledge",
           "target": 10
         },
-        "requires": [
-          {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          }
-        ],
         "commands": [
           "mineshoku magic knowledge detoxification set 10"
         ],
@@ -37,6 +35,14 @@
             "min": 10,
             "label": "Detox Knowledge"
           }
+        ],
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Can use magic",
+            "short": "No mana"
+          }
         ]
       },
       "skills": [
@@ -44,22 +50,14 @@
           "id": "detoxification",
           "name": "Detoxification I",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:detoxification"
+              "minecraft:custom_model_data": 10
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:detoxification"
           ],
@@ -85,13 +83,17 @@
           "fact": "detoxification_knowledge",
           "target": 40
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge detoxification set 40"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "detoxification_knowledge",
+            "min": 40,
+            "label": "Detox Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "detoxification_proficiency",
             "min": 25,
@@ -104,16 +106,6 @@
             "label": "Detox Knowledge (open the rank below)",
             "short": "Detox know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge detoxification set 40"
-        ],
-        "verify": [
-          {
-            "fact": "detoxification_knowledge",
-            "min": 40,
-            "label": "Detox Knowledge"
-          }
         ]
       },
       "skills": [
@@ -121,28 +113,14 @@
           "id": "detoxification_2",
           "name": "Detoxification II",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:detoxification_2"
+              "minecraft:custom_model_data": 11
             }
           },
           "note": "Mana 22",
           "price": 15000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "detoxification_proficiency",
-              "min": 25,
-              "label": "Detox proficiency",
-              "short": "Detox prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:detoxification_2"
           ],
@@ -153,6 +131,14 @@
               "of": [
                 "mushoku_tensei:detoxification_2"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "detoxification_proficiency",
+              "min": 25,
+              "label": "Detox proficiency",
+              "short": "Detox prof"
             }
           ]
         }
@@ -168,13 +154,17 @@
           "fact": "detoxification_knowledge",
           "target": 120
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge detoxification set 120"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "detoxification_knowledge",
+            "min": 120,
+            "label": "Detox Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "detoxification_proficiency",
             "min": 100,
@@ -187,16 +177,6 @@
             "label": "Detox Knowledge (open the rank below)",
             "short": "Detox know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge detoxification set 120"
-        ],
-        "verify": [
-          {
-            "fact": "detoxification_knowledge",
-            "min": 120,
-            "label": "Detox Knowledge"
-          }
         ]
       },
       "skills": [
@@ -204,28 +184,14 @@
           "id": "detoxification_3",
           "name": "Detoxification III",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:detoxification_3"
+              "minecraft:custom_model_data": 12
             }
           },
           "note": "Mana 50",
           "price": 40000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "detoxification_proficiency",
-              "min": 100,
-              "label": "Detox proficiency",
-              "short": "Detox prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:detoxification_3"
           ],
@@ -236,6 +202,14 @@
               "of": [
                 "mushoku_tensei:detoxification_3"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "detoxification_proficiency",
+              "min": 100,
+              "label": "Detox proficiency",
+              "short": "Detox prof"
             }
           ]
         }
@@ -251,13 +225,17 @@
           "fact": "detoxification_knowledge",
           "target": 300
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge detoxification set 300"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "detoxification_knowledge",
+            "min": 300,
+            "label": "Detox Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "detoxification_proficiency",
             "min": 250,
@@ -270,16 +248,6 @@
             "label": "Detox Knowledge (open the rank below)",
             "short": "Detox know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge detoxification set 300"
-        ],
-        "verify": [
-          {
-            "fact": "detoxification_knowledge",
-            "min": 300,
-            "label": "Detox Knowledge"
-          }
         ]
       },
       "skills": [
@@ -287,28 +255,14 @@
           "id": "detoxification_4",
           "name": "Detoxification IV",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:detoxification_4"
+              "minecraft:custom_model_data": 13
             }
           },
           "note": "Mana 120",
           "price": 120000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "detoxification_proficiency",
-              "min": 250,
-              "label": "Detox proficiency",
-              "short": "Detox prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:detoxification_4"
           ],
@@ -319,6 +273,14 @@
               "of": [
                 "mushoku_tensei:detoxification_4"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "detoxification_proficiency",
+              "min": 250,
+              "label": "Detox proficiency",
+              "short": "Detox prof"
             }
           ]
         }
@@ -334,13 +296,17 @@
           "fact": "detoxification_knowledge",
           "target": 600
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge detoxification set 600"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "detoxification_knowledge",
+            "min": 600,
+            "label": "Detox Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "detoxification_proficiency",
             "min": 500,
@@ -353,16 +319,6 @@
             "label": "Detox Knowledge (open the rank below)",
             "short": "Detox know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge detoxification set 600"
-        ],
-        "verify": [
-          {
-            "fact": "detoxification_knowledge",
-            "min": 600,
-            "label": "Detox Knowledge"
-          }
         ]
       },
       "skills": [
@@ -370,28 +326,14 @@
           "id": "detoxification_5",
           "name": "Detoxification V",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:detoxification_5"
+              "minecraft:custom_model_data": 14
             }
           },
           "note": "Mana 300",
           "price": 300000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "detoxification_proficiency",
-              "min": 500,
-              "label": "Detox proficiency",
-              "short": "Detox prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:detoxification_5"
           ],
@@ -402,6 +344,14 @@
               "of": [
                 "mushoku_tensei:detoxification_5"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "detoxification_proficiency",
+              "min": 500,
+              "label": "Detox proficiency",
+              "short": "Detox prof"
             }
           ]
         }
@@ -417,13 +367,17 @@
           "fact": "detoxification_knowledge",
           "target": 1200
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge detoxification set 1200"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "detoxification_knowledge",
+            "min": 1200,
+            "label": "Detox Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "detoxification_proficiency",
             "min": 1000,
@@ -436,16 +390,6 @@
             "label": "Detox Knowledge (open the rank below)",
             "short": "Detox know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge detoxification set 1200"
-        ],
-        "verify": [
-          {
-            "fact": "detoxification_knowledge",
-            "min": 1200,
-            "label": "Detox Knowledge"
-          }
         ]
       },
       "skills": [
@@ -453,28 +397,14 @@
           "id": "detoxification_6",
           "name": "Detoxification VI",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:detoxification_6"
+              "minecraft:custom_model_data": 15
             }
           },
           "note": "Mana 600",
           "price": 750000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "detoxification_proficiency",
-              "min": 1000,
-              "label": "Detox proficiency",
-              "short": "Detox prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:detoxification_6"
           ],
@@ -485,6 +415,14 @@
               "of": [
                 "mushoku_tensei:detoxification_6"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "detoxification_proficiency",
+              "min": 1000,
+              "label": "Detox proficiency",
+              "short": "Detox prof"
             }
           ]
         }
@@ -500,13 +438,17 @@
           "fact": "detoxification_knowledge",
           "target": 2500
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge detoxification set 2500"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "detoxification_knowledge",
+            "min": 2500,
+            "label": "Detox Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "detoxification_proficiency",
             "min": 2000,
@@ -519,16 +461,6 @@
             "label": "Detox Knowledge (open the rank below)",
             "short": "Detox know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge detoxification set 2500"
-        ],
-        "verify": [
-          {
-            "fact": "detoxification_knowledge",
-            "min": 2500,
-            "label": "Detox Knowledge"
-          }
         ]
       },
       "skills": [
@@ -536,28 +468,14 @@
           "id": "detoxification_7",
           "name": "Detoxification VII",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:detoxification_7"
+              "minecraft:custom_model_data": 16
             }
           },
           "note": "Mana 1500",
           "price": 2000000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "detoxification_proficiency",
-              "min": 2000,
-              "label": "Detox proficiency",
-              "short": "Detox prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:detoxification_7"
           ],
@@ -568,6 +486,14 @@
               "of": [
                 "mushoku_tensei:detoxification_7"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "detoxification_proficiency",
+              "min": 2000,
+              "label": "Detox proficiency",
+              "short": "Detox prof"
             }
           ]
         }

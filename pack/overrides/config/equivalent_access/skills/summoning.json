@@ -1,6 +1,12 @@
 {
   "name": "Summoning",
-  "icon": "minecraft:ender_pearl",
+  "icon": {
+    "id": "minecraft:knowledge_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 92
+    }
+  },
   "color": "#288870",
   "order": 8,
   "facts": {
@@ -16,18 +22,10 @@
       "color": "#5C9C4C",
       "seal": {
         "price": {
-          "perMissing": 500,
+          "perMissing": 100,
           "fact": "summoning_knowledge",
           "target": 10
         },
-        "requires": [
-          {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          }
-        ],
         "commands": [
           "mineshoku magic knowledge summoning set 10"
         ],
@@ -37,6 +35,14 @@
             "min": 10,
             "label": "Summoning Knowledge"
           }
+        ],
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Can use magic",
+            "short": "No mana"
+          }
         ]
       },
       "skills": [
@@ -44,22 +50,14 @@
           "id": "summon_light_spirits",
           "name": "Summon Light Spirits",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:summon_light_spirits"
+              "minecraft:custom_model_data": 70
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:summon_light_spirits"
           ],
@@ -85,13 +83,17 @@
           "fact": "summoning_knowledge",
           "target": 40
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge summoning set 40"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "summoning_knowledge",
+            "min": 40,
+            "label": "Summoning Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "summoning_proficiency",
             "min": 25,
@@ -104,16 +106,6 @@
             "label": "Summoning Knowledge (open the rank below)",
             "short": "Summon know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge summoning set 40"
-        ],
-        "verify": [
-          {
-            "fact": "summoning_knowledge",
-            "min": 40,
-            "label": "Summoning Knowledge"
-          }
         ]
       },
       "skills": [
@@ -121,28 +113,14 @@
           "id": "monster_summon",
           "name": "Monster Summon",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:monster_summon"
+              "minecraft:custom_model_data": 54
             }
           },
           "note": "Mana 22",
           "price": 15000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "summoning_proficiency",
-              "min": 25,
-              "label": "Summoning proficiency",
-              "short": "Summon prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:monster_summon"
           ],
@@ -153,6 +131,14 @@
               "of": [
                 "mushoku_tensei:monster_summon"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "summoning_proficiency",
+              "min": 25,
+              "label": "Summoning proficiency",
+              "short": "Summon prof"
             }
           ]
         }
@@ -168,13 +154,17 @@
           "fact": "summoning_knowledge",
           "target": 120
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge summoning set 120"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "summoning_knowledge",
+            "min": 120,
+            "label": "Summoning Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "summoning_proficiency",
             "min": 100,
@@ -187,16 +177,6 @@
             "label": "Summoning Knowledge (open the rank below)",
             "short": "Summon know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge summoning set 120"
-        ],
-        "verify": [
-          {
-            "fact": "summoning_knowledge",
-            "min": 120,
-            "label": "Summoning Knowledge"
-          }
         ]
       },
       "skills": [
@@ -204,28 +184,14 @@
           "id": "spirit_summon",
           "name": "Spirit Summon",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:spirit_summon"
+              "minecraft:custom_model_data": 67
             }
           },
           "note": "Mana 50",
           "price": 40000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "summoning_proficiency",
-              "min": 100,
-              "label": "Summoning proficiency",
-              "short": "Summon prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:spirit_summon"
           ],
@@ -236,6 +202,14 @@
               "of": [
                 "mushoku_tensei:spirit_summon"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "summoning_proficiency",
+              "min": 100,
+              "label": "Summoning proficiency",
+              "short": "Summon prof"
             }
           ]
         }
@@ -251,13 +225,17 @@
           "fact": "summoning_knowledge",
           "target": 300
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge summoning set 300"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "summoning_knowledge",
+            "min": 300,
+            "label": "Summoning Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "summoning_proficiency",
             "min": 250,
@@ -270,16 +248,6 @@
             "label": "Summoning Knowledge (open the rank below)",
             "short": "Summon know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge summoning set 300"
-        ],
-        "verify": [
-          {
-            "fact": "summoning_knowledge",
-            "min": 300,
-            "label": "Summoning Knowledge"
-          }
         ]
       },
       "skills": [
@@ -287,28 +255,14 @@
           "id": "dragon_gate",
           "name": "Dragon Gate",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:dragon_gate"
+              "minecraft:custom_model_data": 18
             }
           },
           "note": "Mana 120",
           "price": 120000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "summoning_proficiency",
-              "min": 250,
-              "label": "Summoning proficiency",
-              "short": "Summon prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:dragon_gate"
           ],
@@ -319,6 +273,14 @@
               "of": [
                 "mushoku_tensei:dragon_gate"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "summoning_proficiency",
+              "min": 250,
+              "label": "Summoning proficiency",
+              "short": "Summon prof"
             }
           ]
         }
@@ -334,13 +296,17 @@
           "fact": "summoning_knowledge",
           "target": 600
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge summoning set 600"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "summoning_knowledge",
+            "min": 600,
+            "label": "Summoning Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "summoning_proficiency",
             "min": 500,
@@ -353,16 +319,6 @@
             "label": "Summoning Knowledge (open the rank below)",
             "short": "Summon know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge summoning set 600"
-        ],
-        "verify": [
-          {
-            "fact": "summoning_knowledge",
-            "min": 600,
-            "label": "Summoning Knowledge"
-          }
         ]
       },
       "skills": [
@@ -370,28 +326,14 @@
           "id": "otherworld_summon",
           "name": "Otherworld Summon",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:otherworld_summon"
+              "minecraft:custom_model_data": 57
             }
           },
           "note": "Mana 300",
           "price": 300000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "summoning_proficiency",
-              "min": 500,
-              "label": "Summoning proficiency",
-              "short": "Summon prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:otherworld_summon"
           ],
@@ -402,6 +344,14 @@
               "of": [
                 "mushoku_tensei:otherworld_summon"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "summoning_proficiency",
+              "min": 500,
+              "label": "Summoning proficiency",
+              "short": "Summon prof"
             }
           ]
         }
@@ -417,13 +367,17 @@
           "fact": "summoning_knowledge",
           "target": 1200
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge summoning set 1200"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "summoning_knowledge",
+            "min": 1200,
+            "label": "Summoning Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "summoning_proficiency",
             "min": 1000,
@@ -435,16 +389,6 @@
             "min": 600,
             "label": "Summoning Knowledge (open the rank below)",
             "short": "Summon know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge summoning set 1200"
-        ],
-        "verify": [
-          {
-            "fact": "summoning_knowledge",
-            "min": 1200,
-            "label": "Summoning Knowledge"
           }
         ]
       },
@@ -460,13 +404,17 @@
           "fact": "summoning_knowledge",
           "target": 2500
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge summoning set 2500"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "summoning_knowledge",
+            "min": 2500,
+            "label": "Summoning Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "summoning_proficiency",
             "min": 2000,
@@ -478,16 +426,6 @@
             "min": 1200,
             "label": "Summoning Knowledge (open the rank below)",
             "short": "Summon know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge summoning set 2500"
-        ],
-        "verify": [
-          {
-            "fact": "summoning_knowledge",
-            "min": 2500,
-            "label": "Summoning Knowledge"
           }
         ]
       },

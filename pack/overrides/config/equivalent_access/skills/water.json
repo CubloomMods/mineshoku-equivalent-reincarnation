@@ -1,6 +1,12 @@
 {
   "name": "Water",
-  "icon": "minecraft:water_bucket",
+  "icon": {
+    "id": "minecraft:knowledge_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 94
+    }
+  },
   "color": "#3C80C8",
   "order": 1,
   "facts": {
@@ -20,18 +26,10 @@
       "color": "#5C9C4C",
       "seal": {
         "price": {
-          "perMissing": 500,
+          "perMissing": 100,
           "fact": "water_knowledge",
           "target": 10
         },
-        "requires": [
-          {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          }
-        ],
         "commands": [
           "mineshoku magic knowledge water set 10"
         ],
@@ -41,6 +39,14 @@
             "min": 10,
             "label": "Water Knowledge"
           }
+        ],
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Can use magic",
+            "short": "No mana"
+          }
         ]
       },
       "skills": [
@@ -48,22 +54,14 @@
           "id": "ice_blade",
           "name": "Ice Blade",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:ice_blade"
+              "minecraft:custom_model_data": 43
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:ice_blade"
           ],
@@ -81,22 +79,14 @@
           "id": "ice_smash",
           "name": "Ice Smash",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:ice_smash"
+              "minecraft:custom_model_data": 47
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:ice_smash"
           ],
@@ -114,22 +104,14 @@
           "id": "water_arrow",
           "name": "Water Arrow",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:water_arrow"
+              "minecraft:custom_model_data": 76
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:water_arrow"
           ],
@@ -147,22 +129,14 @@
           "id": "water_ball",
           "name": "Water Ball",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:water_ball"
+              "minecraft:custom_model_data": 77
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:water_ball"
           ],
@@ -180,22 +154,14 @@
           "id": "water_shield",
           "name": "Water Shield",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:water_shield"
+              "minecraft:custom_model_data": 80
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:water_shield"
           ],
@@ -213,22 +179,14 @@
           "id": "water_splash",
           "name": "Water Splash",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:water_splash"
+              "minecraft:custom_model_data": 81
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:water_splash"
           ],
@@ -254,13 +212,17 @@
           "fact": "water_knowledge",
           "target": 40
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge water set 40"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "water_knowledge",
+            "min": 40,
+            "label": "Water Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "water_proficiency",
             "min": 25,
@@ -273,16 +235,6 @@
             "label": "Water Knowledge (open the rank below)",
             "short": "Water know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge water set 40"
-        ],
-        "verify": [
-          {
-            "fact": "water_knowledge",
-            "min": 40,
-            "label": "Water Knowledge"
-          }
         ]
       },
       "skills": [
@@ -290,21 +242,27 @@
           "id": "bora_blast",
           "name": "Bora Blast",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:bora_blast"
+              "minecraft:custom_model_data": 5
             }
           },
           "note": "Mana 22",
           "price": 15000,
-          "requires": [
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:bora_blast"
+          ],
+          "verify": [
             {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:bora_blast"
+              ]
+            }
+          ],
+          "requires": [
             {
               "fact": "water_proficiency",
               "min": 25,
@@ -323,39 +281,33 @@
               "label": "Wind Knowledge (use Study)",
               "short": "Wind know"
             }
-          ],
-          "commands": [
-            "execute as %player% run mineshoku magic spell give mushoku_tensei:bora_blast"
-          ],
-          "verify": [
-            {
-              "known": "spells",
-              "count": 1,
-              "of": [
-                "mushoku_tensei:bora_blast"
-              ]
-            }
           ]
         },
         {
           "id": "deep_mist",
           "name": "Deep Mist",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:deep_mist"
+              "minecraft:custom_model_data": 9
             }
           },
           "note": "Mana 20",
           "price": 15000,
-          "requires": [
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:deep_mist"
+          ],
+          "verify": [
             {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:deep_mist"
+              ]
+            }
+          ],
+          "requires": [
             {
               "fact": "water_proficiency",
               "min": 25,
@@ -374,46 +326,20 @@
               "label": "Fire Knowledge (use Study)",
               "short": "Fire know"
             }
-          ],
-          "commands": [
-            "execute as %player% run mineshoku magic spell give mushoku_tensei:deep_mist"
-          ],
-          "verify": [
-            {
-              "known": "spells",
-              "count": 1,
-              "of": [
-                "mushoku_tensei:deep_mist"
-              ]
-            }
           ]
         },
         {
           "id": "flood_flush",
           "name": "Flood Flush",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:flood_flush"
+              "minecraft:custom_model_data": 35
             }
           },
           "note": "Mana 22",
           "price": 15000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "water_proficiency",
-              "min": 25,
-              "label": "Water proficiency",
-              "short": "Water prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:flood_flush"
           ],
@@ -425,34 +351,28 @@
                 "mushoku_tensei:flood_flush"
               ]
             }
-          ]
-        },
-        {
-          "id": "ice_lance",
-          "name": "Ice Lance",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:ice_lance"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "water_proficiency",
               "min": 25,
               "label": "Water proficiency",
               "short": "Water prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "ice_lance",
+          "name": "Ice Lance",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 45
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:ice_lance"
           ],
@@ -464,34 +384,28 @@
                 "mushoku_tensei:ice_lance"
               ]
             }
-          ]
-        },
-        {
-          "id": "ice_pillar",
-          "name": "Ice Pillar",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:ice_pillar"
-            }
-          },
-          "note": "Mana 24",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "water_proficiency",
               "min": 25,
               "label": "Water proficiency",
               "short": "Water prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "ice_pillar",
+          "name": "Ice Pillar",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 46
+            }
+          },
+          "note": "Mana 24",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:ice_pillar"
           ],
@@ -503,34 +417,28 @@
                 "mushoku_tensei:ice_pillar"
               ]
             }
-          ]
-        },
-        {
-          "id": "icicle_break",
-          "name": "Icicle Break",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:icicle_break"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "water_proficiency",
               "min": 25,
               "label": "Water proficiency",
               "short": "Water prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "icicle_break",
+          "name": "Icicle Break",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 48
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:icicle_break"
           ],
@@ -542,34 +450,28 @@
                 "mushoku_tensei:icicle_break"
               ]
             }
-          ]
-        },
-        {
-          "id": "icicle_edge",
-          "name": "Icicle Edge",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:icicle_edge"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "water_proficiency",
               "min": 25,
               "label": "Water proficiency",
               "short": "Water prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "icicle_edge",
+          "name": "Icicle Edge",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 49
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:icicle_edge"
           ],
@@ -581,34 +483,28 @@
                 "mushoku_tensei:icicle_edge"
               ]
             }
-          ]
-        },
-        {
-          "id": "icicle_field",
-          "name": "Icicle Field",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:icicle_field"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "water_proficiency",
               "min": 25,
               "label": "Water proficiency",
               "short": "Water prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "icicle_field",
+          "name": "Icicle Field",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 50
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:icicle_field"
           ],
@@ -620,34 +516,28 @@
                 "mushoku_tensei:icicle_field"
               ]
             }
-          ]
-        },
-        {
-          "id": "water_barrier",
-          "name": "Water Barrier",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:water_barrier"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "water_proficiency",
               "min": 25,
               "label": "Water proficiency",
               "short": "Water prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "water_barrier",
+          "name": "Water Barrier",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 78
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:water_barrier"
           ],
@@ -659,34 +549,28 @@
                 "mushoku_tensei:water_barrier"
               ]
             }
-          ]
-        },
-        {
-          "id": "water_cannon",
-          "name": "Water Cannon",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:water_cannon"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "water_proficiency",
               "min": 25,
               "label": "Water proficiency",
               "short": "Water prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "water_cannon",
+          "name": "Water Cannon",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 79
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:water_cannon"
           ],
@@ -698,34 +582,28 @@
                 "mushoku_tensei:water_cannon"
               ]
             }
-          ]
-        },
-        {
-          "id": "waterfall",
-          "name": "Waterfall",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:waterfall"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "water_proficiency",
               "min": 25,
               "label": "Water proficiency",
               "short": "Water prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 82
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:waterfall"
           ],
@@ -736,6 +614,14 @@
               "of": [
                 "mushoku_tensei:waterfall"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "water_proficiency",
+              "min": 25,
+              "label": "Water proficiency",
+              "short": "Water prof"
             }
           ]
         }
@@ -751,13 +637,17 @@
           "fact": "water_knowledge",
           "target": 120
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge water set 120"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "water_knowledge",
+            "min": 120,
+            "label": "Water Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "water_proficiency",
             "min": 100,
@@ -770,16 +660,6 @@
             "label": "Water Knowledge (open the rank below)",
             "short": "Water know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge water set 120"
-        ],
-        "verify": [
-          {
-            "fact": "water_knowledge",
-            "min": 120,
-            "label": "Water Knowledge"
-          }
         ]
       },
       "skills": [
@@ -787,28 +667,14 @@
           "id": "blizzard_storm",
           "name": "Blizzard Storm",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:blizzard_storm"
+              "minecraft:custom_model_data": 4
             }
           },
           "note": "Mana 50",
           "price": 40000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "water_proficiency",
-              "min": 100,
-              "label": "Water proficiency",
-              "short": "Water prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:blizzard_storm"
           ],
@@ -820,27 +686,41 @@
                 "mushoku_tensei:blizzard_storm"
               ]
             }
+          ],
+          "requires": [
+            {
+              "fact": "water_proficiency",
+              "min": 100,
+              "label": "Water proficiency",
+              "short": "Water prof"
+            }
           ]
         },
         {
           "id": "electric",
           "name": "Electric",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:electric"
+              "minecraft:custom_model_data": 25
             }
           },
           "note": "Mana 30",
           "price": 40000,
-          "requires": [
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:electric"
+          ],
+          "verify": [
             {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:electric"
+              ]
+            }
+          ],
+          "requires": [
             {
               "fact": "water_proficiency",
               "min": 100,
@@ -859,46 +739,20 @@
               "label": "Wind Knowledge (use Study)",
               "short": "Wind know"
             }
-          ],
-          "commands": [
-            "execute as %player% run mineshoku magic spell give mushoku_tensei:electric"
-          ],
-          "verify": [
-            {
-              "known": "spells",
-              "count": 1,
-              "of": [
-                "mushoku_tensei:electric"
-              ]
-            }
           ]
         },
         {
           "id": "frost_nova",
           "name": "Frost Nova",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:frost_nova"
+              "minecraft:custom_model_data": 36
             }
           },
           "note": "Mana 50",
           "price": 40000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "water_proficiency",
-              "min": 100,
-              "label": "Water proficiency",
-              "short": "Water prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:frost_nova"
           ],
@@ -910,34 +764,28 @@
                 "mushoku_tensei:frost_nova"
               ]
             }
-          ]
-        },
-        {
-          "id": "ice_fortress",
-          "name": "Ice Fortress",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:ice_fortress"
-            }
-          },
-          "note": "Mana 50",
-          "price": 40000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "water_proficiency",
               "min": 100,
               "label": "Water proficiency",
               "short": "Water prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "ice_fortress",
+          "name": "Ice Fortress",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 44
+            }
+          },
+          "note": "Mana 50",
+          "price": 40000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:ice_fortress"
           ],
@@ -949,34 +797,28 @@
                 "mushoku_tensei:ice_fortress"
               ]
             }
-          ]
-        },
-        {
-          "id": "squall",
-          "name": "Squall",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:squall"
-            }
-          },
-          "note": "Mana 50",
-          "price": 40000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "water_proficiency",
               "min": 100,
               "label": "Water proficiency",
               "short": "Water prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "squall",
+          "name": "Squall",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 68
+            }
+          },
+          "note": "Mana 50",
+          "price": 40000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:squall"
           ],
@@ -987,6 +829,14 @@
               "of": [
                 "mushoku_tensei:squall"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "water_proficiency",
+              "min": 100,
+              "label": "Water proficiency",
+              "short": "Water prof"
             }
           ]
         }
@@ -1002,13 +852,17 @@
           "fact": "water_knowledge",
           "target": 300
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge water set 300"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "water_knowledge",
+            "min": 300,
+            "label": "Water Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "water_proficiency",
             "min": 250,
@@ -1021,16 +875,6 @@
             "label": "Water Knowledge (open the rank below)",
             "short": "Water know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge water set 300"
-        ],
-        "verify": [
-          {
-            "fact": "water_knowledge",
-            "min": 300,
-            "label": "Water Knowledge"
-          }
         ]
       },
       "skills": [
@@ -1038,28 +882,14 @@
           "id": "cumulonimbus",
           "name": "Cumulonimbus",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:cumulonimbus"
+              "minecraft:custom_model_data": 8
             }
           },
           "note": "Mana 120",
           "price": 120000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "water_proficiency",
-              "min": 250,
-              "label": "Water proficiency",
-              "short": "Water prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:cumulonimbus"
           ],
@@ -1070,6 +900,14 @@
               "of": [
                 "mushoku_tensei:cumulonimbus"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "water_proficiency",
+              "min": 250,
+              "label": "Water proficiency",
+              "short": "Water prof"
             }
           ]
         }
@@ -1085,13 +923,17 @@
           "fact": "water_knowledge",
           "target": 600
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge water set 600"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "water_knowledge",
+            "min": 600,
+            "label": "Water Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "water_proficiency",
             "min": 500,
@@ -1104,16 +946,6 @@
             "label": "Water Knowledge (open the rank below)",
             "short": "Water know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge water set 600"
-        ],
-        "verify": [
-          {
-            "fact": "water_knowledge",
-            "min": 600,
-            "label": "Water Knowledge"
-          }
         ]
       },
       "skills": [
@@ -1121,21 +953,27 @@
           "id": "lightning",
           "name": "Lightning",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:lightning"
+              "minecraft:custom_model_data": 51
             }
           },
           "note": "Mana 300",
           "price": 300000,
-          "requires": [
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:lightning"
+          ],
+          "verify": [
             {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:lightning"
+              ]
+            }
+          ],
+          "requires": [
             {
               "fact": "water_proficiency",
               "min": 500,
@@ -1154,18 +992,6 @@
               "label": "Wind Knowledge (use Study)",
               "short": "Wind know"
             }
-          ],
-          "commands": [
-            "execute as %player% run mineshoku magic spell give mushoku_tensei:lightning"
-          ],
-          "verify": [
-            {
-              "known": "spells",
-              "count": 1,
-              "of": [
-                "mushoku_tensei:lightning"
-              ]
-            }
           ]
         }
       ]
@@ -1180,13 +1006,17 @@
           "fact": "water_knowledge",
           "target": 1200
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge water set 1200"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "water_knowledge",
+            "min": 1200,
+            "label": "Water Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "water_proficiency",
             "min": 1000,
@@ -1199,16 +1029,6 @@
             "label": "Water Knowledge (open the rank below)",
             "short": "Water know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge water set 1200"
-        ],
-        "verify": [
-          {
-            "fact": "water_knowledge",
-            "min": 1200,
-            "label": "Water Knowledge"
-          }
         ]
       },
       "skills": [
@@ -1216,28 +1036,14 @@
           "id": "absolute_zero",
           "name": "Absolute Zero",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:absolute_zero"
+              "minecraft:custom_model_data": 1
             }
           },
           "note": "Mana 600",
           "price": 750000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "water_proficiency",
-              "min": 1000,
-              "label": "Water proficiency",
-              "short": "Water prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:absolute_zero"
           ],
@@ -1248,6 +1054,14 @@
               "of": [
                 "mushoku_tensei:absolute_zero"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "water_proficiency",
+              "min": 1000,
+              "label": "Water proficiency",
+              "short": "Water prof"
             }
           ]
         }
@@ -1263,13 +1077,17 @@
           "fact": "water_knowledge",
           "target": 2500
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge water set 2500"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "water_knowledge",
+            "min": 2500,
+            "label": "Water Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "water_proficiency",
             "min": 2000,
@@ -1281,16 +1099,6 @@
             "min": 1200,
             "label": "Water Knowledge (open the rank below)",
             "short": "Water know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge water set 2500"
-        ],
-        "verify": [
-          {
-            "fact": "water_knowledge",
-            "min": 2500,
-            "label": "Water Knowledge"
           }
         ]
       },

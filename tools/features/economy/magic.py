@@ -8,22 +8,22 @@ import re
 
 from tools.features.economy.values import TOME_VALUES
 
-# Each school's id, name, icon and colour, in the order of the page.
+# Each school's id, name and colour, in the order of the page.
 SCHOOLS = (
-    ('water', 'Water', 'minecraft:water_bucket', '#3C80C8'),
-    ('fire', 'Fire', 'minecraft:blaze_powder', '#D05828'),
-    ('earth', 'Earth', 'minecraft:dirt', '#8C6438'),
-    ('wind', 'Wind', 'minecraft:feather', '#6CB4A0'),
-    ('healing', 'Healing', 'minecraft:golden_apple', '#D8B038'),
-    ('detoxification', 'Detox', 'minecraft:milk_bucket', '#78A838'),
-    ('barrier', 'Barrier', 'minecraft:shield', '#7080A0'),
-    ('summoning', 'Summoning', 'minecraft:ender_pearl', '#288870'),
-    ('unique', 'Unique', 'minecraft:nether_star', '#9858B8'),
+    ('water', 'Water', '#3C80C8'),
+    ('fire', 'Fire', '#D05828'),
+    ('earth', 'Earth', '#8C6438'),
+    ('wind', 'Wind', '#6CB4A0'),
+    ('healing', 'Healing', '#D8B038'),
+    ('detoxification', 'Detox', '#78A838'),
+    ('barrier', 'Barrier', '#7080A0'),
+    ('summoning', 'Summoning', '#288870'),
+    ('unique', 'Unique', '#9858B8'),
 )
 
 # Coins for each point of Knowledge a rank still misses.
 STUDY_PRICES = {
-    'elementary': 500,
+    'elementary': 100,
     'intermediate': 500,
     'advanced': 500,
     'saint': 700,
@@ -32,8 +32,8 @@ STUDY_PRICES = {
     'god': 1500,
 }
 
-# The mod's schools that have no place in this pack.
-REMOVED_SCHOOLS = ('blade', 'sea', 'wild')
+# The mod's own schools that have no place in this pack: the page is for spells only.
+REMOVED_SCHOOLS = ('blade', 'body', 'craft', 'road', 'sea', 'wild')
 
 # Spells the schools do not teach.
 UNSOLD = re.compile(r'^mushoku_tensei:(formula_[a-z]+_\d+|stone_needle)$')

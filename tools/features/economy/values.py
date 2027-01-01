@@ -67,7 +67,7 @@ ITEM_VALUES = {
 
 # A spell tome sells well by its spell's rank, and teaches only a plain book.
 TOME_VALUES = {
-    'elementary': 5000,
+    'elementary': 1000,
     'intermediate': 15000,
     'advanced': 40000,
     'saint': 120000,

@@ -1,6 +1,12 @@
 {
   "name": "Barrier",
-  "icon": "minecraft:shield",
+  "icon": {
+    "id": "minecraft:knowledge_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 87
+    }
+  },
   "color": "#7080A0",
   "order": 7,
   "facts": {
@@ -16,18 +22,10 @@
       "color": "#5C9C4C",
       "seal": {
         "price": {
-          "perMissing": 500,
+          "perMissing": 100,
           "fact": "barrier_knowledge",
           "target": 10
         },
-        "requires": [
-          {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          }
-        ],
         "commands": [
           "mineshoku magic knowledge barrier set 10"
         ],
@@ -37,6 +35,14 @@
             "min": 10,
             "label": "Barrier Knowledge"
           }
+        ],
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Can use magic",
+            "short": "No mana"
+          }
         ]
       },
       "skills": [
@@ -44,22 +50,14 @@
           "id": "magic_shield",
           "name": "Magic Shield",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:magic_shield"
+              "minecraft:custom_model_data": 52
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:magic_shield"
           ],
@@ -85,13 +83,17 @@
           "fact": "barrier_knowledge",
           "target": 40
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge barrier set 40"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "barrier_knowledge",
+            "min": 40,
+            "label": "Barrier Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "barrier_proficiency",
             "min": 25,
@@ -104,16 +106,6 @@
             "label": "Barrier Knowledge (open the rank below)",
             "short": "Barr know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge barrier set 40"
-        ],
-        "verify": [
-          {
-            "fact": "barrier_knowledge",
-            "min": 40,
-            "label": "Barrier Knowledge"
-          }
         ]
       },
       "skills": [
@@ -121,28 +113,14 @@
           "id": "physical_shield",
           "name": "Physical Shield",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:physical_shield"
+              "minecraft:custom_model_data": 58
             }
           },
           "note": "Mana 22",
           "price": 15000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "barrier_proficiency",
-              "min": 25,
-              "label": "Barrier proficiency",
-              "short": "Barr prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:physical_shield"
           ],
@@ -153,6 +131,14 @@
               "of": [
                 "mushoku_tensei:physical_shield"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "barrier_proficiency",
+              "min": 25,
+              "label": "Barrier proficiency",
+              "short": "Barr prof"
             }
           ]
         }
@@ -168,13 +154,17 @@
           "fact": "barrier_knowledge",
           "target": 120
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge barrier set 120"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "barrier_knowledge",
+            "min": 120,
+            "label": "Barrier Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "barrier_proficiency",
             "min": 100,
@@ -186,16 +176,6 @@
             "min": 40,
             "label": "Barrier Knowledge (open the rank below)",
             "short": "Barr know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge barrier set 120"
-        ],
-        "verify": [
-          {
-            "fact": "barrier_knowledge",
-            "min": 120,
-            "label": "Barrier Knowledge"
           }
         ]
       },
@@ -211,13 +191,17 @@
           "fact": "barrier_knowledge",
           "target": 300
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge barrier set 300"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "barrier_knowledge",
+            "min": 300,
+            "label": "Barrier Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "barrier_proficiency",
             "min": 250,
@@ -230,16 +214,6 @@
             "label": "Barrier Knowledge (open the rank below)",
             "short": "Barr know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge barrier set 300"
-        ],
-        "verify": [
-          {
-            "fact": "barrier_knowledge",
-            "min": 300,
-            "label": "Barrier Knowledge"
-          }
         ]
       },
       "skills": [
@@ -247,28 +221,14 @@
           "id": "spirit_sealing_barrier",
           "name": "Spirit-Sealing Barrier",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:spirit_sealing_barrier"
+              "minecraft:custom_model_data": 66
             }
           },
           "note": "Mana 120",
           "price": 120000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "barrier_proficiency",
-              "min": 250,
-              "label": "Barrier proficiency",
-              "short": "Barr prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:spirit_sealing_barrier"
           ],
@@ -279,6 +239,14 @@
               "of": [
                 "mushoku_tensei:spirit_sealing_barrier"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "barrier_proficiency",
+              "min": 250,
+              "label": "Barrier proficiency",
+              "short": "Barr prof"
             }
           ]
         }
@@ -294,13 +262,17 @@
           "fact": "barrier_knowledge",
           "target": 600
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge barrier set 600"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "barrier_knowledge",
+            "min": 600,
+            "label": "Barrier Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "barrier_proficiency",
             "min": 500,
@@ -313,16 +285,6 @@
             "label": "Barrier Knowledge (open the rank below)",
             "short": "Barr know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge barrier set 600"
-        ],
-        "verify": [
-          {
-            "fact": "barrier_knowledge",
-            "min": 600,
-            "label": "Barrier Knowledge"
-          }
         ]
       },
       "skills": [
@@ -330,28 +292,14 @@
           "id": "confinement_barrier",
           "name": "Confinement Barrier",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:confinement_barrier"
+              "minecraft:custom_model_data": 7
             }
           },
           "note": "Mana 300",
           "price": 300000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "barrier_proficiency",
-              "min": 500,
-              "label": "Barrier proficiency",
-              "short": "Barr prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:confinement_barrier"
           ],
@@ -362,6 +310,14 @@
               "of": [
                 "mushoku_tensei:confinement_barrier"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "barrier_proficiency",
+              "min": 500,
+              "label": "Barrier proficiency",
+              "short": "Barr prof"
             }
           ]
         }
@@ -377,13 +333,17 @@
           "fact": "barrier_knowledge",
           "target": 1200
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge barrier set 1200"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "barrier_knowledge",
+            "min": 1200,
+            "label": "Barrier Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "barrier_proficiency",
             "min": 1000,
@@ -395,16 +355,6 @@
             "min": 600,
             "label": "Barrier Knowledge (open the rank below)",
             "short": "Barr know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge barrier set 1200"
-        ],
-        "verify": [
-          {
-            "fact": "barrier_knowledge",
-            "min": 1200,
-            "label": "Barrier Knowledge"
           }
         ]
       },
@@ -420,13 +370,17 @@
           "fact": "barrier_knowledge",
           "target": 2500
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge barrier set 2500"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "barrier_knowledge",
+            "min": 2500,
+            "label": "Barrier Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "barrier_proficiency",
             "min": 2000,
@@ -439,16 +393,6 @@
             "label": "Barrier Knowledge (open the rank below)",
             "short": "Barr know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge barrier set 2500"
-        ],
-        "verify": [
-          {
-            "fact": "barrier_knowledge",
-            "min": 2500,
-            "label": "Barrier Knowledge"
-          }
         ]
       },
       "skills": [
@@ -456,28 +400,14 @@
           "id": "badigadi_sealing_barrier",
           "name": "Badigadi's Sealing Barrier",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:badigadi_sealing_barrier"
+              "minecraft:custom_model_data": 2
             }
           },
           "note": "Mana 1500",
           "price": 2000000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "barrier_proficiency",
-              "min": 2000,
-              "label": "Barrier proficiency",
-              "short": "Barr prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:badigadi_sealing_barrier"
           ],
@@ -488,6 +418,14 @@
               "of": [
                 "mushoku_tensei:badigadi_sealing_barrier"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "barrier_proficiency",
+              "min": 2000,
+              "label": "Barrier proficiency",
+              "short": "Barr prof"
             }
           ]
         }

@@ -1,6 +1,12 @@
 {
   "name": "Healing",
-  "icon": "minecraft:golden_apple",
+  "icon": {
+    "id": "minecraft:knowledge_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 91
+    }
+  },
   "color": "#D8B038",
   "order": 5,
   "facts": {
@@ -16,18 +22,10 @@
       "color": "#5C9C4C",
       "seal": {
         "price": {
-          "perMissing": 500,
+          "perMissing": 100,
           "fact": "healing_knowledge",
           "target": 10
         },
-        "requires": [
-          {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          }
-        ],
         "commands": [
           "mineshoku magic knowledge healing set 10"
         ],
@@ -37,6 +35,14 @@
             "min": 10,
             "label": "Healing Knowledge"
           }
+        ],
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Can use magic",
+            "short": "No mana"
+          }
         ]
       },
       "skills": [
@@ -44,22 +50,14 @@
           "id": "exorcistrate",
           "name": "Exorcistrate",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:exorcistrate"
+              "minecraft:custom_model_data": 28
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:exorcistrate"
           ],
@@ -77,22 +75,14 @@
           "id": "healing",
           "name": "Healing",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:healing"
+              "minecraft:custom_model_data": 38
             }
           },
           "note": "Mana 12",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:healing"
           ],
@@ -118,13 +108,17 @@
           "fact": "healing_knowledge",
           "target": 40
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge healing set 40"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "healing_knowledge",
+            "min": 40,
+            "label": "Healing Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "healing_proficiency",
             "min": 25,
@@ -137,16 +131,6 @@
             "label": "Healing Knowledge (open the rank below)",
             "short": "Heal know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge healing set 40"
-        ],
-        "verify": [
-          {
-            "fact": "healing_knowledge",
-            "min": 40,
-            "label": "Healing Knowledge"
-          }
         ]
       },
       "skills": [
@@ -154,28 +138,14 @@
           "id": "x_healing",
           "name": "X-Healing",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:x_healing"
+              "minecraft:custom_model_data": 86
             }
           },
           "note": "Mana 25",
           "price": 15000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "healing_proficiency",
-              "min": 25,
-              "label": "Healing proficiency",
-              "short": "Heal prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:x_healing"
           ],
@@ -186,6 +156,14 @@
               "of": [
                 "mushoku_tensei:x_healing"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "healing_proficiency",
+              "min": 25,
+              "label": "Healing proficiency",
+              "short": "Heal prof"
             }
           ]
         }
@@ -201,13 +179,17 @@
           "fact": "healing_knowledge",
           "target": 120
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge healing set 120"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "healing_knowledge",
+            "min": 120,
+            "label": "Healing Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "healing_proficiency",
             "min": 100,
@@ -220,16 +202,6 @@
             "label": "Healing Knowledge (open the rank below)",
             "short": "Heal know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge healing set 120"
-        ],
-        "verify": [
-          {
-            "fact": "healing_knowledge",
-            "min": 120,
-            "label": "Healing Knowledge"
-          }
         ]
       },
       "skills": [
@@ -237,28 +209,14 @@
           "id": "shine_healing",
           "name": "Shine Healing",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:shine_healing"
+              "minecraft:custom_model_data": 63
             }
           },
           "note": "Mana 60",
           "price": 40000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "healing_proficiency",
-              "min": 100,
-              "label": "Healing proficiency",
-              "short": "Heal prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:shine_healing"
           ],
@@ -269,6 +227,14 @@
               "of": [
                 "mushoku_tensei:shine_healing"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "healing_proficiency",
+              "min": 100,
+              "label": "Healing proficiency",
+              "short": "Heal prof"
             }
           ]
         }
@@ -284,13 +250,17 @@
           "fact": "healing_knowledge",
           "target": 300
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge healing set 300"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "healing_knowledge",
+            "min": 300,
+            "label": "Healing Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "healing_proficiency",
             "min": 250,
@@ -302,16 +272,6 @@
             "min": 120,
             "label": "Healing Knowledge (open the rank below)",
             "short": "Heal know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge healing set 300"
-        ],
-        "verify": [
-          {
-            "fact": "healing_knowledge",
-            "min": 300,
-            "label": "Healing Knowledge"
           }
         ]
       },
@@ -327,13 +287,17 @@
           "fact": "healing_knowledge",
           "target": 600
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge healing set 600"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "healing_knowledge",
+            "min": 600,
+            "label": "Healing Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "healing_proficiency",
             "min": 500,
@@ -345,16 +309,6 @@
             "min": 300,
             "label": "Healing Knowledge (open the rank below)",
             "short": "Heal know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge healing set 600"
-        ],
-        "verify": [
-          {
-            "fact": "healing_knowledge",
-            "min": 600,
-            "label": "Healing Knowledge"
           }
         ]
       },
@@ -370,13 +324,17 @@
           "fact": "healing_knowledge",
           "target": 1200
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge healing set 1200"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "healing_knowledge",
+            "min": 1200,
+            "label": "Healing Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "healing_proficiency",
             "min": 1000,
@@ -388,16 +346,6 @@
             "min": 600,
             "label": "Healing Knowledge (open the rank below)",
             "short": "Heal know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge healing set 1200"
-        ],
-        "verify": [
-          {
-            "fact": "healing_knowledge",
-            "min": 1200,
-            "label": "Healing Knowledge"
           }
         ]
       },
@@ -413,13 +361,17 @@
           "fact": "healing_knowledge",
           "target": 2500
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge healing set 2500"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "healing_knowledge",
+            "min": 2500,
+            "label": "Healing Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "healing_proficiency",
             "min": 2000,
@@ -431,16 +383,6 @@
             "min": 1200,
             "label": "Healing Knowledge (open the rank below)",
             "short": "Heal know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge healing set 2500"
-        ],
-        "verify": [
-          {
-            "fact": "healing_knowledge",
-            "min": 2500,
-            "label": "Healing Knowledge"
           }
         ]
       },

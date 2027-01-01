@@ -1,6 +1,12 @@
 {
   "name": "Wind",
-  "icon": "minecraft:feather",
+  "icon": {
+    "id": "minecraft:knowledge_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 95
+    }
+  },
   "color": "#6CB4A0",
   "order": 4,
   "facts": {
@@ -16,18 +22,10 @@
       "color": "#5C9C4C",
       "seal": {
         "price": {
-          "perMissing": 500,
+          "perMissing": 100,
           "fact": "wind_knowledge",
           "target": 10
         },
-        "requires": [
-          {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          }
-        ],
         "commands": [
           "mineshoku magic knowledge wind set 10"
         ],
@@ -37,6 +35,14 @@
             "min": 10,
             "label": "Wind Knowledge"
           }
+        ],
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Can use magic",
+            "short": "No mana"
+          }
         ]
       },
       "skills": [
@@ -44,22 +50,14 @@
           "id": "blast",
           "name": "Blast",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:blast"
+              "minecraft:custom_model_data": 3
             }
           },
           "note": "Mana 8",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:blast"
           ],
@@ -85,13 +83,17 @@
           "fact": "wind_knowledge",
           "target": 40
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge wind set 40"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "wind_knowledge",
+            "min": 40,
+            "label": "Wind Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "wind_proficiency",
             "min": 25,
@@ -104,16 +106,6 @@
             "label": "Wind Knowledge (open the rank below)",
             "short": "Wind know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge wind set 40"
-        ],
-        "verify": [
-          {
-            "fact": "wind_knowledge",
-            "min": 40,
-            "label": "Wind Knowledge"
-          }
         ]
       },
       "skills": [
@@ -121,28 +113,14 @@
           "id": "sonic_boom",
           "name": "Sonic Boom",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:sonic_boom"
+              "minecraft:custom_model_data": 65
             }
           },
           "note": "Mana 18",
           "price": 15000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "wind_proficiency",
-              "min": 25,
-              "label": "Wind proficiency",
-              "short": "Wind prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:sonic_boom"
           ],
@@ -154,34 +132,28 @@
                 "mushoku_tensei:sonic_boom"
               ]
             }
-          ]
-        },
-        {
-          "id": "wind_bind",
-          "name": "Wind Bind",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:wind_bind"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "wind_proficiency",
               "min": 25,
               "label": "Wind proficiency",
               "short": "Wind prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "wind_bind",
+          "name": "Wind Bind",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 83
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:wind_bind"
           ],
@@ -193,34 +165,28 @@
                 "mushoku_tensei:wind_bind"
               ]
             }
-          ]
-        },
-        {
-          "id": "wind_blast",
-          "name": "Wind Blast",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:wind_blast"
-            }
-          },
-          "note": "Mana 22",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "wind_proficiency",
               "min": 25,
               "label": "Wind proficiency",
               "short": "Wind prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "wind_blast",
+          "name": "Wind Blast",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 84
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:wind_blast"
           ],
@@ -232,34 +198,28 @@
                 "mushoku_tensei:wind_blast"
               ]
             }
-          ]
-        },
-        {
-          "id": "wind_slice",
-          "name": "Wind Slice",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:wind_slice"
-            }
-          },
-          "note": "Mana 8",
-          "price": 15000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "wind_proficiency",
               "min": 25,
               "label": "Wind proficiency",
               "short": "Wind prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "wind_slice",
+          "name": "Wind Slice",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 85
+            }
+          },
+          "note": "Mana 8",
+          "price": 15000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:wind_slice"
           ],
@@ -270,6 +230,14 @@
               "of": [
                 "mushoku_tensei:wind_slice"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "wind_proficiency",
+              "min": 25,
+              "label": "Wind proficiency",
+              "short": "Wind prof"
             }
           ]
         }
@@ -285,13 +253,17 @@
           "fact": "wind_knowledge",
           "target": 120
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge wind set 120"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "wind_knowledge",
+            "min": 120,
+            "label": "Wind Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "wind_proficiency",
             "min": 100,
@@ -304,16 +276,6 @@
             "label": "Wind Knowledge (open the rank below)",
             "short": "Wind know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge wind set 120"
-        ],
-        "verify": [
-          {
-            "fact": "wind_knowledge",
-            "min": 120,
-            "label": "Wind Knowledge"
-          }
         ]
       },
       "skills": [
@@ -321,28 +283,14 @@
           "id": "sonic_blast",
           "name": "Sonic Blast",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:sonic_blast"
+              "minecraft:custom_model_data": 64
             }
           },
           "note": "Mana 50",
           "price": 40000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "wind_proficiency",
-              "min": 100,
-              "label": "Wind proficiency",
-              "short": "Wind prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:sonic_blast"
           ],
@@ -354,34 +302,28 @@
                 "mushoku_tensei:sonic_blast"
               ]
             }
-          ]
-        },
-        {
-          "id": "tornado_impact",
-          "name": "Tornado Impact",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:tornado_impact"
-            }
-          },
-          "note": "Mana 45",
-          "price": 40000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "wind_proficiency",
               "min": 100,
               "label": "Wind proficiency",
               "short": "Wind prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "tornado_impact",
+          "name": "Tornado Impact",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 74
+            }
+          },
+          "note": "Mana 45",
+          "price": 40000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:tornado_impact"
           ],
@@ -392,6 +334,14 @@
               "of": [
                 "mushoku_tensei:tornado_impact"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "wind_proficiency",
+              "min": 100,
+              "label": "Wind proficiency",
+              "short": "Wind prof"
             }
           ]
         }
@@ -407,13 +357,17 @@
           "fact": "wind_knowledge",
           "target": 300
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge wind set 300"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "wind_knowledge",
+            "min": 300,
+            "label": "Wind Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "wind_proficiency",
             "min": 250,
@@ -426,16 +380,6 @@
             "label": "Wind Knowledge (open the rank below)",
             "short": "Wind know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge wind set 300"
-        ],
-        "verify": [
-          {
-            "fact": "wind_knowledge",
-            "min": 300,
-            "label": "Wind Knowledge"
-          }
         ]
       },
       "skills": [
@@ -443,28 +387,14 @@
           "id": "tornado",
           "name": "Tornado",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:tornado"
+              "minecraft:custom_model_data": 73
             }
           },
           "note": "Mana 120",
           "price": 120000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "wind_proficiency",
-              "min": 250,
-              "label": "Wind proficiency",
-              "short": "Wind prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:tornado"
           ],
@@ -476,34 +406,28 @@
                 "mushoku_tensei:tornado"
               ]
             }
-          ]
-        },
-        {
-          "id": "violent_storm",
-          "name": "Violent Storm",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:violent_storm"
-            }
-          },
-          "note": "Mana 120",
-          "price": 120000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "wind_proficiency",
               "min": 250,
               "label": "Wind proficiency",
               "short": "Wind prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "violent_storm",
+          "name": "Violent Storm",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 75
+            }
+          },
+          "note": "Mana 120",
+          "price": 120000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:violent_storm"
           ],
@@ -514,6 +438,14 @@
               "of": [
                 "mushoku_tensei:violent_storm"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "wind_proficiency",
+              "min": 250,
+              "label": "Wind proficiency",
+              "short": "Wind prof"
             }
           ]
         }
@@ -529,13 +461,17 @@
           "fact": "wind_knowledge",
           "target": 600
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge wind set 600"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "wind_knowledge",
+            "min": 600,
+            "label": "Wind Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "wind_proficiency",
             "min": 500,
@@ -547,16 +483,6 @@
             "min": 300,
             "label": "Wind Knowledge (open the rank below)",
             "short": "Wind know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge wind set 600"
-        ],
-        "verify": [
-          {
-            "fact": "wind_knowledge",
-            "min": 600,
-            "label": "Wind Knowledge"
           }
         ]
       },
@@ -572,13 +498,17 @@
           "fact": "wind_knowledge",
           "target": 1200
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge wind set 1200"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "wind_knowledge",
+            "min": 1200,
+            "label": "Wind Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "wind_proficiency",
             "min": 1000,
@@ -590,16 +520,6 @@
             "min": 600,
             "label": "Wind Knowledge (open the rank below)",
             "short": "Wind know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge wind set 1200"
-        ],
-        "verify": [
-          {
-            "fact": "wind_knowledge",
-            "min": 1200,
-            "label": "Wind Knowledge"
           }
         ]
       },
@@ -615,13 +535,17 @@
           "fact": "wind_knowledge",
           "target": 2500
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge wind set 2500"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "wind_knowledge",
+            "min": 2500,
+            "label": "Wind Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "wind_proficiency",
             "min": 2000,
@@ -633,16 +557,6 @@
             "min": 1200,
             "label": "Wind Knowledge (open the rank below)",
             "short": "Wind know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge wind set 2500"
-        ],
-        "verify": [
-          {
-            "fact": "wind_knowledge",
-            "min": 2500,
-            "label": "Wind Knowledge"
           }
         ]
       },

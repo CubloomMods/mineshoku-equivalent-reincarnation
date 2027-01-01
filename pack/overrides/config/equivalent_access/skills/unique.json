@@ -1,6 +1,12 @@
 {
   "name": "Unique",
-  "icon": "minecraft:nether_star",
+  "icon": {
+    "id": "minecraft:knowledge_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 93
+    }
+  },
   "color": "#9858B8",
   "order": 9,
   "facts": {
@@ -18,18 +24,10 @@
       "color": "#5C9C4C",
       "seal": {
         "price": {
-          "perMissing": 500,
+          "perMissing": 100,
           "fact": "unique_knowledge",
           "target": 10
         },
-        "requires": [
-          {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          }
-        ],
         "commands": [
           "mineshoku magic knowledge unique set 10"
         ],
@@ -39,6 +37,14 @@
             "min": 10,
             "label": "Unique Knowledge"
           }
+        ],
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Can use magic",
+            "short": "No mana"
+          }
         ]
       },
       "skills": [
@@ -46,22 +52,14 @@
           "id": "howling",
           "name": "Howling",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:howling"
+              "minecraft:custom_model_data": 41
             }
           },
           "note": "Mana 10",
-          "price": 5000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            }
-          ],
+          "price": 1000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:howling"
           ],
@@ -87,13 +85,17 @@
           "fact": "unique_knowledge",
           "target": 40
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge unique set 40"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "unique_knowledge",
+            "min": 40,
+            "label": "Unique Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "unique_proficiency",
             "min": 25,
@@ -106,16 +108,6 @@
             "label": "Unique Knowledge (open the rank below)",
             "short": "Unique know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge unique set 40"
-        ],
-        "verify": [
-          {
-            "fact": "unique_knowledge",
-            "min": 40,
-            "label": "Unique Knowledge"
-          }
         ]
       },
       "skills": [
@@ -123,28 +115,14 @@
           "id": "hypnosis",
           "name": "Hypnosis",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:hypnosis"
+              "minecraft:custom_model_data": 42
             }
           },
           "note": "Mana 22",
           "price": 15000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "unique_proficiency",
-              "min": 25,
-              "label": "Unique proficiency",
-              "short": "Unique prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:hypnosis"
           ],
@@ -155,6 +133,14 @@
               "of": [
                 "mushoku_tensei:hypnosis"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "unique_proficiency",
+              "min": 25,
+              "label": "Unique proficiency",
+              "short": "Unique prof"
             }
           ]
         }
@@ -170,13 +156,17 @@
           "fact": "unique_knowledge",
           "target": 120
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge unique set 120"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "unique_knowledge",
+            "min": 120,
+            "label": "Unique Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "unique_proficiency",
             "min": 100,
@@ -189,16 +179,6 @@
             "label": "Unique Knowledge (open the rank below)",
             "short": "Unique know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge unique set 120"
-        ],
-        "verify": [
-          {
-            "fact": "unique_knowledge",
-            "min": 120,
-            "label": "Unique Knowledge"
-          }
         ]
       },
       "skills": [
@@ -206,28 +186,14 @@
           "id": "disturb_magic",
           "name": "Disturb Magic",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:disturb_magic"
+              "minecraft:custom_model_data": 17
             }
           },
           "note": "Mana 50",
           "price": 40000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "unique_proficiency",
-              "min": 100,
-              "label": "Unique proficiency",
-              "short": "Unique prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:disturb_magic"
           ],
@@ -238,6 +204,14 @@
               "of": [
                 "mushoku_tensei:disturb_magic"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "unique_proficiency",
+              "min": 100,
+              "label": "Unique proficiency",
+              "short": "Unique prof"
             }
           ]
         }
@@ -253,13 +227,17 @@
           "fact": "unique_knowledge",
           "target": 300
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge unique set 300"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "unique_knowledge",
+            "min": 300,
+            "label": "Unique Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "unique_proficiency",
             "min": 250,
@@ -272,16 +250,6 @@
             "label": "Unique Knowledge (open the rank below)",
             "short": "Unique know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge unique set 300"
-        ],
-        "verify": [
-          {
-            "fact": "unique_knowledge",
-            "min": 300,
-            "label": "Unique Knowledge"
-          }
         ]
       },
       "skills": [
@@ -289,28 +257,14 @@
           "id": "gravity_magic",
           "name": "Gravity Magic",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:gravity_magic"
+              "minecraft:custom_model_data": 37
             }
           },
           "note": "Mana 120",
           "price": 120000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "unique_proficiency",
-              "min": 250,
-              "label": "Unique proficiency",
-              "short": "Unique prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:gravity_magic"
           ],
@@ -322,34 +276,28 @@
                 "mushoku_tensei:gravity_magic"
               ]
             }
-          ]
-        },
-        {
-          "id": "teleportation",
-          "name": "Teleportation",
-          "icon": {
-            "id": "mushoku_tensei:spell_tome",
-            "count": 1,
-            "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:teleportation"
-            }
-          },
-          "note": "Mana 120",
-          "price": 120000,
+          ],
           "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
             {
               "fact": "unique_proficiency",
               "min": 250,
               "label": "Unique proficiency",
               "short": "Unique prof"
             }
-          ],
+          ]
+        },
+        {
+          "id": "teleportation",
+          "name": "Teleportation",
+          "icon": {
+            "id": "minecraft:knowledge_book",
+            "count": 1,
+            "components": {
+              "minecraft:custom_model_data": 71
+            }
+          },
+          "note": "Mana 120",
+          "price": 120000,
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:teleportation"
           ],
@@ -360,6 +308,14 @@
               "of": [
                 "mushoku_tensei:teleportation"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "unique_proficiency",
+              "min": 250,
+              "label": "Unique proficiency",
+              "short": "Unique prof"
             }
           ]
         }
@@ -375,13 +331,17 @@
           "fact": "unique_knowledge",
           "target": 600
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge unique set 600"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "unique_knowledge",
+            "min": 600,
+            "label": "Unique Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "unique_proficiency",
             "min": 500,
@@ -393,16 +353,6 @@
             "min": 300,
             "label": "Unique Knowledge (open the rank below)",
             "short": "Unique know"
-          }
-        ],
-        "commands": [
-          "mineshoku magic knowledge unique set 600"
-        ],
-        "verify": [
-          {
-            "fact": "unique_knowledge",
-            "min": 600,
-            "label": "Unique Knowledge"
           }
         ]
       },
@@ -418,13 +368,17 @@
           "fact": "unique_knowledge",
           "target": 1200
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge unique set 1200"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "unique_knowledge",
+            "min": 1200,
+            "label": "Unique Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "unique_proficiency",
             "min": 1000,
@@ -437,16 +391,6 @@
             "label": "Unique Knowledge (open the rank below)",
             "short": "Unique know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge unique set 1200"
-        ],
-        "verify": [
-          {
-            "fact": "unique_knowledge",
-            "min": 1200,
-            "label": "Unique Knowledge"
-          }
         ]
       },
       "skills": [
@@ -454,21 +398,27 @@
           "id": "nuclear_explosion",
           "name": "Nuclear Explosion",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:nuclear_explosion"
+              "minecraft:custom_model_data": 56
             }
           },
           "note": "Mana 600",
           "price": 750000,
-          "requires": [
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:nuclear_explosion"
+          ],
+          "verify": [
             {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:nuclear_explosion"
+              ]
+            }
+          ],
+          "requires": [
             {
               "fact": "unique_proficiency",
               "min": 1000,
@@ -487,18 +437,6 @@
               "label": "Fire Knowledge (use Study)",
               "short": "Fire know"
             }
-          ],
-          "commands": [
-            "execute as %player% run mineshoku magic spell give mushoku_tensei:nuclear_explosion"
-          ],
-          "verify": [
-            {
-              "known": "spells",
-              "count": 1,
-              "of": [
-                "mushoku_tensei:nuclear_explosion"
-              ]
-            }
           ]
         }
       ]
@@ -513,13 +451,17 @@
           "fact": "unique_knowledge",
           "target": 2500
         },
-        "requires": [
+        "commands": [
+          "mineshoku magic knowledge unique set 2500"
+        ],
+        "verify": [
           {
-            "fact": "origin",
-            "below": 2,
-            "label": "Your origin cannot use magic",
-            "short": "No mana"
-          },
+            "fact": "unique_knowledge",
+            "min": 2500,
+            "label": "Unique Knowledge"
+          }
+        ],
+        "requires": [
           {
             "fact": "unique_proficiency",
             "min": 2000,
@@ -532,16 +474,6 @@
             "label": "Unique Knowledge (open the rank below)",
             "short": "Unique know"
           }
-        ],
-        "commands": [
-          "mineshoku magic knowledge unique set 2500"
-        ],
-        "verify": [
-          {
-            "fact": "unique_knowledge",
-            "min": 2500,
-            "label": "Unique Knowledge"
-          }
         ]
       },
       "skills": [
@@ -549,28 +481,14 @@
           "id": "time_travel",
           "name": "Time Travel",
           "icon": {
-            "id": "mushoku_tensei:spell_tome",
+            "id": "minecraft:knowledge_book",
             "count": 1,
             "components": {
-              "mushoku_tensei:spell": "mushoku_tensei:time_travel"
+              "minecraft:custom_model_data": 72
             }
           },
           "note": "Mana 1500",
           "price": 2000000,
-          "requires": [
-            {
-              "fact": "origin",
-              "below": 2,
-              "label": "Your origin cannot use magic",
-              "short": "No mana"
-            },
-            {
-              "fact": "unique_proficiency",
-              "min": 2000,
-              "label": "Unique proficiency",
-              "short": "Unique prof"
-            }
-          ],
           "commands": [
             "execute as %player% run mineshoku magic spell give mushoku_tensei:time_travel"
           ],
@@ -581,6 +499,14 @@
               "of": [
                 "mushoku_tensei:time_travel"
               ]
+            }
+          ],
+          "requires": [
+            {
+              "fact": "unique_proficiency",
+              "min": 2000,
+              "label": "Unique proficiency",
+              "short": "Unique prof"
             }
           ]
         }
