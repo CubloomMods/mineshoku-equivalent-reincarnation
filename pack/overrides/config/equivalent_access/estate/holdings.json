@@ -28,7 +28,7 @@
       "incomePerMinute": 4,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "equivalent_access:farm",
+      "scene": "mineshoku:buena_farm",
       "tiers": [
         {
           "at": 10,
@@ -50,7 +50,7 @@
       "incomePerMinute": 8,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "equivalent_access:lumber_camp",
+      "scene": "mineshoku:forest_lumber",
       "tiers": [
         {
           "at": 10,
@@ -72,7 +72,7 @@
       "incomePerMinute": 13,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "equivalent_access:fishery",
+      "scene": "mineshoku:wind_port_boats",
       "tiers": [
         {
           "at": 10,
@@ -94,7 +94,7 @@
       "incomePerMinute": 23,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "equivalent_access:mine",
+      "scene": "mineshoku:rapan_dig",
       "tiers": [
         {
           "at": 10,
@@ -116,7 +116,7 @@
       "incomePerMinute": 40,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "equivalent_access:trading_post",
+      "scene": "mineshoku:adventurer_guild",
       "tiers": [
         {
           "at": 10,
@@ -138,7 +138,7 @@
       "incomePerMinute": 70,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "equivalent_access:workshop",
+      "scene": "mineshoku:zanoba_workshop",
       "tiers": [
         {
           "at": 10,

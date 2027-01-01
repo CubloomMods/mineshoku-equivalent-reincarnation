@@ -12,13 +12,14 @@ REPLACED = ('farm', 'lumber_camp', 'fishery', 'iron_mine', 'trading_post')
 TIERS = ((10, 25, 240), (20, 25, 360))
 
 HOLDINGS = tuple(
-    Holding(id, name, icon, cost, income, 'equivalent_access:' + scene, tiers=TIERS)
-    for id, name, icon, cost, income, scene in (
-        ('buena_farm', 'Buena Farm', 'minecraft:wheat', 130, 4, 'farm'),
-        ('forest_lumber', 'Forest Lumber', 'minecraft:iron_axe', 480, 8, 'lumber_camp'),
-        ('wind_port_boats', 'Wind Port Boats', 'minecraft:fishing_rod', 3000, 13, 'fishery'),
-        ('rapan_dig', 'Rapan Dig', 'minecraft:iron_pickaxe', 8000, 23, 'mine'),
-        ('adventurer_guild', 'Adventurer Guild', 'minecraft:emerald', 20000, 40, 'trading_post'),
-        ('zanoba_workshop', 'Zanoba Figurines', 'minecraft:armor_stand', 50000, 70, 'workshop'),
+    # Each draws its own scene, made by `features/interface/make_holding_scenes.py`.
+    Holding(id, name, icon, cost, income, 'mineshoku:' + id, tiers=TIERS)
+    for id, name, icon, cost, income in (
+        ('buena_farm', 'Buena Farm', 'minecraft:wheat', 130, 4),
+        ('forest_lumber', 'Forest Lumber', 'minecraft:iron_axe', 480, 8),
+        ('wind_port_boats', 'Wind Port Boats', 'minecraft:fishing_rod', 3000, 13),
+        ('rapan_dig', 'Rapan Dig', 'minecraft:iron_pickaxe', 8000, 23),
+        ('adventurer_guild', 'Adventurer Guild', 'minecraft:emerald', 20000, 40),
+        ('zanoba_workshop', 'Zanoba Figurines', 'minecraft:armor_stand', 50000, 70),
     )
 )

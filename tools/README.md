@@ -20,7 +20,7 @@ Check the code with `ruff format tools tests`, `ruff check tools tests`, `mypy` 
 | Folder | Holds | Main commands |
 |---|---|---|
 | `features/economy/` | The numbers and text of the coin economy, and the Equivalent Access files built from them. | `build` |
-| `features/interface/` | Widgets and cover art. | `make_widget_pack`, `make_cover` |
+| `features/interface/` | Widgets and cover art. | `make_widget_pack`, `make_cover`, `make_holding_scenes` |
 | `core/constants/` | Paths and check settings. | |
 | (Packwright) | Store, check, build and ship the places; see [Landmark files and tools](../docs/design/landmark-tools.md). | `python -m packwright landmarks ...` |
 | `checks/` | Generated files are current; a release takes every mod from CurseForge. | `python -m tools.checks.verify`, `python -m tools.checks.check_release` |
