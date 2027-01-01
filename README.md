@@ -65,3 +65,13 @@ Pushing a `v*` tag publishes a GitHub release with the ZIP. For a tag without on
 
 ## License
 The pack's own files (configs, scripts, generators, art, documentation) are MIT, see [LICENSE](LICENSE). The mods it installs have their own licenses and are never included in this repository or in the ZIP.
+
+## Try it in the game
+
+Flavours in `devpack/` start a client with a chosen set of mods, through [Packwright](https://github.com/CubloomMods/Packwright).
+
+```
+python -m packwright play mineshoku-dev
+```
+
+They need Python 3.15 with Packwright installed. See Packwright's `docs/devpack.md`.
