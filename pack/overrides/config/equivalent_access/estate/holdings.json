@@ -43,14 +43,14 @@
       ]
     },
     {
-      "id": "forest_lumber",
-      "name": "Forest Lumber",
-      "icon": "minecraft:iron_axe",
+      "id": "roxy_lessons",
+      "name": "Roxy's Lessons",
+      "icon": "minecraft:book",
       "baseCost": 480,
       "incomePerMinute": 8,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "mineshoku:forest_lumber",
+      "scene": "mineshoku:roxy_lessons",
       "tiers": [
         {
           "at": 10,

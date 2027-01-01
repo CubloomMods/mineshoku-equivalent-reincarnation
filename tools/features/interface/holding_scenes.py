@@ -4,6 +4,7 @@ from collections.abc import Callable
 
 from tools.features.interface.holding_canvas import GROUND, HEIGHT, WIDTH, HoldingCanvas
 from tools.features.interface.holding_scene import HoldingScene
+from tools.features.interface.roxy_lessons_scene import roxy_lessons
 from tools.features.interface.water_ball_parts import FRAMES
 from tools.features.interface.water_ball_scene import water_ball
 
@@ -11,59 +12,6 @@ from tools.features.interface.water_ball_scene import water_ball
 def still(paint: Callable[[HoldingCanvas, int], None]) -> HoldingScene:
     """A scene that does not move."""
     return HoldingScene(lambda art, stage, frame: paint(art, stage))
-
-
-def forest(art: HoldingCanvas, stage: int) -> None:
-    """A lumber camp that climbs into the Great Forest's trunks."""
-    art.sky('#5fa08c', '#8cc0a4', sun=False, cloud=False)
-    art.hills([(0, 22), (30, 16), (60, 24), (95, 15), (126, 22), (152, 17)], '#2f6a46')
-    art.box(0, GROUND, WIDTH, HEIGHT - GROUND, '#3f7a34')
-    trunks = [(10, 9), (62, 11), (118, 9), (88, 6)]
-    for x, w in trunks[: 2 + min(stage, 2)]:
-        art.box(x, 0, w, GROUND, '#5c3b22')
-        art.box(x + 2, 0, 2, GROUND, '#74502f')
-        art.box(x - 2, GROUND - 2, w + 4, 2, '#4a2f1a')
-        art.box(x - 12, 0, w + 24, 5, '#275c33')
-        art.box(x - 7, 5, w + 14, 3, '#33723d')
-
-    def deck(x: int, y: int, w: int) -> None:
-        """A railed platform in the trees."""
-        art.box(x, y, w, 2, '#a9773f')
-        for i in range(x, x + w, 5):
-            art.box(i, y - 4, 1, 4, '#6a4a26')
-        art.box(x, y - 4, w, 1, '#6a4a26')
-
-    def hut(x: int, y: int) -> None:
-        """A hut on a platform."""
-        art.box(x, y - 8, 12, 8, '#b98a50')
-        art.roof(x, y - 13, 12, 5, '#c9b25a', '#a8923f')
-        art.box(x + 4, y - 5, 4, 5, '#33231a')
-
-    for i in range(stage + 1):
-        art.box(30 + i * 9, GROUND - 4, 11, 4, '#8a5a30')
-        art.box(40 + i * 9, GROUND - 4, 2, 4, '#e0b878')
-        if i > 1:
-            art.box(34 + i * 7, GROUND - 8, 11, 4, '#8a5a30')
-    art.person(24, '#a83a2a', '#c9c9c9')
-    art.box(28, 32, 4, 2, '#c9ced2')
-    if stage >= 1:
-        deck(3, 24, 28)
-        hut(5, 24)
-    if stage >= 2:
-        deck(54, 19, 30)
-        hut(72, 19)
-        for x in range(31, 55):
-            art.dot(x, 24 - (x - 31) * 5 // 23 + (2 if 38 < x < 48 else 0), '#6a4a26')
-        art.person(57, '#6a7a2c', '#5a3a22', y=19)
-    if stage >= 3:
-        deck(110, 23, 30)
-        hut(126, 23)
-        for x in range(84, 111):
-            art.dot(x, 19 + (x - 84) * 4 // 26 + (2 if 92 < x < 102 else 0), '#6a4a26')
-        art.person(113, '#3266a8', '#c9c9c9', y=23)
-        for x in (33, 100):
-            art.box(x, 13, 2, 3, '#ffd24f')
-        art.person(104, '#7a2f27')
 
 
 def windport(art: HoldingCanvas, stage: int) -> None:
@@ -272,7 +220,7 @@ def zanoba(art: HoldingCanvas, stage: int) -> None:
 SCENES: dict[str, HoldingScene] = {
     # Three ticks a picture: a loop of a bit over five seconds.
     'first_water_ball': HoldingScene(water_ball, FRAMES, 3),
-    'forest_lumber': still(forest),
+    'roxy_lessons': HoldingScene(roxy_lessons, FRAMES, 3),
     'wind_port_boats': still(windport),
     'rapan_dig': still(rapan),
     'adventurer_guild': still(guild),
