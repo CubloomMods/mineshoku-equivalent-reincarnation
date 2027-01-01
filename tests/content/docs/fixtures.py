@@ -8,10 +8,7 @@ CURRENT = [ROOT / 'README.md', ROOT / 'PLAN.md', ROOT / 'CHANGELOG.md', ROOT / '
 ]
 
 
-GENERATED = {
-    'QUEST_BOOK.md',
-    'MOD_INVENTORY.md',
-}  # written by tools; the first lists chapters, the second the rejected mods
+GENERATED = {'MOD_INVENTORY.md'}  # written by a tool; it lists the rejected mods
 
 
 REMOVED = re.compile(

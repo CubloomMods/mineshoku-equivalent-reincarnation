@@ -1,0 +1,184 @@
+{
+  "facts": {
+    "spells": "neoforge:attachments.\"mushoku_tensei:magic\".spells"
+  },
+  "rewards": [
+    {
+      "id": "first_spell",
+      "message": "Your first spell. A teacher's first gift: a staff.",
+      "requires": [
+        {
+          "known": "spells",
+          "count": 1,
+          "of": [
+            "mushoku_tensei:absolute_zero",
+            "mushoku_tensei:badigadi_sealing_barrier",
+            "mushoku_tensei:blast",
+            "mushoku_tensei:blizzard_storm",
+            "mushoku_tensei:bora_blast",
+            "mushoku_tensei:burning_place",
+            "mushoku_tensei:confinement_barrier",
+            "mushoku_tensei:cumulonimbus",
+            "mushoku_tensei:deep_mist",
+            "mushoku_tensei:detoxification",
+            "mushoku_tensei:detoxification_2",
+            "mushoku_tensei:detoxification_3",
+            "mushoku_tensei:detoxification_4",
+            "mushoku_tensei:detoxification_5",
+            "mushoku_tensei:detoxification_6",
+            "mushoku_tensei:detoxification_7",
+            "mushoku_tensei:disturb_magic",
+            "mushoku_tensei:dragon_gate",
+            "mushoku_tensei:dust_storm",
+            "mushoku_tensei:earth_fortress",
+            "mushoku_tensei:earth_hedgehog",
+            "mushoku_tensei:earth_lance",
+            "mushoku_tensei:earth_pillar",
+            "mushoku_tensei:earth_wall",
+            "mushoku_tensei:electric",
+            "mushoku_tensei:ex_flame",
+            "mushoku_tensei:exodus_flame",
+            "mushoku_tensei:exorcistrate",
+            "mushoku_tensei:explosion",
+            "mushoku_tensei:fire_ball",
+            "mushoku_tensei:flame_pillar",
+            "mushoku_tensei:flame_slice",
+            "mushoku_tensei:flamethrower",
+            "mushoku_tensei:flash_over",
+            "mushoku_tensei:flood_flush",
+            "mushoku_tensei:frost_nova",
+            "mushoku_tensei:gravity_magic",
+            "mushoku_tensei:healing",
+            "mushoku_tensei:heat_hand",
+            "mushoku_tensei:heat_island",
+            "mushoku_tensei:howling",
+            "mushoku_tensei:hypnosis",
+            "mushoku_tensei:ice_blade",
+            "mushoku_tensei:ice_fortress",
+            "mushoku_tensei:ice_lance",
+            "mushoku_tensei:ice_pillar",
+            "mushoku_tensei:ice_smash",
+            "mushoku_tensei:icicle_break",
+            "mushoku_tensei:icicle_edge",
+            "mushoku_tensei:icicle_field",
+            "mushoku_tensei:lightning",
+            "mushoku_tensei:magic_shield",
+            "mushoku_tensei:magma_gush",
+            "mushoku_tensei:monster_summon",
+            "mushoku_tensei:mud_rain",
+            "mushoku_tensei:nuclear_explosion",
+            "mushoku_tensei:otherworld_summon",
+            "mushoku_tensei:physical_shield",
+            "mushoku_tensei:quagmire",
+            "mushoku_tensei:rock_bullet",
+            "mushoku_tensei:sand_cloud",
+            "mushoku_tensei:sandstorm",
+            "mushoku_tensei:shine_healing",
+            "mushoku_tensei:sonic_blast",
+            "mushoku_tensei:sonic_boom",
+            "mushoku_tensei:spirit_sealing_barrier",
+            "mushoku_tensei:spirit_summon",
+            "mushoku_tensei:squall",
+            "mushoku_tensei:stone_cannon",
+            "mushoku_tensei:summon_light_spirits",
+            "mushoku_tensei:teleportation",
+            "mushoku_tensei:time_travel",
+            "mushoku_tensei:tornado",
+            "mushoku_tensei:tornado_impact",
+            "mushoku_tensei:violent_storm",
+            "mushoku_tensei:water_arrow",
+            "mushoku_tensei:water_ball",
+            "mushoku_tensei:water_barrier",
+            "mushoku_tensei:water_cannon",
+            "mushoku_tensei:water_shield",
+            "mushoku_tensei:water_splash",
+            "mushoku_tensei:waterfall",
+            "mushoku_tensei:wind_bind",
+            "mushoku_tensei:wind_blast",
+            "mushoku_tensei:wind_slice",
+            "mushoku_tensei:x_healing"
+          ]
+        }
+      ],
+      "commands": [
+        "give %player% mushoku_tensei:mage_staff"
+      ]
+    },
+    {
+      "id": "saint_spell",
+      "message": "A Saint spell. Roxy would give you her pendant.",
+      "requires": [
+        {
+          "known": "spells",
+          "count": 1,
+          "of": [
+            "mushoku_tensei:cumulonimbus",
+            "mushoku_tensei:detoxification_4",
+            "mushoku_tensei:dragon_gate",
+            "mushoku_tensei:flash_over",
+            "mushoku_tensei:gravity_magic",
+            "mushoku_tensei:sandstorm",
+            "mushoku_tensei:spirit_sealing_barrier",
+            "mushoku_tensei:teleportation",
+            "mushoku_tensei:tornado",
+            "mushoku_tensei:violent_storm"
+          ]
+        }
+      ],
+      "commands": [
+        "give %player% mushoku_tensei:migurd_pendant"
+      ]
+    },
+    {
+      "id": "king_spell",
+      "message": "A King spell. A staff worthy of it.",
+      "requires": [
+        {
+          "known": "spells",
+          "count": 1,
+          "of": [
+            "mushoku_tensei:confinement_barrier",
+            "mushoku_tensei:detoxification_5",
+            "mushoku_tensei:lightning",
+            "mushoku_tensei:otherworld_summon"
+          ]
+        }
+      ],
+      "commands": [
+        "give %player% mushoku_tensei:sage_staff"
+      ]
+    },
+    {
+      "id": "god_spell",
+      "message": "A God spell. The staff of an archmage.",
+      "requires": [
+        {
+          "known": "spells",
+          "count": 1,
+          "of": [
+            "mushoku_tensei:badigadi_sealing_barrier",
+            "mushoku_tensei:detoxification_7",
+            "mushoku_tensei:time_travel"
+          ]
+        }
+      ],
+      "commands": [
+        "give %player% mushoku_tensei:archmage_staff"
+      ]
+    },
+    {
+      "id": "merchant",
+      "message": "Fifty gold saved: the Codex now knows gold and its kin.",
+      "stat": "coins",
+      "coins": 500000,
+      "knowledge": "tier_gold"
+    },
+    {
+      "id": "noble",
+      "message": "A fortune: the Codex now knows gems.",
+      "stat": "coins",
+      "coins": 5000000,
+      "knowledge": "tier_gems"
+    }
+  ]
+}

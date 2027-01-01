@@ -1,4 +1,4 @@
-# Mod Inventory (44 mods, pinned)
+# Mod Inventory (42 mods, pinned)
 
 Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 
@@ -10,13 +10,6 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 | Mineshoku | mineshoku-0.2.0-alpha-m421.jar | 1864484 | 10574126 | both |
 | GeckoLib | geckolib-neoforge-1.21.1-4.9.6.jar | 388172 | 9939003 | both |
 | Curios API | curios-neoforge-9.6.1-1.21.1.jar | 309927 | 9806453 | both |
-
-## emc - ProjectE + Project Expansion: the EMC economy
-
-| Mod | File | projectID | fileID | Side |
-|---|---|---|---|---|
-| ProjectE | ProjectE-1.21.1-PE1.1.0.jar | 226410 | 6611984 | both |
-| Project Expansion | projectexpansion-1.21.1-2.0.3.jar | 579177 | 10406916 | both |
 
 ## lib - Required libraries found by loading the pack
 
@@ -33,7 +26,7 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 
 | Mod | File | projectID | fileID | Side |
 |---|---|---|---|---|
-| Equivalent Access | equivalent_access-0.1.0.jar | 1895762 | 10536970 | both |
+| Equivalent Access | equivalent_access-0.2.1.jar | 1895762 | 10754330 | both |
 | Steadings | steadings-neoforge-1.21.1-0.4.2.jar | 1895675 | 10754065 | both |
 
 ## perf - Rendering/memory: Sodium, Iris, ImmediatelyFast, Entity Culling, FerriteCore, ModernFix

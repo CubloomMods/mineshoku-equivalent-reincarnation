@@ -1,0 +1,13 @@
+{
+  "tier_gold": [
+    "minecraft:gold_ingot",
+    "minecraft:redstone",
+    "minecraft:lapis_lazuli",
+    "minecraft:quartz"
+  ],
+  "tier_gems": [
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:netherite_scrap"
+  ]
+}

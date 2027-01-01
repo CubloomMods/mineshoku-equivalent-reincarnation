@@ -1,0 +1,16 @@
+{
+  "sigil": true,
+  "boss": true,
+  "milestones": [
+    {
+      "name": "Champion",
+      "kills": 5,
+      "coins": 100000
+    },
+    {
+      "name": "Legend",
+      "kills": 10,
+      "coins": 300000
+    }
+  ]
+}

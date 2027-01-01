@@ -1,0 +1,777 @@
+{
+  "name": "Fire",
+  "icon": "minecraft:blaze_powder",
+  "color": "#D05828",
+  "order": 2,
+  "facts": {
+    "earth_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.earth",
+    "earth_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.earth",
+    "fire_knowledge": "neoforge:attachments.\"mushoku_tensei:magic\".knowledge.fire",
+    "fire_proficiency": "neoforge:attachments.\"mushoku_tensei:magic\".proficiency.fire",
+    "origin": "neoforge:attachments.\"mushoku_tensei:origin\"",
+    "spells": "neoforge:attachments.\"mushoku_tensei:magic\".spells"
+  },
+  "ranks": [
+    {
+      "id": "elementary",
+      "name": "Elementary",
+      "color": "#5C9C4C",
+      "seal": {
+        "price": {
+          "perMissing": 500,
+          "fact": "fire_knowledge",
+          "target": 10
+        },
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Your origin cannot use magic",
+            "short": "No mana"
+          }
+        ],
+        "commands": [
+          "mineshoku magic knowledge fire set 10"
+        ],
+        "verify": [
+          {
+            "fact": "fire_knowledge",
+            "min": 10,
+            "label": "Fire Knowledge"
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "fire_ball",
+          "name": "Fire Ball",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:fire_ball"
+            }
+          },
+          "note": "Mana 12",
+          "price": 5000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:fire_ball"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:fire_ball"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "heat_hand",
+          "name": "Heat Hand",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:heat_hand"
+            }
+          },
+          "note": "Mana 10",
+          "price": 5000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:heat_hand"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:heat_hand"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intermediate",
+      "name": "Intermediate",
+      "color": "#4C90A0",
+      "seal": {
+        "price": {
+          "perMissing": 500,
+          "fact": "fire_knowledge",
+          "target": 40
+        },
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Your origin cannot use magic",
+            "short": "No mana"
+          },
+          {
+            "fact": "fire_proficiency",
+            "min": 25,
+            "label": "Fire proficiency",
+            "short": "Fire prof"
+          },
+          {
+            "fact": "fire_knowledge",
+            "min": 10,
+            "label": "Fire Knowledge (open the rank below)",
+            "short": "Fire know"
+          }
+        ],
+        "commands": [
+          "mineshoku magic knowledge fire set 40"
+        ],
+        "verify": [
+          {
+            "fact": "fire_knowledge",
+            "min": 40,
+            "label": "Fire Knowledge"
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "burning_place",
+          "name": "Burning Place",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:burning_place"
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            },
+            {
+              "fact": "fire_proficiency",
+              "min": 25,
+              "label": "Fire proficiency",
+              "short": "Fire prof"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:burning_place"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:burning_place"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ex_flame",
+          "name": "Ex-Flame",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:ex_flame"
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            },
+            {
+              "fact": "fire_proficiency",
+              "min": 25,
+              "label": "Fire proficiency",
+              "short": "Fire prof"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:ex_flame"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:ex_flame"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "explosion",
+          "name": "Explosion",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:explosion"
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            },
+            {
+              "fact": "fire_proficiency",
+              "min": 25,
+              "label": "Fire proficiency",
+              "short": "Fire prof"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:explosion"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:explosion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flame_pillar",
+          "name": "Flame Pillar",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:flame_pillar"
+            }
+          },
+          "note": "Mana 24",
+          "price": 15000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            },
+            {
+              "fact": "fire_proficiency",
+              "min": 25,
+              "label": "Fire proficiency",
+              "short": "Fire prof"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:flame_pillar"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:flame_pillar"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flame_slice",
+          "name": "Flame Slice",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:flame_slice"
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            },
+            {
+              "fact": "fire_proficiency",
+              "min": 25,
+              "label": "Fire proficiency",
+              "short": "Fire prof"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:flame_slice"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:flame_slice"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:flamethrower"
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            },
+            {
+              "fact": "fire_proficiency",
+              "min": 25,
+              "label": "Fire proficiency",
+              "short": "Fire prof"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:flamethrower"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:flamethrower"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "heat_island",
+          "name": "Heat Island",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:heat_island"
+            }
+          },
+          "note": "Mana 22",
+          "price": 15000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            },
+            {
+              "fact": "fire_proficiency",
+              "min": 25,
+              "label": "Fire proficiency",
+              "short": "Fire prof"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:heat_island"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:heat_island"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "name": "Advanced",
+      "color": "#3878B0",
+      "seal": {
+        "price": {
+          "perMissing": 500,
+          "fact": "fire_knowledge",
+          "target": 120
+        },
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Your origin cannot use magic",
+            "short": "No mana"
+          },
+          {
+            "fact": "fire_proficiency",
+            "min": 100,
+            "label": "Fire proficiency",
+            "short": "Fire prof"
+          },
+          {
+            "fact": "fire_knowledge",
+            "min": 40,
+            "label": "Fire Knowledge (open the rank below)",
+            "short": "Fire know"
+          }
+        ],
+        "commands": [
+          "mineshoku magic knowledge fire set 120"
+        ],
+        "verify": [
+          {
+            "fact": "fire_knowledge",
+            "min": 120,
+            "label": "Fire Knowledge"
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "exodus_flame",
+          "name": "Exodus Flame",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:exodus_flame"
+            }
+          },
+          "note": "Mana 50",
+          "price": 40000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            },
+            {
+              "fact": "fire_proficiency",
+              "min": 100,
+              "label": "Fire proficiency",
+              "short": "Fire prof"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:exodus_flame"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:exodus_flame"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "magma_gush",
+          "name": "Magma Gush",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:magma_gush"
+            }
+          },
+          "note": "Mana 50",
+          "price": 40000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            },
+            {
+              "fact": "fire_proficiency",
+              "min": 100,
+              "label": "Fire proficiency",
+              "short": "Fire prof"
+            },
+            {
+              "fact": "earth_proficiency",
+              "min": 100,
+              "label": "Earth proficiency",
+              "short": "Earth prof"
+            },
+            {
+              "fact": "earth_knowledge",
+              "min": 120,
+              "label": "Earth Knowledge (use Study)",
+              "short": "Earth know"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:magma_gush"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:magma_gush"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saint",
+      "name": "Saint",
+      "color": "#6858B0",
+      "seal": {
+        "price": {
+          "perMissing": 700,
+          "fact": "fire_knowledge",
+          "target": 300
+        },
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Your origin cannot use magic",
+            "short": "No mana"
+          },
+          {
+            "fact": "fire_proficiency",
+            "min": 250,
+            "label": "Fire proficiency",
+            "short": "Fire prof"
+          },
+          {
+            "fact": "fire_knowledge",
+            "min": 120,
+            "label": "Fire Knowledge (open the rank below)",
+            "short": "Fire know"
+          }
+        ],
+        "commands": [
+          "mineshoku magic knowledge fire set 300"
+        ],
+        "verify": [
+          {
+            "fact": "fire_knowledge",
+            "min": 300,
+            "label": "Fire Knowledge"
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "flash_over",
+          "name": "Flash Over",
+          "icon": {
+            "id": "mushoku_tensei:spell_tome",
+            "count": 1,
+            "components": {
+              "mushoku_tensei:spell": "mushoku_tensei:flash_over"
+            }
+          },
+          "note": "Mana 120",
+          "price": 120000,
+          "requires": [
+            {
+              "fact": "origin",
+              "below": 2,
+              "label": "Your origin cannot use magic",
+              "short": "No mana"
+            },
+            {
+              "fact": "fire_proficiency",
+              "min": 250,
+              "label": "Fire proficiency",
+              "short": "Fire prof"
+            }
+          ],
+          "commands": [
+            "execute as %player% run mineshoku magic spell give mushoku_tensei:flash_over"
+          ],
+          "verify": [
+            {
+              "known": "spells",
+              "count": 1,
+              "of": [
+                "mushoku_tensei:flash_over"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "king",
+      "name": "King",
+      "color": "#A048A0",
+      "seal": {
+        "price": {
+          "perMissing": 1000,
+          "fact": "fire_knowledge",
+          "target": 600
+        },
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Your origin cannot use magic",
+            "short": "No mana"
+          },
+          {
+            "fact": "fire_proficiency",
+            "min": 500,
+            "label": "Fire proficiency",
+            "short": "Fire prof"
+          },
+          {
+            "fact": "fire_knowledge",
+            "min": 300,
+            "label": "Fire Knowledge (open the rank below)",
+            "short": "Fire know"
+          }
+        ],
+        "commands": [
+          "mineshoku magic knowledge fire set 600"
+        ],
+        "verify": [
+          {
+            "fact": "fire_knowledge",
+            "min": 600,
+            "label": "Fire Knowledge"
+          }
+        ]
+      },
+      "skills": []
+    },
+    {
+      "id": "emperor",
+      "name": "Emperor",
+      "color": "#C04838",
+      "seal": {
+        "price": {
+          "perMissing": 1200,
+          "fact": "fire_knowledge",
+          "target": 1200
+        },
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Your origin cannot use magic",
+            "short": "No mana"
+          },
+          {
+            "fact": "fire_proficiency",
+            "min": 1000,
+            "label": "Fire proficiency",
+            "short": "Fire prof"
+          },
+          {
+            "fact": "fire_knowledge",
+            "min": 600,
+            "label": "Fire Knowledge (open the rank below)",
+            "short": "Fire know"
+          }
+        ],
+        "commands": [
+          "mineshoku magic knowledge fire set 1200"
+        ],
+        "verify": [
+          {
+            "fact": "fire_knowledge",
+            "min": 1200,
+            "label": "Fire Knowledge"
+          }
+        ]
+      },
+      "skills": []
+    },
+    {
+      "id": "god",
+      "name": "God",
+      "color": "#C89030",
+      "seal": {
+        "price": {
+          "perMissing": 1500,
+          "fact": "fire_knowledge",
+          "target": 2500
+        },
+        "requires": [
+          {
+            "fact": "origin",
+            "below": 2,
+            "label": "Your origin cannot use magic",
+            "short": "No mana"
+          },
+          {
+            "fact": "fire_proficiency",
+            "min": 2000,
+            "label": "Fire proficiency",
+            "short": "Fire prof"
+          },
+          {
+            "fact": "fire_knowledge",
+            "min": 1200,
+            "label": "Fire Knowledge (open the rank below)",
+            "short": "Fire know"
+          }
+        ],
+        "commands": [
+          "mineshoku magic knowledge fire set 2500"
+        ],
+        "verify": [
+          {
+            "fact": "fire_knowledge",
+            "min": 2500,
+            "label": "Fire Knowledge"
+          }
+        ]
+      },
+      "skills": []
+    }
+  ]
+}

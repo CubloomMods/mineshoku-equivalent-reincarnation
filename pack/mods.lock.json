@@ -18,16 +18,16 @@
   "slug": "1895762",
   "title": "Equivalent Access",
   "projectID": 1895762,
-  "fileID": 10536970,
-  "file": "equivalent_access-0.1.0.jar",
-  "size": 209744,
-  "type": "beta",
+  "fileID": 10754330,
+  "file": "equivalent_access-0.2.1.jar",
+  "size": 1683595,
+  "type": "release",
   "cat": "own",
   "sides": [
    "Client",
    "Server"
   ],
-  "pin": 10536970
+  "pin": 10754330
  },
  {
   "slug": "1895675",
@@ -67,31 +67,6 @@
   "size": 411934,
   "type": "release",
   "cat": "core",
-  "sides": [
-   "Client",
-   "Server"
-  ]
- },
- {
-  "slug": "projecte",
-  "title": "ProjectE",
-  "projectID": 226410,
-  "fileID": 6611984,
-  "file": "ProjectE-1.21.1-PE1.1.0.jar",
-  "size": 2426228,
-  "type": "release",
-  "cat": "emc",
-  "sides": []
- },
- {
-  "slug": "project-expansion",
-  "title": "Project Expansion",
-  "projectID": 579177,
-  "fileID": 10406916,
-  "file": "projectexpansion-1.21.1-2.0.3.jar",
-  "size": 1579105,
-  "type": "release",
-  "cat": "emc",
   "sides": [
    "Client",
    "Server"
@@ -440,7 +415,7 @@
   "fileID": 10124526,
   "file": "Jade-1.21.1-NeoForge-15.11.0.jar",
   "size": 738061,
-  "type": "beta",
+  "type": "release",
   "cat": "qol",
   "sides": [
    "Client",

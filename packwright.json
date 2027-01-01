@@ -24,7 +24,6 @@
   "categories": {
     "core": "Mineshoku and its two required dependencies",
     "own": "Our own mods: Equivalent Access and Steadings",
-    "emc": "ProjectE + Project Expansion: the EMC economy",
     "storage": "Sophisticated Backpacks and Sophisticated Storage (adventurer-friendly storage)",
     "quests": "FTB Quests stack",
     "script": "KubeJS (starter kit, recipe fixes, always-on UI resource pack)",

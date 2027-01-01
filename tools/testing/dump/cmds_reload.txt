@@ -1,0 +1,2 @@
+# Reloads the datapacks once the server is up.
+60 reload
