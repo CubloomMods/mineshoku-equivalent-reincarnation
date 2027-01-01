@@ -1,4 +1,4 @@
-"""Writes the pack's Equivalent Access files: item values, compasses, schools and Bestiary.
+"""Writes the pack's Equivalent Access files: item values, compasses, schools, Bestiary and Estate.
 
 Run from the repository root:  python -m tools.features.economy.build
 """
@@ -8,11 +8,13 @@ from pathlib import Path
 
 from packwright.integrations.equivalent_access import config_files
 from packwright.integrations.equivalent_access.bestiary_files import bestiary_files
+from packwright.integrations.equivalent_access.holdings_file import holdings_file
 from packwright.integrations.equivalent_access.values_file import VariantPrices, values_file
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.compasses import compasses
 from tools.features.economy.creatures import SUMMONABLE
+from tools.features.economy.estate import HOLDINGS, REPLACED
 from tools.features.economy.schools import schools
 from tools.features.economy.values import BOOK, ITEM_VALUES, MOD, SPELL_COMPONENT, SPELL_TOME, TOME_VALUES
 
@@ -45,6 +47,7 @@ def main() -> None:
     config_files.write(EA_CONFIG_DIR / 'skills', schools())
     for folder, files in bestiary_files(MOD, SUMMONABLE).items():
         config_files.write(EA_CONFIG_DIR / 'bestiary' / folder, files)
+    config_files.write(EA_CONFIG_DIR / 'estate', {'holdings.json': holdings_file(HOLDINGS, REPLACED)})
     entries = content['values']
     assert isinstance(entries, dict)
     print(f'{len(entries)} item values')
