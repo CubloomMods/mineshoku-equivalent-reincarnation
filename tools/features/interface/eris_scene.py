@@ -15,10 +15,10 @@ from tools.features.interface.eris_parts import (
     sat,
     slate,
 )
-from tools.features.interface.holding_canvas import HEIGHT, WIDTH, HoldingCanvas
 from tools.features.interface.roxy_lessons_parts import (
     step,
 )
+from tools.features.interface.story_canvas import HEIGHT, WIDTH, StoryCanvas
 from tools.features.interface.water_ball_parts import (
     INK,
     bang,
@@ -29,7 +29,7 @@ from tools.features.interface.water_ball_parts import (
 )
 
 
-def greeting(art: HoldingCanvas, t: int) -> None:
+def greeting(art: StoryCanvas, t: int) -> None:
     """Level 1: a polite bow meets the answer."""
     room(art, '#e8d8b8', '#b89870', '#8a5a4a', '#a8705a', '#bfe4fa')
     flying = t >= 22
@@ -62,7 +62,7 @@ def greeting(art: HoldingCanvas, t: int) -> None:
         disc(art, 54, 33, 4, '#ffe15a')
 
 
-def arithmetic(art: HoldingCanvas, t: int) -> None:
+def arithmetic(art: StoryCanvas, t: int) -> None:
     """Level 2: the book is thrown; the counting is not interrupted."""
     room(art, '#d8c8a8', '#a88860', '#7a5a3a', '#8a6a48', '#7fc4f0', windows=(40, 120))
     slate(art)
@@ -111,7 +111,7 @@ def arithmetic(art: HoldingCanvas, t: int) -> None:
         bang(art, 104, 8, '!')
 
 
-def dancing(art: HoldingCanvas, t: int) -> None:
+def dancing(art: StoryCanvas, t: int) -> None:
     """Level 3: his toes have had enough, and the floor turns to ice."""
     room(art, '#c89870', '#90603c', '#6a3a3a', '#7a4848', '#f0a468', windows=(30, 100))
     for x in (8, 70, 82, 142):
@@ -144,7 +144,7 @@ def dancing(art: HoldingCanvas, t: int) -> None:
         art.box(84, GROUND - 22, 4, 16, RED)
 
 
-def first_spell(art: HoldingCanvas, t: int) -> None:
+def first_spell(art: StoryCanvas, t: int) -> None:
     """Level 4: she only had to light a candle."""
     burnt = t >= 22
     room(art, '#4a3a58', '#332844', '#3a2a34', '#46323e', '#14182e')
@@ -159,7 +159,7 @@ def first_spell(art: HoldingCanvas, t: int) -> None:
     art.box(71, 28, 4, 8, '#f8f0d8')
     shade = 55 if burnt else None
 
-    def people(layer: HoldingCanvas) -> None:
+    def people(layer: StoryCanvas) -> None:
         """The three at the table, drawn apart so that soot can darken them."""
         child(layer, NIGHT, 34, GROUND, t, 'front', 'shock' if t >= 14 else 'happy')
         eris(
@@ -210,10 +210,10 @@ def first_spell(art: HoldingCanvas, t: int) -> None:
         bang(art, 114, 6, '!')
 
 
-# One lesson for each stage of the holding.
+# One lesson for each stage of the story.
 LEVELS = (greeting, arithmetic, dancing, first_spell)
 
 
-def eris_story(art: HoldingCanvas, stage: int, frame: int) -> None:
+def eris_story(art: StoryCanvas, stage: int, frame: int) -> None:
     """One moving picture of the stage."""
     LEVELS[stage](art, frame)

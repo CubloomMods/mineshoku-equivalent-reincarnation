@@ -1,12 +1,12 @@
 """Sylphie's tree: mud, a chant, a gust of wind and a parent, over four seasons of one friendship."""
 
 from tools.features.interface.day import MORNING, NOON, SUNSET
-from tools.features.interface.holding_canvas import HEIGHT, WIDTH, HoldingCanvas
 from tools.features.interface.roxy_lessons_parts import (
     grown_up,
     jet,
     step,
 )
+from tools.features.interface.story_canvas import HEIGHT, WIDTH, StoryCanvas
 from tools.features.interface.sylphie_parts import (
     BLUE_CAP,
     GROUND,
@@ -38,7 +38,7 @@ from tools.features.interface.water_ball_parts import (
 )
 
 
-def rescue(art: HoldingCanvas, t: int) -> None:
+def rescue(art: StoryCanvas, t: int) -> None:
     """Level 1: mud, a stranger, and a wall of water that falls the wrong way for bullies."""
     field(art, '#c4e6f8', '#8a7048', '#72ae4c')
     for x in (8, 66, 96, 142):
@@ -108,7 +108,7 @@ def rescue(art: HoldingCanvas, t: int) -> None:
         star(art, 24, 20, '#ffe15a')
 
 
-def lesson(art: HoldingCanvas, t: int) -> None:
+def lesson(art: StoryCanvas, t: int) -> None:
     """Level 2: she recites every word; he sleeps through it; an apple does not let him."""
     field(art, '#7fc4f0', '#72ae4c', '#568a36')
     disc(art, 66, 7, 4, '#ffe15a')
@@ -168,7 +168,7 @@ def lesson(art: HoldingCanvas, t: int) -> None:
         art.box(107, 22 - t % 6 // 2, 3, 2, INK)
 
 
-def drying(art: HoldingCanvas, t: int) -> None:
+def drying(art: StoryCanvas, t: int) -> None:
     """Level 3: drying off, with rather too much wind."""
     field(art, '#a8c0d0', '#7a9a48', '#5f7a34')
     tree(art, '#6a9a44', '#4a7234', t, wave(t, 4, 1 if t < 8 else 2))
@@ -268,7 +268,7 @@ def drying(art: HoldingCanvas, t: int) -> None:
         bang(art, 48, 10, '?')
 
 
-def payback(art: HoldingCanvas, t: int) -> None:
+def payback(art: StoryCanvas, t: int) -> None:
     """Level 4: the mud goes back, a parent arrives, and he knows exactly who did it."""
     field(art, '#f0b878', '#a88a3a', '#8a6a2a')
     tree(art, '#e0802a', '#b85a1a', t)
@@ -339,10 +339,10 @@ def payback(art: HoldingCanvas, t: int) -> None:
         bang(art, 130, 3, '!')
 
 
-# One day for each stage of the holding.
+# One day for each stage of the story.
 LEVELS = (rescue, lesson, drying, payback)
 
 
-def sylphie_story(art: HoldingCanvas, stage: int, frame: int) -> None:
+def sylphie_story(art: StoryCanvas, stage: int, frame: int) -> None:
     """One moving picture of the stage."""
     LEVELS[stage](art, frame)

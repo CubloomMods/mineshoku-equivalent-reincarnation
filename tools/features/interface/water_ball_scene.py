@@ -3,7 +3,7 @@
 import math
 
 from tools.features.interface.day import MORNING, NIGHT, NOON, SUNSET
-from tools.features.interface.holding_canvas import HoldingCanvas
+from tools.features.interface.story_canvas import StoryCanvas
 from tools.features.interface.water_ball_parts import (
     FLOOR,
     INK,
@@ -27,7 +27,7 @@ from tools.features.interface.water_ball_parts import (
 )
 
 
-def first_try(art: HoldingCanvas, t: int) -> None:
+def first_try(art: StoryCanvas, t: int) -> None:
     """Morning, day one: an enormous effort, one drop, back to the book."""
     room(art, MORNING)
     if t >= 25:
@@ -64,7 +64,7 @@ def first_try(art: HoldingCanvas, t: int) -> None:
         art.box(67 - spread, FLOOR, 4 + spread * 2, 1, '#2f7fd0')
 
 
-def bucket_day(art: HoldingCanvas, t: int) -> None:
+def bucket_day(art: StoryCanvas, t: int) -> None:
     """Noon, some days later: the washing says how it has been going."""
     room(art, NOON)
     # Every tunic they own, hung up to dry.
@@ -111,7 +111,7 @@ def bucket_day(art: HoldingCanvas, t: int) -> None:
                 art.box(36 - reach // 2, 22 + i * 3, 2, 2, '#6fc4ff')
 
 
-def target_day(art: HoldingCanvas, t: int) -> None:
+def target_day(art: StoryCanvas, t: int) -> None:
     """Sunset, weeks later: a target, a pile of books, and a cat who has learned."""
     room(art, SUNSET)
     for x, y, r in ((44, 14, 3), (56, 31, 2), (90, 38, 4)):
@@ -157,7 +157,7 @@ def target_day(art: HoldingCanvas, t: int) -> None:
             splash(art, 40, 28, t - 24)
 
 
-def night_day(art: HoldingCanvas, t: int) -> None:
+def night_day(art: StoryCanvas, t: int) -> None:
     """Night, months later: secret practice, and a very sudden nap."""
     room(art, NIGHT)
     # A candle on the stool, and the bucket left lying about.
@@ -238,10 +238,10 @@ def night_day(art: HoldingCanvas, t: int) -> None:
         cat(art, 31, FLOOR, t, 'fright')
 
 
-# One day for each stage of the holding.
+# One day for each stage of the story.
 LEVELS = (first_try, bucket_day, target_day, night_day)
 
 
-def water_ball(art: HoldingCanvas, stage: int, frame: int) -> None:
+def water_ball(art: StoryCanvas, stage: int, frame: int) -> None:
     """One moving picture of the stage."""
     LEVELS[stage](art, frame)

@@ -1,7 +1,6 @@
 """Roxy's lessons: a water ball, a water cannon, ice and a storm, each with its own weather."""
 
 from tools.features.interface.day import MORNING, NOON, SUNSET
-from tools.features.interface.holding_canvas import HEIGHT, WIDTH, HoldingCanvas
 from tools.features.interface.roxy_lessons_parts import (
     GRASS,
     GROUND,
@@ -19,6 +18,7 @@ from tools.features.interface.roxy_lessons_parts import (
     tree,
     yard,
 )
+from tools.features.interface.story_canvas import HEIGHT, WIDTH, StoryCanvas
 from tools.features.interface.water_ball_parts import (
     SKIN,
     bang,
@@ -33,7 +33,7 @@ from tools.features.interface.water_ball_parts import (
 )
 
 
-def demonstration(art: HoldingCanvas, t: int) -> None:
+def demonstration(art: StoryCanvas, t: int) -> None:
     """Lesson one: the chant, the spell, the mother's tree."""
     yard(art, MORNING.sky, GRASS, (142, 6, '#ffe15a'))
     healing = 20 <= t < 28
@@ -71,7 +71,7 @@ def demonstration(art: HoldingCanvas, t: int) -> None:
                 star(art, 22 + ((t - 19) * 11 + i * 17) % 90, 10 + i * 3, '#8cff8c')
 
 
-def cannon(art: HoldingCanvas, t: int) -> None:
+def cannon(art: StoryCanvas, t: int) -> None:
     """Lesson two: no chant, and a water cannon takes the board away."""
     yard(art, NOON.sky, GRASS, (142, 6, '#ffe15a'))
     hit = t >= 14
@@ -121,7 +121,7 @@ def cannon(art: HoldingCanvas, t: int) -> None:
         book(art, 134, GROUND - 3)
 
 
-def ice(art: HoldingCanvas, t: int) -> None:
+def ice(art: StoryCanvas, t: int) -> None:
     """Lesson three: hers is an icicle, the pupil's is winter."""
     cold = step(t, 18, 28, 0, 100) / 100
     yard(
@@ -187,7 +187,7 @@ def ice(art: HoldingCanvas, t: int) -> None:
                 star(art, 74 + (i - 2) * (t - 17) * 5, 40 - i % 2 * 8, '#ffffff')
 
 
-def graduation(art: HoldingCanvas, t: int) -> None:
+def graduation(art: StoryCanvas, t: int) -> None:
     """The exam: the child calls the storm, the teacher only watches, and loses her hat."""
     dark = step(t, 7, 12, 0, 100) / 100 - step(t, 21, 26, 0, 100) / 100
     art.box(0, 0, WIDTH, HEIGHT, '#ffffff' if t == 14 else mix('#8ecaf0', '#2c3458', dark))
@@ -250,10 +250,10 @@ def graduation(art: HoldingCanvas, t: int) -> None:
             art.box(walk + 14 + i * 2, GROUND - hop - 15 - i * 3, 3, 4, SKIN)
 
 
-# One lesson for each stage of the holding.
+# One lesson for each stage of the story.
 LEVELS = (demonstration, cannon, ice, graduation)
 
 
-def roxy_lessons(art: HoldingCanvas, stage: int, frame: int) -> None:
+def roxy_lessons(art: StoryCanvas, stage: int, frame: int) -> None:
     """One moving picture of the stage."""
     LEVELS[stage](art, frame)

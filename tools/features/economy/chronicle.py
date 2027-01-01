@@ -1,19 +1,19 @@
-"""The Estate's holdings: places of the story, on the mod's default numbers.
+"""The Chronicle's stories: places of the story, on the mod's default numbers.
 
 The figurine workshop is a sixth, above the mod's dearest.
 """
 
-from packwright.integrations.equivalent_access.holding import Holding
+from packwright.integrations.equivalent_access.story import Story
 
-# The mod's own holdings, which these replace.
+# The mod's own stories, which these replace.
 REPLACED = ('farm', 'lumber_camp', 'fishery', 'iron_mine', 'trading_post')
 
-# At 10 and 20 owned a holding yields a quarter more and stores longer.
+# At 10 and 20 owned a story yields a quarter more and stores longer.
 TIERS = ((10, 25, 240), (20, 25, 360))
 
-HOLDINGS = tuple(
-    # Each draws its own scene, made by `features/interface/make_holding_scenes.py`.
-    Holding(id, name, icon, cost, income, 'mineshoku:' + id, tiers=TIERS)
+STORIES = tuple(
+    # Each draws its own scene, made by `features/interface/make_story_scenes.py`.
+    Story(id, name, icon, cost, income, 'mineshoku:' + id, tiers=TIERS)
     for id, name, icon, cost, income in (
         ('first_water_ball', 'First Water Ball', 'minecraft:water_bucket', 130, 4),
         ('roxy_lessons', "Roxy's Lessons", 'minecraft:book', 480, 8),

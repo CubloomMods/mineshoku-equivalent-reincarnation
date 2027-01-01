@@ -6,7 +6,7 @@ from tools.features.interface.eris_parts import (
     GROUND,
     eris,
 )
-from tools.features.interface.holding_canvas import HEIGHT, WIDTH, HoldingCanvas
+from tools.features.interface.story_canvas import HEIGHT, WIDTH, StoryCanvas
 from tools.features.interface.water_ball_parts import (
     INK,
     SKIN,
@@ -22,7 +22,7 @@ PALE = '#f0d8c8'
 
 
 def ruijerd(
-    art: HoldingCanvas,
+    art: StoryCanvas,
     x: int,
     feet: int,
     t: int,
@@ -74,14 +74,14 @@ def ruijerd(
         art.box(x, top + 16, 3, 10, PALE)
 
 
-def meat(art: HoldingCanvas, x: int, y: int) -> None:
+def meat(art: StoryCanvas, x: int, y: int) -> None:
     """A roast on its stick."""
     art.box(x - 2, y + 3, 14, 1, '#c8a070')
     disc(art, x + 4, y + 2, 4, '#8a4a28')
     disc(art, x + 3, y + 1, 2, '#c8763c')
 
 
-def wasteland(art: HoldingCanvas, sky: str, ground: str, rock: str, dark: str) -> None:
+def wasteland(art: StoryCanvas, sky: str, ground: str, rock: str, dark: str) -> None:
     """The red land of the Demon Continent: sky, flat topped rocks and cracked ground."""
     art.box(0, 0, WIDTH, HEIGHT, sky)
     for x, w, h in ((-4, 30, 14), (96, 22, 20), (128, 34, 11)):
@@ -92,16 +92,16 @@ def wasteland(art: HoldingCanvas, sky: str, ground: str, rock: str, dark: str) -
         art.box(x, GROUND + 2 + x % 3, 8, 1, dark)
 
 
-def sitting(art: HoldingCanvas, x: int, t: int, ground: str, face: str = 'calm', arm: str = 'down') -> None:
+def sitting(art: StoryCanvas, x: int, t: int, ground: str, face: str = 'calm', arm: str = 'down') -> None:
     """Ruijerd cross-legged, spear upright beside him."""
     ruijerd(art, x, GROUND + 7, t, face, arm)
     art.box(x - 2, GROUND, 24, HEIGHT - GROUND, ground)
     art.box(x - 1, GROUND - 4, 19, 5, '#4a3a30')
 
 
-def turned(art: HoldingCanvas, x: int, feet: int, t: int, face: str, arms: str) -> None:
+def turned(art: StoryCanvas, x: int, feet: int, t: int, face: str, arms: str) -> None:
     """Eris facing right."""
-    layer = HoldingCanvas()
+    layer = StoryCanvas()
     layer.box(0, 0, WIDTH, HEIGHT, '#ff00ff')
     eris(layer, 60, feet, t, face, arms)
     part = layer.image.crop((40, 0, 80, HEIGHT)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
@@ -111,7 +111,7 @@ def turned(art: HoldingCanvas, x: int, feet: int, t: int, face: str, arms: str) 
     art.image.paste(part, (x - 2, 0), mask)
 
 
-def campfire(art: HoldingCanvas, x: int, t: int) -> None:
+def campfire(art: StoryCanvas, x: int, t: int) -> None:
     """Three flames over a log."""
     art.box(x - 2, GROUND - 3, 16, 3, '#5a3a22')
     for i, (dx, c) in enumerate(((0, '#ff7020'), (4, '#ffb030'), (8, '#ff5018'))):
@@ -119,7 +119,7 @@ def campfire(art: HoldingCanvas, x: int, t: int) -> None:
         art.box(x + dx, GROUND - 3 - h, 4, h, c)
 
 
-def local(art: HoldingCanvas, x: int, feet: int, shirt: str, hair: str, sink: int) -> None:
+def local(art: StoryCanvas, x: int, feet: int, shirt: str, hair: str, sink: int) -> None:
     """A regular of the guild, `sink` pixels on the way down under the table."""
     scared = sink > 0
     body = 12 - sink
@@ -137,7 +137,7 @@ def local(art: HoldingCanvas, x: int, feet: int, shirt: str, hair: str, sink: in
     art.box(x + 4, top + 7, 4, 2 if scared else 1, INK)
 
 
-def critter(art: HoldingCanvas, x: int, feet: int, t: int, angry: bool) -> None:
+def critter(art: StoryCanvas, x: int, feet: int, t: int, angry: bool) -> None:
     """The lost pet: small, round and orange, until it is not pleased."""
     r = 7 if angry else 5
     disc(art, x, feet - r, r, '#e89030')
@@ -153,7 +153,7 @@ def critter(art: HoldingCanvas, x: int, feet: int, t: int, angry: bool) -> None:
             art.box(x + dx, feet - 2 * r - 5, 1, 3, INK)
 
 
-def beast(art: HoldingCanvas, t: int, fall: int) -> None:
+def beast(art: StoryCanvas, t: int, fall: int) -> None:
     """A big horned lizard, our own, standing or flat on its side."""
     if fall < 1:
         art.box(104, GROUND - 22, 34, 16, '#6a7a3a')

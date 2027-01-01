@@ -5,7 +5,7 @@ import math
 from PIL import Image, ImageChops
 
 from tools.features.interface.day import Day
-from tools.features.interface.holding_canvas import HEIGHT, WIDTH, HoldingCanvas
+from tools.features.interface.story_canvas import HEIGHT, WIDTH, StoryCanvas
 
 # Moving pictures in one loop.
 FRAMES = 36
@@ -20,12 +20,12 @@ def wave(t: int, cycles: int = 1, size: float = 1.0, shift: float = 0.0) -> int:
     return round(size * math.sin(2 * math.pi * (t * cycles / FRAMES + shift)))
 
 
-def disc(art: HoldingCanvas, x: int, y: int, r: int, c: str) -> None:
+def disc(art: StoryCanvas, x: int, y: int, r: int, c: str) -> None:
     """A filled circle."""
     art.pen.ellipse([x - r, y - r, x + r, y + r], fill=c)
 
 
-def water(art: HoldingCanvas, x: int, y: int, r: int, t: int) -> None:
+def water(art: StoryCanvas, x: int, y: int, r: int, t: int) -> None:
     """A wobbling ball of water."""
     wob = wave(t, 6, 1) if r > 3 else 0
     art.pen.ellipse([x - r - wob, y - r + wob, x + r + wob, y + r - wob], fill='#2f7fd0')
@@ -34,19 +34,19 @@ def water(art: HoldingCanvas, x: int, y: int, r: int, t: int) -> None:
         art.box(x - r // 2, y - r // 2, max(r // 3, 1), max(r // 3, 1), '#e8f8ff')
 
 
-def splash(art: HoldingCanvas, x: int, y: int, spread: int) -> None:
+def splash(art: StoryCanvas, x: int, y: int, spread: int) -> None:
     """Drops thrown out to both sides."""
     for dx in (-3, -2, -1, 1, 2, 3):
         art.box(x + dx * spread, y - 4 + abs(dx) + spread, 2, 2, '#4fb0f0')
 
 
-def star(art: HoldingCanvas, x: int, y: int, c: str = '#fff6a0') -> None:
+def star(art: StoryCanvas, x: int, y: int, c: str = '#fff6a0') -> None:
     """A small four point spark."""
     art.box(x - 2, y, 5, 1, c)
     art.box(x, y - 2, 1, 5, c)
 
 
-def room(art: HoldingCanvas, day: Day) -> None:
+def room(art: StoryCanvas, day: Day) -> None:
     """The upstairs room on that day, open air beyond the brick wall."""
     night = day.night
     art.box(0, 0, WIDTH, HEIGHT, day.sky)
@@ -84,7 +84,7 @@ def room(art: HoldingCanvas, day: Day) -> None:
         art.box(WALL + (3 if y % 12 < 6 else 7), y - 5, 1, 5, mortar)
 
 
-def door(art: HoldingCanvas, open_: bool = False) -> None:
+def door(art: StoryCanvas, open_: bool = False) -> None:
     """The door on the left, shut or standing open."""
     art.box(4, 12, 20, FLOOR - 12, '#5a3a22')
     art.box(6, 14, 16, FLOOR - 14, '#f0c878' if open_ else '#96673a')
@@ -93,7 +93,7 @@ def door(art: HoldingCanvas, open_: bool = False) -> None:
         art.box(19, 29, 2, 2, '#ffe15a')
 
 
-def hole(art: HoldingCanvas, day: Day, size: int) -> None:
+def hole(art: StoryCanvas, day: Day, size: int) -> None:
     """A ragged opening blown through the brick wall."""
     cy = 24
     for dy in range(-size, size):
@@ -107,7 +107,7 @@ def hole(art: HoldingCanvas, day: Day, size: int) -> None:
 
 
 def child(
-    art: HoldingCanvas, day: Day, x: int, feet: int, t: int, arms: str = 'front', face: str = 'calm', cap: bool = False
+    art: StoryCanvas, day: Day, x: int, feet: int, t: int, arms: str = 'front', face: str = 'calm', cap: bool = False
 ) -> None:
     """The big headed child, 24 pixels tall, standing on `feet`."""
     top = feet - 24
@@ -142,9 +142,9 @@ def child(
         art.box(x + 13, feet - 17, 3, 8, SKIN)
 
 
-def turned(art: HoldingCanvas, day: Day, x: int, feet: int, t: int, step: bool) -> None:
+def turned(art: StoryCanvas, day: Day, x: int, feet: int, t: int, step: bool) -> None:
     """The child facing left: the same drawing, mirrored."""
-    layer = HoldingCanvas()
+    layer = StoryCanvas()
     layer.box(0, 0, WIDTH, HEIGHT, '#ff00ff')
     child(layer, day, WIDTH - x - 15, feet, t)
     flipped = layer.image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
@@ -155,7 +155,7 @@ def turned(art: HoldingCanvas, day: Day, x: int, feet: int, t: int, step: bool) 
         art.box(x + 2, feet - 3, 3, 3, '#6a4226')
 
 
-def reading(art: HoldingCanvas, day: Day, x: int, t: int) -> None:
+def reading(art: StoryCanvas, day: Day, x: int, t: int) -> None:
     """On their tummy, chin in hand, legs kicking behind."""
     top = FLOOR - 18 + (1 if t % 12 < 6 else 0)
     art.box(x + 12, FLOOR - 8, 13, 8, day.tunic)
@@ -175,7 +175,7 @@ def reading(art: HoldingCanvas, day: Day, x: int, t: int) -> None:
     art.box(x + 4, FLOOR - 7, 3, 4, SKIN)
 
 
-def flat(art: HoldingCanvas, day: Day, x: int, t: int) -> None:
+def flat(art: StoryCanvas, day: Day, x: int, t: int) -> None:
     """Knocked over backwards, seeing stars."""
     art.box(x + 10, FLOOR - 7, 10, 7, day.tunic)
     art.box(x + 20, FLOOR - 11, 3, 8, SKIN)
@@ -191,7 +191,7 @@ def flat(art: HoldingCanvas, day: Day, x: int, t: int) -> None:
         star(art, x + 6 + wave(t, 6, 8, k / 3), FLOOR - 19 + wave(t, 6, 2, k / 3 + 0.25), '#ffd020')
 
 
-def book(art: HoldingCanvas, x: int, y: int, t: int = 11) -> None:
+def book(art: StoryCanvas, x: int, y: int, t: int = 11) -> None:
     """The magic book lying open."""
     art.box(x, y, 18, 3, '#8a2f22')
     art.box(x + 1, y - 2, 7, 2, '#f8f0d8')
@@ -200,7 +200,7 @@ def book(art: HoldingCanvas, x: int, y: int, t: int = 11) -> None:
         art.box(x + 9, y - 5, 5 - t % 12, 3, '#fffaf0')
 
 
-def bang(art: HoldingCanvas, x: int, y: int, mark: str) -> None:
+def bang(art: StoryCanvas, x: int, y: int, mark: str) -> None:
     """A speech bubble holding a question or an exclamation mark."""
     art.box(x, y, 9, 11, '#ffffff')
     art.box(x + 2, y + 11, 2, 2, '#ffffff')
@@ -214,7 +214,7 @@ def bang(art: HoldingCanvas, x: int, y: int, mark: str) -> None:
         art.box(x + 3, y + 8, 3, 2, INK)
 
 
-def cat(art: HoldingCanvas, x: int, y: int, t: int, mood: str = 'calm') -> None:
+def cat(art: StoryCanvas, x: int, y: int, t: int, mood: str = 'calm') -> None:
     """The family cat, standing or sitting with its paws on `y`."""
     fur = '#4a4658' if mood == 'wet' else '#7a7488'
     squash = 2 if mood == 'wet' else 0
@@ -244,7 +244,7 @@ def cat(art: HoldingCanvas, x: int, y: int, t: int, mood: str = 'calm') -> None:
             art.box(x + dx, y - 15 + dx % 3, 1, 3, fur)
 
 
-def bucket(art: HoldingCanvas, x: int, level: int) -> None:
+def bucket(art: StoryCanvas, x: int, level: int) -> None:
     """The bucket, filled `level` pixels deep."""
     art.box(x, FLOOR - 11, 15, 11, '#8a8f98')
     art.box(x + 2, FLOOR - 9, 11, 9, '#5a5f68')

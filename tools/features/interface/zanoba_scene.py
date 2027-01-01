@@ -4,10 +4,10 @@ from tools.features.interface.day import MORNING, NIGHT, NOON, SUNSET
 from tools.features.interface.eris_parts import (
     GROUND,
 )
-from tools.features.interface.holding_canvas import HEIGHT, WIDTH, HoldingCanvas
 from tools.features.interface.roxy_lessons_parts import (
     step,
 )
+from tools.features.interface.story_canvas import HEIGHT, WIDTH, StoryCanvas
 from tools.features.interface.water_ball_parts import (
     INK,
     SKIN,
@@ -31,7 +31,7 @@ from tools.features.interface.zanoba_parts import (
 )
 
 
-def courtyard(art: HoldingCanvas, t: int) -> None:
+def courtyard(art: StoryCanvas, t: int) -> None:
     """Level 1: one look at a figurine, and a prince is on the floor."""
     art.box(0, 0, WIDTH, HEIGHT, '#bfe4fa')
     art.box(0, 10, WIDTH, 36, '#cfc2a8')
@@ -59,7 +59,7 @@ def courtyard(art: HoldingCanvas, t: int) -> None:
         art.box(52 + t % 2, 24 + t % 8, 2, 3, '#4fb0f0')
 
 
-def clay_lesson(art: HoldingCanvas, t: int) -> None:
+def clay_lesson(art: StoryCanvas, t: int) -> None:
     """Level 2: his first figurine, and his own great strength."""
     art.box(0, 0, WIDTH, HEIGHT, '#c08a62')
     art.box(0, GROUND, WIDTH, HEIGHT - GROUND, '#6a4630')
@@ -99,7 +99,7 @@ def clay_lesson(art: HoldingCanvas, t: int) -> None:
             disc(art, dx, dy + slide, r, CLAY)
 
 
-def apprentice(art: HoldingCanvas, t: int) -> None:
+def apprentice(art: StoryCanvas, t: int) -> None:
     """Level 3: the apprentice manages it, and the prince floods the room."""
     art.box(0, 0, WIDTH, HEIGHT, '#d8c09a')
     art.box(0, GROUND, WIDTH, HEIGHT - GROUND, '#7a5a40')
@@ -141,7 +141,7 @@ def apprentice(art: HoldingCanvas, t: int) -> None:
             star(art, 84 + i * 10, 6 + wave(t, 6, 3, i / 4), '#ffffff')
 
 
-def masterpiece(art: HoldingCanvas, t: int) -> None:
+def masterpiece(art: StoryCanvas, t: int) -> None:
     """Level 4: the great work, and one hug too strong."""
     art.box(0, 0, WIDTH, HEIGHT, '#3a3050')
     art.box(0, GROUND, WIDTH, HEIGHT - GROUND, '#3a2a30')
@@ -201,10 +201,10 @@ def masterpiece(art: HoldingCanvas, t: int) -> None:
         bang(art, 104, 4, '!')
 
 
-# One visit to the workshop for each stage of the holding.
+# One visit to the workshop for each stage of the story.
 LEVELS = (courtyard, clay_lesson, apprentice, masterpiece)
 
 
-def zanoba_story(art: HoldingCanvas, stage: int, frame: int) -> None:
+def zanoba_story(art: StoryCanvas, stage: int, frame: int) -> None:
     """One moving picture of the stage."""
     LEVELS[stage](art, frame)

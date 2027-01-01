@@ -5,7 +5,7 @@ from collections.abc import Callable
 from PIL import Image, ImageChops
 
 from tools.features.interface.day import MORNING
-from tools.features.interface.holding_canvas import HEIGHT, WIDTH, HoldingCanvas
+from tools.features.interface.story_canvas import HEIGHT, WIDTH, StoryCanvas
 from tools.features.interface.water_ball_parts import (
     INK,
     SKIN,
@@ -26,7 +26,7 @@ SILVER, SILVER_D = '#e8e4f0', '#b0a8c0'
 
 
 def room(
-    art: HoldingCanvas, wall: str, panel: str, floor: str, tile: str, sky: str, windows: tuple[int, ...] = (44, 104)
+    art: StoryCanvas, wall: str, panel: str, floor: str, tile: str, sky: str, windows: tuple[int, ...] = (44, 104)
 ) -> None:
     """A rich house: panelled wall, tall windows with red curtains, a tiled floor."""
     art.box(0, 0, WIDTH, HEIGHT, wall)
@@ -45,7 +45,7 @@ def room(
         art.box(x + 8, 47, 8, 5, tile)
 
 
-def eris(art: HoldingCanvas, x: int, feet: int, t: int, face: str = 'cross', arms: str = 'down') -> None:
+def eris(art: StoryCanvas, x: int, feet: int, t: int, face: str = 'cross', arms: str = 'down') -> None:
     """Long red hair, a good dress and no patience. 27 tall, facing left."""
     top = feet - 27
     art.box(x + 11, top + 4, 7, 19, RED_D)
@@ -89,7 +89,7 @@ def eris(art: HoldingCanvas, x: int, feet: int, t: int, face: str = 'cross', arm
 
 
 def ghislaine(
-    art: HoldingCanvas,
+    art: StoryCanvas,
     x: int,
     feet: int,
     t: int,
@@ -149,9 +149,9 @@ def count(t: int) -> int:
     return 1 + (t // 6) % 5
 
 
-def paint(art: HoldingCanvas, draw: Callable[[HoldingCanvas], None], shade: int | None = None) -> None:
+def paint(art: StoryCanvas, draw: Callable[[StoryCanvas], None], shade: int | None = None) -> None:
     """Draws people apart from the room, so they can be turned dark with soot."""
-    layer = HoldingCanvas()
+    layer = StoryCanvas()
     layer.box(0, 0, WIDTH, HEIGHT, '#ff00ff')
     draw(layer)
     key = Image.new('RGB', (WIDTH, HEIGHT), '#ff00ff')
@@ -160,7 +160,7 @@ def paint(art: HoldingCanvas, draw: Callable[[HoldingCanvas], None], shade: int 
     art.image.paste(image, (0, 0), mask)
 
 
-def bowing(art: HoldingCanvas, x: int, t: int) -> None:
+def bowing(art: StoryCanvas, x: int, t: int) -> None:
     """A bow from the waist: legs straight, back level, head low."""
     for lx in (x + 2, x + 8):
         art.box(lx, GROUND - 8, 4, 8, '#6a4226')
@@ -170,7 +170,7 @@ def bowing(art: HoldingCanvas, x: int, t: int) -> None:
     art.box(x + 19, GROUND - 8, 2, 1, INK)
 
 
-def sat(art: HoldingCanvas, x: int, t: int, day: bool, hair: str, cloth: str, face: int = 1) -> None:
+def sat(art: StoryCanvas, x: int, t: int, day: bool, hair: str, cloth: str, face: int = 1) -> None:
     """Sitting dazed on the floor, legs out towards `face`, stars going round."""
     art.box(x + 2, GROUND - 11, 12, 11, cloth)
     for i in (0, 1):
@@ -185,7 +185,7 @@ def sat(art: HoldingCanvas, x: int, t: int, day: bool, hair: str, cloth: str, fa
         star(art, x + 8 + wave(t, 5, 9, i / 3), GROUND - 27 + wave(t, 5, 2, i / 3 + 0.25), '#ffd020')
 
 
-def slate(art: HoldingCanvas) -> None:
+def slate(art: StoryCanvas) -> None:
     """The sum on the board."""
     art.box(2, 8, 30, 22, '#96673a')
     art.box(4, 10, 26, 18, '#2f5a48')
@@ -198,14 +198,14 @@ def slate(art: HoldingCanvas) -> None:
     art.box(22, 19, 5, 1, '#ffffff')
 
 
-def big_book(art: HoldingCanvas, x: int, y: int) -> None:
+def big_book(art: StoryCanvas, x: int, y: int) -> None:
     """A thick open book."""
     art.box(x, y, 16, 11, '#8a2f22')
     art.box(x + 3, y + 2, 11, 7, '#f8f0d8')
     art.box(x + 8, y + 2, 1, 7, '#c8b890')
 
 
-def candle(art: HoldingCanvas, x: int, t: int, lit: bool = True) -> None:
+def candle(art: StoryCanvas, x: int, t: int, lit: bool = True) -> None:
     """A wall candle with a flickering flame."""
     art.box(x, 14, 2, 7, '#f8f0d8')
     if lit:

@@ -1,4 +1,4 @@
-"""The 152x52 picture a holding's page shows, and the shapes every scene shares."""
+"""The 152x52 picture a story's page shows, and the shapes every scene shares."""
 
 from PIL import Image, ImageDraw
 
@@ -6,7 +6,7 @@ WIDTH = 152
 HEIGHT = 52
 
 
-class HoldingCanvas:
+class StoryCanvas:
     """One picture being painted in flat pixel art."""
 
     def __init__(self) -> None:

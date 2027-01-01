@@ -1,6 +1,6 @@
 """The people and things of Sylphie's tree: the friend, the bullies, their mud and the big tree."""
 
-from tools.features.interface.holding_canvas import HEIGHT, WIDTH, HoldingCanvas
+from tools.features.interface.story_canvas import HEIGHT, WIDTH, StoryCanvas
 from tools.features.interface.water_ball_parts import (
     INK,
     SKIN,
@@ -20,7 +20,7 @@ BLUE_CAP, RED_CAP = ('#3a6ac8', '#24407a'), ('#d8b030', '#8a6a18')
 MUD, MUD_D = '#7a5230', '#533620'
 
 
-def field(art: HoldingCanvas, sky: str, grass: str, hill: str) -> None:
+def field(art: StoryCanvas, sky: str, grass: str, hill: str) -> None:
     """The sky, two hills and the ground of one day."""
     art.box(0, 0, WIDTH, HEIGHT, sky)
     disc(art, 64, 66, 30, hill)
@@ -28,7 +28,7 @@ def field(art: HoldingCanvas, sky: str, grass: str, hill: str) -> None:
     art.box(0, GROUND - 2, WIDTH, HEIGHT - GROUND + 2, grass)
 
 
-def tree(art: HoldingCanvas, leaves: str, shade: str, t: int, sway: int = 0) -> None:
+def tree(art: StoryCanvas, leaves: str, shade: str, t: int, sway: int = 0) -> None:
     """The big tree, on the left."""
     art.box(6, 18, 9, GROUND - 18, '#6a4226')
     art.box(15, 30, 8, 3, '#6a4226')
@@ -38,7 +38,7 @@ def tree(art: HoldingCanvas, leaves: str, shade: str, t: int, sway: int = 0) -> 
 
 
 def sylphie(
-    art: HoldingCanvas,
+    art: StoryCanvas,
     x: int,
     feet: int,
     t: int,
@@ -87,7 +87,7 @@ def sylphie(
 
 
 def bully(
-    art: HoldingCanvas,
+    art: StoryCanvas,
     x: int,
     feet: int,
     t: int,
@@ -127,13 +127,13 @@ def bully(
         cap(art, x + 1, top - 3, hat_on)
 
 
-def cap(art: HoldingCanvas, x: int, y: int, colors: tuple[str, str]) -> None:
+def cap(art: StoryCanvas, x: int, y: int, colors: tuple[str, str]) -> None:
     """A bully's hat, crown and brim."""
     art.box(x + 2, y, 10, 4, colors[0])
     art.box(x - 1, y + 3, 16, 2, colors[1])
 
 
-def clod(art: HoldingCanvas, x: int, y: int, r: int) -> None:
+def clod(art: StoryCanvas, x: int, y: int, r: int) -> None:
     """A ball of mud."""
     disc(art, x, y, r, MUD_D)
     disc(art, x, y - 1, max(r - 1, 0), MUD)
@@ -148,7 +148,7 @@ def arc(t: int, start: int, end: int, p0: tuple[int, int], p1: tuple[int, int], 
     return (round(p0[0] + (p1[0] - p0[0]) * u), round(p0[1] + (p1[1] - p0[1]) * u - height * 4 * u * (1 - u)))
 
 
-def chant(art: HoldingCanvas, t: int) -> None:
+def chant(art: StoryCanvas, t: int) -> None:
     """A speech bubble filling with the whole incantation."""
     art.box(112, 2, 38, 27, '#ffffff')
     art.box(108, 24, 5, 3, '#ffffff')
@@ -158,7 +158,7 @@ def chant(art: HoldingCanvas, t: int) -> None:
             art.box(115 + i, 5 + row * 4 + (i + row) % 2, 3, 1, INK)
 
 
-def zed(art: HoldingCanvas, x: int, y: int, size: int) -> None:
+def zed(art: StoryCanvas, x: int, y: int, size: int) -> None:
     """One Z of a sleeper."""
     art.box(x, y, size, 1, '#ffffff')
     for i in range(size - 2):
@@ -166,14 +166,14 @@ def zed(art: HoldingCanvas, x: int, y: int, size: int) -> None:
     art.box(x, y + size - 1, size, 1, '#ffffff')
 
 
-def apple(art: HoldingCanvas, x: int, y: int) -> None:
+def apple(art: StoryCanvas, x: int, y: int) -> None:
     """A red apple with its stalk."""
     disc(art, x, y, 3, '#d83a3a')
     art.box(x, y - 5, 1, 2, '#5a3a22')
     art.dot(x - 1, y - 1, '#ff9a8a')
 
 
-def gust(art: HoldingCanvas, x0: int, y: int, t: int) -> None:
+def gust(art: StoryCanvas, x0: int, y: int, t: int) -> None:
     """A curl of wind."""
     for i in range(0, 26, 2):
         x = x0 + i + (t * 5) % 10

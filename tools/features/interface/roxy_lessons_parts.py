@@ -1,6 +1,6 @@
 """The people and things of Roxy's lessons: the front yard, the tutor, and what the spells hit."""
 
-from tools.features.interface.holding_canvas import HEIGHT, WIDTH, HoldingCanvas
+from tools.features.interface.story_canvas import HEIGHT, WIDTH, StoryCanvas
 from tools.features.interface.water_ball_parts import (
     INK,
     SKIN,
@@ -29,8 +29,8 @@ def step(t: int, start: int, end: int, a: int, b: int) -> int:
     return round(a + (b - a) * k)
 
 
-def yard(art: HoldingCanvas, sky: str, grass: tuple[str, str], sun: tuple[int, int, str] | None = None) -> None:
-    """The front of the house, with last holding's hole boarded up."""
+def yard(art: StoryCanvas, sky: str, grass: tuple[str, str], sun: tuple[int, int, str] | None = None) -> None:
+    """The front of the house, with last story's hole boarded up."""
     art.box(0, 0, WIDTH, HEIGHT, sky)
     if sun:
         disc(art, sun[0], sun[1], 4, sun[2])
@@ -50,7 +50,7 @@ def yard(art: HoldingCanvas, sky: str, grass: tuple[str, str], sun: tuple[int, i
     art.box(17, 35, 2, 2, '#ffe15a')
 
 
-def board(art: HoldingCanvas, x: int, lesson: int) -> None:
+def board(art: StoryCanvas, x: int, lesson: int) -> None:
     """A chalkboard on an easel: the sign that school is in."""
     for lx in (x + 2, x + 17):
         art.box(lx, 36, 2, GROUND - 36, '#7a5030')
@@ -68,7 +68,7 @@ def board(art: HoldingCanvas, x: int, lesson: int) -> None:
         art.box(x + 8, 33, 5, 1, '#ffffff')
 
 
-def speech(art: HoldingCanvas, x: int, y: int, t: int, words: bool = True) -> None:
+def speech(art: StoryCanvas, x: int, y: int, t: int, words: bool = True) -> None:
     """A long chant, written out line by line; without words, just dots."""
     art.box(x, y, 23, 12, '#ffffff')
     art.box(x + 14, y + 12, 3, 2, '#ffffff')
@@ -82,7 +82,7 @@ def speech(art: HoldingCanvas, x: int, y: int, t: int, words: bool = True) -> No
             art.box(x + 5 + i * 5, y + 6, 3, 3, INK)
 
 
-def hat(art: HoldingCanvas, x: int, y: int) -> None:
+def hat(art: StoryCanvas, x: int, y: int) -> None:
     """The tutor's wide pointed hat."""
     art.box(x, y + 6, 19, 2, '#2e2a3e')
     for i, w in enumerate((3, 5, 7, 9, 11, 11)):
@@ -91,7 +91,7 @@ def hat(art: HoldingCanvas, x: int, y: int) -> None:
 
 
 def roxy(
-    art: HoldingCanvas,
+    art: StoryCanvas,
     x: int,
     feet: int,
     t: int,
@@ -136,7 +136,7 @@ def roxy(
         art.box(x + 14, feet - 16, 5, 3, SKIN)
 
 
-def grown_up(art: HoldingCanvas, x: int, feet: int, hair: str, cloth: str, long_hair: bool, mouth: int = 1) -> None:
+def grown_up(art: StoryCanvas, x: int, feet: int, hair: str, cloth: str, long_hair: bool, mouth: int = 1) -> None:
     """A parent, standing on `feet`."""
     top = feet - 30
     art.box(x + 3, feet - 3, 3, 3, '#5a3a22')
@@ -152,7 +152,7 @@ def grown_up(art: HoldingCanvas, x: int, feet: int, hair: str, cloth: str, long_
     art.box(x + 6, top + 11, 3, mouth, '#5a1a24')
 
 
-def tree(art: HoldingCanvas, fallen: int, heal: bool, t: int) -> None:
+def tree(art: StoryCanvas, fallen: int, heal: bool, t: int) -> None:
     """The mother's favourite tree, whole, falling or being healed."""
     art.box(124, 26, 6, GROUND - 26, '#6a4226')
     if fallen <= 0:
@@ -171,7 +171,7 @@ def tree(art: HoldingCanvas, fallen: int, heal: bool, t: int) -> None:
             star(art, 112 + (k * 11 + t * 3) % 34, 8 + (k * 7 + t * 2) % 30, '#8cff8c')
 
 
-def horse(art: HoldingCanvas, x: int, t: int, state: str = 'calm') -> None:
+def horse(art: StoryCanvas, x: int, t: int, state: str = 'calm') -> None:
     """The father's horse, facing left."""
     coat = '#3a3438' if state == 'zapped' else '#b07040'
     mane = '#1a1418' if state == 'zapped' else '#5a3418'
@@ -198,7 +198,7 @@ def horse(art: HoldingCanvas, x: int, t: int, state: str = 'calm') -> None:
             art.box(x, GROUND - 28, 4, 1, INK)
 
 
-def ball(art: HoldingCanvas, x: int, y: int, r: int) -> None:
+def ball(art: StoryCanvas, x: int, y: int, r: int) -> None:
     """A steady ball of water."""
     disc(art, x, y, r, '#2f7fd0')
     if r > 1:
@@ -207,13 +207,13 @@ def ball(art: HoldingCanvas, x: int, y: int, r: int) -> None:
         art.box(x - r // 2, y - r // 2, 2, 2, '#e8f8ff')
 
 
-def bolt(art: HoldingCanvas, x: int) -> None:
+def bolt(art: StoryCanvas, x: int) -> None:
     """One forked line of lightning, far off."""
     points = [(x, 8), (x - 4, 17), (x + 1, 19), (x - 5, 33)]
     art.pen.line(points, fill='#ffe14a', width=2)
 
 
-def jet(art: HoldingCanvas, x0: int, x1: int, t: int) -> None:
+def jet(art: StoryCanvas, x0: int, x1: int, t: int) -> None:
     """The water cannon: a thick, fast stream."""
     for x in range(x0, x1):
         wob = (x // 3 + t) % 2
@@ -224,7 +224,7 @@ def jet(art: HoldingCanvas, x0: int, x1: int, t: int) -> None:
     disc(art, x1, 33, 6 + t % 2, '#8cd0ff')
 
 
-def icicle(art: HoldingCanvas, x: int, top: int, size: int) -> None:
+def icicle(art: StoryCanvas, x: int, top: int, size: int) -> None:
     """A shard of ice, `size` pixels tall."""
     half = max(size // 4, 1)
     tip, base = top + size, top

@@ -16,10 +16,10 @@ from tools.features.interface.eris_parts import (
     GROUND,
     eris,
 )
-from tools.features.interface.holding_canvas import HEIGHT, WIDTH, HoldingCanvas
 from tools.features.interface.roxy_lessons_parts import (
     step,
 )
+from tools.features.interface.story_canvas import HEIGHT, WIDTH, StoryCanvas
 from tools.features.interface.water_ball_parts import (
     INK,
     SKIN,
@@ -32,7 +32,7 @@ from tools.features.interface.water_ball_parts import (
 )
 
 
-def meeting(art: HoldingCanvas, t: int) -> None:
+def meeting(art: StoryCanvas, t: int) -> None:
     """Level 1: he offers supper, and then he tries to smile."""
     wasteland(art, '#241c3c', '#7a3a2a', '#4a2430', '#5a2418')
     for x, y in ((20, 6), (52, 12), (86, 5), (118, 10), (142, 4)):
@@ -73,7 +73,7 @@ def meeting(art: HoldingCanvas, t: int) -> None:
         bang(art, 52, 8, '!')
 
 
-def joining(art: HoldingCanvas, t: int) -> None:
+def joining(art: StoryCanvas, t: int) -> None:
     """Level 2: the hood slips, and the guild is suddenly empty."""
     art.box(0, 0, WIDTH, HEIGHT, '#b88a5a')
     for y in (10, 22, 34):
@@ -114,7 +114,7 @@ def joining(art: HoldingCanvas, t: int) -> None:
         bang(art, 74, 2, '?')
 
 
-def lost_pet(art: HoldingCanvas, t: int) -> None:
+def lost_pet(art: StoryCanvas, t: int) -> None:
     """Level 3: three hunters, one very small quarry."""
     art.box(0, 0, WIDTH, HEIGHT, '#8fd0f4')
     for x, w, h, c in ((0, 40, 28, '#d8a878'), (40, 34, 20, '#c08a60'), (108, 44, 32, '#d8a878')):
@@ -159,7 +159,7 @@ def lost_pet(art: HoldingCanvas, t: int) -> None:
         bang(art, 56, 6, '!')
 
 
-def hunt(art: HoldingCanvas, t: int) -> None:
+def hunt(art: StoryCanvas, t: int) -> None:
     """Level 4: it is over before either of them has done anything."""
     wasteland(art, '#f09858', '#a85a30', '#7a3a38', '#7a3a20')
     disc(art, 70, 12, 6, '#ffe070')
@@ -217,10 +217,10 @@ def hunt(art: HoldingCanvas, t: int) -> None:
             disc(art, x, GROUND - 2, 3, '#d8a878')
 
 
-# One chapter of the journey for each stage of the holding.
+# One chapter of the journey for each stage of the story.
 LEVELS = (meeting, joining, lost_pet, hunt)
 
 
-def dead_end_story(art: HoldingCanvas, stage: int, frame: int) -> None:
+def dead_end_story(art: StoryCanvas, stage: int, frame: int) -> None:
     """One moving picture of the stage."""
     LEVELS[stage](art, frame)
