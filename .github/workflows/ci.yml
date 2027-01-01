@@ -42,11 +42,11 @@ jobs:
       - name: Format, lint, types and comments
         run: python .standards-hooks/pre_commit.py --all
 
+      - name: Build the generated files
+        run: python -m packwright build
+
       - name: Tests
         run: python -m unittest discover -s tests -t .
-
-      - name: Generated files are up to date
-        run: python -m tools.checks.verify
 
       - name: Check and package
         run: |

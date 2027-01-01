@@ -21,3 +21,34 @@ docs/design/build-tools/
 docs/design/scripts/
 # the unpadded source of the approved University, rebuilt by those scripts
 docs/design/drafts/templates/university.nbt
+
+# Written by `packwright build` from content/ and places/; never committed (see ai/project/exceptions.md).
+/pack/overrides/config/ftbquests
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_begaritt.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_below.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_buena.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_demon.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_dragons.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_forest.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_home.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_merchant.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_packs.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_quagmire.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_ranoa.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_roa.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_roads.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_styles.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_towns.png
+/pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_turning.png
+/pack/overrides/config/equivalent_access/economy
+/pack/overrides/config/equivalent_access/skills
+/pack/overrides/config/equivalent_access/rewards
+/pack/overrides/config/equivalent_access/chronicle
+/pack/overrides/config/equivalent_access/bestiary
+/pack/overrides/config/equivalent_access/compasses
+/pack/overrides/kubejs/assets/skill_icons
+/pack/overrides/kubejs/assets/minecraft/models
+/pack/overrides/kubejs/assets/minecraft/atlases
+/pack/overrides/config/steadings/landmarks
+/pack/overrides/config/steadings/templates
+/pack/overrides/config/steadings/loot_tables

@@ -7,7 +7,7 @@ Where this pack keeps its landmarks and what works on them. The rules are in [Bu
 | State | Folder |
 | --- | --- |
 | Still being designed | `docs/design/drafts/` |
-| Approved by the owner | `docs/design/places/<name>/`: template (`.nbt`), `landmark.json`, `loot/` |
+| Approved by the owner | `places/<name>/`: template (`.nbt`), `landmark.json`, `loot/` |
 
 ## Commands
 
@@ -20,7 +20,7 @@ Run from the pack folder. They come from [Packwright](https://github.com/Cubloom
 | `python -m packwright landmarks build [--check]` | Builds the places that have a `recipe.json` |
 | `python -m packwright landmarks check` | Anchor, flat edge, monster radius, chests, residents, replaceable blocks |
 | `python -m packwright landmarks rename <old> <new>` | Changes an id and ships; lists text still naming the old one |
-| `python -m packwright landmarks ship` | Copies every approved place into the pack; `tools.checks.verify` runs it |
+| `python -m packwright landmarks ship` | Copies every approved place into the pack; `packwright build` runs it |
 
 `rename` does not update `tools/core/constants/places.py` or the quest text: change what it lists, then regenerate.
 

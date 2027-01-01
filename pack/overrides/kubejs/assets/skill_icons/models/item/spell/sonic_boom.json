@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mushoku_tensei:gui/icon/spell/sonic_boom"
-  }
-}

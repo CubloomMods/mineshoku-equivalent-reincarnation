@@ -7,7 +7,7 @@ How places are stored, named, built and shipped. The other rule files are listed
 ## Files and names
 
 **BUILD-001 — One source for each place (MUST).**
-- An approved place lives in `docs/design/places/<id>/`: `landmark.json`, `<id>.nbt` and `loot/`.
+- An approved place lives in `places/<id>/`: `landmark.json`, `<id>.nbt` and `loot/`.
 - The copy in `pack/` is written by the ship command. Never edit it by hand (PACK-004).
 
 **BUILD-002 — One id, one name (MUST).**

@@ -21,7 +21,7 @@ Check the code with `ruff format tools tests`, `ruff check tools tests`, `mypy` 
 |---|---|---|
 | `core/constants/` | Paths and check settings. | |
 | (Packwright) | Store, check, build and ship the places; see [Landmark files and tools](../docs/design/landmark-tools.md). | `python -m packwright landmarks ...` |
-| `checks/` | Generated files are current; a release takes every mod from CurseForge. | `python -m tools.checks.verify`, `python -m tools.checks.check_release` |
+| `checks/` | A release takes every mod from CurseForge. | `python -m tools.checks.check_release` |
 | `testing/` | Scripted client run and its auto-stop script. | `bash tools/testing/run_client.sh <log> <seconds>` |
 
 `tests/` mirrors `tools/`. Checks that read the whole pack, not one module, are in `tests/content/`.

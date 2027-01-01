@@ -7,6 +7,6 @@ DATA = ROOT / 'data'
 OVERRIDES = ROOT / 'pack' / 'overrides'
 EA_CONFIG_DIR = OVERRIDES / 'config' / 'equivalent_access'
 # One folder per landmark.
-PLACES = ROOT / 'docs' / 'design' / 'places'
+PLACES = ROOT / 'places'
 QUEST_DIR = OVERRIDES / 'config' / 'ftbquests' / 'quests'
 QUEST_ART_DIR = OVERRIDES / 'kubejs' / 'assets' / 'kubejs' / 'textures' / 'gui' / 'quests'
