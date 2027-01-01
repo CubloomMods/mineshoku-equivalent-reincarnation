@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "directory",
+      "source": "gui/icon/spell",
+      "prefix": "gui/icon/spell/"
+    },
+    {
+      "type": "directory",
+      "source": "gui/icons/magic_schools",
+      "prefix": "gui/icons/magic_schools/"
+    }
+  ]
+}

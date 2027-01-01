@@ -1,0 +1,578 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/knowledge_book"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "skill_icons:item/spell/absolute_zero"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "skill_icons:item/spell/badigadi_sealing_barrier"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "skill_icons:item/spell/blast"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "skill_icons:item/spell/blizzard_storm"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "skill_icons:item/spell/bora_blast"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "skill_icons:item/spell/burning_place"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "skill_icons:item/spell/confinement_barrier"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "skill_icons:item/spell/cumulonimbus"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "skill_icons:item/spell/deep_mist"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "skill_icons:item/spell/detoxification"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 11
+      },
+      "model": "skill_icons:item/spell/detoxification_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "skill_icons:item/spell/detoxification_3"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "skill_icons:item/spell/detoxification_4"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 14
+      },
+      "model": "skill_icons:item/spell/detoxification_5"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 15
+      },
+      "model": "skill_icons:item/spell/detoxification_6"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 16
+      },
+      "model": "skill_icons:item/spell/detoxification_7"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 17
+      },
+      "model": "skill_icons:item/spell/disturb_magic"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 18
+      },
+      "model": "skill_icons:item/spell/dragon_gate"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 19
+      },
+      "model": "skill_icons:item/spell/dust_storm"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 20
+      },
+      "model": "skill_icons:item/spell/earth_fortress"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 21
+      },
+      "model": "skill_icons:item/spell/earth_hedgehog"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22
+      },
+      "model": "skill_icons:item/spell/earth_lance"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 23
+      },
+      "model": "skill_icons:item/spell/earth_pillar"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 24
+      },
+      "model": "skill_icons:item/spell/earth_wall"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 25
+      },
+      "model": "skill_icons:item/spell/electric"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 26
+      },
+      "model": "skill_icons:item/spell/ex_flame"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 27
+      },
+      "model": "skill_icons:item/spell/exodus_flame"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 28
+      },
+      "model": "skill_icons:item/spell/exorcistrate"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 29
+      },
+      "model": "skill_icons:item/spell/explosion"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 30
+      },
+      "model": "skill_icons:item/spell/fire_ball"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 31
+      },
+      "model": "skill_icons:item/spell/flame_pillar"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 32
+      },
+      "model": "skill_icons:item/spell/flame_slice"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 33
+      },
+      "model": "skill_icons:item/spell/flamethrower"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 34
+      },
+      "model": "skill_icons:item/spell/flash_over"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 35
+      },
+      "model": "skill_icons:item/spell/flood_flush"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 36
+      },
+      "model": "skill_icons:item/spell/frost_nova"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 37
+      },
+      "model": "skill_icons:item/spell/gravity_magic"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 38
+      },
+      "model": "skill_icons:item/spell/healing"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 39
+      },
+      "model": "skill_icons:item/spell/heat_hand"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 40
+      },
+      "model": "skill_icons:item/spell/heat_island"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 41
+      },
+      "model": "skill_icons:item/spell/howling"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 42
+      },
+      "model": "skill_icons:item/spell/hypnosis"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 43
+      },
+      "model": "skill_icons:item/spell/ice_blade"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 44
+      },
+      "model": "skill_icons:item/spell/ice_fortress"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 45
+      },
+      "model": "skill_icons:item/spell/ice_lance"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 46
+      },
+      "model": "skill_icons:item/spell/ice_pillar"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 47
+      },
+      "model": "skill_icons:item/spell/ice_smash"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 48
+      },
+      "model": "skill_icons:item/spell/icicle_break"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 49
+      },
+      "model": "skill_icons:item/spell/icicle_edge"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 50
+      },
+      "model": "skill_icons:item/spell/icicle_field"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 51
+      },
+      "model": "skill_icons:item/spell/lightning"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 52
+      },
+      "model": "skill_icons:item/spell/magic_shield"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 53
+      },
+      "model": "skill_icons:item/spell/magma_gush"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 54
+      },
+      "model": "skill_icons:item/spell/monster_summon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 55
+      },
+      "model": "skill_icons:item/spell/mud_rain"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 56
+      },
+      "model": "skill_icons:item/spell/nuclear_explosion"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 57
+      },
+      "model": "skill_icons:item/spell/otherworld_summon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 58
+      },
+      "model": "skill_icons:item/spell/physical_shield"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 59
+      },
+      "model": "skill_icons:item/spell/quagmire"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 60
+      },
+      "model": "skill_icons:item/spell/rock_bullet"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 61
+      },
+      "model": "skill_icons:item/spell/sand_cloud"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 62
+      },
+      "model": "skill_icons:item/spell/sandstorm"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 63
+      },
+      "model": "skill_icons:item/spell/shine_healing"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 64
+      },
+      "model": "skill_icons:item/spell/sonic_blast"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 65
+      },
+      "model": "skill_icons:item/spell/sonic_boom"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 66
+      },
+      "model": "skill_icons:item/spell/spirit_sealing_barrier"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 67
+      },
+      "model": "skill_icons:item/spell/spirit_summon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 68
+      },
+      "model": "skill_icons:item/spell/squall"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 69
+      },
+      "model": "skill_icons:item/spell/stone_cannon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 70
+      },
+      "model": "skill_icons:item/spell/summon_light_spirits"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 71
+      },
+      "model": "skill_icons:item/spell/teleportation"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 72
+      },
+      "model": "skill_icons:item/spell/time_travel"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 73
+      },
+      "model": "skill_icons:item/spell/tornado"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 74
+      },
+      "model": "skill_icons:item/spell/tornado_impact"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 75
+      },
+      "model": "skill_icons:item/spell/violent_storm"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 76
+      },
+      "model": "skill_icons:item/spell/water_arrow"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 77
+      },
+      "model": "skill_icons:item/spell/water_ball"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 78
+      },
+      "model": "skill_icons:item/spell/water_barrier"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 79
+      },
+      "model": "skill_icons:item/spell/water_cannon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 80
+      },
+      "model": "skill_icons:item/spell/water_shield"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 81
+      },
+      "model": "skill_icons:item/spell/water_splash"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 82
+      },
+      "model": "skill_icons:item/spell/waterfall"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 83
+      },
+      "model": "skill_icons:item/spell/wind_bind"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 84
+      },
+      "model": "skill_icons:item/spell/wind_blast"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 85
+      },
+      "model": "skill_icons:item/spell/wind_slice"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 86
+      },
+      "model": "skill_icons:item/spell/x_healing"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 87
+      },
+      "model": "skill_icons:item/school/barrier"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 88
+      },
+      "model": "skill_icons:item/school/detoxification"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 89
+      },
+      "model": "skill_icons:item/school/earth"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 90
+      },
+      "model": "skill_icons:item/school/fire"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 91
+      },
+      "model": "skill_icons:item/school/healing"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 92
+      },
+      "model": "skill_icons:item/school/summoning"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 93
+      },
+      "model": "skill_icons:item/school/unique"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 94
+      },
+      "model": "skill_icons:item/school/water"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 95
+      },
+      "model": "skill_icons:item/school/wind"
+    }
+  ]
+}
