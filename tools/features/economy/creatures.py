@@ -6,8 +6,6 @@ People and story characters cannot be summoned. The great ones count as bosses: 
 from packwright.integrations.equivalent_access.bestiary_creature import BestiaryCreature
 from packwright.integrations.equivalent_access.kill_milestone import KillMilestone
 
-from tools.features.economy.values import MOD
-
 # Coins, on the mod's scale where 10,000 is a gold coin.
 COMMON_MILESTONES = (KillMilestone('Hunter', 25, 5000), KillMilestone('Slayer', 100, 20000))
 STRONG_MILESTONES = (KillMilestone('Veteran Hunter', 20, 30000), KillMilestone('Veteran Slayer', 50, 80000))
@@ -28,6 +26,7 @@ COMMON = (
 STRONG = ('gigantic_jaw', 'succubus', 'executioner', 'wyvern', 'snow_drake')
 GREAT = ('red_dragon', 'blue_dragon', 'earth_dragon', 'snow_dragon', 'behemoth', 'fenris_wolf', 'elder_treant')
 
+MOD = 'mushoku_tensei'
 CREATURES = tuple(
     BestiaryCreature(f'{MOD}:{name}', milestones, boss)
     for names, milestones, boss in (

@@ -13,15 +13,23 @@ from tools.core.constants.paths import ROOT
 DEFAULT_GENERATORS = (
     (
         'packwright build',
-        ('pack/overrides/config/ftbquests', 'pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_*.png'),
+        (
+            'pack/overrides/config/ftbquests',
+            'pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_*.png',
+            'pack/overrides/config/equivalent_access/economy',
+            'pack/overrides/config/equivalent_access/skills',
+            'pack/overrides/kubejs/assets/skill_icons',
+            'pack/overrides/kubejs/assets/minecraft/models',
+            'pack/overrides/kubejs/assets/minecraft/atlases',
+        ),
     ),
     (
         'tools.features.economy.build',
         (
-            'pack/overrides/config/equivalent_access',
-            'pack/overrides/kubejs/assets/skill_icons',
-            'pack/overrides/kubejs/assets/minecraft/models',
-            'pack/overrides/kubejs/assets/minecraft/atlases',
+            'pack/overrides/config/equivalent_access/compasses',
+            'pack/overrides/config/equivalent_access/bestiary',
+            'pack/overrides/config/equivalent_access/chronicle',
+            'pack/overrides/config/equivalent_access/rewards',
         ),
     ),
     (

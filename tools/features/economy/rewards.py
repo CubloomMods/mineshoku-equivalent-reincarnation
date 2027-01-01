@@ -9,13 +9,13 @@ from pathlib import Path
 from packwright.integrations.equivalent_access import conditions
 from packwright.integrations.equivalent_access.reward import Reward
 from packwright.integrations.equivalent_access.rewards_file import rewards_file
+from packwright.integrations.mushoku_tensei.economy_content.magic_schools import taught
 from packwright.integrations.mushoku_tensei.native_rules import FactIds
 from packwright.integrations.mushoku_tensei.quest_content.story_book import StoryBook
 
 from tools.core.constants.paths import DATA, ROOT
-from tools.features.economy.magic import UNSOLD
-from tools.features.economy.values import MOD
 
+MOD = 'mushoku_tensei'
 KNOWLEDGE_SETS = {
     'tier_gold': ['minecraft:gold_ingot', 'minecraft:redstone', 'minecraft:lapis_lazuli', 'minecraft:quartz'],
     'tier_gems': ['minecraft:diamond', 'minecraft:emerald', 'minecraft:netherite_scrap'],
@@ -37,7 +37,8 @@ def gift(item: str) -> str:
 
 def rewards(data: Path = DATA) -> dict[str, object]:
     """The content of the pack's rewards file."""
-    spells = [s for s in json.loads((data / 'spells.json').read_text(encoding='utf-8')) if not UNSOLD.match(s['id'])]
+    schools = json.loads((ROOT / 'content' / 'economy' / 'schools.json').read_text(encoding='utf-8'))
+    spells = taught(schools, json.loads((data / 'spells.json').read_text(encoding='utf-8')))
     gifts = tuple(
         Reward(
             id,

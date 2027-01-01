@@ -1,0 +1,99 @@
+{
+  "component": "mushoku_tensei:gear",
+  "materialPrices": {
+    "copper": 75,
+    "bone": 100,
+    "iron": 200,
+    "steel": 200,
+    "black_iron": 200,
+    "magic_steel": 200,
+    "gold": 800,
+    "mithril": 1500,
+    "netherite": 10000,
+    "dragon_bone": 10000
+  },
+  "qualityTimes": {
+    "0": 0.5,
+    "1": 1,
+    "2": 1.25,
+    "3": 1.5,
+    "4": 2,
+    "5": 3,
+    "6": 4
+  },
+  "parts": {
+    "sword": [
+      2,
+      1,
+      1
+    ],
+    "greatsword": [
+      4,
+      1,
+      1
+    ],
+    "dagger": [
+      1,
+      1
+    ],
+    "spear": [
+      1,
+      1,
+      1
+    ],
+    "axe": [
+      3,
+      1
+    ],
+    "pickaxe": [
+      3,
+      1,
+      1
+    ],
+    "shovel": [
+      1,
+      1
+    ],
+    "hoe": [
+      2,
+      1
+    ],
+    "halberd": [
+      4,
+      1
+    ],
+    "scythe": [
+      3,
+      1,
+      1
+    ],
+    "war_hammer": [
+      5,
+      1
+    ],
+    "battleaxe": [
+      5,
+      1
+    ],
+    "excavator": [
+      3,
+      1
+    ],
+    "helmet": [
+      5,
+      1
+    ],
+    "chestplate": [
+      8,
+      1
+    ],
+    "leggings": [
+      7,
+      1
+    ],
+    "boots": [
+      4,
+      1
+    ]
+  }
+}

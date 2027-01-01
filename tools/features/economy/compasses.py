@@ -8,7 +8,8 @@ from packwright.integrations.equivalent_access.places_file import SHOWN, places_
 
 from tools.core.constants.paths import PLACES
 from tools.features.economy.places import LANDMARKS, MINESHOKU
-from tools.features.economy.values import MOD
+
+MOD = 'mushoku_tensei'
 
 
 def landmark(place: str, places: Path = PLACES) -> CompassPlace:
