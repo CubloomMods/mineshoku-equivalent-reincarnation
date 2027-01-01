@@ -52,10 +52,10 @@ def rewards(data: Path = DATA) -> dict[str, object]:
             ),
             Reward(
                 'ten_spells',
-                'Ten spells: a farm in Buena Village is yours.',
+                'Ten spells: your first water ball is yours.',
                 requires=learned(10),
                 knowledge='woods',
-                commands=[deed('buena_farm')],
+                commands=[deed('first_water_ball')],
             ),
             Reward(
                 'forty_spells',

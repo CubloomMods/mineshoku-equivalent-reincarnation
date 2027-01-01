@@ -23,8 +23,9 @@ What players get in each release.
 - Compasses to the eight landmarks and to Mineshoku's dungeons, lairs and villages.
 - Nine schools of magic on the Skills page; its Blade, Sea and Wild schools are gone.
 - Summoning Sigils for 22 Mineshoku monsters. People of the story cannot be summoned.
-- Six Estate holdings from the story, from Buena's farm to Zanoba's figurine workshop.
+- Six Estate holdings from the story, from a first water ball to Zanoba's figurine workshop.
 - A drawn picture for each holding that grows as you buy more.
+- The first water ball is a moving story told over four days.
 - Rewards for learning spells and saving coins.
 - Steadings 0.4.2. Worlds and servers with very large buildings load much faster.
 - The Sword God dojo replaces the Training Hall.

@@ -15,7 +15,7 @@ HOLDINGS = tuple(
     # Each draws its own scene, made by `features/interface/make_holding_scenes.py`.
     Holding(id, name, icon, cost, income, 'mineshoku:' + id, tiers=TIERS)
     for id, name, icon, cost, income in (
-        ('buena_farm', 'Buena Farm', 'minecraft:wheat', 130, 4),
+        ('first_water_ball', 'First Water Ball', 'minecraft:water_bucket', 130, 4),
         ('forest_lumber', 'Forest Lumber', 'minecraft:iron_axe', 480, 8),
         ('wind_port_boats', 'Wind Port Boats', 'minecraft:fishing_rod', 3000, 13),
         ('rapan_dig', 'Rapan Dig', 'minecraft:iron_pickaxe', 8000, 23),

@@ -106,7 +106,7 @@
     },
     {
       "id": "ten_spells",
-      "message": "Ten spells: a farm in Buena Village is yours.",
+      "message": "Ten spells: your first water ball is yours.",
       "requires": [
         {
           "known": "spells",
@@ -203,7 +203,7 @@
       ],
       "knowledge": "woods",
       "commands": [
-        "give %player% equivalent_access:holding_deed[equivalent_access:holding=\"buena_farm\"]"
+        "give %player% equivalent_access:holding_deed[equivalent_access:holding=\"first_water_ball\"]"
       ]
     },
     {

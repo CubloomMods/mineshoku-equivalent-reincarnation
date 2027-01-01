@@ -1,45 +1,16 @@
-"""The six holding scenes. `stage` 0 to 3 is how far the place has grown."""
+"""The scene of every holding. `stage` 0 to 3 is how far the place has grown."""
 
 from collections.abc import Callable
 
 from tools.features.interface.holding_canvas import GROUND, HEIGHT, WIDTH, HoldingCanvas
+from tools.features.interface.holding_scene import HoldingScene
+from tools.features.interface.water_ball_parts import FRAMES
+from tools.features.interface.water_ball_scene import water_ball
 
 
-def buena(art: HoldingCanvas, stage: int) -> None:
-    """A farm under the great tree of Buena Village."""
-    art.sky('#8ecaf0', '#bae0f7')
-    art.hills([(0, 34), (24, 30), (52, 33), (78, 22), (98, 20), (120, 31), (152, 29)], '#568a36')
-    art.box(0, GROUND - 6, WIDTH, HEIGHT, '#72ae4c')
-    # The great tree on the hill.
-    art.box(86, 14, 4, 11, '#6a4226')
-    art.box(76, 8, 24, 8, '#2f7d3a')
-    art.box(80, 4, 16, 5, '#3f9646')
-    art.box(72, 11, 8, 4, '#3f9646')
-    art.box(96, 10, 8, 5, '#3f9646')
-    art.house(8, 20, 14, '#e6d3a8', '#6a4226', '#8a4a2c', '#6e3820')
-    rows = [1, 2, 3, 3][stage]
-    for r in range(rows):
-        y = 38 + r * 4
-        x0, width = 34, [30, 42, 56, 68][stage]
-        art.box(x0, y, width, 3, '#7a5230')
-        for x in range(x0 + 1, x0 + width - 1, 3):
-            art.box(x, y - 2, 1, 3, '#e6c44a')
-            art.dot(x + 1, y - 2, '#c9a233')
-    art.person(29, '#3266a8')
-    if stage >= 1:
-        art.person(70, '#7a2f27', '#5a3a22')
-    if stage >= 2:
-        art.house(110, 20, 16, '#a83a2a', '#6a2418', '#4a2a1c', '#38201a', lit=False)
-        art.box(132, GROUND - 22, 8, 22, '#c9ced2')
-        art.box(132, GROUND - 24, 8, 2, '#8f979b')
-    if stage >= 3:
-        art.box(54, 20, 10, 16, '#c9c4b8')
-        art.roof(54, 15, 10, 5, '#8a4a2c', '#6e3820')
-        art.box(58, 9, 2, 25, '#f4f1e8')
-        art.box(47, 20, 24, 2, '#f4f1e8')
-        art.box(58, 20, 2, 2, '#3a2418')
-        for x in (100, 106):
-            art.box(x, 36, 5, 4, '#e6c44a')
+def still(paint: Callable[[HoldingCanvas, int], None]) -> HoldingScene:
+    """A scene that does not move."""
+    return HoldingScene(lambda art, stage, frame: paint(art, stage))
 
 
 def forest(art: HoldingCanvas, stage: int) -> None:
@@ -298,11 +269,12 @@ def zanoba(art: HoldingCanvas, stage: int) -> None:
 
 
 # Each holding's scene, by the holding's id.
-SCENES: dict[str, Callable[[HoldingCanvas, int], None]] = {
-    'buena_farm': buena,
-    'forest_lumber': forest,
-    'wind_port_boats': windport,
-    'rapan_dig': rapan,
-    'adventurer_guild': guild,
-    'zanoba_workshop': zanoba,
+SCENES: dict[str, HoldingScene] = {
+    # Three ticks a picture: a loop of a bit over five seconds.
+    'first_water_ball': HoldingScene(water_ball, FRAMES, 3),
+    'forest_lumber': still(forest),
+    'wind_port_boats': still(windport),
+    'rapan_dig': still(rapan),
+    'adventurer_guild': still(guild),
+    'zanoba_workshop': still(zanoba),
 }

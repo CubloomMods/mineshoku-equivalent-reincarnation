@@ -21,14 +21,14 @@
       "remove": true
     },
     {
-      "id": "buena_farm",
-      "name": "Buena Farm",
-      "icon": "minecraft:wheat",
+      "id": "first_water_ball",
+      "name": "First Water Ball",
+      "icon": "minecraft:water_bucket",
       "baseCost": 130,
       "incomePerMinute": 4,
       "costGrowth": 1.07,
       "maxOwned": 20,
-      "scene": "mineshoku:buena_farm",
+      "scene": "mineshoku:first_water_ball",
       "tiers": [
         {
           "at": 10,
