@@ -1,0 +1,24 @@
+{
+  "woods": [
+    "mushoku_tensei:duskpine_log",
+    "mushoku_tensei:elderoak_log",
+    "mushoku_tensei:frostwood_log",
+    "mushoku_tensei:giantwood_log",
+    "mushoku_tensei:palmwood_log",
+    "mushoku_tensei:saintwood_log",
+    "mushoku_tensei:skywood_log",
+    "mushoku_tensei:sunwood_log",
+    "mushoku_tensei:thornwood_log"
+  ],
+  "tier_gold": [
+    "minecraft:gold_ingot",
+    "minecraft:redstone",
+    "minecraft:lapis_lazuli",
+    "minecraft:quartz"
+  ],
+  "tier_gems": [
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:netherite_scrap"
+  ]
+}

@@ -1,4 +1,4 @@
-"""Writes the pack's Equivalent Access files: item values, compasses, schools, Bestiary and Estate.
+"""Writes the pack's Equivalent Access files: item values, compasses, schools, Bestiary, Estate and rewards.
 
 Run from the repository root:  python -m tools.features.economy.build
 """
@@ -15,6 +15,7 @@ from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.compasses import compasses
 from tools.features.economy.creatures import SUMMONABLE
 from tools.features.economy.estate import HOLDINGS, REPLACED
+from tools.features.economy.rewards import KNOWLEDGE_SETS, rewards
 from tools.features.economy.schools import schools
 from tools.features.economy.values import BOOK, ITEM_VALUES, MOD, SPELL_COMPONENT, SPELL_TOME, TOME_VALUES
 
@@ -48,6 +49,7 @@ def main() -> None:
     for folder, files in bestiary_files(MOD, SUMMONABLE).items():
         config_files.write(EA_CONFIG_DIR / 'bestiary' / folder, files)
     config_files.write(EA_CONFIG_DIR / 'estate', {'holdings.json': holdings_file(HOLDINGS, REPLACED)})
+    config_files.write(EA_CONFIG_DIR / 'rewards', {'rewards.json': rewards(), 'knowledge_sets.json': KNOWLEDGE_SETS})
     entries = content['values']
     assert isinstance(entries, dict)
     print(f'{len(entries)} item values')
