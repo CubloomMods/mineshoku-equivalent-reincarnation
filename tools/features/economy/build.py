@@ -1,4 +1,4 @@
-"""Writes the pack's Equivalent Access files: item values and compasses.
+"""Writes the pack's Equivalent Access files: item values, compasses and schools.
 
 Run from the repository root:  python -m tools.features.economy.build
 """
@@ -11,6 +11,7 @@ from packwright.integrations.equivalent_access.values_file import VariantPrices,
 
 from tools.core.constants.paths import DATA, EA_CONFIG_DIR
 from tools.features.economy.compasses import compasses
+from tools.features.economy.schools import schools
 from tools.features.economy.values import BOOK, ITEM_VALUES, MOD, SPELL_COMPONENT, SPELL_TOME, TOME_VALUES
 
 
@@ -39,6 +40,7 @@ def main() -> None:
     content = values()
     config_files.write(EA_CONFIG_DIR / 'economy' / 'values', {'mineshoku.json': content})
     config_files.write(EA_CONFIG_DIR / 'compasses', {'places.json': compasses()})
+    config_files.write(EA_CONFIG_DIR / 'skills', schools())
     entries = content['values']
     assert isinstance(entries, dict)
     print(f'{len(entries)} item values')

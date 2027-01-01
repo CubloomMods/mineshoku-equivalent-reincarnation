@@ -21,6 +21,7 @@ What players get in each release.
 - Equivalent Access 0.2.1, with coins. Start a new world.
 - Mineshoku materials and spell tomes sell for coins. A sold tome cannot be bought back.
 - Compasses to the eight landmarks and to Mineshoku's dungeons, lairs and villages.
+- Nine schools of magic on the Skills page; its Blade, Sea and Wild schools are gone.
 - Steadings 0.4.2. Worlds and servers with very large buildings load much faster.
 - The Sword God dojo replaces the Training Hall.
 - An install kept from 0.1.0 must delete `config/cristellib/mushoku_tensei/` to find artificer workshops.
