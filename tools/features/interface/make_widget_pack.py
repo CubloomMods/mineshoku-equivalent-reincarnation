@@ -26,6 +26,9 @@ def main() -> None:
     NIGHT_L = (44, 32, 22, 255)
     DISABLED = (74, 59, 44, 255)
     DISABLED_O = (50, 40, 30, 255)
+    # The wood of the Codex's buttons, and the same under the pointer.
+    ROLLER = (104, 72, 40)
+    ROLLER_LIT = (132, 92, 50)
 
     def save(img: Image.Image, rel: str, meta: dict | None = None) -> None:
         """Writes one button image, with how Minecraft should stretch it."""
@@ -54,9 +57,9 @@ def main() -> None:
         return im
 
     # ---------------- buttons ----------------
-    save(block(200, 20, (112, 79, 44), (92, 62, 32), OUTLINE, WOOD_L, WOOD_D), 'widget/button', nine(200, 20, 3))
+    save(block(200, 20, ROLLER, ROLLER, OUTLINE, GOLD, GOLD), 'widget/button', nine(200, 20, 3))
     save(
-        block(200, 20, (140, 98, 54), (118, 80, 42), GOLD_B, GOLD_B, GOLD),
+        block(200, 20, ROLLER_LIT, ROLLER_LIT, GOLD_B, GOLD_B, GOLD_B),
         'widget/button_highlighted',
         nine(200, 20, 3),
     )
@@ -67,13 +70,13 @@ def main() -> None:
     )
 
     # ---------------- sliders ----------------
-    track = block(200, 20, NIGHT, NIGHT_L, OUTLINE, (60, 44, 30, 255), (20, 14, 10, 255))
+    track = block(200, 20, NIGHT, NIGHT_L, OUTLINE, GOLD, GOLD)
     save(track, 'widget/slider', nine(200, 20, 1))
     tr_h = block(200, 20, NIGHT, NIGHT_L, GOLD, (60, 44, 30, 255), (20, 14, 10, 255))
     save(tr_h, 'widget/slider_highlighted', nine(200, 20, 1))
     handle_border = {'left': 2, 'top': 2, 'right': 2, 'bottom': 3}
     save(
-        block(8, 20, (150, 106, 56), (112, 76, 40), OUTLINE, GOLD_B, WOOD_D),
+        block(8, 20, GOLD, GOLD, OUTLINE, GOLD_B, GOLD),
         'widget/slider_handle',
         nine(8, 20, handle_border),
     )
