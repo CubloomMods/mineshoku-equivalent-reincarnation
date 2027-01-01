@@ -57,6 +57,19 @@ def mineshoku(place: str) -> CompassPlace:
     )
 
 
+# The pictures of the page's headings and of Mineshoku in the picker; the mod draws a map or a letter otherwise.
+ICONS = {
+    'categories': {
+        'landmarks': MOD + ':crimson_katana',
+        'dungeons': MOD + ':lesser_magic_stone',
+        'lairs': MOD + ':red_dragon_heartstone',
+        'ruins': 'minecraft:mossy_cobblestone',
+    },
+    'sources': {MOD: MOD + ':mana_crystal'},
+}
+
+
 def compasses() -> dict[str, object]:
     """The content of the pack's compass file."""
-    return places_file(tuple([landmark(place) for place in LANDMARKS] + [mineshoku(place) for place in MINESHOKU]))
+    places = tuple([landmark(place) for place in LANDMARKS] + [mineshoku(place) for place in MINESHOKU])
+    return places_file(places) | {'icons': ICONS}

@@ -431,5 +431,16 @@
         "minecraft:overworld"
       ]
     }
-  ]
+  ],
+  "icons": {
+    "categories": {
+      "landmarks": "mushoku_tensei:crimson_katana",
+      "dungeons": "mushoku_tensei:lesser_magic_stone",
+      "lairs": "mushoku_tensei:red_dragon_heartstone",
+      "ruins": "minecraft:mossy_cobblestone"
+    },
+    "sources": {
+      "mushoku_tensei": "mushoku_tensei:mana_crystal"
+    }
+  }
 }
