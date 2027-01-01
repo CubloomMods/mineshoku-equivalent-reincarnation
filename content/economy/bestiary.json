@@ -1,0 +1,78 @@
+{
+  "mod": "mushoku_tensei",
+  "groups": [
+    {
+      "creatures": [
+        "mushoku_tensei:goblin",
+        "mushoku_tensei:acid_wolf",
+        "mushoku_tensei:assault_dog",
+        "mushoku_tensei:pax_coyote",
+        "mushoku_tensei:terminate_boar",
+        "mushoku_tensei:wing_goat",
+        "mushoku_tensei:giant_tortoise",
+        "mushoku_tensei:luster_grizzly",
+        "mushoku_tensei:almond_anaconda",
+        "mushoku_tensei:twin_death_scorpion"
+      ],
+      "boss": false,
+      "milestones": [
+        {
+          "name": "Hunter",
+          "kills": 25,
+          "coins": 5000
+        },
+        {
+          "name": "Slayer",
+          "kills": 100,
+          "coins": 20000
+        }
+      ]
+    },
+    {
+      "creatures": [
+        "mushoku_tensei:gigantic_jaw",
+        "mushoku_tensei:succubus",
+        "mushoku_tensei:executioner",
+        "mushoku_tensei:wyvern",
+        "mushoku_tensei:snow_drake"
+      ],
+      "boss": false,
+      "milestones": [
+        {
+          "name": "Veteran Hunter",
+          "kills": 20,
+          "coins": 30000
+        },
+        {
+          "name": "Veteran Slayer",
+          "kills": 50,
+          "coins": 80000
+        }
+      ]
+    },
+    {
+      "creatures": [
+        "mushoku_tensei:red_dragon",
+        "mushoku_tensei:blue_dragon",
+        "mushoku_tensei:earth_dragon",
+        "mushoku_tensei:snow_dragon",
+        "mushoku_tensei:behemoth",
+        "mushoku_tensei:fenris_wolf",
+        "mushoku_tensei:elder_treant"
+      ],
+      "boss": true,
+      "milestones": [
+        {
+          "name": "Champion",
+          "kills": 5,
+          "coins": 100000
+        },
+        {
+          "name": "Legend",
+          "kills": 10,
+          "coins": 300000
+        }
+      ]
+    }
+  ]
+}

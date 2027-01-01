@@ -1,9 +1,13 @@
+import json
 import unittest
 
+from packwright.integrations.mushoku_tensei.economy_content.story_list import stories
 from PIL import Image
 
-from tools.features.economy.chronicle import STORIES
+from tools.core.constants.paths import ROOT
 from tools.features.interface.make_story_scenes import FOLDER, SCENES, STAGES, animation, picture
+
+STORIES = stories(json.loads((ROOT / 'content' / 'economy' / 'chronicle.json').read_text(encoding='utf-8')))
 
 
 class MakeStoryScenesTests(unittest.TestCase):

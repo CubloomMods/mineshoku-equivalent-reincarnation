@@ -1,0 +1,66 @@
+{
+  "removed": [
+    "farm",
+    "lumber_camp",
+    "fishery",
+    "iron_mine",
+    "trading_post"
+  ],
+  "scenes": "mineshoku",
+  "tiers": [
+    [
+      10,
+      25,
+      240
+    ],
+    [
+      20,
+      25,
+      360
+    ]
+  ],
+  "stories": [
+    {
+      "id": "first_water_ball",
+      "name": "First Water Ball",
+      "icon": "minecraft:water_bucket",
+      "cost": 130,
+      "income": 4
+    },
+    {
+      "id": "roxy_lessons",
+      "name": "Roxy's Lessons",
+      "icon": "minecraft:book",
+      "cost": 480,
+      "income": 8
+    },
+    {
+      "id": "sylphie_tree",
+      "name": "Sylphie's Tree",
+      "icon": "minecraft:oak_sapling",
+      "cost": 3000,
+      "income": 13
+    },
+    {
+      "id": "tutoring_eris",
+      "name": "Tutoring Eris",
+      "icon": "minecraft:candle",
+      "cost": 8000,
+      "income": 23
+    },
+    {
+      "id": "dead_end",
+      "name": "Dead End",
+      "icon": "minecraft:trident",
+      "cost": 20000,
+      "income": 40
+    },
+    {
+      "id": "zanoba_workshop",
+      "name": "Zanoba Figurines",
+      "icon": "minecraft:armor_stand",
+      "cost": 50000,
+      "income": 70
+    }
+  ]
+}

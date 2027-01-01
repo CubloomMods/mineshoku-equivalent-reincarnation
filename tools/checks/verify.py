@@ -18,18 +18,13 @@ DEFAULT_GENERATORS = (
             'pack/overrides/kubejs/assets/kubejs/textures/gui/quests/bg_*.png',
             'pack/overrides/config/equivalent_access/economy',
             'pack/overrides/config/equivalent_access/skills',
+            'pack/overrides/config/equivalent_access/rewards',
+            'pack/overrides/config/equivalent_access/chronicle',
+            'pack/overrides/config/equivalent_access/bestiary',
+            'pack/overrides/config/equivalent_access/compasses',
             'pack/overrides/kubejs/assets/skill_icons',
             'pack/overrides/kubejs/assets/minecraft/models',
             'pack/overrides/kubejs/assets/minecraft/atlases',
-        ),
-    ),
-    (
-        'tools.features.economy.build',
-        (
-            'pack/overrides/config/equivalent_access/compasses',
-            'pack/overrides/config/equivalent_access/bestiary',
-            'pack/overrides/config/equivalent_access/chronicle',
-            'pack/overrides/config/equivalent_access/rewards',
         ),
     ),
     (

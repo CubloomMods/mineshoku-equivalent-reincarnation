@@ -1,0 +1,55 @@
+{
+  "gifts": [
+    {
+      "id": "first_spell",
+      "rank": "",
+      "item": "mushoku_tensei:mage_staff",
+      "message": "Your first spell. A teacher's first gift: a staff."
+    },
+    {
+      "id": "saint_spell",
+      "rank": "saint",
+      "item": "mushoku_tensei:high_magic_stone",
+      "message": "A Saint spell. A mana stone to match it."
+    },
+    {
+      "id": "king_spell",
+      "rank": "king",
+      "item": "mushoku_tensei:sage_staff",
+      "message": "A King spell. A staff worthy of it."
+    },
+    {
+      "id": "god_spell",
+      "rank": "god",
+      "item": "mushoku_tensei:archmage_staff",
+      "message": "A God spell. The staff of an archmage."
+    }
+  ],
+  "savings": [
+    {
+      "id": "merchant",
+      "message": "Fifty gold saved: the Codex now knows gold and its kin.",
+      "coins": 500000,
+      "knowledge": "tier_gold"
+    },
+    {
+      "id": "noble",
+      "message": "A fortune: the Codex now knows gems.",
+      "coins": 5000000,
+      "knowledge": "tier_gems"
+    }
+  ],
+  "knowledgeSets": {
+    "tier_gold": [
+      "minecraft:gold_ingot",
+      "minecraft:redstone",
+      "minecraft:lapis_lazuli",
+      "minecraft:quartz"
+    ],
+    "tier_gems": [
+      "minecraft:diamond",
+      "minecraft:emerald",
+      "minecraft:netherite_scrap"
+    ]
+  }
+}
