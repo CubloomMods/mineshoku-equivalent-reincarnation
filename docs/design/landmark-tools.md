@@ -1,6 +1,7 @@
 # Landmark files and tools
 
-Where this pack keeps its landmarks and what works on them. The rules are in [Building standards](building-standards.md).
+Where this pack keeps its landmarks and what works on them. The rules are the shared [design](../../ai/standards/domains/minecraft-structures/design.md), [method](../../ai/standards/domains/minecraft-structures/method.md), [generation](../../ai/standards/domains/minecraft-structures/generation.md) and
+[building](../../ai/standards/domains/minecraft-structures/building.md) rules.
 
 ## Where a place's files live
 
@@ -8,6 +9,16 @@ Where this pack keeps its landmarks and what works on them. The rules are in [Bu
 | --- | --- |
 | Still being designed | `docs/design/drafts/` |
 | Approved by the owner | `places/<name>/`: template (`.nbt`), `landmark.json`, `loot/` |
+
+## How the rules apply here
+
+| Rule | In this pack |
+| --- | --- |
+| LAND-023 | Mushoku Tensei refuses a `surface_structures` place near a rarer structure; `/steadings check` cannot see that |
+| LAND-024 | Set `noMonsterSpawns` to 16 in the place's definition |
+| LAND-021 | Building files are read when a world opens |
+| BUILD-001 | `packwright build` writes the copy the pack ships into `pack/` |
+| BUILD-003 | The shared tool is Packwright; its settings are `landmarks` in `packwright.json` |
 
 ## Commands
 
