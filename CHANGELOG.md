@@ -53,7 +53,6 @@ What players get in each release.
 ### Removed
 
 - ProjectE, Project Expansion and the EMC economy.
-- The quest book, until quests are rewritten.
 - FancyMenu, Drippy Loading Screen, Konkrete and Melody.
 
 ## 0.1.0 - 2026-12-24
