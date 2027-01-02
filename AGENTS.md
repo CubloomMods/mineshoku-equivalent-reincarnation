@@ -8,7 +8,7 @@ Read the rules before changing files. Existing code is not a reason to break a r
 
 Synced from [engineering-standards](https://github.com/Soneka96/engineering-standards). Never edit `ai/standards/` by hand.
 
-The full list for this pack is the [Minecraft modpack profile](ai/standards/profiles/minecraft-modpack.md).
+The full lists for this pack are the [Minecraft modpack](ai/standards/profiles/minecraft-modpack.md) and [Minecraft structures](ai/standards/profiles/minecraft-structures.md) profiles.
 
 | When you | Read |
 | --- | --- |
@@ -20,6 +20,7 @@ The full list for this pack is the [Minecraft modpack profile](ai/standards/prof
 | Review a change | [Review](ai/standards/generic/review.md) |
 | Answer the owner | [Answers](ai/standards/generic/answers.md) |
 | Write docs or the changelog | [Documentation](ai/standards/generic/documentation.md) |
+| Add or change a rule | [Writing rules](ai/standards/generic/writing-rules.md) |
 
 ## This project
 

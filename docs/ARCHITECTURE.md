@@ -2,6 +2,14 @@
 
 The pack is built from three repositories (see the README). This document covers this one.
 
+## Features
+
+| Feature | What it is |
+| --- | --- |
+| Economy | Prices, magic schools, compasses and rewards, in `content/economy/` |
+| Quests | The quest book, in `content/quests/` |
+| Places | The landmarks, in `places/` |
+
 ## Layers
 | Layer | Where | Notes |
 |---|---|---|

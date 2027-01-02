@@ -20,3 +20,4 @@ Every task of the pack, its status and its pull requests. An ID is never reused.
 | [0016](tasks/0016.md) | Quick-to-read spell panel | Done | [#15](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/15) |
 | [0017](tasks/0017.md) | Fair prices for forged gear | Done | [#15](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/15) |
 | [0018](tasks/0018.md) | Readable titles for place quests | Done | [#15](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/15) |
+| [0019](tasks/0019.md) | Follow the updated shared standards | In progress | [#15](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/15) |
