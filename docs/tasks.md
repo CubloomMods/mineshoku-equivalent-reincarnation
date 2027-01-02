@@ -19,3 +19,4 @@ Every task of the pack, its status and its pull requests. An ID is never reused.
 | [0015](tasks/0015.md) | Start the pack from flavour files | Done | |
 | [0016](tasks/0016.md) | Quick-to-read spell panel | Done | |
 | [0017](tasks/0017.md) | Fair prices for forged gear | Done | |
+| [0018](tasks/0018.md) | Readable titles for place quests | In review | |
