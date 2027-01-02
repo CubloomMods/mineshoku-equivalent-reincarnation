@@ -25,7 +25,7 @@ What players get in each release.
 - Menu buttons and sliders have gold rims, matching the Codex.
 - Selling pays the full buy price, up from 75%.
 - Controls can be searched by name or key, with the Controlling mod.
-- Elementary magic is five times cheaper: 10 silver to open a school and 10 silver a spell. A found Elementary spell tome sells for 10 silver.
+- Elementary magic is five times cheaper: schools, spells and found spell tomes are 10 silver.
 - Forged weapons, tools and armour can be sold, priced by their material and quality. They cannot be bought back.
 - The compass page has pictures for its headings and for Mineshoku.
 - Each place in the compass list has its own compass face.
