@@ -47,10 +47,12 @@ def write_dumps(found: dict[str, list], data: Path) -> None:
 
 
 def spell_names(jar: Path) -> dict[str, str]:
-    """Every spell's English name, from the mod's language file."""
+    """Every spell's English name, description and chant, from the mod's language file."""
     with zipfile.ZipFile(jar) as z:
         lang = json.loads(z.read('assets/mushoku_tensei/lang/en_us.json'))
-    return {key: value for key, value in lang.items() if SPELL_NAME.match(key)}
+    return {
+        key: value for key, value in lang.items() if SPELL_NAME.match(key.removesuffix('.desc').removesuffix('.chant'))
+    }
 
 
 def main() -> None:

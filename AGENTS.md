@@ -8,7 +8,7 @@ Read the rules before changing files. Existing code is not a reason to break a r
 
 Synced from [engineering-standards](https://github.com/Soneka96/engineering-standards). Never edit `ai/standards/` by hand.
 
-The full list for this pack is the [Minecraft modpack profile](ai/standards/profiles/minecraft-modpack.md).
+The full lists for this pack are the [Minecraft modpack](ai/standards/profiles/minecraft-modpack.md) and [Minecraft structures](ai/standards/profiles/minecraft-structures.md) profiles.
 
 | When you | Read |
 | --- | --- |
@@ -20,9 +20,10 @@ The full list for this pack is the [Minecraft modpack profile](ai/standards/prof
 | Review a change | [Review](ai/standards/generic/review.md) |
 | Answer the owner | [Answers](ai/standards/generic/answers.md) |
 | Write docs or the changelog | [Documentation](ai/standards/generic/documentation.md) |
+| Add or change a rule | [Writing rules](ai/standards/generic/writing-rules.md) |
 
 ## This project
 
 - [Project rules](ai/project/rules.md) and [exceptions](ai/project/exceptions.md).
-- Before analysing, designing or changing a place or building, read [Building standards](docs/design/building-standards.md) and [Landmark files and tools](docs/design/landmark-tools.md).
+- Before analysing, designing or changing a place or building, read the [structure rules](ai/standards/profiles/minecraft-structures.md) and [Landmark files and tools](docs/design/landmark-tools.md).
 - [Architecture](docs/ARCHITECTURE.md), [Tools](tools/README.md), [Tasks](docs/tasks.md).

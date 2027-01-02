@@ -1,0 +1,362 @@
+{
+ "magic_shield": [
+  ["minecraft:shield", "Shell of §1light§r on you or an ally"],
+  ["minecraft:amethyst_shard", "Soaks up §5spells§r until it breaks"]
+ ],
+ "badigadi_sealing_barrier": [
+  ["minecraft:end_crystal", "Made to seal a §4Demon God§r"],
+  ["minecraft:chain", "The sealed §5can't move or cast§r"],
+  ["minecraft:shield", "And can't be harmed"]
+ ],
+ "physical_shield": [
+  ["minecraft:shield", "Shell of §1light§r on you or an ally"],
+  ["minecraft:iron_sword", "Soaks up §4blades and arrows§r"]
+ ],
+ "confinement_barrier": [
+  ["minecraft:ender_eye", "Cages the creature you look at"],
+  ["minecraft:chain", "It §5can't move or cast§r"]
+ ],
+ "spirit_sealing_barrier": [
+  ["minecraft:beacon", "A dome the §5undead§r can't leave"],
+  ["minecraft:glowstone_dust", "Its light slowly §4burns them§r"]
+ ],
+ "detoxification": [
+  ["minecraft:milk_bucket", "Clears §2poison and harm§r"],
+  ["minecraft:ender_eye", "On you or who you look at"]
+ ],
+ "detoxification_2": [
+  ["minecraft:milk_bucket", "Lifts §2stronger poisons§r"],
+  ["minecraft:glistering_melon_slice", "Heals the body's ailments more"]
+ ],
+ "detoxification_3": [
+  ["minecraft:milk_bucket", "Lifts §2strong poisons§r"],
+  ["minecraft:shield", "§1Wards§r off new ones for a while"]
+ ],
+ "detoxification_4": [
+  ["minecraft:milk_bucket", "Lifts §2very strong poisons§r"],
+  ["minecraft:shield", "§1Wards§r for longer"]
+ ],
+ "detoxification_5": [
+  ["minecraft:milk_bucket", "Cleanses target and §2all allies§r"],
+  ["minecraft:shield", "§1Wards§r them all"]
+ ],
+ "detoxification_6": [
+  ["minecraft:milk_bucket", "Cleanses §2almost any poison§r"],
+  ["minecraft:golden_apple", "Target and all allies"],
+  ["minecraft:shield", "§1Long ward§r"]
+ ],
+ "detoxification_7": [
+  ["minecraft:nether_star", "§2Cures anything§r"],
+  ["minecraft:golden_apple", "Target and all allies"],
+  ["minecraft:shield", "§1Long ward§r"]
+ ],
+ "dust_storm": [
+  ["minecraft:sand", "A great dust storm §5drifts on§r"],
+  ["minecraft:ink_sac", "§5Blinds§r and §4scours§r"]
+ ],
+ "earth_fortress": [
+  ["minecraft:stone_bricks", "A §1stone dome§r closes over you"],
+  ["minecraft:oak_door", "Doorway where you face"]
+ ],
+ "earth_hedgehog": [
+  ["minecraft:pointed_dripstone", "A field of §4earth spikes§r"],
+  ["minecraft:target", "Around where you look"]
+ ],
+ "rock_bullet": [
+  ["minecraft:cobblestone", "A fast §4shot of stone§r"],
+  ["minecraft:piston", "§5Knocks back§r"]
+ ],
+ "earth_lance": [
+  ["minecraft:pointed_dripstone", "A §4spike§r bursts up under the target"],
+  ["minecraft:feather", "§5Lifts§r them"]
+ ],
+ "earth_pillar": [
+  ["minecraft:cobblestone", "Drops a §4great boulder§r"],
+  ["minecraft:tnt", "Crushes and §4craters§r"]
+ ],
+ "earth_wall": [
+  ["minecraft:stone", "A §1wall of stone§r rises in front"]
+ ],
+ "mud_rain": [
+  ["minecraft:mud", "§4Heavy mud rain§r on an area"],
+  ["minecraft:ink_sac", "§5Blinds and slows§r"]
+ ],
+ "quagmire": [
+  ["minecraft:mud", "Ground turns to §4deep swamp§r"],
+  ["minecraft:cobweb", "§5Slows§r, no jumping out"],
+  ["minecraft:experience_bottle", "More mana: wider, longer"]
+ ],
+ "sand_cloud": [
+  ["minecraft:sand", "A §4choking cloud§r where you look"],
+  ["minecraft:ink_sac", "§5Blinds, slows, weakens§r"]
+ ],
+ "stone_cannon": [
+  ["minecraft:cobblestone", "§4Hardened shell§r, very fast"],
+  ["minecraft:piston", "§5Hurls targets back§r"],
+  ["minecraft:experience_bottle", "Hold: bigger, deadlier"]
+ ],
+ "sandstorm": [
+  ["minecraft:sand", "A real §4sandstorm§r rises"],
+  ["minecraft:feather", "Sneak-cast to §1still§r one"]
+ ],
+ "exodus_flame": [
+  ["minecraft:fire_charge", "One great, slow §4fire sphere§r"],
+  ["minecraft:tnt", "§4Huge explosion§r"]
+ ],
+ "magma_gush": [
+  ["minecraft:lava_bucket", "A §4fountain of magma§r erupts"],
+  ["minecraft:magma_block", "Leaves the ground seething"]
+ ],
+ "fire_ball": [
+  ["minecraft:fire_charge", "A blazing sphere, §420 blocks§r"],
+  ["minecraft:flint_and_steel", "§4Sets alight§r"],
+  ["minecraft:experience_bottle", "More mana: bigger, hotter"]
+ ],
+ "heat_hand": [
+  ["minecraft:blaze_powder", "Your hits §4set alight§r"],
+  ["minecraft:snowball", "§1Cold§r can't touch you"]
+ ],
+ "burning_place": [
+  ["minecraft:blaze_rod", "A §4ring of flame§r circles you"],
+  ["minecraft:piston", "§5Throws back§r who comes near"]
+ ],
+ "ex_flame": [
+  ["minecraft:fire_charge", "A far bigger §4fireball§r"],
+  ["minecraft:experience_bottle", "Hold to swell it further"]
+ ],
+ "explosion": [
+  ["minecraft:tnt", "Where you look §4blows up§r"]
+ ],
+ "flame_pillar": [
+  ["minecraft:blaze_rod", "A §4pillar of fire§r erupts"],
+  ["minecraft:flint_and_steel", "Burns all it catches"]
+ ],
+ "flame_slice": [
+  ["minecraft:golden_sword", "A §4crescent of fire§r"],
+  ["minecraft:flint_and_steel", "Cuts and §4sets alight§r"]
+ ],
+ "flamethrower": [
+  ["minecraft:blaze_powder", "A §4cone of fire§r"],
+  ["minecraft:clock", "As long as you hold"]
+ ],
+ "heat_island": [
+  ["minecraft:magma_block", "An area turns §4searing§r"],
+  ["minecraft:ice", "§1Ice and snow§r melt"],
+  ["minecraft:clock", "Lingering §5sickens§r"]
+ ],
+ "flash_over": [
+  ["minecraft:flint_and_steel", "A wide area §4catches fire§r at once"]
+ ],
+ "shine_healing": [
+  ["minecraft:golden_apple", "§2Very large heal§r"],
+  ["minecraft:glistering_melon_slice", "Strong §2regeneration§r"],
+  ["minecraft:ender_eye", "You or an ally"]
+ ],
+ "exorcistrate": [
+  ["minecraft:glowstone_dust", "A bolt of §1white light§r"],
+  ["minecraft:bone", "§4Triple harm§r to undead"]
+ ],
+ "healing": [
+  ["minecraft:apple", "§2Heals§r you or who you look at"],
+  ["minecraft:experience_bottle", "More mana: more healing"],
+  ["minecraft:paper", "Needs a short chant"]
+ ],
+ "x_healing": [
+  ["minecraft:golden_apple", "§2Large heal§r, deadly wounds"],
+  ["minecraft:glistering_melon_slice", "Then §2regeneration§r"],
+  ["minecraft:paper", "Needs a short chant"]
+ ],
+ "spirit_summon": [
+  ["minecraft:amethyst_shard", "§5Spirits§r fly at your side"],
+  ["minecraft:arrow", "Shoot §1light§r at enemies"]
+ ],
+ "summon_light_spirits": [
+  ["minecraft:glowstone_dust", "Little §1spirits of light§r"],
+  ["minecraft:lantern", "Light the dark for you"]
+ ],
+ "monster_summon": [
+  ["minecraft:bone", "§4Real monsters§r fight for you"],
+  ["minecraft:experience_bottle", "More mana: stronger kinds"],
+  ["minecraft:shield", "Never harm you or allies"]
+ ],
+ "otherworld_summon": [
+  ["minecraft:ender_eye", "A gate to §5another world§r"],
+  ["minecraft:chest", "Something falls through"]
+ ],
+ "dragon_gate": [
+  ["minecraft:end_crystal", "A gate §5swallows spells§r"],
+  ["minecraft:experience_bottle", "Drains §1mana§r and §4Battle Aura§r"]
+ ],
+ "disturb_magic": [
+  ["minecraft:shears", "§5Tears apart§r others' spells"],
+  ["minecraft:target", "Near where you look"]
+ ],
+ "howling": [
+  ["minecraft:goat_horn", "A roar that §5stuns§r all round"],
+  ["minecraft:bone", "Beastfolk: §5further, longer§r"]
+ ],
+ "nuclear_explosion": [
+  ["minecraft:tnt", "§4Annihilates§r where you look"],
+  ["minecraft:experience_bottle", "As far as your mana allows"]
+ ],
+ "time_travel": [
+  ["minecraft:clock", "§5Back in time§r a few seconds"],
+  ["minecraft:compass", "Where and how you were"]
+ ],
+ "hypnosis": [
+  ["minecraft:ender_eye", "Target falls §5fast asleep§r"],
+  ["minecraft:apple", "Wakes if hurt"]
+ ],
+ "gravity_magic": [
+  ["minecraft:anvil", "§4Crushes§r all round a creature"],
+  ["minecraft:feather", "No target: you can §1fly§r"]
+ ],
+ "teleportation": [
+  ["minecraft:ender_pearl", "Carries you where you look"],
+  ["minecraft:compass", "Sneak-cast: draw a §5circle§r"],
+  ["minecraft:map", "Cast again to return to it"]
+ ],
+ "blizzard_storm": [
+  ["minecraft:snowball", "§1Ice shards§r burst all round"],
+  ["minecraft:ice", "§5Freezes§r what's near"]
+ ],
+ "electric": [
+  ["minecraft:lightning_rod", "Close-range §9lightning§r"],
+  ["minecraft:chain", "Arcs to §43 enemies§r"],
+  ["minecraft:cobweb", "§5Slows and locks§r"]
+ ],
+ "frost_nova": [
+  ["minecraft:water_bucket", "Droplets soak an area"],
+  ["minecraft:ice", "Then it §1flash-freezes§r"]
+ ],
+ "ice_fortress": [
+  ["minecraft:packed_ice", "A thick §1wall of ice§r rises"]
+ ],
+ "squall": [
+  ["minecraft:water_bucket", "A §1rainstorm§r where you look"]
+ ],
+ "ice_blade": [
+  ["minecraft:diamond_sword", "A §1sword of ice§r in your hand"],
+  ["minecraft:ice", "§5Freezes and slows§r"],
+  ["minecraft:clock", "Melts in time"]
+ ],
+ "ice_smash": [
+  ["minecraft:packed_ice", "A §1mound of ice§r bursts up"],
+  ["minecraft:cobweb", "§5Chills and slows§r"]
+ ],
+ "water_arrow": [
+  ["minecraft:arrow", "A fast §1shaft of water§r"],
+  ["minecraft:piston", "§5Knocks back§r, douses fire"]
+ ],
+ "water_ball": [
+  ["minecraft:water_bucket", "Fires a §1ball of water§r"],
+  ["minecraft:experience_bottle", "Hold: up to §110x mana§r"]
+ ],
+ "water_shield": [
+  ["minecraft:shield", "A §1wall of water§r before you"],
+  ["minecraft:arrow", "Swallows arrows and spells"]
+ ],
+ "water_splash": [
+  ["minecraft:water_bucket", "A §1barrage of droplets§r"],
+  ["minecraft:flint_and_steel", "Puts out §4all fire§r"]
+ ],
+ "absolute_zero": [
+  ["minecraft:packed_ice", "A vast area §1freezes solid§r"],
+  ["minecraft:clock", "In an instant"]
+ ],
+ "bora_blast": [
+  ["minecraft:snowball", "A §1freezing gust§r"],
+  ["minecraft:cobweb", "§5Freezes, slows§r, hurts"]
+ ],
+ "deep_mist": [
+  ["minecraft:gray_wool", "A §8thick fog§r where you look"],
+  ["minecraft:ink_sac", "§5Blinds§r enemies"],
+  ["minecraft:shield", "Hides you and allies"]
+ ],
+ "flood_flush": [
+  ["minecraft:water_bucket", "A §1wave§r bursts where you look"],
+  ["minecraft:piston", "Grows and §5sweeps§r all away"],
+  ["minecraft:flint_and_steel", "Puts out §4fire§r"]
+ ],
+ "ice_lance": [
+  ["minecraft:trident", "A heavy §1ice spear§r"],
+  ["minecraft:ice", "§4Impales§r and §5freezes§r"]
+ ],
+ "ice_pillar": [
+  ["minecraft:packed_ice", "A §1shaft of ice§r drives up"],
+  ["minecraft:feather", "§5Throws§r and §5freezes§r"]
+ ],
+ "icicle_break": [
+  ["minecraft:snowball", "A §1barrage of icicles§r"],
+  ["minecraft:ice", "Each one §5freezes§r"]
+ ],
+ "icicle_edge": [
+  ["minecraft:diamond_sword", "A §1blade of ice§r flies out"],
+  ["minecraft:ice", "Cuts and §5freezes§r"]
+ ],
+ "icicle_field": [
+  ["minecraft:blue_ice", "The ground turns to §1ice§r"],
+  ["minecraft:cobweb", "§5Holds fast§r, slowly cuts"]
+ ],
+ "water_barrier": [
+  ["minecraft:heart_of_the_sea", "A §1globe of water§r round you"],
+  ["minecraft:arrow", "Swallows arrows and spells"],
+  ["minecraft:piston", "§5Throws back§r who pushes in"]
+ ],
+ "water_cannon": [
+  ["minecraft:water_bucket", "A §1heavy, fast§r water ball"],
+  ["minecraft:piston", "§5Hammers targets back§r"],
+  ["minecraft:experience_bottle", "Hold: bigger"]
+ ],
+ "waterfall": [
+  ["minecraft:water_bucket", "Water §4pounds§r where you look"],
+  ["minecraft:cobweb", "§5Pins§r whoever's under"],
+  ["minecraft:clock", "As long as you hold"]
+ ],
+ "lightning": [
+  ["minecraft:lightning_rod", "One huge §9bolt§r where you look"],
+  ["minecraft:cobweb", "§5Stuns§r survivors"],
+  ["minecraft:tnt", "Blasts a scorched pit"]
+ ],
+ "cumulonimbus": [
+  ["minecraft:gray_wool", "A §8vast storm§r gathers"],
+  ["minecraft:lightning_rod", "§9Lightning§r strikes enemies"],
+  ["minecraft:clock", "Chant, then release"]
+ ],
+ "sonic_blast": [
+  ["minecraft:wind_charge", "A §1shockwave§r all round"],
+  ["minecraft:piston", "§5Hurls and staggers§r"]
+ ],
+ "tornado_impact": [
+  ["minecraft:breeze_rod", "A §1drill of wind§r ahead"],
+  ["minecraft:iron_pickaxe", "§4Punches through§r anything"]
+ ],
+ "blast": [
+  ["minecraft:wind_charge", "A §17-block§r burst of air"],
+  ["minecraft:piston", "§5Shoves and staggers§r"],
+  ["minecraft:experience_bottle", "Charge: shove harder"]
+ ],
+ "sonic_boom": [
+  ["minecraft:feather", "A §1blade of wind§r"],
+  ["minecraft:piston", "§5Throws§r the target up"]
+ ],
+ "wind_bind": [
+  ["minecraft:lead", "A whip of wind §5holds fast§r"]
+ ],
+ "wind_blast": [
+  ["minecraft:wind_charge", "A gust §5bowls over§r the front"],
+  ["minecraft:piston", "Shoves more than hurts"]
+ ],
+ "wind_slice": [
+  ["minecraft:breeze_rod", "A whirling §1wind blade§r, 28 blocks"],
+  ["minecraft:iron_sword", "§4Slices§r every creature"]
+ ],
+ "tornado": [
+  ["minecraft:breeze_rod", "A real §1tornado§r forms"],
+  ["minecraft:experience_bottle", "Stronger cast: up to EF5"]
+ ],
+ "violent_storm": [
+  ["minecraft:breeze_rod", "§1Raging winds§r over an area"],
+  ["minecraft:piston", "§5Tosses and batters§r"]
+ ]
+}

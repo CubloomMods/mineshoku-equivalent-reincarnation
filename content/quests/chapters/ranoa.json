@@ -1,0 +1,136 @@
+{
+  "title": "Ranoa University",
+  "icon": "mushoku_tensei:ranoa_badge",
+  "quests": [
+    {
+      "key": "enrol",
+      "title": "Enrolment",
+      "icon": "mushoku_tensei:ranoa_badge",
+      "check": {
+        "place": "steadings:ranoa_university"
+      },
+      "why": "Elinalise brings an invitation.",
+      "how": "Buy the Ranoa University compass (10 gold) and walk there.",
+      "gifts": [
+        "mushoku_tensei:ranoa_badge"
+      ]
+    },
+    {
+      "key": "classes",
+      "title": "Classes",
+      "icon": "minecraft:bookshelf",
+      "check": {
+        "spells": [
+          "mushoku_tensei:bora_blast",
+          "mushoku_tensei:burning_place",
+          "mushoku_tensei:deep_mist",
+          "mushoku_tensei:detoxification_2",
+          "mushoku_tensei:earth_lance",
+          "mushoku_tensei:earth_pillar",
+          "mushoku_tensei:earth_wall",
+          "mushoku_tensei:ex_flame",
+          "mushoku_tensei:explosion",
+          "mushoku_tensei:flame_pillar",
+          "mushoku_tensei:flame_slice",
+          "mushoku_tensei:flamethrower",
+          "mushoku_tensei:flood_flush",
+          "mushoku_tensei:heat_island",
+          "mushoku_tensei:hypnosis",
+          "mushoku_tensei:ice_lance",
+          "mushoku_tensei:ice_pillar",
+          "mushoku_tensei:icicle_break",
+          "mushoku_tensei:icicle_edge",
+          "mushoku_tensei:icicle_field",
+          "mushoku_tensei:monster_summon",
+          "mushoku_tensei:mud_rain",
+          "mushoku_tensei:physical_shield",
+          "mushoku_tensei:quagmire",
+          "mushoku_tensei:sand_cloud",
+          "mushoku_tensei:sonic_boom",
+          "mushoku_tensei:stone_cannon",
+          "mushoku_tensei:water_barrier",
+          "mushoku_tensei:water_cannon",
+          "mushoku_tensei:waterfall",
+          "mushoku_tensei:wind_bind",
+          "mushoku_tensei:wind_blast",
+          "mushoku_tensei:wind_slice",
+          "mushoku_tensei:x_healing"
+        ],
+        "count": 5
+      },
+      "why": "A proper education in magic.",
+      "how": "Know 5 Intermediate spells, from any schools.",
+      "boosts": [
+        [
+          "regen",
+          0.5
+        ]
+      ]
+    },
+    {
+      "key": "fitz",
+      "title": "Silent Fitz",
+      "icon": "mushoku_tensei:red_ribbon",
+      "check": {
+        "practice": "water",
+        "points": 150
+      },
+      "why": "Who hides behind those glasses?",
+      "how": "Reach 150 water practice.",
+      "gifts": [
+        "minecraft:chest"
+      ],
+      "boosts": [
+        [
+          "cast_speed",
+          0.05
+        ]
+      ]
+    },
+    {
+      "key": "apprentice",
+      "title": "The apprentice",
+      "icon": "mushoku_tensei:carved_figurine",
+      "check": {
+        "story": "zanoba_workshop"
+      },
+      "why": "Zanoba wants a master, for the sake of figurines.",
+      "how": "Open Chronicle and buy Zanoba's workshop (5 gold).",
+      "boosts": [
+        [
+          "knowledge.earth",
+          20
+        ]
+      ]
+    },
+    {
+      "key": "dolls",
+      "title": "Doll research",
+      "icon": "mushoku_tensei:automaton_core",
+      "check": {
+        "item": "mushoku_tensei:automaton_core"
+      },
+      "why": "An old doll that should not move.",
+      "how": "Build an automaton core at the artificer's benches.",
+      "gifts": [
+        "mushoku_tensei:mana_conduit"
+      ]
+    },
+    {
+      "key": "demon_king",
+      "title": "The Demon King",
+      "icon": "mushoku_tensei:demon_lord_axe",
+      "check": {
+        "kill": "mushoku_tensei:executioner"
+      },
+      "why": "Badigadi asks for one shot. One is enough.",
+      "how": "Kill an executioner in a labyrinth. It stands in for him.",
+      "boosts": [
+        [
+          "magic_resistance",
+          0.02
+        ]
+      ]
+    }
+  ]
+}

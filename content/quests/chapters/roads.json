@@ -1,0 +1,34 @@
+{
+  "title": "Roads",
+  "icon": "waystones:waystone",
+  "quests": [
+    {
+      "key": "first_stone",
+      "title": "A waystone",
+      "icon": "waystones:waystone",
+      "check": {
+        "stat": "waystones:waystone_activated",
+        "value": 1
+      },
+      "why": "Never walk the same road twice.",
+      "how": "Activate a waystone.",
+      "gifts": [
+        "waystones:warp_scroll"
+      ]
+    },
+    {
+      "key": "ten_stones",
+      "title": "Ten waystones",
+      "icon": "waystones:warp_stone",
+      "check": {
+        "stat": "waystones:waystone_activated",
+        "value": 10
+      },
+      "why": "A network of your own roads.",
+      "how": "Activate 10 waystones.",
+      "gifts": [
+        "waystones:warp_stone"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+#The Codex Table can be crafted and used
+codexTable = true
+#The Codex Tablet can be crafted and used
+codexTablet = true
+#The Codex key opens the Codex
+codexKey = true
+#What selling pays, in percent of the buy price
+# Default: 75
+# Range: 0 ~ 100
+sellPercent = 100
+#What stories earn, in percent
+# Default: 100
+# Range: 0 ~ 1000
+generatorIncome = 100
+#What sigils cost, in percent
+# Default: 100
+# Range: 0 ~ 1000
+sigilPrice = 100

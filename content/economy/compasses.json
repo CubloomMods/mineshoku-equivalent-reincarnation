@@ -1,0 +1,218 @@
+{
+  "mod": "mushoku_tensei",
+  "landmarks": {
+    "sword_god_dojo": {
+      "price": 25000,
+      "danger": 1,
+      "description": "The Sword God style school in Fittoa, where Ghislaine teaches."
+    },
+    "migurd_village": {
+      "price": 25000,
+      "danger": 0,
+      "description": "Tortoise-shell houses of the Migurd on the Demon Continent."
+    },
+    "water_god_dojo": {
+      "price": 50000,
+      "danger": 1,
+      "description": "The Water God style school in Asura."
+    },
+    "north_god_dojo": {
+      "price": 50000,
+      "danger": 2,
+      "description": "A North God school in the lawless Strife Zone."
+    },
+    "doldia_village": {
+      "price": 50000,
+      "danger": 1,
+      "description": "The beast folk village high in the trees of the Great Forest."
+    },
+    "rapan": {
+      "price": 50000,
+      "danger": 2,
+      "description": "The Begaritt labyrinth city under the bones of a Behemoth."
+    },
+    "ranoa_university": {
+      "price": 100000,
+      "danger": 1,
+      "description": "The University of Magic in the northern lands."
+    },
+    "dragon_monument": {
+      "price": 100000,
+      "danger": 3,
+      "description": "The monument of the Seven Great Powers, watched by Orsted."
+    }
+  },
+  "places": {
+    "goblin_village": {
+      "name": "Goblin village",
+      "structures": [
+        "mushoku_tensei:goblin_village"
+      ],
+      "price": 25000,
+      "category": "villages",
+      "danger": 2,
+      "residents": [
+        "mushoku_tensei:goblin"
+      ],
+      "description": "A camp of goblins and their hoard."
+    },
+    "artificer_workshop": {
+      "name": "Artificer workshop",
+      "structures": [
+        "mushoku_tensei:artificer_workshop"
+      ],
+      "price": 50000,
+      "category": "ruins",
+      "danger": 2,
+      "residents": [],
+      "description": "An old workshop with the schematics of automata."
+    },
+    "labyrinth_e": {
+      "name": "E-rank labyrinth",
+      "structures": [
+        "mushoku_tensei:labyrinth_e"
+      ],
+      "price": 25000,
+      "category": "dungeons",
+      "danger": 2,
+      "residents": [],
+      "description": "A shallow labyrinth for new adventurers."
+    },
+    "labyrinth_d": {
+      "name": "D-rank labyrinth",
+      "structures": [
+        "mushoku_tensei:labyrinth_d"
+      ],
+      "price": 50000,
+      "category": "dungeons",
+      "danger": 2,
+      "residents": [],
+      "description": "A labyrinth for adventurers with some experience."
+    },
+    "labyrinth_c": {
+      "name": "C-rank labyrinth",
+      "structures": [
+        "mushoku_tensei:labyrinth_c"
+      ],
+      "price": 50000,
+      "category": "dungeons",
+      "danger": 3,
+      "residents": [],
+      "description": "A labyrinth that asks for a full party."
+    },
+    "labyrinth_b": {
+      "name": "B-rank labyrinth",
+      "structures": [
+        "mushoku_tensei:labyrinth_b"
+      ],
+      "price": 100000,
+      "category": "dungeons",
+      "danger": 3,
+      "residents": [],
+      "description": "A deep labyrinth with rich floors."
+    },
+    "labyrinth_a": {
+      "name": "A-rank labyrinth",
+      "structures": [
+        "mushoku_tensei:labyrinth_a"
+      ],
+      "price": 100000,
+      "category": "dungeons",
+      "danger": 4,
+      "residents": [],
+      "description": "A labyrinth that few parties finish."
+    },
+    "labyrinth_s": {
+      "name": "S-rank labyrinth",
+      "structures": [
+        "mushoku_tensei:labyrinth_s"
+      ],
+      "price": 200000,
+      "category": "dungeons",
+      "danger": 5,
+      "residents": [],
+      "description": "The deepest labyrinth of all."
+    },
+    "red_dragon": {
+      "name": "Red dragon grounds",
+      "structures": [
+        "mushoku_tensei:red_dragon_lair",
+        "mushoku_tensei:red_dragon_nest"
+      ],
+      "price": 200000,
+      "category": "lairs",
+      "danger": 5,
+      "residents": [
+        "mushoku_tensei:red_dragon"
+      ],
+      "description": "Where red dragons nest."
+    },
+    "blue_dragon": {
+      "name": "Blue dragon grounds",
+      "structures": [
+        "mushoku_tensei:blue_dragon_lair",
+        "mushoku_tensei:blue_dragon_nest"
+      ],
+      "price": 200000,
+      "category": "lairs",
+      "danger": 5,
+      "residents": [
+        "mushoku_tensei:blue_dragon"
+      ],
+      "description": "Where blue dragons nest."
+    },
+    "earth_dragon": {
+      "name": "Earth dragon grounds",
+      "structures": [
+        "mushoku_tensei:earth_dragon_lair",
+        "mushoku_tensei:earth_dragon_nest"
+      ],
+      "price": 200000,
+      "category": "lairs",
+      "danger": 5,
+      "residents": [
+        "mushoku_tensei:earth_dragon"
+      ],
+      "description": "Where earth dragons nest."
+    },
+    "snow_dragon": {
+      "name": "Snow dragon grounds",
+      "structures": [
+        "mushoku_tensei:snow_dragon_lair",
+        "mushoku_tensei:snow_dragon_nest"
+      ],
+      "price": 200000,
+      "category": "lairs",
+      "danger": 5,
+      "residents": [
+        "mushoku_tensei:snow_dragon"
+      ],
+      "description": "Where snow dragons nest."
+    },
+    "snow_drake": {
+      "name": "Snow drake grounds",
+      "structures": [
+        "mushoku_tensei:snow_drake_lair",
+        "mushoku_tensei:snow_drake_nest"
+      ],
+      "price": 100000,
+      "category": "lairs",
+      "danger": 4,
+      "residents": [
+        "mushoku_tensei:snow_drake"
+      ],
+      "description": "Where snow drakes nest."
+    }
+  },
+  "icons": {
+    "categories": {
+      "landmarks": "mushoku_tensei:crimson_katana",
+      "dungeons": "mushoku_tensei:lesser_magic_stone",
+      "lairs": "mushoku_tensei:red_dragon_heartstone",
+      "ruins": "minecraft:mossy_cobblestone"
+    },
+    "sources": {
+      "mushoku_tensei": "mushoku_tensei:mana_crystal"
+    }
+  }
+}

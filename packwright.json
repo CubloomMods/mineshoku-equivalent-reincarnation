@@ -11,10 +11,10 @@
   "overrides": "pack/overrides",
   "cache": "cache",
   "dist": "dist",
-  "ownMods": [],
+  "ownMods": ["cache/own/equivalent_access-0.2.1-stories.jar"],
   "inventoryFile": "docs/MOD_INVENTORY.md",
   "landmarks": {
-    "places": "docs/design/places",
+    "places": "places",
     "monsterRadius": 16,
     "margin": 2,
     "replaceable": ["minecraft:stone", "minecraft:granite", "minecraft:diorite", "minecraft:andesite", "minecraft:tuff", "minecraft:deepslate"],

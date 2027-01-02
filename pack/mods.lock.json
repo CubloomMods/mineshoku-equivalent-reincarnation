@@ -15,21 +15,6 @@
   "pin": 10574126
  },
  {
-  "slug": "1895762",
-  "title": "Equivalent Access",
-  "projectID": 1895762,
-  "fileID": 10754330,
-  "file": "equivalent_access-0.2.1.jar",
-  "size": 1683595,
-  "type": "release",
-  "cat": "own",
-  "sides": [
-   "Client",
-   "Server"
-  ],
-  "pin": 10754330
- },
- {
   "slug": "1895675",
   "title": "Steadings",
   "projectID": 1895675,
@@ -447,6 +432,19 @@
   ]
  },
  {
+  "slug": "controlling",
+  "title": "Controlling",
+  "projectID": 250398,
+  "fileID": 9874881,
+  "file": "Controlling-neoforge-1.21.1-19.0.7.jar",
+  "size": 77540,
+  "type": "release",
+  "cat": "qol",
+  "sides": [
+   "Client"
+  ]
+ },
+ {
   "slug": "263420",
   "title": "Xaero's Minimap",
   "projectID": 263420,
@@ -529,6 +527,17 @@
    "Client",
    "Server"
   ]
+ },
+ {
+  "slug": "searchables",
+  "title": "Searchables",
+  "projectID": 858542,
+  "fileID": 5831692,
+  "file": "Searchables-neoforge-1.21.1-1.0.2.jar",
+  "size": 77326,
+  "type": "release",
+  "cat": "lib",
+  "sides": []
  },
  {
   "slug": "mezzconfig",

@@ -1,28 +1,38 @@
 {
-  "commit": "26999fe53f0187158aabe478b134924315854c8d",
+  "commit": "d52fb4695704c4e3f65962e275e17c4d1b37a540",
   "files": {
-    "architectures/feature-first.md": "627c89d8d66db07f9fd9095e4307f129e2d4ba1973ef393c82546ab6d84d247d",
-    "frameworks/minecraft-modpack.md": "78c67b767d8bae37a95d958b502cb9c3f3ce701f98c7be484d097d8e76b84ebf",
-    "generic/answers.md": "8acdce919f67370d4b6dd547c543e73bdfcf5283510a7877f9d0b4f5792eaf93",
+    "architectures/feature-first.md": "6278b3b2180e84e610e57c64764056a0a5a57dbd91ab615410209aaf6125812f",
+    "domains/minecraft-structures/building.md": "0f9d0eab03c422a0a06524933b3f5732d5b2ac3163121e191ef3c8bedf39dc51",
+    "domains/minecraft-structures/design.md": "896aeaf6f26407ee5a67829f3dc1356a6fde96a91b3613b094acc20f0f51206f",
+    "domains/minecraft-structures/generation.md": "31da0e277c71362686061ecd9f856dc716115cce7d99f198f523b532ead63b63",
+    "domains/minecraft-structures/method.md": "51ae714e023d9b8a53dfc3bc3b1e9051f8ff4c3042f74b87c017a0d5fdc37841",
+    "frameworks/minecraft-modpack.md": "71590d5051cb20fcb6a837ceca5554645e7e1b631673866c6a78c61221f319f3",
+    "generic/answers.md": "95d32543343060deb437bc8ee7ec8d0409c9d495f28add861475567a99ddf5ac",
     "generic/commit-checks.md": "01ec317422fdac5de58588ef7c421d701b6e162a1a409222e5b44ee88365fbc8",
     "generic/documentation.md": "23e6c5b1c354414bd33ca759aa847e9f5c4797b88cae04b9a108f5a34b2917b9",
     "generic/engineering.md": "cea52885a5998e0d71284bd4a3d1060fed72d8917b5e654de98a7518076f5804",
     "generic/git.md": "696fabde43292552d14eae234d33af0bf4d8a20ca013c420edec8851f557b392",
-    "generic/implementation.md": "ef6be25b6d5bf0ad3b84547e2d4ef4a512fe696fce13558226cb85621778317d",
+    "generic/implementation.md": "70c5c33b54fb555ea80543904a97108a0fcafb328a815328d7c9bb92232a2ff7",
     "generic/review.md": "952f3af60857dd6553ee418bba29dce0f7d4d2e0fe21a08d8479e1e62403920a",
     "generic/style.md": "fdc65195f1d97cbce7d50603f73c9cd172e404991c274242f608b0b3e32dc21f",
     "generic/testing.md": "ca1689521a9912e8346540fea81e3f68dffdc35f00f5ce605e087aab9667d737",
-    "generic/writing-rules.md": "41cb6cc3a32b40345cb67532b2e5346c0c55db5ad1b1a2934308a581576af834",
+    "generic/writing-rules.md": "4d5345ea46af6adef6d08ae04719975005d2ecfca97ffe6c9dce86646c41533e",
     "languages/python.md": "0f45aadcc3fa8926da3d6e47096786b08e11eac093b12b60dd2064a3fd8c4fdd",
-    "profiles/minecraft-modpack.md": "43fe1245dbd2ece2c9d43bd43bddc84631facde8e41d7ce7e5ee6681a19033a9"
+    "profiles/minecraft-modpack.md": "43fe1245dbd2ece2c9d43bd43bddc84631facde8e41d7ce7e5ee6681a19033a9",
+    "profiles/minecraft-structures.md": "0920901a40a5507afe35430d81ea1c5984ae175a015c09b963cf8bb9610b9589"
   },
   "modules": [
-    "profiles/minecraft-modpack.md"
+    "profiles/minecraft-modpack.md",
+    "profiles/minecraft-structures.md"
   ],
-  "ref": "26999fe53f0187158aabe478b134924315854c8d",
+  "ref": "main",
   "repository": "https://github.com/Soneka96/engineering-standards.git",
   "resolved_modules": [
     "architectures/feature-first.md",
+    "domains/minecraft-structures/building.md",
+    "domains/minecraft-structures/design.md",
+    "domains/minecraft-structures/generation.md",
+    "domains/minecraft-structures/method.md",
     "frameworks/minecraft-modpack.md",
     "generic/answers.md",
     "generic/commit-checks.md",
@@ -35,7 +45,8 @@
     "generic/testing.md",
     "generic/writing-rules.md",
     "languages/python.md",
-    "profiles/minecraft-modpack.md"
+    "profiles/minecraft-modpack.md",
+    "profiles/minecraft-structures.md"
   ],
   "schema": 3
 }

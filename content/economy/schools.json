@@ -1,0 +1,68 @@
+{
+  "schools": [
+    {
+      "id": "water",
+      "name": "Water",
+      "color": "#3C80C8"
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "color": "#D05828"
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "color": "#8C6438"
+    },
+    {
+      "id": "wind",
+      "name": "Wind",
+      "color": "#6CB4A0"
+    },
+    {
+      "id": "healing",
+      "name": "Healing",
+      "color": "#D8B038"
+    },
+    {
+      "id": "detoxification",
+      "name": "Detox",
+      "color": "#78A838"
+    },
+    {
+      "id": "barrier",
+      "name": "Barrier",
+      "color": "#7080A0"
+    },
+    {
+      "id": "summoning",
+      "name": "Summoning",
+      "color": "#288870"
+    },
+    {
+      "id": "unique",
+      "name": "Unique",
+      "color": "#9858B8"
+    }
+  ],
+  "studyPrices": {
+    "elementary": 100,
+    "intermediate": 500,
+    "advanced": 500,
+    "saint": 700,
+    "king": 1000,
+    "emperor": 1200,
+    "god": 1500
+  },
+  "removed": [
+    "blade",
+    "body",
+    "craft",
+    "road",
+    "sea",
+    "wild"
+  ],
+  "notTaught": "^mushoku_tensei:(formula_[a-z]+_\\d+|stone_needle)$",
+  "originLabel": "Can use magic"
+}

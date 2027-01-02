@@ -1,0 +1,113 @@
+{
+  "groups": {
+    "road": "The road",
+    "side": "Side chapters"
+  },
+  "layout": {
+    "perRow": 5,
+    "gap": 2.5
+  },
+  "boosts": {
+    "tag": "mineshoku_boost",
+    "icons": "kubejs:textures/gui/quests/boost/",
+    "words": {
+      "mana": "Maximum mana",
+      "regen": "Mana a second",
+      "strength": "Strength",
+      "dexterity": "Dexterity",
+      "cast_speed": "Cast speed",
+      "magic_resistance": "Magic resistance",
+      "dodge_chance": "Dodge chance",
+      "practice": "practice",
+      "knowledge": "Knowledge",
+      "style": "sword practice"
+    },
+    "shares": [
+      "cast_speed",
+      "magic_resistance",
+      "dodge_chance"
+    ]
+  },
+  "chapters": [
+    {
+      "file": "buena",
+      "group": "road",
+      "chained": true
+    },
+    {
+      "file": "roa",
+      "group": "road",
+      "chained": true
+    },
+    {
+      "file": "demon",
+      "group": "road",
+      "chained": true
+    },
+    {
+      "file": "forest",
+      "group": "road",
+      "chained": true
+    },
+    {
+      "file": "turning",
+      "group": "road",
+      "chained": true
+    },
+    {
+      "file": "quagmire",
+      "group": "road",
+      "chained": true
+    },
+    {
+      "file": "ranoa",
+      "group": "road",
+      "chained": true
+    },
+    {
+      "file": "begaritt",
+      "group": "road",
+      "chained": true
+    },
+    {
+      "file": "home",
+      "group": "road",
+      "chained": true
+    },
+    {
+      "file": "merchant",
+      "group": "side",
+      "chained": false
+    },
+    {
+      "file": "packs",
+      "group": "side",
+      "chained": false
+    },
+    {
+      "file": "roads",
+      "group": "side",
+      "chained": false
+    },
+    {
+      "file": "below",
+      "group": "side",
+      "chained": false
+    },
+    {
+      "file": "towns",
+      "group": "side",
+      "chained": false
+    },
+    {
+      "file": "styles",
+      "group": "side",
+      "chained": false
+    },
+    {
+      "file": "dragons",
+      "group": "side",
+      "chained": false
+    }
+  ]
+}

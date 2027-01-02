@@ -1,0 +1,7 @@
+{
+  "extends": "mineshoku",
+  "with": [
+    "equivalent-access",
+    "steadings"
+  ]
+}

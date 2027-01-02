@@ -15,10 +15,13 @@ class ReleaseRuleTests(unittest.TestCase):
         self.assertEqual(check_release.bundled_jars({'ownMods': []}), [])
         self.assertEqual(check_release.bundled_jars({}), [])
 
-    def test_our_own_mods_are_locked_to_curseforge_files(self) -> None:
+    def test_our_own_mods_are_locked_or_built_locally(self) -> None:
+        """Equivalent Access is a local build until its next release; Steadings stays on CurseForge."""
         lock = json.loads((ROOT / 'pack' / 'mods.lock.json').read_text(encoding='utf-8'))
         own = {row['projectID']: row['file'] for row in lock if row['cat'] == 'own'}
-        self.assertEqual(own, {1895762: 'equivalent_access-0.2.1.jar', 1895675: 'steadings-neoforge-1.21.1-0.4.2.jar'})
+        pack = json.loads((ROOT / 'packwright.json').read_text(encoding='utf-8'))
+        self.assertEqual(own, {1895675: 'steadings-neoforge-1.21.1-0.4.2.jar'})
+        self.assertEqual(pack['ownMods'], ['cache/own/equivalent_access-0.2.1-stories.jar'])
 
 
 if __name__ == '__main__':

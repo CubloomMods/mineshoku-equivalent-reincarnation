@@ -1,4 +1,4 @@
-# Mod Inventory (42 mods, pinned)
+# Mod Inventory (43 mods, pinned)
 
 Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 
@@ -18,6 +18,7 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 | Moonlight Lib | moonlight-1.21.1-3.9.6-neoforge.jar | 499980 | 10270295 | both |
 | Balm | balm-neoforge-1.21.1-21.0.68.jar | 531761 | 10032224 | both |
 | Cristel Lib | cristellib-neoforge-1.21.1-3.1.7.jar | 856996 | 8241767 | both |
+| Searchables | Searchables-neoforge-1.21.1-1.0.2.jar | 858542 | 5831692 | both |
 | MezzConfig | mezz_config-1.21.1-neoforge-0.7.6-standalone.jar | 1689768 | 10459378 | both |
 | MezzConfigGUI | mezz_config_gui-1.21.1-neoforge-mc1.21.1-0.7.1.jar | 1700987 | 9701162 | both |
 | CreativeCore | CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar | 257814 | 10385702 | both |
@@ -26,7 +27,6 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 
 | Mod | File | projectID | fileID | Side |
 |---|---|---|---|---|
-| Equivalent Access | equivalent_access-0.2.1.jar | 1895762 | 10754330 | both |
 | Steadings | steadings-neoforge-1.21.1-0.4.2.jar | 1895675 | 10754065 | both |
 
 ## perf - Rendering/memory: Sodium, Iris, ImmediatelyFast, Entity Culling, FerriteCore, ModernFix
@@ -48,6 +48,7 @@ Minecraft 1.21.1, NeoForge 21.1.268. Source: `pack/mods.lock.json`.
 | Jade 🔍 | Jade-1.21.1-NeoForge-15.11.0.jar | 324717 | 10124526 | both |
 | AppleSkin | appleskin-neoforge-mc1.21-3.0.9.jar | 248787 | 7854442 | both |
 | Mouse Tweaks | MouseTweaks-neoforge-mc1.21-2.26.1.jar | 60089 | 5637846 | client |
+| Controlling | Controlling-neoforge-1.21.1-19.0.7.jar | 250398 | 9874881 | client |
 | Xaero's Minimap | xaerominimap-neoforge-1.21.1-26.6.0.jar | 263420 | 9067173 | both |
 | Xaero's World Map | xaeroworldmap-neoforge-1.21.1-1.47.0.jar | 317780 | 9067277 | both |
 | FTB Chunks (NeoForge) | ftb-chunks-neoforge-2101.1.25.jar | 314906 | 10122163 | both |

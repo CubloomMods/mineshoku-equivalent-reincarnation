@@ -1,7 +1,7 @@
 # slug-or-projectId  [category]
 mineshoku core 10574126
-# our own mods, pinned: Equivalent Access to its 0.2.1 file, Steadings to 0.4.2
-1895762 own 10754330
+# our own mods, pinned: Steadings to 0.4.2
+# Equivalent Access is a local build (ownMods) until its next release: 1895762 own
 1895675 own 10754065
 geckolib core
 curios core
@@ -33,12 +33,14 @@ jei qol
 jade qol
 appleskin qol
 mouse-tweaks qol
+controlling qol
 263420 qol
 317780 qol
 ftb-chunks qol
 499980 lib
 531761 lib
 cristel-lib lib
+searchables lib
 mezzconfig lib
 mezzconfiggui lib
 257814 lib

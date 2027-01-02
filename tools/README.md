@@ -19,14 +19,21 @@ Check the code with `ruff format tools tests`, `ruff check tools tests`, `mypy` 
 
 | Folder | Holds | Main commands |
 |---|---|---|
-| `features/economy/` | The numbers and text of the coin economy, and the Equivalent Access files built from them. | `build` |
-| `features/interface/` | Widgets and cover art. | `make_widget_pack`, `make_cover`, `make_holding_scenes` |
 | `core/constants/` | Paths and check settings. | |
 | (Packwright) | Store, check, build and ship the places; see [Landmark files and tools](../docs/design/landmark-tools.md). | `python -m packwright landmarks ...` |
-| `checks/` | Generated files are current; a release takes every mod from CurseForge. | `python -m tools.checks.verify`, `python -m tools.checks.check_release` |
+| `checks/` | A release takes every mod from CurseForge. | `python -m tools.checks.check_release` |
 | `testing/` | Scripted client run and its auto-stop script. | `bash tools/testing/run_client.sh <log> <seconds>` |
 
 `tests/` mirrors `tools/`. Checks that read the whole pack, not one module, are in `tests/content/`.
+
+## Build and play
+
+```
+python -m packwright build    write every generated file from content/ and the places
+python -m packwright play     build, copy into test/client and open the game (refuses while it runs)
+```
+
+`play` needs the mods fetched (`python -m packwright fetch`) and portablemc installed.
 
 ## Test instances
 
@@ -40,7 +47,7 @@ python -m packwright.features.testing.cli sync-client
 python -m packwright.features.testing.cli run-server LOG CMDFILE
 ```
 
-Nothing here launches or closes the client, except the scripted run above.
+Of these, only the scripted run above launches or closes the client; `packwright play` opens it.
 
 ## Mineshoku dumps
 

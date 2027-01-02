@@ -1,0 +1,37 @@
+{
+  "title": "Below ground",
+  "icon": "minecraft:chest",
+  "quests": [
+    {
+      "key": "old_dead",
+      "title": "The restless dead",
+      "icon": "minecraft:rotten_flesh",
+      "check": {
+        "place": "betterdungeons:zombie_dungeon"
+      },
+      "why": "Something still walks down there.",
+      "how": "Find a zombie dungeon."
+    },
+    {
+      "key": "skeleton",
+      "title": "Catacombs",
+      "icon": "minecraft:skeleton_skull",
+      "check": {
+        "place": "betterdungeons:skeleton_dungeon"
+      },
+      "why": "Old bones, deep below.",
+      "how": "Find a skeleton dungeon."
+    },
+    {
+      "key": "loot",
+      "title": "Treasure hunter",
+      "icon": "minecraft:chest",
+      "check": {
+        "stat": "lootr:looted_stat",
+        "value": 25
+      },
+      "why": "What others left behind.",
+      "how": "Open 25 loot chests."
+    }
+  ]
+}

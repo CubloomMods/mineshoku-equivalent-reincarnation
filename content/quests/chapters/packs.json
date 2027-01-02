@@ -1,0 +1,46 @@
+{
+  "title": "Packs and storage",
+  "icon": "sophisticatedbackpacks:backpack",
+  "quests": [
+    {
+      "key": "iron_pack",
+      "title": "Iron pack",
+      "icon": "sophisticatedbackpacks:iron_backpack",
+      "check": {
+        "item": "sophisticatedbackpacks:iron_backpack"
+      },
+      "why": "The road needs more room.",
+      "how": "Make an iron backpack."
+    },
+    {
+      "key": "gold_pack",
+      "title": "Gold pack",
+      "icon": "sophisticatedbackpacks:gold_backpack",
+      "check": {
+        "item": "sophisticatedbackpacks:gold_backpack"
+      },
+      "why": "More room still.",
+      "how": "Make a gold backpack."
+    },
+    {
+      "key": "diamond_pack",
+      "title": "Diamond pack",
+      "icon": "sophisticatedbackpacks:diamond_backpack",
+      "check": {
+        "item": "sophisticatedbackpacks:diamond_backpack"
+      },
+      "why": "The best pack there is.",
+      "how": "Make a diamond backpack."
+    },
+    {
+      "key": "controller",
+      "title": "A storeroom",
+      "icon": "sophisticatedstorage:controller",
+      "check": {
+        "item": "sophisticatedstorage:controller"
+      },
+      "why": "One door to all your chests.",
+      "how": "Make a storage controller."
+    }
+  ]
+}
