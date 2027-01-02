@@ -1,6 +1,6 @@
 # Quest plan (draft 6)
 
-For [task 0007](../tasks/0007.md). Nothing here is built.
+For [task 0007](../tasks/0007.md). The book is built from `content/quests/`, which is what counts where they differ.
 
 ## What the pack is
 
@@ -143,7 +143,7 @@ From nothing, opening each rank and buying one tome. Knowledge from treatises an
 | Roads | 1 and 10 waystones activated (stat) | Warp scrolls, a warp stone |
 | Below ground | Mineshaft, three dungeons (place); 25 loot chests (stat) | Coins |
 | Towns | Classic village, Nilotic village, trader camp (place) | Coins, a lead |
-| Sword styles | Water God dojo, Flow, Teardrop Bullet, Oboro Juumonji | Style practice, Magic resistance +1 |
+| Sword styles | Water God dojo, Flow, North God dojo, Teardrop Bullet, Oboro Juumonji | Style practice, Magic resistance +1 |
 | Dragons and the deep | Earth, blue and snow dragon; S labyrinth | Coins, titles |
 
 ## Open decisions and risks

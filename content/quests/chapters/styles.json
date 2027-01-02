@@ -35,6 +35,22 @@
       ]
     },
     {
+      "key": "north_dojo",
+      "title": "The North God dojo",
+      "icon": "mushoku_tensei:north_god_bracer",
+      "check": {
+        "place": "steadings:north_god_dojo"
+      },
+      "why": "The school that wins by any trick.",
+      "how": "Buy the North God dojo compass and walk there.",
+      "boosts": [
+        [
+          "style.north_god",
+          10
+        ]
+      ]
+    },
+    {
       "key": "teardrop",
       "title": "Teardrop Bullet",
       "icon": "minecraft:arrow",

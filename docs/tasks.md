@@ -10,7 +10,7 @@ Every task of the pack, its status and its pull requests. An ID is never reused.
 | [0004](tasks/0004.md) | Load the answer rules on their own | Done | [8](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/8) |
 | [0005](tasks/0005.md) | Publish releases from CI | Done | [10](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/10) |
 | [0006](tasks/0006.md) | Move the pack to the Equivalent Access coin economy | Done | [#12](https://github.com/CubloomMods/mineshoku-equivalent-reincarnation/pull/12) |
-| [0007](tasks/0007.md) | Write the quests again | Planned | |
+| [0007](tasks/0007.md) | Write the quests again | Done | |
 | [0008](tasks/0008.md) | Respect Git ignore rules in the Python hook | Done | |
 | [0009](tasks/0009.md) | Build the landmark package and its rules | Done | |
 | [0010](tasks/0010.md) | Give the Codex the pack's look | Done | |
